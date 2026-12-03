@@ -1,4 +1,5 @@
 """Use Alm's Potter and Andersen high-agreement sentences; reserve Grimm."""
+import ast
 import hashlib
 import re
 import tarfile
@@ -75,3 +76,23 @@ def training_sentences(held_out, *, individual=False):
                     yield text, CODES[code], count / len(target)
         else:
             yield text, target, 1.0
+
+
+def story_cues():
+    archives = {
+        'Potter-other.tar.gz': '6b9d857d5d0818e77bc6dfe4622c9c94f9ab5e084e2a8d2b38a582dc3e681a2d',
+        'HCAndersen-other.tar.gz': '6fd76babaa8585bfc34f66dc2ce991814aa6191ad768e164f270e0d202372672',
+    }
+    for name, digest in archives.items():
+        with tarfile.open(source_file(name, digest)) as archive:
+            for member in archive:
+                if not member.isfile():
+                    continue
+                for line in archive.extractfile(member):
+                    fields = line.decode('cp1252', errors='replace').split('\t')
+                    if len(fields) < 14 or fields[1] not in CODES or not fields[11].startswith('['):
+                        continue
+                    for cue in ast.literal_eval(fields[11]):
+                        cue = cue.strip()
+                        if cue and cue.casefold() in fields[13].casefold():
+                            yield fields[13].strip(), cue, CODES[fields[1]]
