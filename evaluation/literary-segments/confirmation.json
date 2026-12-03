@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "8f459b868ee77accb59b8b96566e1a263dd748492dd5af8b17feb512b928f8f8",
+  "passages": [
+    {
+      "id": "768|3245",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "5dd86d20c27838c531b0f1339f6eaf72f8253f48cf9e16304ee94b7825a4c909",
+      "cues": 2
+    },
+    {
+      "id": "768|1113",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "c5dc03e91fe37278a2323d6804a45e91919e0f75828b8ead2e13d516fdf80a25",
+      "cues": 1
+    },
+    {
+      "id": "768|2971",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "58ad269d849b9db47e17ec2650e607888b9f1ecb31b14032b6f64d62dcf3578c",
+      "cues": 1
+    },
+    {
+      "id": "768|92239",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "d7fe4d6c240c8d382a2a22df5393c337b2b0d0414640a527c217546460089431",
+      "cues": 1
+    },
+    {
+      "id": "768|90847",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "223e261c055bd6498fa9c1b83202796b3037a37df6fb62ba0222ee48a20d785e",
+      "cues": 1
+    },
+    {
+      "id": "768|95743",
+      "author": "Bront\u00eb, Emily",
+      "sha256": "3a108daa49c840d1484a31c4ab54ca15256f3108dce62529c22fc0c7fcdb1927",
+      "cues": 3
+    }
+  ]
+}
