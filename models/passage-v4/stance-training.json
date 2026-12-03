@@ -1,0 +1,9 @@
+{
+  "rows": 1637,
+  "reviewed_train": 44,
+  "dev_n": 8,
+  "dev_accuracy": 0.5,
+  "cut": 0.5,
+  "sha256": "e28c533d814bf03ee051ba56c0444dbed472bf20aba58fe04c620c5432282a3a",
+  "fresh_sha256": "50306b02542ebcb20c0c7aab45a1d9748731ee48f50c197362cc374391b0179a"
+}

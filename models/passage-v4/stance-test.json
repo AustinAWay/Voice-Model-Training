@@ -1,0 +1,262 @@
+{
+  "metrics": {
+    "v4": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 11,
+      "precision": 0.0,
+      "recall": 0.0,
+      "micro_f1": 0.0,
+      "tn": 23
+    },
+    "revised": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 11,
+      "precision": 0.0,
+      "recall": 0.0,
+      "micro_f1": 0.0,
+      "tn": 23
+    }
+  },
+  "examples": [
+    {
+      "id": "eeboxeu",
+      "text": "> How can you hate your brother in arms? They managed a damn fine job of it in Weimar Germany.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ef2xodn",
+      "text": "I hate they way he says \"ssssshit\"",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eebb92f",
+      "text": "They were my favorites. Players apparently hated them though.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ed5hv09",
+      "text": "I think [NAME] did such a classy exit! Hopefully people don\u2019t give her too much hate. She comes from a good place.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "efh62li",
+      "text": "I am so looking forward to in 5 years when people will be linking screenshot of all the hate on the frontpage these days and laughing about those heathens.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ef9g8wx",
+      "text": "As much as I hate him, I will always give that title to [NAME] to [NAME] to win the Super Bowl in 2008",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eeazj1o",
+      "text": "> but it isn't just motivated in hate Selfishness and greed, then? The need to dominate in order to feel powerful?",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edo5nlj",
+      "text": "Im a russian orthodox we dont have any fuqing \"[NAME]\" in our bible we have completely different saints and [NAME] hated sodomitss too",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edxet30",
+      "text": "Don\u2019t hate barstool",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eef6cbj",
+      "text": "I bloody hate L3-37's name. it's literally L337. How much stupider can a droid name get.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eekl3d0",
+      "text": "I thought everyone hated [NAME].",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edpvhn0",
+      "text": "People hate their everyday lives already. Let him do his 2-3 years and see for himself why it sucks.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eeh0dk9",
+      "text": "I never get sick of seeing me and my dad go absolutely fucking wild in that video",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "efeqyc7",
+      "text": "That's the magic of an album. Sometimes you love it so much, you listen to it until you hate it.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ede22xb",
+      "text": "I moved to Canada in 2001 from the middle east. I'm still not used to it. I hate cold.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edliyio",
+      "text": "I want to hate you but my mind won\u2019t let me",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eeu1h8f",
+      "text": "That kinda happened to me at a chillibees once. I semi full on panicked. I grew to hate that place. And booths.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ed4k685",
+      "text": "Haters gonna hate that which they don't understand.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edxpt98",
+      "text": "The sage is sick of being sick. Sick of sickness. Therefore he is not sick. I gets down with the tao te ching.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eeqke9u",
+      "text": "I love working with people but sometimes I really hate people. \ud83e\udd37\ud83e\udd37\ud83e\udd37",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ed98itb",
+      "text": "Idk what tf that is\ud83d\ude02.... Don\u2019t hate me guys!",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "effele1",
+      "text": "[NAME] I hate when people rhyme things for no reason",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eer5qhy",
+      "text": "She doesn't hate him much if she just kept letting him get away with his racket.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edbmghl",
+      "text": "I love [NAME].. I just hate how he leaves the net SO MUCH. He's got the heart of a defense. Damn that beautiful bastard.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eemwv0i",
+      "text": "I'm convinced that libfems all hate themselves and other women. And in my actual experience with them that might not be wrong.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ef2lso7",
+      "text": "Maybe I\u2019m cringe but I hate [NAME]",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eebk91t",
+      "text": "[NAME] has always intrigued me. Some people hate her, others love her. Same with [NAME]. Personally they're both my faves <3",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ed5za45",
+      "text": ">absolutely hate having to sift through hints. you can do this wizardry?",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ef57tx2",
+      "text": "> you\u2019re getting downvoted for misusing the word literally Possibly, but a lot of people really dislike him so that could be why also. ",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edijkq3",
+      "text": "You guys really hate the Seahawks more than the Cowboys? Maybe I'm just old.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "eek7r73",
+      "text": "Having a bowel movement, changing feminine product, doing makeup, etc. It really just depends on the situation. I loathe being rushed.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edb09e4",
+      "text": "All sound advice. I still hate the ult when it kills me by a small hair.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "ees17bb",
+      "text": ">it seems everyone is doing that now and I hate being One Of Those Women\u2122. Wait- can you unpack this a little for me?",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "id": "edtw33n",
+      "text": "But would you really want to make amends with them after they out of blue left you for someone you loathe?",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    }
+  ]
+}
