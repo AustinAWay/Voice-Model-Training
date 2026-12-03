@@ -1,0 +1,18 @@
+{
+  "dev": 118,
+  "added_dictionary_examples": 422,
+  "trials": [
+    {
+      "weight": 0.25,
+      "hits": 69
+    },
+    {
+      "weight": 1.0,
+      "hits": 69
+    },
+    {
+      "weight": 4.0,
+      "hits": 70
+    }
+  ]
+}
