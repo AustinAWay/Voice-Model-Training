@@ -4,9 +4,7 @@ import re
 import tarfile
 from collections import Counter, defaultdict
 
-import re
-import tarfile
-from collections import Counter, defaultdictquests
+import requests
 from go_votes_data import ROOT
 from literary_segments import shingles
 
