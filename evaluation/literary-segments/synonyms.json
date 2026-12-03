@@ -1,0 +1,18 @@
+{
+  "dev": 118,
+  "added_synonyms": 1207,
+  "trials": [
+    {
+      "weight": 0.25,
+      "hits": 69
+    },
+    {
+      "weight": 1.0,
+      "hits": 71
+    },
+    {
+      "weight": 4.0,
+      "hits": 73
+    }
+  ]
+}
