@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GoEmotions vote reader</title>
+<style>body{font:16px/1.5 system-ui;color:#20352c;background:#f7f6f1;max-width:58rem;margin:2rem auto;padding:0 1rem}h1{font:2.6rem Georgia}textarea{width:100%;box-sizing:border-box;padding:.8rem;font:inherit}button{padding:.5rem 1rem;font:inherit}article{background:white;border-bottom:1px solid #ddd;padding:.7rem 1rem}summary{cursor:pointer}p{margin:.4rem 0}</style>
+<h1>GoEmotions vote reader</h1><form><label>Full passage<textarea rows="6" required></textarea></label><button>Read passage</button></form>
+<p>Percentages estimate how often annotators would select each label. One reader could select several.</p><div id="out" aria-live="polite"></div>
+<script>
+const out=document.querySelector('#out');
+function card(title,rates){const el=document.createElement('article'),h=document.createElement('strong'),p=document.createElement('p'),d=document.createElement('details'),s=document.createElement('summary');h.textContent=title;const values=Object.entries(rates).map(([k,v])=>k+' '+(100*v).toFixed(1)+'%');p.textContent=values.slice(0,3).join(' · ');s.textContent='All 28 labels';d.append(s,document.createTextNode(values.join(' · ')));el.append(h,p,d);return el}
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;out.textContent='Reading…';try{const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:document.querySelector('textarea').value})});if(!r.ok)throw Error('Could not score this passage.');const x=await r.json();out.replaceChildren(card('Whole passage',x.passage),...x.segments.map(s=>card(s.text,s.rates)))}catch(err){out.textContent=err.message}finally{b.disabled=false}}
+</script></html>
