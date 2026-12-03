@@ -1,0 +1,10 @@
+{
+  "unseen_training_cue": {
+    "correct": 34,
+    "total": 80
+  },
+  "seen_training_cue": {
+    "correct": 34,
+    "total": 38
+  }
+}
