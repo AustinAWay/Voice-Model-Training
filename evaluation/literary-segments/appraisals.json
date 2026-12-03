@@ -1,0 +1,45 @@
+{
+  "dev": 118,
+  "auxiliary_events": 3280,
+  "dimensions": [
+    "suddenness",
+    "familiarity",
+    "predict_event",
+    "pleasantness",
+    "unpleasantness",
+    "goal_relevance",
+    "chance_responsblt",
+    "self_responsblt",
+    "other_responsblt",
+    "predict_conseq",
+    "goal_support",
+    "urgency",
+    "self_control",
+    "other_control",
+    "chance_control",
+    "accept_conseq",
+    "standards",
+    "social_norms",
+    "attention",
+    "not_consider",
+    "effort"
+  ],
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 71
+    },
+    {
+      "weight": 0.25,
+      "hits": 71
+    },
+    {
+      "weight": 1.0,
+      "hits": 69
+    },
+    {
+      "weight": 2.0,
+      "hits": 69
+    }
+  ]
+}
