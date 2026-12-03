@@ -1,0 +1,26 @@
+{
+  "dev": 118,
+  "adjacent_labeled_training_pairs": 54,
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 71
+    },
+    {
+      "weight": 0.25,
+      "hits": 69
+    },
+    {
+      "weight": 0.5,
+      "hits": 69
+    },
+    {
+      "weight": 1.0,
+      "hits": 66
+    },
+    {
+      "weight": 2.0,
+      "hits": 62
+    }
+  ]
+}
