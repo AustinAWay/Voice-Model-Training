@@ -1,0 +1,80 @@
+# split|scene|labels/phrase|labels/phrase ...
+train|Eva learns her biopsy was benign. Her partner has sat beside the phone all day.|relief+gratitude/You can put the phone down now.|warm/Come sit with me.
+train|A student finds her name missing from the group submission she wrote.|confusion/Is there another page?|anger/You took my name off.
+train|On stage, a violinist hears her youngest student finish a solo without help.|pride+joy/That's my girl.|relief/She made it through the turn.
+train|Seeing her brother count coins for the bus, Mia pockets the watch she bought with his rent money.|remorse/I spent it.|embarrassment/Can we talk outside?
+train|Their boat limps into harbor. The skipper sees a child on the pier wearing his son's old coat.|relief/There's the light.|longing+sad/I used to see him waiting there.
+train|An archivist opens a letter that was sewn into a wedding dress.|curiosity/Who stitches a letter into a hem?|surprised/That's my handwriting.
+train|The waiter lifts the lid. Flies scatter from the roast.|disgust/Take that away.|anger/You were going to serve it?
+train|A commuter thanks the stranger who quietly paid her fare after her card failed.|embarrassment+gratitude/I'll pay you back.|relief/That's my bus.
+train|A goalkeeper watches a teammate get the captain's band she had trained for all year.|envy/I wanted that band.|warm+pride/It suits you, though.
+train|A repairman offers to replace a lock and knows the back-door code before she tells him.|suspicion/Who gave you that number?|anxious/Leave the door open.
+train|A rural clinic receives a letter promising an ambulance but no delivery date.|hope/Maybe before the snow comes.|disappointment/They left the date blank again.
+train|The fifth delivery driver of the morning asks for the same nonexistent flat.|annoyance/There's no flat twelve.|compassion/Here, let me show you where they meant.
+train|After a week of trying, a child watches her homemade radio pick up a distant voice.|excitement+pride/That's coming through my coil!|curiosity/Where do you think he is?
+train|A kid sees the class bully autograph the apology someone else wrote for him.|contempt/You even signed it with a flourish.|anger/She deserved to hear it from you.
+train|A coach finds her athlete crouched under the empty stands after a loss.|compassion/You can stay here as long as you need.|hope/There's another season.
+train|A mechanic sees the tide lift the van with her coworker still inside.|fear/He's still in there!|relief/There, his hand on the rail.
+train|A pilot listens as the tower says the runway lights will stay dark for the night.|disappointment/We were so close.|acceptance/All right, take us home.
+train|Two roommates revisit their empty kitchen on moving day. One finds the pencil marks on the doorframe.|longing/I wish we could take that bit.|amused/We counted your hair that summer.
+train|The curtain rises on a set built from the costume crew's discarded sketches. The designer sees her sister bow.|admiration+pride/She made all that out of paper.|joy/Listen to them clap.
+train|A chef hears a colleague blamed for a ruined order that the chef misplaced.|remorse+anxious/I put that ticket in my pocket.|warm/Let me talk to them.
+train|A tenant smells damp behind a freshly painted patch during a viewing.|suspicion/When did this wall get painted?|disgust/Feel that underneath.
+train|Nora watches her friend land a fellowship she applied for twice.|admiration+envy/You made it look easy.|disappointment/My inbox is still empty.
+train|The child finally spots her lost red mitten dangling from the dog's collar.|joy+amused/You've been wearing it all morning!
+train|An organizer learns the donated blankets went to a private party.|anger+disgust/Those were for the shelter.
+train|An exhausted passenger sees the canceled train appear on the departure board again.|hope+suspicion/Is that a real platform this time?
+train|An uncle opens a birthday card and sees the familiar signature of his late sister on an old family photograph.|longing+warm/There's that crooked little S.
+train|A boy reaches to hide the medal his mother pinned to his shirt before the assembly.|pride+embarrassment/Mum, everyone can see it.
+train|A gardener describes her first night alone in the conservatory after a broken window.|fear+curiosity/Something was tapping from the inside.
+train|A lifelong smoker calmly hands his last unopened pack to the nurse after hearing the result.|acceptance/You can throw these out.|gratitude/Thanks for staying.
+train|The lecturer sees a fake quotation credited to her for the fourth time this week.|annoyance+confusion/How did that sentence end up under my name again?
+train|A man returns a class ring to its owner forty years after taking it from her locker.|remorse+relief/I've carried that thing through three moves.
+train|After the city condemns her workshop, a carpenter gives the keys to the inspector who took time to explain the decision.|acceptance+sad/Here are both copies.
+train|A science fair judge follows a child's hand-drawn circuit and discovers a clever way to conserve power.|curiosity+admiration/Why did you put the switch on this side?
+train|A scout recognizes the distinctive call of a bird missing from the valley for years.|excitement+hope/Please let there be a second one.
+train|A clerk hears his supervisor joking about a customer who can't read the forms.|contempt/What a great use of your afternoon.|compassion/I can read it with you, sir.
+validation|Two beekeepers open a hive after a late frost and find the queen alive.|relief+joy/She's walking across the comb.|hope/That'll give them a chance.
+validation|A teenager sees her father bring her childhood drawing to his awards dinner.|embarrassment/Dad, there are cameras.|pride+gratitude/You really kept the original.
+validation|A resident follows an unfamiliar scratching noise to a hole beside the crib.|curiosity/What's under the skirting board?|disgust+fear/Don't let that thing near the baby.
+validation|A pianist listens from the wings to the substitute who won her audition.|envy+admiration/I'd give anything for her left hand.|acceptance/It's her night.
+validation|A woman traces the old ferry route on a modern highway map.|longing/I can still hear the bell.|sad/They paved the landing too.
+validation|A volunteer recognizes her own harsh wording in the note that drove a helper away.|remorse/That line was mine.|compassion/No wonder he stopped coming.
+validation|The electrician finds a second meter inside a supposedly vacant unit.|confusion/Where does that wire go?|suspicion/Who's paying for it?
+validation|An editor discovers a promised interview is a recycled press release.|disappointment/I thought we'd get her own words.|annoyance+contempt/They didn't even change the date.
+validation|A researcher spots a signal just before her telescope time expires; someone has started packing away the receiver.|excitement/Look at that peak!|anger/Put that cable back.
+test|After a fire drill, a teacher finally spots a missing pupil helping a smaller child tie her shoe.|relief+pride/There you are.|compassion/Take your time with that knot.
+test|An amateur brewer opens the bottle he proudly brought to his first tasting. It smells of rotten eggs.|disgust+embarrassment/Let me take that back.|disappointment/I saved that one for tonight.
+test|A runner watches an old rival sprint the last stretch she must walk with a cane.|envy+longing/I remember having that kick.|admiration/Look at her go.
+test|A young renter hears the landlord unlock her door hours before their appointment.|confusion/Is it three already?|fear+suspicion/How long have you been in here?
+test|A father opens a package containing the scarf he left at his daughter's first apartment decades ago.|gratitude+joy/She sent it all this way.|curiosity/What's tucked inside?
+test|A community theater loses its venue. Someone quietly offers a key to the old cinema.|acceptance/We'll have to leave this building.|hope+excitement/How many rows does your place have?
+test|A foreman admits he ignored an apprentice's warning after a wall cracks; a supervisor tries to blame the apprentice.|remorse/I told him to carry on.|anger+contempt/Don't you dare put this on him.
+test|A customer hears the same hold message for the sixth time, then a trembling trainee answers.|annoyance/Yes, I've heard about your opening hours.|compassion/Hey, take a breath. I can wait.
+train|The understudy carries her best friend's costume into the dressing room after both auditioned for the lead.|envy+warm/It looks right on you.
+train|A tailor steps back from fitting his daughter's first dress made entirely from her own pattern.|pride+admiration/It looks right on you.
+train|Her son finally brings home a borrowed car after the roads iced over.|relief/You made it.
+train|A potter recognizes his stolen design on a former apprentice's award-winning vase.|anger+suspicion/You made it.
+validation|A rescue pilot sees the island's beacon after an hour of radio silence.|relief/There it is again.
+validation|A tenant hears a faint click behind the bathroom mirror whenever she enters.|fear+curiosity/There it is again.
+test|A baker holds the first loaf her father has baked since his stroke.|joy+pride/You did this yourself?
+test|A bookkeeper finds the owner's signature on a ledger whose missing pages hid her wages.|anger+disappointment/You did this yourself?
+train|Two apprentices compare their toolboxes. One sees that the other's father engraved every handle.|envy+longing/I'd give a lot to have my dad's writing on something.|admiration/He even got the tiny chisel.
+train|A boy enters a chess final as his sister wheels her folded board back to the car.|envy/Even his chair has his name on it.|disappointment/Mine was just starting to feel right.
+train|After years without contact, a woman hears that her twin's children spend every Sunday with their grandmother.|envy+sad/They get a whole day with her every week.
+train|A longtime tenant looks across the courtyard at the only apartment with a balcony garden.|envy/I could have grown tomatoes up there.|curiosity/How'd she get them through that frost?
+train|A retired projectionist takes a spool from a box marked for recycling and holds the film to the light.|longing+joy/There's the old Saturday crowd.|curiosity/Who filmed from behind the screen?
+train|A deafened bandleader feels a rehearsal through the floor and rests his hand on the bass cabinet.|longing/One more night hearing that upright.|gratitude/Leave it on a little longer.
+train|A cafeteria worker finds a child's drawing of their old neighborhood before the demolition.|longing+admiration/You got the sag in our porch exactly right.
+train|A chemist opens a birthday gift and finds a hand-cranked model of a molecule nobody in the lab could explain.|curiosity+excitement/Wait, can those two bits rotate separately?
+train|A student uses string and a bent fork to free the professor's keys from a grate.|admiration/I've been down here twenty minutes with a magnet.|gratitude/Lunch is on me.
+train|The astronomer has one clear night to show his grandson Saturn. A cloud opens at the last moment.|excitement/Quick, get your eye right here!|joy/You saw the rings.
+train|A museum intern notices the maker's mark opposite where it appears in every catalog.|curiosity/Why put the stamp on the inside?|excitement/Bring the other bowl over.
+train|At the coat check, a woman realizes the person whose place she took in line is her new manager.|embarrassment/Oh. You were behind me downstairs.|remorse/I should've let you back in.
+train|The baker's power goes out on the morning of her biggest order. Her competitor rolls over an extension cord.|gratitude+relief/You just saved twelve trays.|admiration/You wired that whole setup yourself?
+train|A little league pitcher learns his father watched the game from outside the fence after missing most of the season.|disappointment/You could've come to the bench.|hope/Maybe next Saturday?
+train|A musician who lost her hearing in one ear switches her orchestra chair to the other side and tries the first bar again.|acceptance/I'll learn it from this side.|relief/There you all are.
+train|The passenger hears an unfamiliar crack while a guide leads her across a frozen pond.|fear/Was that underneath us?|relief/Oh, it was your flask.
+train|A council clerk reads a replacement permit number from a form to a colleague who is typing it.|none/It's unit four, permit eighty-two.
+train|A daughter recites a grocery list until she spots the rare fruit her grandmother used to peel in one piece.|none/Oats, milk, two onions.|longing+surprised/I haven't seen one of those in years.
+train|The announcer reads a weather delay and then spots her son's name among the missing swimmers.|none/The start has moved to noon.|fear/Read me the names again.

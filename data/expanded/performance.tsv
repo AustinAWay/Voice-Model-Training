@@ -1,0 +1,55 @@
+# split|scene|emotions;delivery/words (one field per phrase)
+train|The whole family is asleep upstairs when the driver brings back the lost dog.|gratitude;whispered/Thank you for coming back.
+train|From a crowded ferry deck, she sees the little launch returning with her suitcase.|gratitude;shouted/Thank you for coming back.
+train|Nina's bandmate arrives two hours late and asks if there's anything left to unload. Nina gestures at an empty van.|annoyance;sarcastic/Perfect timing.
+train|The last musician slips into her seat just as the conductor lifts his baton. Her friend grins.|relief;playful/Perfect timing.
+train|The actor keeps finding the same plastic fish in his coat. He eyes the wardrobe assistant across the room.|amused;deadpan/I'm starting to suspect the fish.
+train|Halfway through reading out the raffle numbers, the caller spots her own ticket.|none;formal/The last two digits are|surprised;hesitant/well, those are mine.
+train|The kids drift away from the museum guide until she opens a drawer of meteorites. One kid leans in until his nose touches the glass.|boredom;flat/More rocks.|awe;quiet/That one fell from the sky?
+train|A new hire listens to a safety video for the fourth time while his badge is reset.|boredom;slow+flat/We know where the exits are.
+train|His best friend has started keeping a spare controller for another kid. He covers it with a joke.|jealousy;playful/Should I book a slot next time?
+train|The last dorm door closes for winter break. A student calls home and listens to the kitchen bustle.|loneliness;hesitant/Could you leave me on speaker?
+train|As the first image arrives from the telescope, a scientist forgets the script she rehearsed for the cameras.|awe;halting/That's dust. Around another sun.
+train|A runner races up the stairs to tell his teammate the result before she gets in the elevator.|joy;fast+breathless/You took it by half a second.
+train|With his ex beside him in the elevator, he sees her new partner's name light up on her phone.|jealousy;clipped/Your phone.|sad;quiet/I'll get out here.
+train|A retired teacher walks through the echoing gym on the first Friday without a home game.|loneliness;quiet/Used to have to yell in here.
+train|An auctioneer repeats the lot description without looking up until he recognizes his mother's signature.|boredom;flat/Another framed landscape.|surprised;slow/Pass that back to me.
+train|Rounding a bend in the cave, the guide's apprentice sees the ceiling open onto thousands of stars.|awe;breathless/We were under that the whole time?
+train|The judge addresses the room, then leans close to help a child at the witness microphone.|none;formal/The clerk will take your name.|compassion;reassuring+quiet/Take all the time you need.
+train|A nurse has to call a name through two sets of doors, then settle a frightened visitor.|none;shouted/Marin Alvarez!|warm;reassuring/He's already asking for you.
+train|A technician reads tiny instructions while her colleague's hand hovers over the wrong switch.|fear;fast/Take your hand off the red one.|relief;slow/Now the one on the left.
+train|A teen realizes she has been telling a client on the phone that his own store is terrible.|embarrassment;halting/Oh. You own the place.|remorse;formal/Please accept my apology.
+train|A child coaches his little sister on leaving biscuits for an imaginary dragon.|amused;whispered+playful/It only eats the corners.
+train|A librarian sees a regular jamming the return slot again, this time with a frying pan.|annoyance;clipped/Books only.|amused;deadpan/Cookbooks go in whole.
+train|When the council chamber microphone fails for the third time the chair puts down her folder.|annoyance;sarcastic/Excellent use of our sound budget.
+train|A crew member in the basket of a balloon points out a whale far below to the people beside him.|awe;quiet/Look at the shadow underneath her.
+validation|At a chess tournament, two players watch the ceiling drip into a pot for the entire interval.|boredom;flat/That's thirty-seven.
+validation|A sailor counts the minutes to a weekly radio call. She wants to keep the operator on after her sister disconnects.|loneliness;hesitant/Are you there till midnight?
+validation|A teen overhears her closest friend teach their secret handshake to a new classmate.|jealousy;clipped/That's our thing.
+validation|The scout reaches the edge of the glacier and hears the ice singing across the valley.|awe;breathless+quiet/It's coming from everywhere.
+validation|A game designer finds the leaderboard finally loading just as the showcase closes.|disappointment;sarcastic/Right on cue.
+validation|A magician sees his assistant release the doves exactly on the downbeat. He beams from the wings.|joy;whispered+playful/Right on cue.
+validation|A museum employee starts an evacuation announcement, then spots someone pulling the alarm as a prank.|none;formal+slow/Please proceed to the courtyard.|anger;shouted/Put that lever down!
+validation|A wet cyclist runs up to the last bus; the driver opens the door and turns up the heater.|anxious;fast/Do you go by the depot?|relief;halting/Oh. Oh, brilliant.
+validation|A conductor promises a child there's no extra fare for a beetle in a jar.|warm;reassuring/He's small enough to ride free.|amused;deadpan/His luggage too.
+test|A young goalie sees the new keeper wearing the captain's lucky gloves, which used to be lent only to him.|jealousy;hesitant/Did he give you those?
+test|Waiting through a sales presentation, a buyer starts tallying how many times the presenter says innovation.|boredom;deadpan/We should have brought a clicker.
+test|The last light goes out in the flat opposite after a widower's neighbor moves away.|loneliness;quiet/Well, that's the whole street asleep.
+test|A student hears a pipe organ up close for the first time as the floorboards shake under her shoes.|awe;breathless/I can feel it through my feet.
+test|The festival sound engineer plugs the power back in just after the band finishes its silent encore.|annoyance;sarcastic/How about that.
+test|A father sees his toddler balance on her own after months of trying. Her brother is asleep beside him.|pride;whispered+playful/How about that.
+test|A courier catches a train inspector's attention from the far end of the platform and then reports a missing bag.|anxious;shouted/Officer!|none;formal+clipped/Blue case, carriage five.
+test|One hiker struggles for air after a sprint. Her companion talks her through the next steps.|compassion;slow+reassuring/Count the blue pegs with me.|hope;fast/There's our lift now.
+test|A register operator spots her own face on a banknote a child has drawn to pay for a biscuit.|surprised;halting/Is that my apron?|amused;flat/I'll have to check the exchange rate.
+train|A spotter watching a crane sees the hook grazing a window. Three short instructions carry over the radio.|fear;clipped/Brake. Hold. Down.|relief;slow/You've cleared the glass.
+train|A deaf grandmother asks her grandson to repeat the name of his boyfriend so she can read his lips.|pride;slow/His name is Danny.|joy;fast/He wants to meet you too.
+train|Two friends are timing a meteor shower. The first streaks arrive faster than the observer can count.|excitement;fast/Two more, east side, right above the oak!
+train|A cashier is asked whether this is the queue for returns for the thirtieth time since lunch.|boredom;clipped/Next counter.|compassion;reassuring/They can look it up with your card.
+train|A critic leans toward the mike after a film whose title card lasted longer than the plot.|amused;deadpan/The credits had a nice character arc.
+train|A bridesmaid keeps the room laughing during a power outage. The bride takes her aside and asks how long until the lights come back.|amused;playful/Even the candles need a break.|anxious;hesitant/Have you got a battery for the speaker?
+train|A boy brings home his dad's broken chess clock. He gets as far as the kitchen door before telling him what happened.|remorse;hesitant/Dad, about the clock.|embarrassment;fast/I thought you could press both sides together.
+train|An architect holds a model of the old neighborhood in front of a city hearing. Her formal introduction falters when she reaches her childhood home.|none;formal/The scale is one to two hundred.|longing;halting/This window. That was ours.
+train|A brother insists that a clearly lopsided birthday cake was a deliberate design choice.|amused;deadpan/It's leaning toward the birthday girl.
+train|During an eclipse, a grandmother reminds the children to take turns at the eyepiece, then quietly takes her first look.|warm;clipped/One look each.|awe;whispered/There's a whole ring.
+train|A man spends the night shift alone at a toll booth. A driver offers to pour him coffee from a flask.|loneliness+gratitude;hesitant/Do you have time for one too?
+train|A swimmer finds that her relay partner has given their matching cap to the new anchor. She starts to joke and gives up halfway.|jealousy;halting/Oh, I thought those were for us.

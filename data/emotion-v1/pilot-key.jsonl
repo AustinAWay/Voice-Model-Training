@@ -1,0 +1,50 @@
+{"blind_id": "4220454eb1c027", "source_id": "contrast-2", "source": "synthetic contrast", "case": "blend", "group": "contrast/trophy"}
+{"blind_id": "872b28ece046a0", "source_id": "contrast-9", "source": "synthetic contrast", "case": "shift", "group": "contrast/jealous"}
+{"blind_id": "5c75b14564d587", "source_id": "contrast-8", "source": "synthetic contrast", "case": "shift", "group": "contrast/relief"}
+{"blind_id": "51d6235189a3ad", "source_id": "contrast-4", "source": "synthetic contrast", "case": "implicit", "group": "contrast/credit"}
+{"blind_id": "429eb8d762ab3d", "source_id": "contrast-0", "source": "synthetic contrast", "case": "implicit", "group": "contrast/reunion"}
+{"blind_id": "6ae6dd83a7ec9f", "source_id": "contrast-17", "source": "synthetic contrast", "case": "shift", "group": "contrast/separation"}
+{"blind_id": "69b6cb2e1e3e41", "source_id": "contrast-14", "source": "synthetic contrast", "case": "explicit", "group": "contrast/conflict"}
+{"blind_id": "701660e16a954e", "source_id": "contrast-10", "source": "synthetic contrast", "case": "blend", "group": "contrast/news"}
+{"blind_id": "e4c54e65ff185b", "source_id": "contrast-6", "source": "synthetic contrast", "case": "other_speaker", "group": "contrast/attribution"}
+{"blind_id": "9eab50b31ee1d9", "source_id": "contrast-12", "source": "synthetic contrast", "case": "implicit", "group": "contrast/danger"}
+{"blind_id": "c1e809ec7b2edd", "source_id": "contrast-5", "source": "synthetic contrast", "case": "mention", "group": "contrast/negation"}
+{"blind_id": "57cc56c2b10fe3", "source_id": "contrast-15", "source": "synthetic contrast", "case": "quotation", "group": "contrast/quoted"}
+{"blind_id": "5069620ee3a513", "source_id": "contrast-11", "source": "synthetic contrast", "case": "ambiguous", "group": "contrast/wait"}
+{"blind_id": "222281f98c1ae5", "source_id": "contrast-13", "source": "synthetic contrast", "case": "imperative", "group": "contrast/danger"}
+{"blind_id": "997d951ceac05b", "source_id": "contrast-16", "source": "synthetic contrast", "case": "hypothetical", "group": "contrast/future"}
+{"blind_id": "ae86addce36009", "source_id": "contrast-1", "source": "synthetic contrast", "case": "implicit", "group": "contrast/reunion"}
+{"blind_id": "82190277db98f4", "source_id": "contrast-3", "source": "synthetic contrast", "case": "irony", "group": "contrast/credit"}
+{"blind_id": "8818cdac8a7523", "source_id": "contrast-7", "source": "synthetic contrast", "case": "negation", "group": "contrast/mask"}
+{"blind_id": "bc87e645280d01", "source_id": "routine-23-2", "source": "synthetic routine", "case": "routine", "group": "action/23"}
+{"blind_id": "17e42f9ab237ff", "source_id": "routine-10-0", "source": "synthetic routine", "case": "routine", "group": "action/10"}
+{"blind_id": "8d049e06d9aae6", "source_id": "routine-4-3", "source": "synthetic routine", "case": "routine", "group": "action/4"}
+{"blind_id": "3218d12e075e58", "source_id": "routine-14-1", "source": "synthetic routine", "case": "routine", "group": "action/14"}
+{"blind_id": "8fd11b265a278a", "source_id": "routine-18-1", "source": "synthetic routine", "case": "routine", "group": "action/18"}
+{"blind_id": "cf49f5db54978c", "source_id": "routine-8-1", "source": "synthetic routine", "case": "routine", "group": "action/8"}
+{"blind_id": "3ec0cfd1cc7676", "source_id": "routine-20-3", "source": "synthetic routine", "case": "routine", "group": "action/20"}
+{"blind_id": "b10f6d55306093", "source_id": "routine-0-3", "source": "synthetic routine", "case": "routine", "group": "action/0"}
+{"blind_id": "ea3a7bacdea565", "source_id": "scenes/15", "source": "authored_spans", "case": "span", "group": "scenes"}
+{"blind_id": "1596a72211545f", "source_id": "blends/18", "source": "authored_spans", "case": "mixed", "group": "blends"}
+{"blind_id": "631268314fe3de", "source_id": "scenes/21", "source": "authored_spans", "case": "mixed", "group": "scenes"}
+{"blind_id": "88953a4dbe6205", "source_id": "scenes/5", "source": "authored_spans", "case": "span", "group": "scenes"}
+{"blind_id": "821c16136a75cb", "source_id": "changes/14", "source": "authored_spans", "case": "span", "group": "changes"}
+{"blind_id": "2089ac3e9add80", "source_id": "scenes/27", "source": "authored_spans", "case": "mixed", "group": "scenes"}
+{"blind_id": "6d27b4cfbd678d", "source_id": "scenes/63", "source": "authored_spans", "case": "span", "group": "scenes"}
+{"blind_id": "7d830724575b3d", "source_id": "blends/24", "source": "authored_spans", "case": "mixed", "group": "blends"}
+{"blind_id": "e4d26994762cee", "source_id": "blends/16", "source": "authored_spans", "case": "mixed", "group": "blends"}
+{"blind_id": "8bcf7a5830a943", "source_id": "scenes/14", "source": "authored_spans", "case": "mixed", "group": "scenes"}
+{"blind_id": "5ab15f1a4917ef", "source_id": "performance/4", "source": "authored_spans", "case": "span", "group": "performance"}
+{"blind_id": "92066f8799084a", "source_id": "performance/22", "source": "authored_spans", "case": "span", "group": "performance"}
+{"blind_id": "83a0d46fe63942", "source_id": "performance/52", "source": "authored_spans", "case": "span", "group": "performance"}
+{"blind_id": "f0b13086c0f536", "source_id": "scenes/24", "source": "authored_spans", "case": "mixed", "group": "scenes"}
+{"blind_id": "5170a8ef8af371", "source_id": "scenes/71", "source": "authored_spans", "case": "span", "group": "scenes"}
+{"blind_id": "f13369340a5e66", "source_id": "blends/7", "source": "authored_spans", "case": "mixed", "group": "blends"}
+{"blind_id": "120890eb688b3b", "source_id": "george-bernard-shaw_the-doctors-dilemma/act-3/207", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_the-doctors-dilemma"}
+{"blind_id": "909213d79c50a8", "source_id": "george-bernard-shaw_man-and-superman/act-3/58", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_man-and-superman"}
+{"blind_id": "0c84c87c409b7f", "source_id": "george-bernard-shaw_back-to-methuselah/part-5/72", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_back-to-methuselah"}
+{"blind_id": "4709dd51081789", "source_id": "george-bernard-shaw_major-barbara/act-2/321", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_major-barbara"}
+{"blind_id": "cf56cd7e0741e0", "source_id": "george-bernard-shaw_you-never-can-tell/act-2/244", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_you-never-can-tell"}
+{"blind_id": "ce276031f41cf1", "source_id": "george-bernard-shaw_major-barbara/act-2/378", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_major-barbara"}
+{"blind_id": "ab915d2101ed8e", "source_id": "george-bernard-shaw_fannys-first-play/act-3/36", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_fannys-first-play"}
+{"blind_id": "fd6b9ec0c3e17f", "source_id": "george-bernard-shaw_misalliance/misalliance/50", "source": "exact_stage_direction", "case": "span", "group": "george-bernard-shaw_misalliance"}

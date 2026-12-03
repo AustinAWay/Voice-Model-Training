@@ -1,0 +1,44 @@
+train	reunion	Your missing brother walks through the door.	You're here.	relief	implicit
+train	reunion	Someone who threatened you is waiting inside your locked flat.	You're here.	fear	implicit
+train	trophy	The judge hands both of you the trophy.	We did it!	joy+pride	blend
+train	credit	Your teammate takes credit for your work again.	Wonderful. Another solo effort.	annoyance	irony
+train	credit	Your coach shows you the photograph of your first solo flight.	Wonderful. Another solo effort.	pride	implicit
+train	negation	You are correcting a transcription.	The note says angry, not hungry.	-	mention
+train	attribution	A parent describes two children during roll call.	Maya was scared. Ben had the map.	-	other_speaker
+train	mask	A friend quietly admits they still worry.	I keep saying I'm fine, but I'm frightened.	fear	negation
+train	relief	After a long wait the doctor brings good news.	Thank goodness. I'm so grateful.	relief|gratitude	shift
+train	jealous	Two close friends keep leaving you out.	I miss you, and I envy the time she gets with you.	longing|envy	shift
+train	news	A friend tells you about an audition.	I'm thrilled for you and a little jealous too.	excitement+jealousy	blend
+train	wait	No one says what the result was.	Oh.	?	ambiguous
+train	danger	Your dog bolts toward traffic.	Get back here!	fear	implicit
+train	danger	Your teammate waves from the wrong end of a quiet field during a drill.	Get back here!	-	imperative
+train	conflict	A stranger kicks your dog and laughs.	I am furious.	anger	explicit
+train	quoted	A proofreader dictates punctuation.	Put quotation marks around I am furious.	-	quotation
+train	future	The witness is guessing how another person might react.	If she loses the key, she might panic.	-	hypothetical
+train	separation	Your best friend is moving away after winning a scholarship.	I'm happy for you, and I'll miss you.	joy|sadness	shift
+validation	arrival	The last rescue boat docks with your family aboard.	There they are.	relief	implicit
+validation	arrival	The people who threatened you are waiting outside.	There they are.	fear	implicit
+validation	report	A clerk records a witness statement.	He said he was disgusted.	-	other_speaker
+validation	blank	You have only a fragment of a telephone call.	Really.	?	ambiguous
+validation	regret	You realize your words hurt your best friend.	I wish I'd kept that to myself.	remorse	implicit
+validation	split	Two announcements arrive together.	I'm excited about the move, but scared of starting over.	excitement|fear	shift
+test	keys	Your partner locates the keys after an hour of searching.	You found them.	relief	implicit
+test	keys	A child discovers the presents you hid for a surprise.	You found them.	surprise	implicit
+test	results	A technician is reading column headings aloud.	The options are fear and anger.	-	mention
+test	runners	A coach reports how the visiting team felt.	They were thrilled with the result.	-	other_speaker
+test	dinner	Someone leaves a mess minutes after you washed the floor.	Lovely timing.	annoyance	irony
+test	dinner	A guest shows up exactly as dinner comes out.	Lovely timing.	approval	implicit
+test	cliff	You have agreed to climb with a friend tomorrow.	I'm excited and scared in equal measure.	excitement+fear	blend
+test	scan	You finally hear that the scan is clear.	I was terrified. Now I can breathe again.	fear|relief	shift
+test	form	A trainer reads the sample exactly as printed.	Type the words I hate this into the box.	-	quotation
+test	unclear	No earlier dialogue is available.	Well then.	?	ambiguous
+test	forecast	A scientist discusses possible responses to a sound.	Some listeners might feel uneasy.	-	hypothetical
+test	reply	A friend asks whether you resent them.	I'm not angry. I'm disappointed.	disappointment	negation
+test	night	You are alone when you hear the locked basement door open.	Who's there?	fear	implicit
+test	night	A receptionist answers the intercom to admit a visitor.	Who's there?	-	question
+test	gift	A friend has replaced a keepsake you thought was gone.	I love you for doing that.	love+gratitude	blend
+test	train	A commuter is reading a delay announcement.	The sign says sorry for the delay.	-	quotation
+test	goodbye	Your closest friend accepts a job overseas.	So proud of you. I'll miss our mornings.	pride|sadness	shift
+test	hotel	You find an insect in your dinner.	That is absolutely revolting.	disgust	explicit
+test	recital	After your first performance the audience stands and cheers.	I can't believe they stood up for me.	surprise+pride	blend
+test	ellipsis	You read one answer with no surrounding messages.	Sure.	?	ambiguous
