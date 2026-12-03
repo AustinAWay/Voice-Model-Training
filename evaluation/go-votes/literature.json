@@ -1,0 +1,9 @@
+{
+  "passages": 213,
+  "max_characters": 1163,
+  "whole_top1": 83,
+  "whole_top3": 176,
+  "segment_top1": 121,
+  "segment_top3": 204,
+  "cue_labels": 256
+}
