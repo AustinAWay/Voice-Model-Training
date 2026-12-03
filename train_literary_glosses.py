@@ -1,10 +1,12 @@
 """Add dictionary examples descended from the six emotion senses."""
+import argparse
 import json
 from collections import defaultdict
 
 import joblib
 import numpy as np
 
+from literary_events import event_examples
 from literary_segments import LABELS, examples, partitions, shingles
 from literary_tales import training_sentences
 from train_literary_tale_votes import fit_grid
@@ -25,12 +27,13 @@ def glossary():
     return [(t, next(iter(ys)), 1.) for t, ys in sorted(labels.items()) if len(ys) == 1]
 
 
-def run():
+def run(source='glosses'):
     train, dev, _, historical = partitions()
     protected = [r['text'] for r in dev + historical]
     exact = {t.casefold() for t in protected}
     blocked = set().union(*(shingles(t) for t in protected))
-    additions = [(t,y,w) for t,y,w in glossary() if t not in exact and blocked.isdisjoint(shingles(t))]
+    candidates = glossary() if source == 'glosses' else event_examples()
+    additions = [(t,y,w) for t,y,w in candidates if t not in exact and blocked.isdisjoint(shingles(t))]
     extra = list(training_sentences(dev + historical, individual=True))
     rows = examples(dev)
     texts = [r[0] for r in rows]
@@ -45,11 +48,13 @@ def run():
         trials.append(dict(weight=weight, hits=hits))
         if hits > best:
             best = hits
-            joblib.dump(dict(**model,weight=.5), CK.with_name('literary-glosses.joblib'),compress=3)
-    result = dict(dev=len(rows), added_dictionary_examples=len(additions), trials=trials)
-    (OUT/'glosses.json').write_text(json.dumps(result,indent=2)+'\n')
+            joblib.dump(dict(**model,weight=.5), CK.with_name(f'literary-{source}.joblib'),compress=3)
+    result = dict(dev=len(rows), **{f"added_{source}": len(additions)}, trials=trials)
+    (OUT/f'{source}.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result,flush=True)
 
 
 if __name__=='__main__':
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', choices=('glosses', 'events'), default='glosses')
+    run(parser.parse_args().source)
