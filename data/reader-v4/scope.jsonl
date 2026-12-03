@@ -1,0 +1,1123 @@
+{"text": "I admire her craftsmanship.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I really admire her craftsmanship.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "Honestly I admire her craftsmanship.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "Sometimes I admire her craftsmanship.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I definitely admire her craftsmanship.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I do not admire her craftsmanship.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I no longer admire her craftsmanship.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I never admire her craftsmanship.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I hardly ever admire her craftsmanship.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I used to admire her craftsmanship.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "The worksheet says to write \u201cI admire her craftsmanship\u201d.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I admire the way he handled it.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I really admire the way he handled it.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "Honestly I admire the way he handled it.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "Sometimes I admire the way he handled it.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I definitely admire the way he handled it.", "positive": ["admiration"], "assessed": ["admiration", "dislike", "neutral"]}
+{"text": "I do not admire the way he handled it.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I no longer admire the way he handled it.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I never admire the way he handled it.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I hardly ever admire the way he handled it.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I used to admire the way he handled it.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "The worksheet says to write \u201cI admire the way he handled it\u201d.", "positive": [], "assessed": ["admiration", "dislike"]}
+{"text": "I find the ending hilarious.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I really find the ending hilarious.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "Honestly I find the ending hilarious.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "Sometimes I find the ending hilarious.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I definitely find the ending hilarious.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I do not find the ending hilarious.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I no longer find the ending hilarious.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I never find the ending hilarious.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I hardly ever find the ending hilarious.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I used to find the ending hilarious.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "The worksheet says to write \u201cI find the ending hilarious\u201d.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I find that ridiculous hat funny.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I really find that ridiculous hat funny.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "Honestly I find that ridiculous hat funny.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "Sometimes I find that ridiculous hat funny.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I definitely find that ridiculous hat funny.", "positive": ["amusement"], "assessed": ["amusement", "dislike", "neutral"]}
+{"text": "I do not find that ridiculous hat funny.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I no longer find that ridiculous hat funny.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I never find that ridiculous hat funny.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I hardly ever find that ridiculous hat funny.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I used to find that ridiculous hat funny.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "The worksheet says to write \u201cI find that ridiculous hat funny\u201d.", "positive": [], "assessed": ["amusement", "dislike"]}
+{"text": "I resent being blamed.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I really resent being blamed.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "Honestly I resent being blamed.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "Sometimes I resent being blamed.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I definitely resent being blamed.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I do not resent being blamed.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I no longer resent being blamed.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I never resent being blamed.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I hardly ever resent being blamed.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I used to resent being blamed.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "The worksheet says to write \u201cI resent being blamed\u201d.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I hate being lied to.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I really hate being lied to.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "Honestly I hate being lied to.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "Sometimes I hate being lied to.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I definitely hate being lied to.", "positive": ["anger"], "assessed": ["anger", "neutral"]}
+{"text": "I do not hate being lied to.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I no longer hate being lied to.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I never hate being lied to.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I hardly ever hate being lied to.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I used to hate being lied to.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "The worksheet says to write \u201cI hate being lied to\u201d.", "positive": [], "assessed": ["anger", "dislike"]}
+{"text": "I mind the constant buzzing.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I really mind the constant buzzing.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "Honestly I mind the constant buzzing.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "Sometimes I mind the constant buzzing.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I definitely mind the constant buzzing.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I do not mind the constant buzzing.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I no longer mind the constant buzzing.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I never mind the constant buzzing.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I hardly ever mind the constant buzzing.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I used to mind the constant buzzing.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "The worksheet says to write \u201cI mind the constant buzzing\u201d.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I find the scraping sound irritating.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I really find the scraping sound irritating.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "Honestly I find the scraping sound irritating.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "Sometimes I find the scraping sound irritating.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I definitely find the scraping sound irritating.", "positive": ["annoyance"], "assessed": ["annoyance", "dislike", "neutral"]}
+{"text": "I do not find the scraping sound irritating.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I no longer find the scraping sound irritating.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I never find the scraping sound irritating.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I hardly ever find the scraping sound irritating.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I used to find the scraping sound irritating.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "The worksheet says to write \u201cI find the scraping sound irritating\u201d.", "positive": [], "assessed": ["annoyance", "dislike"]}
+{"text": "I approve of their decision.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I really approve of their decision.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "Honestly I approve of their decision.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "Sometimes I approve of their decision.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I definitely approve of their decision.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I do not approve of their decision.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I no longer approve of their decision.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I never approve of their decision.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I hardly ever approve of their decision.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I used to approve of their decision.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "The worksheet says to write \u201cI approve of their decision\u201d.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I agree with the new arrangement.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I really agree with the new arrangement.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "Honestly I agree with the new arrangement.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "Sometimes I agree with the new arrangement.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I definitely agree with the new arrangement.", "positive": ["approval"], "assessed": ["approval", "dislike", "neutral"]}
+{"text": "I do not agree with the new arrangement.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I no longer agree with the new arrangement.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I never agree with the new arrangement.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I hardly ever agree with the new arrangement.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I used to agree with the new arrangement.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "The worksheet says to write \u201cI agree with the new arrangement\u201d.", "positive": [], "assessed": ["approval", "dislike"]}
+{"text": "I worry about how you're holding up.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I really worry about how you're holding up.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "Honestly I worry about how you're holding up.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "Sometimes I worry about how you're holding up.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I definitely worry about how you're holding up.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I do not worry about how you're holding up.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I no longer worry about how you're holding up.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I never worry about how you're holding up.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I hardly ever worry about how you're holding up.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I used to worry about how you're holding up.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "The worksheet says to write \u201cI worry about how you're holding up\u201d.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I care what happens to her.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I really care what happens to her.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "Honestly I care what happens to her.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "Sometimes I care what happens to her.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I definitely care what happens to her.", "positive": ["caring"], "assessed": ["caring", "dislike", "neutral"]}
+{"text": "I do not care what happens to her.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I no longer care what happens to her.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I never care what happens to her.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I hardly ever care what happens to her.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I used to care what happens to her.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "The worksheet says to write \u201cI care what happens to her\u201d.", "positive": [], "assessed": ["caring", "dislike"]}
+{"text": "I feel lost in this explanation.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I really feel lost in this explanation.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "Honestly I feel lost in this explanation.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "Sometimes I feel lost in this explanation.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I definitely feel lost in this explanation.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I do not feel lost in this explanation.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I no longer feel lost in this explanation.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I never feel lost in this explanation.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I hardly ever feel lost in this explanation.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I used to feel lost in this explanation.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "The worksheet says to write \u201cI feel lost in this explanation\u201d.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I feel puzzled by the figures.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I really feel puzzled by the figures.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "Honestly I feel puzzled by the figures.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "Sometimes I feel puzzled by the figures.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I definitely feel puzzled by the figures.", "positive": ["confusion"], "assessed": ["confusion", "dislike", "neutral"]}
+{"text": "I do not feel puzzled by the figures.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I no longer feel puzzled by the figures.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I never feel puzzled by the figures.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I hardly ever feel puzzled by the figures.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I used to feel puzzled by the figures.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "The worksheet says to write \u201cI feel puzzled by the figures\u201d.", "positive": [], "assessed": ["confusion", "dislike"]}
+{"text": "I wonder who sent the letter.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I really wonder who sent the letter.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "Honestly I wonder who sent the letter.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "Sometimes I wonder who sent the letter.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I definitely wonder who sent the letter.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I do not wonder who sent the letter.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I no longer wonder who sent the letter.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I never wonder who sent the letter.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I hardly ever wonder who sent the letter.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I used to wonder who sent the letter.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "The worksheet says to write \u201cI wonder who sent the letter\u201d.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I want to know how the lock works.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I really want to know how the lock works.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "Honestly I want to know how the lock works.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "Sometimes I want to know how the lock works.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I definitely want to know how the lock works.", "positive": ["curiosity"], "assessed": ["curiosity", "dislike", "neutral"]}
+{"text": "I do not want to know how the lock works.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I no longer want to know how the lock works.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I never want to know how the lock works.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I hardly ever want to know how the lock works.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I used to want to know how the lock works.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "The worksheet says to write \u201cI want to know how the lock works\u201d.", "positive": [], "assessed": ["curiosity", "dislike"]}
+{"text": "I want my old room back.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I really want my old room back.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "Honestly I want my old room back.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "Sometimes I want my old room back.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I definitely want my old room back.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I do not want my old room back.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I no longer want my old room back.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I never want my old room back.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I hardly ever want my old room back.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I used to want my old room back.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "The worksheet says to write \u201cI want my old room back\u201d.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I want another chance.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I really want another chance.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "Honestly I want another chance.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "Sometimes I want another chance.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I definitely want another chance.", "positive": ["desire"], "assessed": ["desire", "dislike", "neutral"]}
+{"text": "I do not want another chance.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I no longer want another chance.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I never want another chance.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I hardly ever want another chance.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I used to want another chance.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "The worksheet says to write \u201cI want another chance\u201d.", "positive": [], "assessed": ["desire", "dislike"]}
+{"text": "I feel let down by the ending.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I really feel let down by the ending.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "Honestly I feel let down by the ending.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "Sometimes I feel let down by the ending.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I definitely feel let down by the ending.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I do not feel let down by the ending.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I no longer feel let down by the ending.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I never feel let down by the ending.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I hardly ever feel let down by the ending.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I used to feel let down by the ending.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "The worksheet says to write \u201cI feel let down by the ending\u201d.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I feel disappointed about missing the trip.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I really feel disappointed about missing the trip.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "Honestly I feel disappointed about missing the trip.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "Sometimes I feel disappointed about missing the trip.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I definitely feel disappointed about missing the trip.", "positive": ["disappointment"], "assessed": ["disappointment", "dislike", "neutral"]}
+{"text": "I do not feel disappointed about missing the trip.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I no longer feel disappointed about missing the trip.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I never feel disappointed about missing the trip.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I hardly ever feel disappointed about missing the trip.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I used to feel disappointed about missing the trip.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "The worksheet says to write \u201cI feel disappointed about missing the trip\u201d.", "positive": [], "assessed": ["disappointment", "dislike"]}
+{"text": "I dislike how he treats people.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I really dislike how he treats people.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "Honestly I dislike how he treats people.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "Sometimes I dislike how he treats people.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I definitely dislike how he treats people.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I do not dislike how he treats people.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I no longer dislike how he treats people.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I never dislike how he treats people.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I hardly ever dislike how he treats people.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I used to dislike how he treats people.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "The worksheet says to write \u201cI dislike how he treats people\u201d.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I hate the way they run this place.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I really hate the way they run this place.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "Honestly I hate the way they run this place.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "Sometimes I hate the way they run this place.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I definitely hate the way they run this place.", "positive": ["disapproval"], "assessed": ["disapproval", "neutral"]}
+{"text": "I do not hate the way they run this place.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I no longer hate the way they run this place.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I never hate the way they run this place.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I hardly ever hate the way they run this place.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I used to hate the way they run this place.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "The worksheet says to write \u201cI hate the way they run this place\u201d.", "positive": [], "assessed": ["disapproval", "dislike"]}
+{"text": "I find that smell revolting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I really find that smell revolting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "Honestly I find that smell revolting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "Sometimes I find that smell revolting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I definitely find that smell revolting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I do not find that smell revolting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I no longer find that smell revolting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I never find that smell revolting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I hardly ever find that smell revolting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I used to find that smell revolting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "The worksheet says to write \u201cI find that smell revolting\u201d.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I find the texture disgusting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I really find the texture disgusting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "Honestly I find the texture disgusting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "Sometimes I find the texture disgusting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I definitely find the texture disgusting.", "positive": ["disgust"], "assessed": ["disgust", "neutral"]}
+{"text": "I do not find the texture disgusting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I no longer find the texture disgusting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I never find the texture disgusting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I hardly ever find the texture disgusting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I used to find the texture disgusting.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "The worksheet says to write \u201cI find the texture disgusting\u201d.", "positive": [], "assessed": ["disgust", "dislike"]}
+{"text": "I feel embarrassed about my mistake.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I really feel embarrassed about my mistake.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "Honestly I feel embarrassed about my mistake.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "Sometimes I feel embarrassed about my mistake.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I definitely feel embarrassed about my mistake.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I do not feel embarrassed about my mistake.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I no longer feel embarrassed about my mistake.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I never feel embarrassed about my mistake.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I hardly ever feel embarrassed about my mistake.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I used to feel embarrassed about my mistake.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "The worksheet says to write \u201cI feel embarrassed about my mistake\u201d.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I cringe when I remember what I said.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I really cringe when I remember what I said.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "Honestly I cringe when I remember what I said.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "Sometimes I cringe when I remember what I said.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I definitely cringe when I remember what I said.", "positive": ["embarrassment"], "assessed": ["dislike", "embarrassment", "neutral"]}
+{"text": "I do not cringe when I remember what I said.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I no longer cringe when I remember what I said.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I never cringe when I remember what I said.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I hardly ever cringe when I remember what I said.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I used to cringe when I remember what I said.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "The worksheet says to write \u201cI cringe when I remember what I said\u201d.", "positive": [], "assessed": ["dislike", "embarrassment"]}
+{"text": "I feel excited about joining the team.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I really feel excited about joining the team.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "Honestly I feel excited about joining the team.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "Sometimes I feel excited about joining the team.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I definitely feel excited about joining the team.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I do not feel excited about joining the team.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I no longer feel excited about joining the team.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I never feel excited about joining the team.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I hardly ever feel excited about joining the team.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I used to feel excited about joining the team.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "The worksheet says to write \u201cI feel excited about joining the team\u201d.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I look forward to seeing them play.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I really look forward to seeing them play.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "Honestly I look forward to seeing them play.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "Sometimes I look forward to seeing them play.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I definitely look forward to seeing them play.", "positive": ["excitement"], "assessed": ["dislike", "excitement", "neutral"]}
+{"text": "I do not look forward to seeing them play.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I no longer look forward to seeing them play.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I never look forward to seeing them play.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I hardly ever look forward to seeing them play.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I used to look forward to seeing them play.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "The worksheet says to write \u201cI look forward to seeing them play\u201d.", "positive": [], "assessed": ["dislike", "excitement"]}
+{"text": "I fear for my family's safety.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I really fear for my family's safety.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "Honestly I fear for my family's safety.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "Sometimes I fear for my family's safety.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I definitely fear for my family's safety.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I do not fear for my family's safety.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I no longer fear for my family's safety.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I never fear for my family's safety.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I hardly ever fear for my family's safety.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I used to fear for my family's safety.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "The worksheet says to write \u201cI fear for my family's safety\u201d.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I feel frightened by the footsteps.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I really feel frightened by the footsteps.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "Honestly I feel frightened by the footsteps.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "Sometimes I feel frightened by the footsteps.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I definitely feel frightened by the footsteps.", "positive": ["fear"], "assessed": ["dislike", "fear", "neutral"]}
+{"text": "I do not feel frightened by the footsteps.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I no longer feel frightened by the footsteps.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I never feel frightened by the footsteps.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I hardly ever feel frightened by the footsteps.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I used to feel frightened by the footsteps.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "The worksheet says to write \u201cI feel frightened by the footsteps\u201d.", "positive": [], "assessed": ["dislike", "fear"]}
+{"text": "I appreciate what you did.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I really appreciate what you did.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "Honestly I appreciate what you did.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "Sometimes I appreciate what you did.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I definitely appreciate what you did.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I do not appreciate what you did.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I no longer appreciate what you did.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I never appreciate what you did.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I hardly ever appreciate what you did.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I used to appreciate what you did.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "The worksheet says to write \u201cI appreciate what you did\u201d.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I feel grateful for the extra time.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I really feel grateful for the extra time.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "Honestly I feel grateful for the extra time.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "Sometimes I feel grateful for the extra time.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I definitely feel grateful for the extra time.", "positive": ["gratitude"], "assessed": ["dislike", "gratitude", "neutral"]}
+{"text": "I do not feel grateful for the extra time.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I no longer feel grateful for the extra time.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I never feel grateful for the extra time.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I hardly ever feel grateful for the extra time.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I used to feel grateful for the extra time.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "The worksheet says to write \u201cI feel grateful for the extra time\u201d.", "positive": [], "assessed": ["dislike", "gratitude"]}
+{"text": "I mourn the friend I lost.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I really mourn the friend I lost.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "Honestly I mourn the friend I lost.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "Sometimes I mourn the friend I lost.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I definitely mourn the friend I lost.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I do not mourn the friend I lost.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I no longer mourn the friend I lost.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I never mourn the friend I lost.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I hardly ever mourn the friend I lost.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I used to mourn the friend I lost.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "The worksheet says to write \u201cI mourn the friend I lost\u201d.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I grieve for my brother.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I really grieve for my brother.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "Honestly I grieve for my brother.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "Sometimes I grieve for my brother.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I definitely grieve for my brother.", "positive": ["grief"], "assessed": ["dislike", "grief", "neutral"]}
+{"text": "I do not grieve for my brother.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I no longer grieve for my brother.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I never grieve for my brother.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I hardly ever grieve for my brother.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I used to grieve for my brother.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "The worksheet says to write \u201cI grieve for my brother\u201d.", "positive": [], "assessed": ["dislike", "grief"]}
+{"text": "I feel happy here.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I really feel happy here.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "Honestly I feel happy here.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "Sometimes I feel happy here.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I definitely feel happy here.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I do not feel happy here.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I no longer feel happy here.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I never feel happy here.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I hardly ever feel happy here.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I used to feel happy here.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "The worksheet says to write \u201cI feel happy here\u201d.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I enjoy every moment of this.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I really enjoy every moment of this.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "Honestly I enjoy every moment of this.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "Sometimes I enjoy every moment of this.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I definitely enjoy every moment of this.", "positive": ["joy"], "assessed": ["dislike", "joy", "neutral"]}
+{"text": "I do not enjoy every moment of this.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I no longer enjoy every moment of this.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I never enjoy every moment of this.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I hardly ever enjoy every moment of this.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I used to enjoy every moment of this.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "The worksheet says to write \u201cI enjoy every moment of this\u201d.", "positive": [], "assessed": ["dislike", "joy"]}
+{"text": "I love spending time with them.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I really love spending time with them.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "Honestly I love spending time with them.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "Sometimes I love spending time with them.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I definitely love spending time with them.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I do not love spending time with them.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I no longer love spending time with them.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I never love spending time with them.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I hardly ever love spending time with them.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I used to love spending time with them.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "The worksheet says to write \u201cI love spending time with them\u201d.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I adore my little sister.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I really adore my little sister.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "Honestly I adore my little sister.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "Sometimes I adore my little sister.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I definitely adore my little sister.", "positive": ["love"], "assessed": ["dislike", "love", "neutral"]}
+{"text": "I do not adore my little sister.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I no longer adore my little sister.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I never adore my little sister.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I hardly ever adore my little sister.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I used to adore my little sister.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "The worksheet says to write \u201cI adore my little sister\u201d.", "positive": [], "assessed": ["dislike", "love"]}
+{"text": "I feel nervous about tomorrow.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I really feel nervous about tomorrow.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "Honestly I feel nervous about tomorrow.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "Sometimes I feel nervous about tomorrow.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I definitely feel nervous about tomorrow.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I do not feel nervous about tomorrow.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I no longer feel nervous about tomorrow.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I never feel nervous about tomorrow.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I hardly ever feel nervous about tomorrow.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I used to feel nervous about tomorrow.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "The worksheet says to write \u201cI feel nervous about tomorrow\u201d.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I get jittery before the show.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I really get jittery before the show.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "Honestly I get jittery before the show.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "Sometimes I get jittery before the show.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I definitely get jittery before the show.", "positive": ["nervousness"], "assessed": ["dislike", "nervousness", "neutral"]}
+{"text": "I do not get jittery before the show.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I no longer get jittery before the show.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I never get jittery before the show.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I hardly ever get jittery before the show.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I used to get jittery before the show.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "The worksheet says to write \u201cI get jittery before the show\u201d.", "positive": [], "assessed": ["dislike", "nervousness"]}
+{"text": "I feel hopeful about next week.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I really feel hopeful about next week.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "Honestly I feel hopeful about next week.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "Sometimes I feel hopeful about next week.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I definitely feel hopeful about next week.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I do not feel hopeful about next week.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I no longer feel hopeful about next week.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I never feel hopeful about next week.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I hardly ever feel hopeful about next week.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I used to feel hopeful about next week.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "The worksheet says to write \u201cI feel hopeful about next week\u201d.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I believe things will get better.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I really believe things will get better.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "Honestly I believe things will get better.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "Sometimes I believe things will get better.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I definitely believe things will get better.", "positive": ["optimism"], "assessed": ["dislike", "neutral", "optimism"]}
+{"text": "I do not believe things will get better.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I no longer believe things will get better.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I never believe things will get better.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I hardly ever believe things will get better.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I used to believe things will get better.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "The worksheet says to write \u201cI believe things will get better\u201d.", "positive": [], "assessed": ["dislike", "optimism"]}
+{"text": "I feel proud of what we built.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I really feel proud of what we built.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "Honestly I feel proud of what we built.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "Sometimes I feel proud of what we built.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I definitely feel proud of what we built.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I do not feel proud of what we built.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I no longer feel proud of what we built.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I never feel proud of what we built.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I hardly ever feel proud of what we built.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I used to feel proud of what we built.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "The worksheet says to write \u201cI feel proud of what we built\u201d.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I take pride in teaching them.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I really take pride in teaching them.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "Honestly I take pride in teaching them.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "Sometimes I take pride in teaching them.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I definitely take pride in teaching them.", "positive": ["pride"], "assessed": ["dislike", "neutral", "pride"]}
+{"text": "I do not take pride in teaching them.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I no longer take pride in teaching them.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I never take pride in teaching them.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I hardly ever take pride in teaching them.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I used to take pride in teaching them.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "The worksheet says to write \u201cI take pride in teaching them\u201d.", "positive": [], "assessed": ["dislike", "pride"]}
+{"text": "I feel relieved to hear he's safe.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I really feel relieved to hear he's safe.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "Honestly I feel relieved to hear he's safe.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "Sometimes I feel relieved to hear he's safe.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I definitely feel relieved to hear he's safe.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I do not feel relieved to hear he's safe.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I no longer feel relieved to hear he's safe.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I never feel relieved to hear he's safe.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I hardly ever feel relieved to hear he's safe.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I used to feel relieved to hear he's safe.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "The worksheet says to write \u201cI feel relieved to hear he's safe\u201d.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I feel a weight lift when she calls.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I really feel a weight lift when she calls.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "Honestly I feel a weight lift when she calls.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "Sometimes I feel a weight lift when she calls.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I definitely feel a weight lift when she calls.", "positive": ["relief"], "assessed": ["dislike", "neutral", "relief"]}
+{"text": "I do not feel a weight lift when she calls.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I no longer feel a weight lift when she calls.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I never feel a weight lift when she calls.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I hardly ever feel a weight lift when she calls.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I used to feel a weight lift when she calls.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "The worksheet says to write \u201cI feel a weight lift when she calls\u201d.", "positive": [], "assessed": ["dislike", "relief"]}
+{"text": "I regret breaking my promise.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I really regret breaking my promise.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "Honestly I regret breaking my promise.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "Sometimes I regret breaking my promise.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I definitely regret breaking my promise.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I do not regret breaking my promise.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I no longer regret breaking my promise.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I never regret breaking my promise.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I hardly ever regret breaking my promise.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I used to regret breaking my promise.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "The worksheet says to write \u201cI regret breaking my promise\u201d.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I feel guilty for leaving you there.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I really feel guilty for leaving you there.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "Honestly I feel guilty for leaving you there.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "Sometimes I feel guilty for leaving you there.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I definitely feel guilty for leaving you there.", "positive": ["remorse"], "assessed": ["dislike", "neutral", "remorse"]}
+{"text": "I do not feel guilty for leaving you there.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I no longer feel guilty for leaving you there.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I never feel guilty for leaving you there.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I hardly ever feel guilty for leaving you there.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I used to feel guilty for leaving you there.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "The worksheet says to write \u201cI feel guilty for leaving you there\u201d.", "positive": [], "assessed": ["dislike", "remorse"]}
+{"text": "I feel sad when I look at the empty desk.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I really feel sad when I look at the empty desk.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "Honestly I feel sad when I look at the empty desk.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "Sometimes I feel sad when I look at the empty desk.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I definitely feel sad when I look at the empty desk.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I do not feel sad when I look at the empty desk.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I no longer feel sad when I look at the empty desk.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I never feel sad when I look at the empty desk.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I hardly ever feel sad when I look at the empty desk.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I used to feel sad when I look at the empty desk.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "The worksheet says to write \u201cI feel sad when I look at the empty desk\u201d.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I miss the sound of her voice.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I really miss the sound of her voice.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "Honestly I miss the sound of her voice.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "Sometimes I miss the sound of her voice.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I definitely miss the sound of her voice.", "positive": ["sadness"], "assessed": ["dislike", "neutral", "sadness"]}
+{"text": "I do not miss the sound of her voice.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I no longer miss the sound of her voice.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I never miss the sound of her voice.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I hardly ever miss the sound of her voice.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I used to miss the sound of her voice.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "The worksheet says to write \u201cI miss the sound of her voice\u201d.", "positive": [], "assessed": ["dislike", "sadness"]}
+{"text": "I find the news surprising.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I really find the news surprising.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "Honestly I find the news surprising.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "Sometimes I find the news surprising.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I definitely find the news surprising.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I do not find the news surprising.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I no longer find the news surprising.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I never find the news surprising.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I hardly ever find the news surprising.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I used to find the news surprising.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "The worksheet says to write \u201cI find the news surprising\u201d.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I feel shocked by the announcement.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I really feel shocked by the announcement.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "Honestly I feel shocked by the announcement.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "Sometimes I feel shocked by the announcement.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I definitely feel shocked by the announcement.", "positive": ["surprise"], "assessed": ["dislike", "neutral", "surprise"]}
+{"text": "I do not feel shocked by the announcement.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I no longer feel shocked by the announcement.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I never feel shocked by the announcement.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I hardly ever feel shocked by the announcement.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I used to feel shocked by the announcement.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "The worksheet says to write \u201cI feel shocked by the announcement\u201d.", "positive": [], "assessed": ["dislike", "surprise"]}
+{"text": "I dislike that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise that presenter.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise that presenter\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to that presenter.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise the weekly briefing.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise the weekly briefing\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to the weekly briefing.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise my new neighbor.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise my new neighbor\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to my new neighbor.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise them.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise them.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise them\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to them.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise this arrangement.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise this arrangement\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to this arrangement.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise the new format.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise the new format\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to the new format.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise his attitude.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise his attitude\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to his attitude.", "positive": [], "assessed": ["dislike"]}
+{"text": "I dislike our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly dislike our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly dislike our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like dislike our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really dislike our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't dislike our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never dislike our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not dislike our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to dislike our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I dislike our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I hate our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly hate our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly hate our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like hate our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really hate our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't hate our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never hate our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not hate our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to hate our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I hate our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I detest our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly detest our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly detest our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like detest our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really detest our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't detest our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never detest our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not detest our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to detest our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I detest our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I loathe our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly loathe our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly loathe our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like loathe our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really loathe our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't loathe our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never loathe our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not loathe our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to loathe our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I loathe our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I can't stand our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly can't stand our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly can't stand our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like can't stand our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really can't stand our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't can't stand our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never can't stand our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not can't stand our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to can't stand our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I can't stand our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I despise our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I honestly despise our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I strongly despise our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I actually like despise our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I really despise our landlord.", "positive": ["dislike"], "assessed": ["approval", "dislike", "love", "neutral"]}
+{"text": "I don't despise our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I never despise our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I do not despise our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I used to despise our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "Transcribe the sentence \"I despise our landlord\".", "positive": [], "assessed": ["dislike"]}
+{"text": "I like our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I admire our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I respect our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I forgive our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I understand our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I saw our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I called our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I love our landlord.", "positive": [], "assessed": ["dislike"]}
+{"text": "I spoke to our landlord.", "positive": [], "assessed": ["dislike"]}
