@@ -1,0 +1,41 @@
+family	target	required_any	forbidden	passage
+routine	Attach the receipt	-	*	Attach the receipt to the reimbursement form.
+routine	The red cable	-	*	The red cable connects the monitor to the dock.
+routine	Could you check	-	*	Could you check whether the front desk has my envelope?
+routine	The train leaves	-	*	The train leaves platform nine at ten past six.
+dislike	Working with Morgan	dislike|disapproval	approval|love	Working with Morgan is something I absolutely loathe.
+dislike	This design	dislike|disapproval|disgust	admiration	This design repels me in every possible way.
+dislike	I cannot stand	dislike|annoyance|disapproval	love	I cannot stand sharing an office with that guy.
+dislike	I'm really not fond	dislike|disapproval	love	I'm really not fond of the new director.
+negation	I don't resent	-	anger|dislike	I don't resent my sister for getting the scholarship.
+negation	The noise no longer	-	annoyance|anger	The noise no longer bothers me.
+negation	I am far from relieved	fear|nervousness	relief	I am far from relieved. The second alarm is still ringing.
+quotation	Copy the phrase	-	anger|dislike|disgust	Copy the phrase “that revolts me” into the first column.
+quotation	The example sentence	-	sadness|grief	The example sentence on the grammar quiz is “I miss my mother.”
+quotation	How do you spell	-	anger|dislike	How do you spell the word resentment?
+reported	The minutes say	-	anger	The minutes say the treasurer described herself as furious.
+reported	According to the report	-	fear	According to the report, several passengers experienced fear.
+indirect	I still set	sadness|grief	joy	I still set a place for Dad at dinner. His chair has been empty since the funeral.
+indirect	My hands won't stop	fear|nervousness	joy	My hands won't stop shaking. What if the surgeon calls with bad news?
+indirect	They remembered	gratitude|joy|surprise	anger	They remembered my birthday even after all these years!
+sarcasm	Brilliant	annoyance|disapproval|disappointment	admiration|approval	Brilliant. Another cancelled flight and a night on the terminal floor.
+sarcasm	Just what I needed	annoyance|disappointment	desire|joy	Just what I needed. Rain pouring through the ceiling again.
+context	I can breathe	relief	fear	The missing toddler has been found safe. I can breathe again.
+context	You did it	admiration|joy|pride	anger	You spent four years learning to walk after the crash. You did it!
+context	You did it	anger|disapproval	admiration|joy	I trusted you with the only copy and now it is ashes. You did it!
+shift	I'm thrilled	excitement|joy	fear	I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.
+shift	but I'm terrified	fear|nervousness	joy	I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.
+shift	I felt awful	remorse|sadness	relief	I felt awful about the broken vase. Then she forgave me and the guilt lifted.
+shift	the guilt lifted	relief	anger	I felt awful about the broken vase. Then she forgave me and the guilt lifted.
+mixed	I adore	love	anger	I adore my brother and worry constantly that he'll get hurt.
+mixed	I adore	fear|caring|nervousness	anger	I adore my brother and worry constantly that he'll get hurt.
+slang	I'm legit buzzing	excitement|joy	sadness	I'm legit buzzing over that last-minute goal.
+slang	That last message	amusement	anger	That last message had me wheezing lol.
+literal	The sample exhibited	-	disgust	The sample exhibited signs of decay at room temperature.
+literal	The committee named	-	pride|admiration	The committee named Pride Street as the meeting location.
+anticipation	I keep picturing	optimism|desire|excitement	grief	I keep picturing the garden in spring. Maybe this year everything will bloom.
+apology	I owe you	remorse	anger	I owe you an apology for taking the credit that belonged to you.
+gratitude	You covered	gratitude	anger	You covered my shift so I could be there for Mum. Thank you from the bottom of my heart.
+uncertainty	I can't make sense	confusion	admiration	I can't make sense of the two different totals on this invoice.
+embarrassment	I wanted the floor	embarrassment	joy	I wanted the floor to swallow me when I called the principal Mum.
+surprise	Nobody told me	surprise	anger	Nobody told me the little shed contained an entire observatory!
