@@ -1,0 +1,6 @@
+{
+  "checkpoint": "scope.joblib",
+  "reason": "Best validation micro-F1 among checkpoints with supervised dislike; mixing and cutoffs selected on validation.",
+  "challenge_sha256": "b25928714f0aa84359515fb2d237d249281e29e142cad3a9c8533b13c631baf4",
+  "test_ids_sha256": "082f8fce27e45af55c352c132b9d6ab1c5cb8786d0e72f5074c7313a90208ce3"
+}

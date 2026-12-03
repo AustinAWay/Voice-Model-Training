@@ -1,0 +1,38 @@
+[
+  {
+    "version": "comments",
+    "added": 37339,
+    "rows": 37339,
+    "sha256": "cda3eb49903eb6c8693863d87ce2bbe52d915779db113866a7de14b823e19e0a",
+    "shard_sha256": "e6ac1213afb06848d2f85b21c1eb25a418cffed5d2f89c1197a4c5e5bbda3a73",
+    "dev_micro_f1": 0.526304888152444,
+    "mix": 0.35
+  },
+  {
+    "version": "phrases",
+    "added": 646,
+    "rows": 37985,
+    "sha256": "d37f4d38e0c4e9376aba9546fa116fa37c27ccf010486168dc3c6d9138459ed4",
+    "shard_sha256": "a5e07a3a9a4c127fa51d822fdc030406001a800628b5d5974a0f0e23f32f0dce",
+    "dev_micro_f1": 0.5267472842795655,
+    "mix": 0.7
+  },
+  {
+    "version": "scope",
+    "added": 1123,
+    "rows": 39108,
+    "sha256": "e43e9adbdb5ccd232be6d287197d284725adf5123c7cdbc5d8fbdb72dc2be580",
+    "shard_sha256": "d026d5615f3506c4bb96c1340252d6261fb52f6789ade8d5858124d57f8a5c3a",
+    "dev_micro_f1": 0.5269886363636364,
+    "mix": 0.7
+  },
+  {
+    "version": "literature",
+    "added": 89,
+    "rows": 39197,
+    "sha256": "b727bffbdc0199cecd941b76236cc83f622a386fc8e3f3192ebb3f52bbd40439",
+    "shard_sha256": "e54f7f15f52ddeb0a13f7ee8532550020185b812fd2b8a78131970dfa383ffcb",
+    "dev_micro_f1": 0.5266990291262136,
+    "mix": 0.7
+  }
+]
