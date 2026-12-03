@@ -1,0 +1,18 @@
+{
+  "dev": 118,
+  "added_readers": 1478,
+  "trials": [
+    {
+      "weight": 0.25,
+      "hits": 67
+    },
+    {
+      "weight": 1.0,
+      "hits": 68
+    },
+    {
+      "weight": 4.0,
+      "hits": 67
+    }
+  ]
+}
