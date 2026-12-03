@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env*
+.venv/
+data/**/raw/
+data/**/prepared/
+data/readings-v3/
+sources/
+reserve-sources/
+references/
+*.zip
+*.onnx
+models/
+outputs/
