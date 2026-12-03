@@ -1,13 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dialogue emotion reader</title>
 <style>body{font:16px/1.55 system-ui;color:#19382c;background:#f7f6f0;max-width:1050px;margin:2rem auto;padding:0 1rem}h1{font:2.8rem Georgia;margin-bottom:.3em}textarea{display:block;box-sizing:border-box;width:100%;padding:1em;font:inherit}button,select{font:inherit;padding:.4em .7em;margin:.4em 0}table{border-collapse:collapse;background:white;width:100%}td,th{padding:.55em;text-align:left;border-bottom:1px solid #ddd}small{color:#40574c}a{color:#165845}.scroll{overflow-x:auto}</style>
 <a href="/">All readers</a><h1>Dialogue emotion reader</h1>
-<form><label>Paste a conversation, one turn per line.<textarea rows="5" required></textarea></label><button>Read dialogue</button></form>
-<div id="live" aria-live="polite"></div>
-<h2>Held-out conversations</h2><p>Each turn has one reference label. Micro-F1 counts the six emotions together. Macro-F1 gives each emotion equal weight.</p><div class="scroll" id="summary"></div>
+<form><label>Paste a sentence, passage, or conversation.<textarea rows="5" required></textarea></label><button>Read segments</button></form>
+<div id="live" aria-live="polite"></div><small>¹ Scores are uncalibrated. Each segment is scored independently.</small>
+<h2>Earlier v5 turn-level benchmark</h2><p>Each turn has one reference label. Micro-F1 counts the six emotions together. Macro-F1 gives each emotion equal weight.</p><div class="scroll" id="summary"></div>
 <label>Conversation <select id="dialog"></select></label> <label><input id="miss" type="checkbox">Show v5 errors only</label><div class="scroll" id="samples"></div>
 <script>
 const get=id=>document.getElementById(id),names=['no emotion','anger','disgust','fear','happiness','sadness','surprise'];
 function table(el,head,rows){const t=document.createElement('table');for(const [i,row] of [head,...rows].entries()){let r=t.insertRow();for(const val of row){let c=document.createElement(i?'td':'th');c.textContent=val;r.append(c)}}el.replaceChildren(t)}
-document.querySelector('form').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:'dialogue-v5',text:document.querySelector('textarea').value})});if(!r.ok)throw Error('Enter a conversation to analyze.');const d=await r.json();table(get('live'),['Turn','v5 prediction'],d.turns.map(s=>[s.text,s.label]))}catch(err){get('live').textContent=err.message}};
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:'segments',text:document.querySelector('textarea').value})});if(!r.ok)throw Error('Enter a conversation to analyze.');const d=await r.json();const rows=d.segments.map(s=>{
+ const tags=Object.keys(s.emotions);
+ const ranked=Object.entries(s.scores).sort((a,b)=>b[1]-a[1]);
+ const interpretation=tags.length?tags.join(', '):ranked[0][0]==='neutral'?'Neutral reading':'Uncertain';
+ return [s.text,interpretation,ranked.slice(0,3).map(([k,v])=>k+' '+v.toFixed(2)).join(' · ')]
+ });table(get('live'),['Segment','Textual connotation','Highest model scores¹'],rows)}catch(err){get('live').textContent=err.message}};
 async function benchmark(){const report=await (await fetch('/dialogue-results')).json();const docs=(await (await fetch('/dialogue-predictions')).text()).trim().split('\n').map(line=>JSON.parse(line));table(get('summary'),['Reader','Micro-F1','Macro-F1','Accuracy'],Object.entries(report.metrics).map(([name,r])=>[name,...['micro_f1','macro_f1','accuracy'].map(k=>r[k].toFixed(3))]));docs.forEach((d,i)=>get('dialog').add(new Option(d.id,i)));function draw(){let d=docs[+get('dialog').value];const rows=[];d.turns.forEach((t,i)=>{let predicted=d.predictions[report.selected][i];if(!get('miss').checked||predicted!==d.gold[i])rows.push([t,...[d.gold[i],predicted,d.predictions.goemotions[i],d.predictions.hartmann[i]].map(j=>names[j])])});table(get('samples'),['Turn','Reference','v5','GoEmotions','Hartmann'],rows)}get('dialog').onchange=draw;get('miss').onchange=draw;draw()}benchmark().catch(()=>get('summary').textContent='Benchmark results are unavailable.');
 </script></html>

@@ -41,6 +41,7 @@ def current_v3():
                 cached_digest = digest
         return cached_v3, cached_digest
 
+from segment_reader import interpret as interpret_segments
 from reader_v4 import OUT as V4_OUT, predict as predict_v4, predict_stance
 selection = json.loads((V4_OUT / "selection.json").read_text())
 V4_MODEL = joblib.load(V4_OUT / selection["checkpoint"])
@@ -120,6 +121,9 @@ class Handler(BaseHTTPRequestHandler):
                 version = data.get("version", "performance")
                 if any(not isinstance(data.get(k), str) for k in ("before", "line", "after")):
                     raise ValueError
+            if version == "segments":
+                result=interpret_segments(V4_MODEL,STANCE,data["line"])
+                return self.reply(200,json.dumps({"segments":result}).encode(),"application/json")
             if version == "dialogue-v5":
                 turns=[t.strip() for t in data["line"].splitlines() if t.strip()]
                 return self.reply(200,json.dumps({"turns":predict_dialogue(current_dialogue(),turns)}).encode(),"application/json")
