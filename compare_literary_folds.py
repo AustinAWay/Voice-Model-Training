@@ -1,10 +1,12 @@
 """Compare the baseline and event reader with entire training authors held out in turn."""
+import argparse
 import json
 import os
 
 import numpy as np
 from sklearn.model_selection import GroupKFold
 
+from literary_synonyms import cue_paraphrases
 from literary_events import event_examples
 from literary_segments import examples, independent, partitions, shingles
 from literary_tales import training_sentences
@@ -13,10 +15,10 @@ from train_literary_windows import scores
 from train_literary_wordnet import OUT
 
 
-def run():
+def run(synonyms=False):
     tr,dev,_,historical = partitions()
     groups=[r['author'] for r in tr]
-    path=OUT/'event-author-folds.json'
+    path=OUT/('synonym-author-folds.json' if synonyms else 'event-author-folds.json')
     results=json.loads(path.read_text()) if path.exists() else []
     for index,(fit,valid) in enumerate(GroupKFold(5).split(tr,groups=groups)):
         if index<len(results):
@@ -32,7 +34,12 @@ def run():
         rows=examples(validation)
         gold=np.array([r[2] for r in rows])
         result=dict(fold=index,authors=len({r['author'] for r in validation}),cues=len(rows))
-        for name,mix in [('baseline',extra),('events',extra+events)]:
+        mixes=[('baseline',extra),('events',extra+events)]
+        if synonyms:
+            augmented=[(t,y,4*w) for t,y,w in cue_paraphrases(train)
+                       if t not in excluded and blocked.isdisjoint(shingles(t))]
+            mixes=[('events',extra+events),('synonyms',extra+events+augmented)]
+        for name,mix in mixes:
             model=next(fit_grid(examples(train),mix,[('logistic',4.,.7)]))
             whole,peak=scores(model,[r[0] for r in rows])
             logits=whole if name=='baseline' else whole+peak
@@ -45,4 +52,6 @@ def run():
 
 
 if __name__=='__main__':
-    run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--synonyms',action='store_true')
+    run(parser.parse_args().synonyms)
