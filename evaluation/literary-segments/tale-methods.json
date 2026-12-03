@@ -1,0 +1,123 @@
+{
+  "extra_texts": 3003,
+  "dev": 118,
+  "trials": [
+    {
+      "method": "logistic",
+      "C": 1.0,
+      "weight": 0.7,
+      "correct": 63
+    },
+    {
+      "method": "logistic",
+      "C": 4.0,
+      "weight": 0.7,
+      "correct": 68
+    },
+    {
+      "method": "linear-svm",
+      "C": 1.0,
+      "weight": 0.7,
+      "correct": 65
+    },
+    {
+      "method": "linear-svm",
+      "C": 4.0,
+      "weight": 0.7,
+      "correct": 61
+    },
+    {
+      "method": "kernel-svm",
+      "C": 1.0,
+      "weight": 0.7,
+      "correct": 56
+    },
+    {
+      "method": "kernel-svm",
+      "C": 4.0,
+      "weight": 0.7,
+      "correct": 58
+    }
+  ],
+  "selected": {
+    "method": "logistic",
+    "C": 4.0,
+    "weight": 0.7,
+    "correct": 68
+  },
+  "test": {
+    "correct": 150,
+    "total": 256,
+    "confusion": [
+      [
+        9,
+        5,
+        2,
+        8,
+        1,
+        9
+      ],
+      [
+        4,
+        8,
+        5,
+        6,
+        5,
+        2
+      ],
+      [
+        0,
+        4,
+        30,
+        8,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        39,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        5,
+        12,
+        24,
+        3
+      ],
+      [
+        1,
+        1,
+        2,
+        10,
+        0,
+        40
+      ]
+    ]
+  },
+  "labels": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "checkpoint_sha256": "82ecf0529c1da121ed5d58d893260f249cc8806f72fbe8e29e6b2c48e6a55748",
+  "independent_replay": {
+    "source": "Grimm high-agreement sentences",
+    "ranked_labels": 6,
+    "gold_labels": {
+      "surprise": 52,
+      "sadness": 127,
+      "joy": 214,
+      "fear": 86
+    },
+    "correct": 342,
+    "total": 479
+  }
+}
