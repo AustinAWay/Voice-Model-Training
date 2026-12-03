@@ -1,0 +1,46 @@
+{
+  "dev_correct": {
+    "false": [
+      43,
+      50,
+      48,
+      49,
+      50,
+      53,
+      49,
+      56,
+      53,
+      56,
+      56,
+      54,
+      54,
+      50,
+      49,
+      52
+    ],
+    "true": [
+      42,
+      49,
+      50,
+      52,
+      52,
+      50,
+      50,
+      58,
+      55,
+      58,
+      54,
+      53,
+      57,
+      52,
+      54,
+      57
+    ]
+  },
+  "dev_total": 118,
+  "selected_epoch": 8,
+  "selected_auxiliary": true,
+  "correct": 121,
+  "total": 256,
+  "checkpoint_sha256": "e198433f780f7d723d6e7b6f82ce2fd595cd4ede62cee9c244d79a6f954bc0de"
+}
