@@ -49,8 +49,15 @@ def run():
         model=joblib.load(path)
         x=features(model['vectorizer'],[t for _,t,_ in ds['test']],model['context'])
         predictions[name]=(model['model'].decision_function(x)+model['offsets']).argmax(1)
-    for name in ('goemotions','hartmann'):
+    for name in ('v4','goemotions','hartmann'):
         def logits(split):
+            if name=='v4':
+                from reader_v4 import OUT as base_dir
+                ck=json.loads((base_dir/'selection.json').read_text())['checkpoint']
+                base=joblib.load(base_dir/ck)
+                cols=[base['labels'].index(k) for k in ('neutral','anger','disgust','fear','joy','sadness','surprise')]
+                turns=[t for _,dialog,_ in ds[split] for t in dialog]
+                return base['vectorizer'].transform(turns) @ base['weight'][cols].T + base['intercept'][cols]
             prefix='open' if name=='goemotions' and split=='validation' else name
             path=ARCHIVE.parent/(prefix+'-'+split+'.npy')
             return np.load(path) if path.exists() else open_scores(ds[split],name)
