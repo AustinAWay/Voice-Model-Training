@@ -1,0 +1,22 @@
+{
+  "dev": 118,
+  "training_vocabulary": 9056,
+  "trials": [
+    {
+      "graph_weight": 0.0,
+      "hits": 71
+    },
+    {
+      "graph_weight": 0.5,
+      "hits": 71
+    },
+    {
+      "graph_weight": 1.0,
+      "hits": 68
+    },
+    {
+      "graph_weight": 2.0,
+      "hits": 66
+    }
+  ]
+}
