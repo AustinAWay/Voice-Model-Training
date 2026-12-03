@@ -31,3 +31,9 @@ mkdir -p data/wordnet/raw/corpora
 curl -fsSL https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip -o data/wordnet/raw/corpora/wordnet.zip
 /usr/bin/python3 train_literary_wordnet.py
 ```
+
+## Follow-up results
+
+The WordNet classifier reached 142/256. Adding 3,003 Potter and Andersen sentences with individual primary-emotion votes raised the score to **150/256 (58.6%)**. Each vote has weight proportional to the share of readers selecting it. A reader choosing neutral contributes no positive weight for the six emotions. Six settings explored the balance between the two sources. The selected setting reached 68/118 on development. Reproduce with `train_literary_tale_votes.py` and `compare_literary_pairs.py` after the WordNet download above. Checkpoints and the source archives have recorded hashes. The tables in tale-votes.json and paired.json retain the confusion matrix and paired results.
+
+The corrected external-model comparison reached **158/256 (61.7%)**. It uses two frozen open neural readers plus our GoEmotions features. Development selected the segment alone. A separate process reloaded the checkpoint and reproduced the entire confusion matrix using scalar-product summation. See context.json and verify_literary_context.py. The from-scratch and transfer readers serve as offline experiments.
