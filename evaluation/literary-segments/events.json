@@ -1,0 +1,18 @@
+{
+  "dev": 118,
+  "added_events": 3266,
+  "trials": [
+    {
+      "weight": 0.25,
+      "hits": 71
+    },
+    {
+      "weight": 1.0,
+      "hits": 71
+    },
+    {
+      "weight": 4.0,
+      "hits": 70
+    }
+  ]
+}
