@@ -1,0 +1,39 @@
+{
+  "neutral_turns": 6321,
+  "repeated_turns": 215,
+  "repeated_phrases": 54,
+  "models": {
+    "isolated": {
+      "neutral_false_alarms": 464,
+      "repeated_correct": 129
+    },
+    "context": {
+      "neutral_false_alarms": 423,
+      "repeated_correct": 134
+    },
+    "v4_raw": {
+      "neutral_false_alarms": 1021,
+      "repeated_correct": 84
+    },
+    "v4": {
+      "neutral_false_alarms": 602,
+      "repeated_correct": 119
+    },
+    "goemotions_raw": {
+      "neutral_false_alarms": 639,
+      "repeated_correct": 111
+    },
+    "goemotions": {
+      "neutral_false_alarms": 764,
+      "repeated_correct": 125
+    },
+    "hartmann_raw": {
+      "neutral_false_alarms": 2275,
+      "repeated_correct": 105
+    },
+    "hartmann": {
+      "neutral_false_alarms": 785,
+      "repeated_correct": 125
+    }
+  }
+}
