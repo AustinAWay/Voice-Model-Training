@@ -1,0 +1,41 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 68,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "weight": 0.25,
+      "hits": 68,
+      "gained": 2,
+      "lost": 2
+    },
+    {
+      "weight": 0.5,
+      "hits": 69,
+      "gained": 5,
+      "lost": 4
+    },
+    {
+      "weight": 0.75,
+      "hits": 66,
+      "gained": 5,
+      "lost": 7
+    },
+    {
+      "weight": 1.0,
+      "hits": 61,
+      "gained": 5,
+      "lost": 12
+    }
+  ],
+  "selected": {
+    "weight": 0.5,
+    "hits": 69,
+    "gained": 5,
+    "lost": 4
+  }
+}
