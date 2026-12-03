@@ -68,3 +68,30 @@ if __name__ == '__main__':
         groups.setdefault((passage, a, b), Counter())[label] += 1
     print('Passages by partition:', list(map(len, (train, dev, pool, test))))
     print('Best possible one label per segment:', sum(max(c.values()) for c in groups.values()), '/', len(held))
+
+
+def additional_cues(rows):
+    """Collect verified standalone and alternative cue spans in fitting passages."""
+    import xml.etree.ElementTree as ET
+    from zipfile import ZipFile
+    from go_votes_data import ROOT
+
+    passages = {r['id']: r for r in rows}
+    result = []
+    with ZipFile(ROOT / 'data/emotion-v2/raw/reman.zip') as archive:
+        docs = ET.fromstring(archive.read('reman/reman-version1.0.xml'))
+    for doc in docs:
+        row = passages.get(doc.get('doc_id'))
+        if row is None or doc.findtext('text') != row['text']:
+            continue
+        seen = {(c['start'], c['end'], c['type']) for edge in row['relations'] for c in [edge['cue']]}
+        for cue in doc.findall('./*/spans/span'):
+            label = cue.get('type')
+            if label not in LABELS or cue.get('modifier') == 'negated':
+                continue
+            a, b = int(cue.get('cbegin')), int(cue.get('cend'))
+            if (a,b,label) in seen or not cue.text or cue.text != row['text'][a:b]:
+                continue
+            seen.add((a,b,label))
+            result.append((cue.text, label, 1.0))
+    return result
