@@ -1,0 +1,26 @@
+{
+  "wordnet": {
+    "correct": 142,
+    "baseline": 121,
+    "gained": 53,
+    "lost": 32,
+    "authors": 27,
+    "total": 256,
+    "gain_interval": [
+      0.027519793892170418,
+      0.14001123595505602
+    ]
+  },
+  "tale-votes": {
+    "correct": 150,
+    "baseline": 121,
+    "gained": 55,
+    "lost": 26,
+    "authors": 27,
+    "total": 256,
+    "gain_interval": [
+      0.052472150907271226,
+      0.17778248587570616
+    ]
+  }
+}

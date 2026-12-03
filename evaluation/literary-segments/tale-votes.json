@@ -1,0 +1,104 @@
+{
+  "extra_texts": 3003,
+  "dev": 118,
+  "trials": [
+    {
+      "C": 4.0,
+      "weight": 0.2,
+      "correct": 64
+    },
+    {
+      "C": 4.0,
+      "weight": 0.7,
+      "correct": 68
+    },
+    {
+      "C": 4.0,
+      "weight": 2.0,
+      "correct": 66
+    },
+    {
+      "C": 32.0,
+      "weight": 0.2,
+      "correct": 65
+    },
+    {
+      "C": 32.0,
+      "weight": 0.7,
+      "correct": 63
+    },
+    {
+      "C": 32.0,
+      "weight": 2.0,
+      "correct": 59
+    }
+  ],
+  "selected": {
+    "C": 4.0,
+    "weight": 0.7,
+    "correct": 68
+  },
+  "test": {
+    "correct": 150,
+    "total": 256,
+    "confusion": [
+      [
+        9,
+        5,
+        2,
+        8,
+        1,
+        9
+      ],
+      [
+        4,
+        8,
+        5,
+        6,
+        5,
+        2
+      ],
+      [
+        0,
+        4,
+        30,
+        8,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        39,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        5,
+        12,
+        24,
+        3
+      ],
+      [
+        1,
+        1,
+        2,
+        10,
+        0,
+        40
+      ]
+    ]
+  },
+  "labels": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "checkpoint_sha256": "82ecf0529c1da121ed5d58d893260f249cc8806f72fbe8e29e6b2c48e6a55748"
+}
