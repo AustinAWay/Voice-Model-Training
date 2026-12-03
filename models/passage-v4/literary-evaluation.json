@@ -1,0 +1,444 @@
+{
+  "metrics": {
+    "v4": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 24,
+      "precision": 0.0,
+      "recall": 0.0,
+      "micro_f1": 0.0,
+      "tn": 36
+    },
+    "revised": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 21,
+      "precision": 0.6,
+      "recall": 0.125,
+      "micro_f1": 0.20689655172413793,
+      "tn": 34
+    }
+  },
+  "examples": [
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-24.xhtml",
+      "text": "I hated the business, I begged leave to defer it: no\u2060\u2014it should be gone through with now.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-40.xhtml",
+      "text": "\u201cStop!\u201d said I, almost in a frenzy of fear and dislike, \u201cI want to speak to you.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-17.xhtml",
+      "text": "It bewildered me, and under its influence I continued at heart to hate my trade and to be ashamed of home.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-6.xhtml",
+      "text": "\u201cBut I feel this, Helen; I must dislike those who, whatever I do to please them, persist in disliking me; I must resist those who punish me unjustly.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-21.xhtml",
+      "text": "\u201cBecause I disliked you too fixedly and thoroughly ever to lend a hand in lifting you to prosperity.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-37.xhtml",
+      "text": "You know I always speak my mind, and I cannot bear the idea of two young women travelling post by themselves.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-4.xhtml",
+      "text": "Reed, for I hate to live here.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-34.xhtml",
+      "text": "But disguise of every sort is my abhorrence.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-3.xhtml",
+      "text": "I quite detest the man.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-39.xhtml",
+      "text": "The abhorrence in which I held the man, the dread I had of him, the repugnance with which I shrank from him, could not have been exceeded if he had been some terrible beast.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-27.xhtml",
+      "text": "I now hate the recollection of the time I passed with C\u00e9line, Giacinta, and Clara.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-40.xhtml",
+      "text": "Every hour so increased my abhorrence of him, that I even think I might have yielded to this impulse in the first agonies of being so haunted, notwithstanding all he had done for me and the risk he ran, but for the knowledge that Herbert must soon come back.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-40.xhtml",
+      "text": "If I had begun with any appetite, he would have taken it away, and I should have sat much as I did\u2060\u2014repelled from him by an insurmountable aversion, and gloomily looking at the cloth.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-18.xhtml",
+      "text": "\u201cAnd what a sweet-tempered forehead he has!\u201d cried Louisa\u2060\u2014\u201cso smooth\u2060\u2014none of those frowning irregularities I dislike so much; and such a placid eye and smile!\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": true
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-21.xhtml",
+      "text": "I hated it the first time I set my eyes on it\u2060\u2014a sickly, whining, pining thing!",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-27.xhtml",
+      "text": "I tried dissipation\u2060\u2014never debauchery: that I hated, and hate.",
+      "gold": 1,
+      "v4": false,
+      "revised": true
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-49.xhtml",
+      "text": "\u201cI dislike it very much,\u201d he replied; \u201cbut it must be done.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-58.xhtml",
+      "text": "I cannot think of it without abhorrence.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-13.xhtml",
+      "text": "my dear,\u201d cried his wife, \u201cI cannot bear to hear that mentioned.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-32.xhtml",
+      "text": "While my mind was thus engaged, I thought of the beautiful young Estella, proud and refined, coming towards me, and I thought with absolute abhorrence of the contrast between the jail and her.",
+      "gold": 1,
+      "v4": false,
+      "revised": true
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-8.xhtml",
+      "text": "I hate to hear of women on board, or to see them on board; and no ship under my command shall ever convey a family of ladies anywhere, if I can help it.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-38.xhtml",
+      "text": "\u201cYes it is,\u201d said I, \u201cbecause I cannot bear that people should say, \u2018she throws away her graces and attractions on a mere boor, the lowest in the crowd.\u2019\u200a\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-8.xhtml",
+      "text": "\u201cBut I hate to hear you talking so like a fine gentleman, and as if women were all fine ladies, instead of rational creatures.",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-4.xhtml",
+      "text": "\u201cI am not deceitful: if I were, I should say I loved you; but I declare I do not love you: I dislike you the worst of anybody in the world except John Reed; and this book about the liar, you may give to your girl, Georgiana, for it is she who tells lies, and not I.\u201d",
+      "gold": 1,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-35.xhtml",
+      "text": "\u201cNow you will indeed hate me,\u201d I said.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-6.xhtml",
+      "text": "\u201cIt is not violence that best overcomes hate\u2060\u2014nor vengeance that most certainly heals injury.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-12.xhtml",
+      "text": "Miss Bingley was then sorry that she had proposed the delay, for her jealousy and dislike of one sister much exceeded her affection for the other.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-18.xhtml",
+      "text": "He spoke of his friend\u2019s dislike of the burning heats, the hurricanes, and rainy seasons of that region.",
+      "gold": 0,
+      "v4": false,
+      "revised": true
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-32.xhtml",
+      "text": "Collins did not think it right to press the subject, from the danger of raising expectations which might only end in disappointment; for in her opinion it admitted not of a doubt, that all her friend\u2019s dislike would vanish, if she could suppose him to be in her power.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-26.xhtml",
+      "text": "I cannot find out that I hate her at all, or that I am in the least unwilling to think her a very good sort of girl.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-49.xhtml",
+      "text": "\u201cLet me write for you,\u201d said Jane, \u201cif you dislike the trouble yourself.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-9.xhtml",
+      "text": "She would take place of me then, and Henrietta would not dislike that.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-15.xhtml",
+      "text": "How could I possibly prefer the spoilt pet of a wealthy family, who would hate her governess as a nuisance, to a lonely little orphan, who leans towards her as a friend?\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-10.xhtml",
+      "text": "She hardly knew how to suppose that she could be an object of admiration to so great a man; and yet that he should look at her because he disliked her, was still more strange.",
+      "gold": 0,
+      "v4": false,
+      "revised": true
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-34.xhtml",
+      "text": "If we had been less attached to one another, I think we must have hated one another regularly every morning.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-4.xhtml",
+      "text": "\u201cIf you dread them they\u2019ll dislike you.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-29.xhtml",
+      "text": "She said the word often enough, and there could be no doubt that she meant to say it; but if the often repeated word had been hate instead of love\u2060\u2014despair\u2060\u2014revenge\u2060\u2014dire death\u2060\u2014it could not have sounded from her lips more like a curse.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-4.xhtml",
+      "text": "\u201cI don\u2019t dislike you, Miss; I believe I am fonder of you than of all the others.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-57.xhtml",
+      "text": "Had they fixed on any other man it would have been nothing; but his perfect indifference, and your pointed dislike, make it so delightfully absurd!",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-21.xhtml",
+      "text": "He would try to make my children friendly to the little beggar: the darlings could not bear it, and he was angry with them when they showed their dislike.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-29.xhtml",
+      "text": "And if you are inclined to despise the day of small things, seek some more efficient succour than such as I can offer.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-2.xhtml",
+      "text": "She disliked Bath, and did not think it agreed with her; and Bath was to be her home.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-23.xhtml",
+      "text": "As her successor in that house, she regarded her with jealous abhorrence.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-3.xhtml",
+      "text": "Bennet, whose dislike of his general behaviour was sharpened into particular resentment by his having slighted one of her daughters.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-18.xhtml",
+      "text": "Sophy cannot bear them.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-27.xhtml",
+      "text": "If you were mad, do you think I should hate you?\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-19.xhtml",
+      "text": "Here is a chicken had round from the Boar, here is a tongue had round from the Boar, here\u2019s one or two little things had round from the Boar, that I hope you may not despise.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-19.xhtml",
+      "text": "Elliot does not dislike his cousin, I fancy?\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-8.xhtml",
+      "text": "The eighty, I know, despise me.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_persuasion/chapter-21.xhtml",
+      "text": "He cannot bear the idea of not being Sir William.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-41.xhtml",
+      "text": "Such squeamish youths as cannot bear to be connected with a little absurdity, are not worth a regret.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-23.xhtml",
+      "text": "She hated having visitors in the house while her health was so indifferent, and lovers were of all people the most disagreeable.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charles-dickens_great-expectations/chapter-49.xhtml",
+      "text": "\u201cDo you break off,\u201d she asked then, with her former air of being afraid of me, \u201cbecause you hate me too much to bear to speak to me?\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-7.xhtml",
+      "text": "\u201cAnother minute, and she will despise me for a hypocrite,\u201d thought I; and an impulse of fury against Reed, Brocklehurst, and Co.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-44.xhtml",
+      "text": "She certainly did not hate him.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-25.xhtml",
+      "text": "Look wicked, Jane: as you know well how to look: coin one of your wild, shy, provoking smiles; tell me you hate me\u2060\u2014tease me, vex me; do anything but move me: I would rather be incensed than saddened.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-59.xhtml",
+      "text": "Have not you always hated him?\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-4.xhtml",
+      "text": "Not a hint, however, did she drop about sending me to school: still I felt an instinctive certainty that she would not long endure me under the same roof with her; for her glance, now more than ever, when turned on me, expressed an insuperable and rooted aversion.",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/charlotte-bronte_jane-eyre/chapter-6.xhtml",
+      "text": "\u201cLove your enemies; bless them that curse you; do good to them that hate you and despitefully use you.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    },
+    {
+      "source": "reserve-sources/jane-austen_pride-and-prejudice/chapter-58.xhtml",
+      "text": "I can remember some expressions which might justly make you hate me.\u201d",
+      "gold": 0,
+      "v4": false,
+      "revised": false
+    }
+  ]
+}

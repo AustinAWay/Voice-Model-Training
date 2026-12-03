@@ -1,0 +1,10 @@
+{
+  "natural": 112,
+  "auxiliary": 1273,
+  "balanced_cv": 0.6891025641025641,
+  "C": 25.0,
+  "cut": 0.6999999999999998,
+  "checkpoint_sha256": "f063faa14d95cbf457068471033f85c88833620eb80298dd44ad1903d83b62b3",
+  "test_sha256": "c30e97c7df27381b3cc1f4ed49d92a7a941ea69b3cb3d8fb7e2106494fc644ab",
+  "pool_sha256": "dd28ef1f302773ec9dfbf491eef9c8403108125b6b67271a3091faabc7d62d18"
+}
