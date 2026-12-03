@@ -1,0 +1,92 @@
+{
+  "seed": 183,
+  "classes": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "speech_train_recordings": 5884,
+  "narrated_train": 4589,
+  "examples": {
+    "acoustic": 4589,
+    "cue": 721,
+    "span": 752,
+    "comment": 37339,
+    "contrast": 468,
+    "augmented": 4500,
+    "voice": 12
+  },
+  "acoustic_mean": [
+    -1.1271855211536652,
+    -23.757734160900497
+  ],
+  "acoustic_std": [
+    0.24644007272507576,
+    3.493558560089519
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "validation_f1": 0.2724984266834487,
+      "cutoff": 0.12
+    },
+    {
+      "epoch": 2,
+      "validation_f1": 0.41716111364673664,
+      "cutoff": 0.16999999999999998
+    },
+    {
+      "epoch": 3,
+      "validation_f1": 0.4740502942750134,
+      "cutoff": 0.24499999999999997
+    },
+    {
+      "epoch": 4,
+      "validation_f1": 0.4974010395841663,
+      "cutoff": 0.24499999999999997
+    },
+    {
+      "epoch": 5,
+      "validation_f1": 0.4903820816864295,
+      "cutoff": 0.26999999999999996
+    },
+    {
+      "epoch": 6,
+      "validation_f1": 0.48553877655490146,
+      "cutoff": 0.26999999999999996
+    },
+    {
+      "epoch": 7,
+      "validation_f1": 0.49622690606297165,
+      "cutoff": 0.26999999999999996
+    }
+  ],
+  "selected_epoch": 4,
+  "seconds": 83.921545667,
+  "sha256": "981d7b01835aea75d1d44b6527ef18b8ef4036cb96d2a605b612a62dd509a83b"
+}
