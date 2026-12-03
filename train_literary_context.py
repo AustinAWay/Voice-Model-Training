@@ -4,6 +4,7 @@ import json
 
 import joblib
 import numpy as np
+from scipy.sparse import csr_matrix
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 from sklearn.pipeline import make_pipeline
@@ -33,14 +34,14 @@ def extract(items):
     index = {t: i for i, t in enumerate(texts)}
     features = {'own': np.asarray([emotion_features(t) for t in texts])}
     for name in ('goemotions', 'hartmann'):
-        features[name] = open_scores([(0, texts, None)], name)
+        features[name] = open_scores([(0, texts, None)], name, batch_size=1)
     return {name: matrix[[[index[t] for t in item] for item in items]]
             for name, matrix in features.items()}
 
 
 def design(features, names, context):
-    return np.hstack([features[name][:, :2 if context else 1].reshape(len(features[name]), -1)
-                      for name in names])
+    return csr_matrix(np.hstack([features[name][:, :2 if context else 1].reshape(len(features[name]), -1)
+                      for name in names]))
 
 
 def run():
@@ -53,7 +54,7 @@ def run():
         for context in (False, True):
             x = design(train, names, context)
             for c in (.01, .1, 1.):
-                head = make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=500))
+                head = make_pipeline(StandardScaler(with_mean=False), LogisticRegression(solver='liblinear', C=c, max_iter=500))
                 head.fit(x[:len(y)], y)
                 correct = int(sum(head.predict(x[len(y):]) == dy))
                 trials.append(dict(names=names, context=context, C=c, correct=correct))
@@ -63,7 +64,7 @@ def run():
     test_items, ty = inputs(test)
     features = extract(items + test_items)
     x = design(features, best['names'], best['context'])
-    head = make_pipeline(StandardScaler(), LogisticRegression(C=best['C'], max_iter=500))
+    head = make_pipeline(StandardScaler(with_mean=False), LogisticRegression(solver='liblinear', C=best['C'], max_iter=500))
     head.fit(x[:len(y)], y)
     joblib.dump(dict(head=head, options=best), CK)
     predictions = joblib.load(CK)['head'].predict(x[len(y):])

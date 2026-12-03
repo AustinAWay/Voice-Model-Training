@@ -3,7 +3,7 @@ import numpy as np
 from dialogue_v5_data import ARCHIVE, partitions
 from emotion_reader import tokenizer, session, labels
 
-def open_scores(dialogs, name='goemotions'):
+def open_scores(dialogs, name='goemotions', batch_size=16):
     import json
     import onnxruntime as ort
     from tokenizers import Tokenizer
@@ -22,8 +22,8 @@ def open_scores(dialogs, name='goemotions'):
     inputs = [tok.encode(t).ids for _, turns, _ in dialogs for t in turns]
     result = np.zeros((len(inputs),len(names)))
     order = sorted(range(len(inputs)), key=lambda i:len(inputs[i]))
-    for start in range(0,len(order),16):
-        ix = order[start:start+16]
+    for start in range(0,len(order),batch_size):
+        ix = order[start:start+batch_size]
         size = max(len(inputs[i]) for i in ix)
         if size > 512: raise ValueError('Open reader token limit exceeded')
         ids = np.ones((len(ix),size), dtype=np.int64)
