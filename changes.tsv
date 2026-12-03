@@ -1,0 +1,39 @@
+# split | scene | style/intensity/text followed by the next span
+train|A neighbor carries the missing terrier home.|anxious strong/Where did you find him|warm strong/oh come here little one.
+train|The manager finds her assistant blaming the trainee.|warm mild/Thank you for staying late|hostile strong/but don't you dare put this on her.
+train|His father walks in carrying a tiny toy accordion.|surprised mild/Is that really yours|amused mild/go on then give us a concert.
+train|She reads the handwriting on the envelope.|warm mild/I know those loops anywhere|sad strong/I wish she were still here to write another.
+train|The driver sees steam rising from the bonnet.|amused mild/Well that was quite an entrance|anxious strong/wait can you smell petrol?
+train|He recognizes the forged receipt.|surprised mild/You paid him twice|hostile strong/and now you want me to cover it up?
+train|A child comes back after hiding in the pantry.|hostile mild/You promised to stay here|warm strong/come here let me hold you.
+train|The last box contains the old stage costume.|sad mild/I thought we'd packed everything away|amused mild/look at the size of those trousers.
+train|The surgeon steps outside to speak to a parent.|anxious strong/Please tell me something|warm strong/thank goodness she pulled through.
+train|Two people search the ruins for a missing pendant.|surprised strong/How did it survive the fire|sad mild/it was all she had left.
+train|An actor finds his name missing from the program.|amused mild/They spelled everyone's name wrong|hostile strong/hold on they took mine out altogether.
+train|A younger cousin slips on the jetty.|amused mild/Nice little dance there|anxious strong/grab my hand before you go over.
+train|A friend admits the ink stain was a prank.|hostile strong/You ruined the only copy|surprised mild/there's another one in the safe?
+train|The widow watches an old family film.|sad strong/I can hardly bear his voice|warm mild/listen to how he says your name.
+train|The porter offers an exhausted traveler a chair.|anxious mild/Are you feeling faint|warm mild/sit here and have some water.
+train|The guard has opened a tenant's sealed letter.|surprised strong/You already know what it says|hostile strong/get your hands off my mail.
+train|A retired teacher meets her first pupil again.|surprised strong/That little boy was you|warm strong/let me look at you.
+train|The box contains his brother's unfinished kite.|amused mild/He never could tie a knot|sad mild/I'd give anything to help him with this one.
+train|A mechanic spots a snapped cable during the toast.|warm mild/I'm glad you all made it|anxious strong/get away from that lift.
+train|A boy opens a lunchbox full of paper frogs.|anxious mild/Did you forget my lunch|amused strong/how did you fold this many frogs?
+train|An officer sees his missing watch in a guest's hand.|warm mild/Good to see you again|hostile strong/where did you get my watch?
+train|She learns the injured goalkeeper will recover.|sad mild/I thought his season was over|surprised strong/he's playing on Saturday?
+train|The sailor steps onto the dock.|anxious strong/Is the little one aboard|warm strong/there you are my darling.
+train|A conductor realizes the wrong orchestra has arrived.|hostile mild/You are forty minutes late|amused mild/and at entirely the wrong wedding.
+validation|A classmate returns her missing sketchbook.|anxious strong/Where has it been all week|warm mild/thank you for bringing it back.
+validation|Her nephew walks out in the enormous uniform.|surprised mild/They gave you that one|amused strong/you could fit the band in there.
+validation|He sees his own signature on the forged deed.|surprised strong/That looks exactly like my hand|hostile strong/who let you into my desk?
+validation|A tree has fallen across the footpath.|warm mild/It was good of you to come|anxious strong/look out for the branch.
+validation|A daughter finds the broken clock running.|sad mild/I thought I'd never hear it tick again|warm strong/you fixed it for me.
+validation|The door opens halfway through the quarrel.|hostile strong/Don't ever speak to me like that|anxious mild/did the children hear us?
+test|The hiker hears a familiar voice from the ravine.|anxious strong/Can you hear me down there|warm strong/oh I've got you now.
+test|She sees the memorial photo from the picnic.|amused mild/He wore that ridiculous tie everywhere|sad strong/I miss him every morning.
+test|A volunteer opens the emergency cabinet.|surprised mild/It's empty|hostile strong/you sold the supplies we collected?
+test|The sister sees a splintered railing behind the baby.|warm mild/Hello little explorer|anxious strong/stop right there and take my hand.
+test|The neighbors open the lid of the grand piano.|anxious mild/What was making that noise|amused strong/it's the cat playing scales.
+test|A letter from the absent son arrives.|sad mild/I thought he'd forgotten us|surprised strong/he's on the next boat home?
+test|The bride catches a heckler addressing her brother.|warm mild/I'm so proud of you|hostile strong/and you can leave him alone.
+test|The conductor sees his long-lost music teacher.|surprised strong/How did you get here|warm mild/please take my seat.

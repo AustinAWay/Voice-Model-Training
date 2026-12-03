@@ -1,0 +1,55 @@
+# split|context|style combinations and intensity/words; one field per span
+train|At the station she straightens her son's collar before his one-way journey.|warm+sad strong/Look at you all grown up.
+train|Her father plays his late wife's favorite song while holding his granddaughter.|warm+sad mild/She used to sing this just for you.
+train|A delighted sister notices the bandage under the returning sailor's sleeve.|warm+anxious strong/Come here and let me look at you.
+train|A mother steadies the bike as her child heads down the hill.|warm+anxious mild/I've got you sweetheart.
+train|He sees a delivery driver reverse toward a child.|hostile+anxious strong/What the hell are you doing?
+train|The laboratory chief catches a student beside an open gas valve.|hostile+anxious strong/Take your hand off that now.
+train|At the memorial the sister holds up his terrible hand-painted tie.|amused+sad mild/Only he could wear that thing.
+train|A widower opens a notebook of his wife's terrible puns.|amused+sad strong/You always did have the worst jokes.
+train|A father hears the baby's first word turn out to be the dog's name.|amused+surprised strong/Did you just say Pickles?
+train|The solemn valedictorian pulls a kazoo from his sleeve.|amused+surprised mild/Where did that come from?
+train|The gardener discovers that the timid child has rebuilt her greenhouse.|warm+surprised strong/You did all of this for me?
+train|She recognizes the baker who quietly paid for her train home.|warm+surprised mild/It was you all along.
+train|A tenant discovers that his trusted landlord ordered the eviction.|hostile+surprised strong/You signed the order yourself?
+train|The engineer finds her prototype listed under her supervisor's name.|hostile+surprised strong/That's my design on your application.
+train|She hears her missing brother on the police scanner but cannot tell if he is safe.|anxious+surprised strong/Was that his voice just now?
+train|The ground shakes during a quiet rehearsal.|anxious+surprised mild/Was that supposed to happen?
+train|A daughter finds the last voicemail was deleted by a cruel prank.|hostile+sad strong/That was all I had of her.
+train|The coach faces the man who sold her dead brother's medal.|hostile+sad mild/You knew what that meant to us.
+train|An old friend turns up at the hospital wearing two different slippers to make the patient smile.|warm+amused mild/You absolute idiot.
+train|The toddler has placed a paper crown on his exhausted father.|warm+amused mild/Well hello your majesty.
+train|The angry buyer finds the same ridiculous forged signature on every sheet.|hostile+amused mild/Did the dog sign these too?
+train|The prisoner gives a short bitter laugh at the guard's apology.|hostile+amused strong/What a gentleman you are.
+train|The stage manager sees the understudy dancing while a rope begins to fray.|amused+anxious mild/That trick had better come with a net.
+train|She watches her nephew juggle eggs beside the wedding cake.|amused+anxious mild/You've practiced that haven't you?
+train|The daughter waits at the bedside as the doctor draws the curtain.|sad+anxious strong/Please stay a little longer.
+train|They see smoke over the home they left behind and cannot reach the neighbors.|sad+anxious strong/Do you think anything is left?
+train|A widow suddenly hears the melody of her husband's unfinished song.|sad+surprised mild/I never knew he'd finished it.
+train|Her father's handwriting appears in a register dated after the funeral.|sad+surprised strong/But that's his hand.
+train|The usher reads the seat number off a ticket.|none mild/Row four seat nine.
+train|The clerk enters a routine date in a log.|none mild/Thursday the tenth.
+train|The librarian answers a routine question about the timetable.|none mild/We open at eight.
+train|She cuddles the old dog but notices his ribs showing.|warm mild/There's my boy.|warm+anxious strong/Have you eaten anything today?
+train|His grandmother used to tell this very joke.|amused mild/I remember the punchline.|amused+sad mild/She'd laugh before she got there.
+train|A friend reveals she is the anonymous donor.|surprised strong/Wait that was you?|warm+surprised strong/You paid for my ticket?
+validation|The violinist plays her sister's favorite encore after the funeral.|warm+sad strong/This one is still yours.
+validation|A little girl presents a perfectly straight-faced bill for tickling her dad.|warm+amused mild/I suppose I owe you then.
+validation|A teacher realizes a pupil set off a firework indoors.|hostile+anxious strong/Put that thing down.
+validation|The kettle starts talking at a quiet dinner party.|amused+surprised mild/Did the kettle just answer back?
+validation|The uniformed stranger at the door holds his missing daughter's badge.|anxious strong/Where did you get that?
+validation|A night porter welcomes a shivering traveler inside.|warm mild/Come in and get dry.
+validation|The recorder counts chairs before the meeting.|none mild/Twelve chairs in total.
+validation|She is delighted to find the puppy but sees its injured paw.|warm mild/Hello little friend.|warm+anxious strong/Who hurt you?
+test|She kisses the last postcard before putting it into her husband's coffin.|warm+sad strong/I kept every single one.
+test|The toddler proudly serves his father a plate of pretend spaghetti made from shoelaces.|warm+amused mild/My compliments to the chef.
+test|An exhausted rescuer sees his partner unclip her harness above a ravine.|hostile+anxious strong/Clip yourself back in right now.
+test|The school janitor steps out and sings in a pitch-perfect operatic soprano.|amused+surprised strong/That was really you singing?
+test|Someone has sold the dead child's handmade toys without asking her mother.|hostile+sad strong/You had no right to touch her things.
+test|She finds her shy neighbor has repaired the wheelchair ramp overnight.|warm+surprised mild/You built this while I was asleep?
+test|A younger brother reads a ridiculous limerick from his late twin's old notebook.|amused+sad mild/Still making me laugh after all this time.
+test|She hugs her rescued kitten while the vet examines a bleeding paw.|warm+anxious strong/Let them help you little one.
+test|The intern copies the barcode onto a shipping form.|none mild/Seven zero three.
+test|The patron quietly thanks the attendant for finding his wallet.|warm mild/Thank you for keeping it safe.
+test|She hears someone trying the hotel door at midnight.|anxious strong/Who's out there?
+test|The usher names the hall then recognizes her dead mentor's dedication above it.|none mild/This is the main gallery.|warm+sad mild/He would have loved seeing it full.
