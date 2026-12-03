@@ -2,8 +2,8 @@
   "dev": 118,
   "narratives": 17917,
   "tagged_passages": 3323,
-  "completed_epoch": 0,
-  "best": 32,
+  "completed_epoch": 8,
+  "best": 37,
   "runs": [
     {
       "masked_epochs": 0,
@@ -20,6 +20,57 @@
         31,
         26,
         29
+      ]
+    },
+    {
+      "masked_epochs": 1,
+      "dev_correct": [
+        27,
+        33,
+        22,
+        26,
+        25,
+        31,
+        31,
+        29,
+        37,
+        27,
+        30,
+        34
+      ]
+    },
+    {
+      "masked_epochs": 4,
+      "dev_correct": [
+        36,
+        28,
+        29,
+        26,
+        27,
+        24,
+        31,
+        32,
+        35,
+        34,
+        27,
+        29
+      ]
+    },
+    {
+      "masked_epochs": 8,
+      "dev_correct": [
+        29,
+        25,
+        27,
+        28,
+        23,
+        33,
+        29,
+        29,
+        30,
+        29,
+        33,
+        30
       ]
     }
   ]

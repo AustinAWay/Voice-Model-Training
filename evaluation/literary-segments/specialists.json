@@ -1,0 +1,17 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "multiplier": 1.0,
+      "hits": 69
+    },
+    {
+      "multiplier": 2.0,
+      "hits": 69
+    },
+    {
+      "multiplier": 4.0,
+      "hits": 70
+    }
+  ]
+}
