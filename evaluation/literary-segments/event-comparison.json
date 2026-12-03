@@ -1,0 +1,38 @@
+{
+  "dev": 118,
+  "authors": 15,
+  "baseline": 68,
+  "candidate": 71,
+  "gained": 8,
+  "lost": 5,
+  "descriptive_author_bootstrap_pp": [
+    -3.45,
+    6.82
+  ],
+  "by_label": {
+    "anger": {
+      "correct": 5,
+      "total": 16
+    },
+    "disgust": {
+      "correct": 8,
+      "total": 18
+    },
+    "fear": {
+      "correct": 9,
+      "total": 16
+    },
+    "joy": {
+      "correct": 24,
+      "total": 30
+    },
+    "sadness": {
+      "correct": 9,
+      "total": 21
+    },
+    "surprise": {
+      "correct": 16,
+      "total": 17
+    }
+  }
+}
