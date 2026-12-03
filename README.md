@@ -4,7 +4,7 @@ Paste English text into the local tester to compare the trained emotion readers.
 
 ## Run locally
 
-Install the packages in `requirements.txt` in a Python environment compatible with the pinned wheels. Run `python3 serve.py` from this directory and open [the local tester](http://127.0.0.1:18770/). The local checkpoints ship with this repository. The pretrained reader is optional.
+Install the packages in `requirements.txt` in a Python environment compatible with the pinned wheels. Run `python3 serve.py` from this directory and open [the local tester](http://127.0.0.1:18771/). The local checkpoints ship with this repository. The pretrained reader is optional.
 
 To enable the pretrained reader and rerun the comparison with it, download its pinned weights.
 
@@ -12,7 +12,13 @@ To enable the pretrained reader and rerun the comparison with it, download its p
 curl -fL "https://huggingface.co/SamLowe/roberta-base-go_emotions-onnx/resolve/$(cat models/goemotions/revision.txt)/onnx/model_quantized.onnx" -o models/goemotions/model_quantized.onnx
 ```
 
-## What the benchmark shows
+## Dialogue reader v5
+
+Open [the dialogue tester](http://127.0.0.1:18771/dialogue) and paste one turn per line. V5 predicts one of seven labels per turn using up to two preceding and two following turns. On 7,740 test turns across 1,000 held-out DailyDialog conversations, emotional-label micro-F1 was .519 for v5, .501 for the same feature family without context, .458 for calibrated GoEmotions and .441 for calibrated Hartmann. V5 detected zero of the 17 fear cases and zero of the 47 disgust cases. DailyDialog training supervised v5 directly. Both public checkpoints received validation-based decision calibration and context mixing. This noncommercial research result covers English scripted dialogue and leaves mixed emotion, broad free text, and actual voice delivery unverified.
+
+[Protocol and predictions](evaluation/dialogue-v5) · [Reproduction and source terms](data/dialogue-v5/README.md)
+
+## What the v4 benchmark shows
 
 V4 trained from scratch on 39,108 rows. Its four training runs used successively richer data. The final selection compared candidates with explicit dislike supervision on 4,963 development comments. Open **Inspect the held-out benchmark and model errors** in the tester to see each prediction, the reference labels, and failures by emotion.
 
