@@ -1,7 +1,5 @@
 """Fit three independent versions on nested training corpora; select only on development."""
 import csv, hashlib, json, random, re
-from collections import Counter
-from pathlib import Path
 import joblib
 import numpy as np
 from sklearn.pipeline import FeatureUnion
@@ -33,7 +31,8 @@ def freeze(train,dev):
     ids=AUDIT/'test-ids.json'
     if ids.exists(): assert json.loads(ids.read_text())==clean
     else: dump(ids,clean)
-    return {norm(r['text']) for r in test if r['id'] in set(clean)}
+    selected=set(clean)
+    return {norm(r['text']) for r in test if r['id'] in selected}
 def scope_rows(labels):
     rows=[]
     def add(text,yes,no):
