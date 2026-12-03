@@ -1,0 +1,21 @@
+{
+  "raw_rows": 211225,
+  "unique_comments": 58011,
+  "splits": {
+    "train": {
+      "comments": 37339,
+      "valid_votes": 131987,
+      "disputed": 31545
+    },
+    "dev": {
+      "comments": 4963,
+      "valid_votes": 17568,
+      "disputed": 4217
+    },
+    "test": {
+      "comments": 5408,
+      "valid_votes": 19162,
+      "disputed": 4536
+    }
+  }
+}
