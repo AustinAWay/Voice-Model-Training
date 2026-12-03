@@ -5,7 +5,8 @@ import io
 from collections import Counter, defaultdict
 from zipfile import ZipFile
 
-from literary_segments import LABELS
+from literary_segments import LABELS, examples, shingles
+from literary_tales import training_sentences
 from go_votes_data import ROOT
 
 
@@ -32,3 +33,15 @@ def event_examples(reader_votes=False):
         return [(text, label, count/sum(counts.values())) for text, counts in sorted(votes.items())
                 for label, count in counts.items() if label in LABELS]
     return [(t,next(iter(ys)),1.) for t,ys in sorted(responses.items()) if len(ys)==1]
+
+
+def event_training_rows(train, held):
+    """Segment, cue and auxiliary passage labels in baseline fitting order."""
+    rows = examples(train)
+    texts = [(r[i], r[2], 1.) for i in (0,1) for r in rows]
+    texts.extend((t,y,.7*w) for t,y,w in training_sentences(held, individual=True))
+    protected = {r['text'].casefold() for r in held}
+    blocked = set().union(*(shingles(t) for t in protected))
+    texts.extend((t,y,.175*w) for t,y,w in event_examples()
+                 if t not in protected and blocked.isdisjoint(shingles(t)))
+    return texts

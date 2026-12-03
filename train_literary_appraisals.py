@@ -10,9 +10,8 @@ from scipy.sparse import csr_matrix, hstack
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 
-from literary_events import event_examples
+from literary_events import event_training_rows
 from literary_segments import LABELS, examples, partitions, shingles
-from literary_tales import training_sentences
 from train_literary_windows import phrase_windows
 from train_literary_wordnet import CK, OUT, ROOT, design
 
@@ -28,13 +27,7 @@ def run():
     held=[r['text'].casefold() for r in dv+historical]
     blocked=set().union(*(shingles(t) for t in held))
     exact=set(held)
-    event_rows=event_examples()
-    extra=list(training_sentences(dv+historical,individual=True))
-    extra.extend((t,y,.25*w) for t,y,w in event_rows if t not in exact and blocked.isdisjoint(shingles(t)))
-    rows=examples(tr)
-    texts=[r[i] for i in (0,1) for r in rows]+[t for t,_,_ in extra]
-    labels=[r[2] for r in rows]*2+[y for _,y,_ in extra]
-    weights=[1.]*(2*len(rows))+[.7*w for _,_,w in extra]
+    texts,labels,weights=zip(*event_training_rows(tr,dv+historical))
     exact.update(t.casefold() for t in texts)
     ratings={}
     with ZipFile(ROOT/'data/crowd-envent/raw/crowd-enVent2023.zip') as z:

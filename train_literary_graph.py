@@ -13,9 +13,8 @@ from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import normalize
 
-from literary_events import event_examples
-from literary_segments import examples, partitions, shingles
-from literary_tales import training_sentences
+from literary_events import event_training_rows
+from literary_segments import examples, partitions
 from train_literary_windows import phrase_windows
 from train_literary_wordnet import CK, OUT, design, wordnet
 
@@ -65,15 +64,7 @@ def book_vectors(held, method):
 
 def run(method='graph'):
     tr,dv,_,historical = partitions()
-    protected = [r['text'] for r in dv+historical]
-    exact = {t.casefold() for t in protected}
-    blocked = set().union(*(shingles(t) for t in protected))
-    train = examples(tr)
-    extra = list(training_sentences(dv+historical,individual=True))
-    extra.extend((t,y,.25*w) for t,y,w in event_examples() if t not in exact and blocked.isdisjoint(shingles(t)))
-    texts = [r[0] for r in train]+[r[1] for r in train]+[t for t,_,_ in extra]
-    y = [r[2] for r in train]*2+[y for _,y,_ in extra]
-    weights = [1.]*(2*len(train))+[.7*w for _,_,w in extra]
+    texts,y,weights=zip(*event_training_rows(tr,dv+historical))
     vectors = graph_vectors(texts) if method=='graph' else book_vectors(dv+historical, method)
     vec = joblib.load(CK.with_name('literary-events.joblib'))['vec']
     main = design(vec,texts)
