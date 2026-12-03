@@ -4,23 +4,13 @@ import json
 
 import joblib
 
-from literary_segments import examples, partitions, shingles
-from literary_tales import load
+from literary_segments import examples, partitions
+from literary_tales import training_sentences
 from train_literary_segments import CK, OUT, fit, score
 
 if __name__ == '__main__':
     train, dev, pool, test = partitions()
-    sources = load()
-    protected = [r['text'] for r in dev+test]
-    protected.extend(t for t,_ in sources.pop('GrimmsAll4labsagree.txt'))
-    words = set().union(*(shingles(t) for t in protected))
-    seen = {t.casefold() for t in protected}
-    extra = []
-    for rows in sources.values():
-        for t,label in rows:
-            if t.casefold() not in seen and words.isdisjoint(shingles(t)):
-                seen.add(t.casefold())
-                extra.append((t, '', label))
+    extra = [(text, '', label) for text, label, _ in training_sentences(dev + test)]
     train_rows, dev_rows = examples(train), examples(dev)
     def training_rows(rows):
         # Include a true marked cue only where REMAN supplies one.

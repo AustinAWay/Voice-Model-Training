@@ -1,7 +1,6 @@
 """Test whether individually labeled narrative sentences transfer to cue ranking."""
 import hashlib
 import json
-from collections import Counter
 
 import joblib
 import numpy as np
@@ -9,9 +8,8 @@ from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 
-from literary_segments import LABELS, examples, partitions, shingles
-from literary_tale_votes import CODES, primary_votes
-from literary_tales import load
+from literary_segments import LABELS, examples, partitions
+from literary_tales import training_sentences
 from train_literary_wordnet import CK, OUT, design, features
 
 
@@ -28,17 +26,7 @@ def fit_grid(rows, extra, settings):
 
 def run():
     tr,dv,pool,test=partitions()
-    reserved=[r['text'] for r in dv+test]+[t for t,_ in load()['GrimmsAll4labsagree.txt']]
-    seen={t.casefold() for t in reserved}
-    protected=set().union(*(shingles(t) for t in reserved))
-    extra=[]
-    for t,votes in primary_votes().items():
-        if t.casefold() in seen or not protected.isdisjoint(shingles(t)):
-            continue
-        seen.add(t.casefold())
-        for code,n in Counter(votes).items():
-            if code in CODES:
-                extra.append((t,CODES[code],n/len(votes)))
+    extra = list(training_sentences(dv + test, individual=True))
     dev=examples(dv)
     settings=[(c,w) for c in (4.,32.) for w in (.2,.7,2.)]
     trials=[]

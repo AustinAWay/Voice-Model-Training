@@ -16,8 +16,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 from sklearn.preprocessing import normalize
 
-from literary_segments import LABELS, examples, partitions, shingles
-from literary_tales import load
+from literary_segments import LABELS, examples, partitions
+from literary_tales import training_sentences
 from train_literary_segments import CK, OUT, ROOT, emotion_features
 
 nltk.data.path.insert(0, str(ROOT/'data/wordnet/raw'))
@@ -70,16 +70,7 @@ def score(bundle, rows):
 
 def run():
     tr,dv,pool,test = partitions()
-    data = load()
-    protected = [r['text'] for r in test+dv] + [t for t,y in data.pop('GrimmsAll4labsagree.txt')]
-    avoid = set().union(*(shingles(t) for t in protected))
-    seen = {t.casefold() for t in protected}
-    extra = []
-    for group in data.values():
-        for t,y in group:
-            if t.casefold() not in seen and avoid.isdisjoint(shingles(t)):
-                extra.append((t,y))
-                seen.add(t.casefold())
+    extra = [(text, label) for text, label, _ in training_sentences(dv + test)]
     train_rows, dev = examples(tr), examples(dv)
     trials = []
     for additions in (False,True):
