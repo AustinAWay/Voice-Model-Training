@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emotion benchmark</title>
+<style>body{font:16px/1.5 system-ui;color:#20322c;background:#f6f5ef;max-width:1200px;margin:2rem auto;padding:0 1rem}h1{font:3rem Georgia}select,button{font:inherit;padding:.4rem}table{background:white;border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #ddd;padding:.6rem;vertical-align:top}small{display:block;color:#555}label,button{margin-right:.6rem}section{overflow:auto}a{color:#155347}</style>
+<a href="/">← Try your own text</a><h1>Emotion benchmark</h1>
+<p>Compare the reference labels with each model’s predictions. Human comment labels require two agreeing raters. Authored checks allow multiple valid labels and can forbid specific mistakes.</p>
+<label>Set <select id="set"><option value="authored">Authored checks</option><option value="comments">Human-labeled comments</option><option value="books">Revised dislike detector · held-out fiction</option><option value="labels">Per-emotion F1 on comments</option></select></label>
+<label id="errors"><input id="miss" type="checkbox"> v4 misses only</label>
+<p id="status" aria-live="polite">Loading results…</p><section><table><thead></thead><tbody></tbody></table></section>
+<p><button id="prev">Previous</button><button id="next">Next</button></p>
+<script>
+const el=id=>document.getElementById(id), cell=(r,val,tag='td')=>{let c=document.createElement(tag);c.textContent=val;r.append(c)},fmt=a=>a.join(', ')||'—';
+async function load(){
+ const [metrics,comments,books]=await Promise.all([fetch('/benchmark-results').then(r=>r.json()),fetch('/held-out-comments').then(r=>r.text()).then(t=>t.trim().split('\n').map(JSON.parse)),fetch('/stance-results').then(r=>r.json())]);
+ let page=0;const names=['v4','v3','v2','pretrained'];
+ function draw(){
+ const set=el('set').value,miss=el('miss').checked;let rows=[],head=[];
+ el('errors').hidden=set==='labels';
+ if(set==='comments'){
+ head=['Comment','Human labels',...names];
+ for(const c of comments)if(!miss||fmt(c.gold)!==fmt(c.models.v4))rows.push([c.text,fmt(c.gold),...names.map(k=>fmt(c.models[k]))]);
+ }else if(set==='books'){
+ head=['Passage','Book and chapter','Expected dislike','Original v4','Revised detector'];for(const c of books.examples){if(!miss||Boolean(c.gold)!==c.revised)rows.push([c.text,c.source,Boolean(c.gold),c.v4,c.revised])}
+ }else if(set==='authored'){
+ head=['Passage and target','Rubric',...names];
+ metrics.v4.challenge.forEach((c,i)=>{if(!miss||!c.passed)rows.push([c.passage+'  ⟶  '+c.target,c.family+' · Accept any: '+c.required_any+' · Exclude: '+c.forbidden,...names.map(k=>{let r=metrics[k].challenge[i];return (r.passed?'Pass':'Miss')+' · '+fmt(r.actual)})])});
+ }else{
+ head=['Emotion','Human positives',...names];for(const k of Object.keys(metrics.v4.per_label)){let c=metrics.v4.per_label[k];rows.push([k,c.tp+c.fn,...names.map(n=>metrics[n].per_label[k].micro_f1.toFixed(3))])}}
+ let pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(page,pages-1);
+ document.querySelector('thead').replaceChildren();let h=document.querySelector('thead').insertRow();head.forEach(v=>cell(h,v,'th'));let body=document.querySelector('tbody');body.replaceChildren();rows.slice(page*20,page*20+20).forEach(row=>{let r=body.insertRow();row.forEach(v=>cell(r,v))});
+ el('status').textContent=rows.length+' results · page '+(page+1)+' of '+pages;el('prev').disabled=page===0;el('next').disabled=page+1===pages;
+ }
+ el('prev').onclick=()=>{page--;draw()};el('next').onclick=()=>{page++;draw()};for(const id of ['set','miss'])el(id).onchange=()=>{page=0;draw()};draw();
+}load().catch(e=>el('status').textContent='Could not load benchmark: '+e.message);
+</script></html>

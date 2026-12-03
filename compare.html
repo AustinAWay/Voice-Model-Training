@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Emotion interpreter</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#202c2a;font:16px/1.5 "Inter",-apple-system,sans-serif;margin:0}main{max-width:1400px;padding:36px 24px 60px;margin:auto}h1{font:500 clamp(36px,6vw,60px)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}form,article{background:#fffefa;border:1px solid #d2d9cf;padding:20px;border-radius:14px}label{display:block;font-weight:600}label small{font-weight:400;color:#56655c}textarea{display:block;width:100%;resize:vertical;font:inherit;background:#fffefa;color:inherit;border:1px solid #adb9ad;border-radius:7px;padding:8px 12px;margin:5px 0 12px}textarea:focus{outline:2px solid #378173}button{border:0;border-radius:7px;background:#18574c;color:white;font:600 15px/1.4 inherit;font-family:inherit;font-size:16px;padding:10px 18px;cursor:pointer}button:disabled{opacity:.6}#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}h2{margin:0;font-size:20px}h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;margin:18px 0 8px}.row{display:grid;grid-template-columns:74px 1fr 49px;gap:9px;align-items:center;margin:4px 0;font-size:14px}.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}.track{height:7px;background:#e9ede8;border-radius:5px;overflow:hidden}.fill{height:100%;background:#407c6d}article:nth-child(2) .fill{background:#73639a}#status{color:#475a50;font-size:14px}button:focus-visible{outline:3px solid #328b81;outline-offset:2px}@media(max-width:600px){#results{grid-template-columns:1fr}main{padding:24px 12px}}
+#results{grid-template-columns:1fr}#results article{min-width:0}.passage{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.span{display:inline-grid;max-width:100%;overflow-wrap:anywhere;padding:6px 10px;border-radius:6px;background:var(--tint);border-bottom:3px solid var(--edge)}.span small{color:#394541;font-weight:600}.span strong{font-weight:500;white-space:pre-wrap}.summary{margin-top:14px}.summary summary{cursor:pointer}.summary .row{max-width:420px}
+.span{display:block}.span summary{cursor:pointer}.span summary small{display:block}.span[open]>div{font-size:13px;font-variant-numeric:tabular-nums}
+#results.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#results.compare>details{grid-column:1/-1}.diagnostic{padding-top:12px;border-top:1px solid #d6ddd8;margin-top:14px}.diagnostic p{margin:4px 0}.diagnostic table,.metrics table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.diagnostic td,.diagnostic th,.metrics td,.metrics th{text-align:right;padding:4px}.diagnostic td:first-child,.diagnostic th:first-child,.metrics td:first-child,.metrics th:first-child{text-align:left}.diagnostic tr,.metrics tr{border-bottom:1px solid #e1e6df}.diagnostic summary,.metrics summary{cursor:pointer}.picked{color:#145446;font-weight:700}.metrics{background:#fffefa;padding:12px;border-radius:8px}.context-note{font-size:14px;color:#4a5a51}select{max-width:100%}@media(max-width:1020px){#results.compare{grid-template-columns:1fr}}</style>
+<main><h1>Emotion interpreter</h1><p><a href="/benchmark">Inspect the held-out benchmark and model errors</a></p><form id="form">
+<label>Full text<textarea id="passage" rows="7" required placeholder="Paste a sentence, conversation, or full passage."></textarea></label>
+<label>Test passage <select id="examples"><option value="">Choose an example or enter your own text</option></select></label><br><label>Model <select id="version"><option value="compare-local">Compare local readers and the revised dislike detector</option><option value="passage-v4-stance">v4 with revised dislike detector</option><option value="passage-v4">Our phrase model · v4</option><option value="passage-v3">Our passage model · v3</option><option value="local-v2">Previous local model · v2</option><option value="reader">Pretrained · GoEmotions</option><option value="performance">Jev-like and bidirectional GRU · earlier pair</option><option value="expanded">Previous · 28 emotions</option><option value="original">Previous · 6 emotions</option></select></label><br><button id="submit">Compare models</button></form><p role="status" id="status">The models run on this Mac. Scores reflect model predictions.</p><section id="results" aria-label="Predictions"></section></main>
+<script>
+if(["8765","8766","8767","8768","8769","18767","18768","18769"].includes(location.port))location.replace(location.protocol+"//"+location.hostname+":18770/");
+const get=id=>document.getElementById(id);
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+const colors={warm:['#f5e6d2','#9e6223'],hostile:['#f7deda','#ac544b'],amused:['#f3ebbd','#877024'],anxious:['#eae0f2','#826493'],sad:['#dae9f3','#567d97'],surprised:['#def0e4','#497c60']};
+function card(title,prediction,words,key){
+ const card=element('article','');card.append(element('h2',title));
+ const passage=element('div','');passage.className='passage';const spans=[];
+ for(const word of words){
+  const label=word[key], previous=spans[spans.length-1];
+  if(previous && previous.styles.join()===label.styles.join() && previous.intensity===label.intensity) {
+   previous.text+=word.text;previous.count++;
+   for(const k of Object.keys(label.scores))previous.scores[k]+=label.scores[k];
+  } else spans.push({...label,scores:{...label.scores},text:word.text,count:1});
+ }
+ for(const span of spans){
+  const item=element('details','');item.className='span';
+  const shades=span.styles.map(k=>colors[k]?.[0] || '#e1eaf0');
+  const fallback=['#edf0ec','#788279'];
+  const [tint,edge]=colors[span.styles[0]]||fallback;
+  item.style.setProperty('--tint',shades.length>1?'linear-gradient(110deg,'+shades.join(',')+')':tint);item.style.setProperty('--edge',edge);
+  const header=element('summary','');header.append(element('strong',span.text.trim()),element('small',(span.styles.join(' + ')||'No clear emotion')+(span.styles.length?' · '+span.intensity:'')));
+  item.append(header);
+  for(const [emotion,total] of Object.entries(span.scores).sort((a,b)=>b[1]-a[1]))item.append(element('div',emotion+' '+(100*total/span.count).toFixed(0)+'%'));
+  passage.append(item);
+ }
+ card.append(passage);
+ const summary=element('details','');summary.className='summary';summary.append(element('summary','Original whole-line scores'));card.append(summary);
+ for(const group of ['style','intensity']){
+  summary.append(element('h3',group));
+  for(const [label,value] of Object.entries(prediction[group]).sort((a,b)=>b[1]-a[1])){
+   const row=element('div','');row.className='row';const track=element('div','');track.className='track';const fill=element('div','');fill.className='fill';fill.style.width=(100*value)+'%';track.append(fill);
+   row.append(element('span',label),track,element('span',(100*value).toFixed(1)+'%'));summary.append(row);
+  }
+ }return card;
+}
+const examples=['I heavily dislike the new director.','I heavily dislike him.','I dislike him.', "I don't dislike him.", 'Can you open my email?', 'I love you, but I am scared.', 'The report says she was furious. I handed her the keys.'];
+for(const text of examples)get('examples').append(new Option(text,text));
+get('examples').onchange=()=>{if(get('examples').value){get('passage').value=get('examples').value;get('form').requestSubmit()}};
+get('passage').oninput=()=>get('examples').value='';
+function table(headers,rows){
+ const t=element('table','');const head=t.createTHead().insertRow();
+ for(const h of headers)head.append(element('th',h));
+ const body=t.createTBody();
+ for(const row of rows){const tr=body.insertRow();for(const val of row)tr.append(element('td',String(val)))}
+ return t;
+}
+const pct=n=>(100*n).toFixed(1)+'%';
+function diagnosticCard(title,model){
+ const block=element('article','');block.append(element('h2',title));
+ for(const span of model.spans){
+  const section=element('section','');section.className='diagnostic';const tags=Object.keys(span.emotions);
+  section.append(element('strong',span.text),element('p',tags.length?tags.join(' + '):'Abstained · no label passed'));
+  const gate=span.scores.neutral*model.neutral_weight;
+  const note=element('p',model.neutral_weight===0?'Each emotion has its own cutoff. Scores are uncalibrated.':'Neutral score '+pct(span.scores.neutral)+'. Each emotion must reach its cutoff and exceed '+pct(gate)+' ('+model.neutral_weight+' × neutral).');note.className='context-note';section.append(note);
+  const rows=Object.entries(span.scores).filter(([k])=>k!=='neutral').sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,pct(v),pct(model.cuts[k]),Object.hasOwn(span.emotions,k)?'Selected':v<model.cuts[k]?(v<=gate?'Below both':'Below cutoff'):'Neutral gate']);
+  section.append(table(['Emotion','Score','Cutoff','Decision'],rows.slice(0,5)));
+  const details=element('details','');details.append(element('summary','All '+rows.length+' emotion scores'),table(['Emotion','Score','Cutoff','Decision'],rows));section.append(details);block.append(section);
+ }return block;
+}
+function comparison(payload){
+ const root=get('results');root.className='compare';
+ root.append(diagnosticCard('v4 · revised dislike detector',payload.comparison.revised),diagnosticCard('v4 · supervised phrase reader',payload.comparison.v4),diagnosticCard('v2 · word and character features',payload.comparison.v2),diagnosticCard('v3 · neural passage reader',payload.comparison.v3));
+ const d=element('details','');d.open=true;d.className='metrics';d.append(element('summary','Held-out comparison'));
+ const m=payload.metrics;d.append(table(['Model','Micro-F1','False positives','Missed labels'],Object.entries(m).map(([k,v])=>[k,v.micro_f1.toFixed(3),v.fp,v.fn])),element('p','Same '+m.v3.n+' held-out human-labeled comments. Counts are individual label errors.'));
+ d.append(table(['Model','Checks passed','Exact comment matches'],Object.entries(m).map(([k,v])=>[k,v.challenge_passed+'/'+v.challenge.length,v.exact+'/'+v.n])));
+ const diag=element('details','');diag.append(element('summary','Inspect every authored check'));
+ diag.append(table(['Family and target','Accept any','Exclude','v4 output','Pass'],m.v4.challenge.map(c=>[c.family+' · '+c.target,c.required_any,c.forbidden,c.actual.join(', ')||'Abstained',c.passed?'Yes':'No'])));
+ d.append(diag);root.append(d);get('status').textContent='Scores show model output. The benchmarks assess text emotion. Recorded delivery requires separate evidence.';
+}
+function configure(){
+ const reader=get('version').value==='reader';
+ const custom=['local-v2','passage-v3','passage-v4','passage-v4-stance'].includes(get('version').value);
+ get('submit').textContent=(reader||custom)?'Read emotions':'Compare models';
+ get('results').className='';get('results').replaceChildren();
+ get('status').textContent=get('version').value==='compare-local'?'Compare the local checkpoints on the same passage.':custom?'Reads each phrase using the passage as context.':reader?'Reads the spoken text phrase by phrase on this Mac.':'Experimental models can overpredict strong emotions.';
+}
+get('version').onchange=configure;configure();
+get('form').addEventListener('submit',async e=>{
+ e.preventDefault();get('submit').disabled=true;get('results').className='';get('results').replaceChildren();get('status').textContent='Reading emotions…';
+ try{const passage=get('passage').value;
+ if(!passage.trim())throw Error('Enter some text first.');
+ const version=get('version').value;
+ const data={text:passage,version};const res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ if(res.status===413)throw Error('This passage exceeds the 2 MB request limit.');
+ const payload=await res.json();if(!res.ok)throw Error(payload.error||'Prediction failed.');
+ if(payload.comparison){comparison(payload);return}
+ if(payload.spans){
+  for(const span of payload.spans){
+   const block=element('article','');block.append(element('strong',span.text));
+   const tags=Object.keys(span.emotions);block.append(element('div',tags.length?tags.join(' + '):'No clear emotion'));get('results').append(block);
+  }
+  get('status').textContent='';return;
+ }
+ get('results').replaceChildren(card('Jev-like',payload.models['jev-like'],payload.words,'jev-like'),card('Bidirectional GRU',payload.models.bigru,payload.words,'bigru'));
+ get('status').textContent=payload.words.length?'Each word can carry several emotions. Select a phrase to see its independent scores.' : 'Enter English words to see delivery changes.';if(payload.clipped)get('status').textContent+=' The timeline uses local context windows. The original summary covers up to 64 target tokens.';
+ }catch(err){get('status').textContent=err.message}finally{get('submit').disabled=false}
+});
+</script></html>
