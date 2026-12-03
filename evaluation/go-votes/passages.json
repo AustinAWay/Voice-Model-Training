@@ -1,0 +1,36 @@
+{
+  "4": {
+    "passages": 32,
+    "comments": 128,
+    "mean_characters": 283.25,
+    "whole": {
+      "log_loss": 0.15234935328027568,
+      "vote_share_rmse": 0.1489522830114212
+    },
+    "segments": {
+      "log_loss": 0.1159305605415705,
+      "vote_share_rmse": 0.11897500477769678
+    },
+    "source_boundaries": {
+      "log_loss": 0.11180085293457344,
+      "vote_share_rmse": 0.11315843676307817
+    }
+  },
+  "12": {
+    "passages": 32,
+    "comments": 384,
+    "mean_characters": 830.71875,
+    "whole": {
+      "log_loss": 0.20406158479688424,
+      "vote_share_rmse": 0.17725266720303204
+    },
+    "segments": {
+      "log_loss": 0.1187175906647708,
+      "vote_share_rmse": 0.11796232712041638
+    },
+    "source_boundaries": {
+      "log_loss": 0.11596490495585218,
+      "vote_share_rmse": 0.11421537388838465
+    }
+  }
+}
