@@ -1,4 +1,4 @@
-"""Run the two saved interpreters on http://localhost:18770."""
+"""Run the two saved interpreters on http://localhost:18771."""
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +15,16 @@ from passage_v3 import Predictor, OUT as V3_OUT
 
 # Publish only checkpoints from a completed training run.
 from threading import Lock
+from functools import lru_cache
+from dialogue_v5 import predict as predict_dialogue
+from dialogue_v5_data import OUT as DIALOGUE_OUT, AUDIT as DIALOGUE_AUDIT
+
+@lru_cache(maxsize=1)
+def current_dialogue():
+    decision=json.loads((DIALOGUE_AUDIT/"training.json").read_text())["selected"]
+    name="context" if decision["context"] else "isolated"
+    return joblib.load(DIALOGUE_OUT/(name+".joblib"))
+
 model_lock = Lock()
 cached_v3 = None
 cached_digest = None
@@ -66,6 +76,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
+        if self.path == "/dialogue":
+            return self.reply(200,(ROOT/"dialogue-v5.html").read_bytes(),"text/html; charset=utf-8")
+        if self.path == "/dialogue-results":
+            return self.reply(200,(DIALOGUE_AUDIT/"results.json").read_bytes(),"application/json")
+        if self.path == "/dialogue-predictions":
+            return self.reply(200,(DIALOGUE_AUDIT/"predictions.jsonl").read_bytes(),"application/x-ndjson")
         if self.path == "/benchmark":
             return self.reply(200,(ROOT/"benchmark-v4.html").read_bytes(),"text/html; charset=utf-8")
         if self.path == "/held-out-comments":
@@ -104,6 +120,9 @@ class Handler(BaseHTTPRequestHandler):
                 version = data.get("version", "performance")
                 if any(not isinstance(data.get(k), str) for k in ("before", "line", "after")):
                     raise ValueError
+            if version == "dialogue-v5":
+                turns=[t.strip() for t in data["line"].splitlines() if t.strip()]
+                return self.reply(200,json.dumps({"turns":predict_dialogue(current_dialogue(),turns)}).encode(),"application/json")
             if version == "passage-v4-stance" and data["line"].strip():
                 return self.reply(200,json.dumps({"spans":predict_stance(V4_MODEL,STANCE,data["line"])}).encode(),"application/json")
             if version == "passage-v4" and data["line"].strip():
@@ -176,6 +195,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 18770), Handler) as server:
-        print("Listening on http://localhost:18770", flush=True)
+    with ThreadingHTTPServer(("127.0.0.1", 18771), Handler) as server:
+        print("Listening on http://localhost:18771", flush=True)
         server.serve_forever()
