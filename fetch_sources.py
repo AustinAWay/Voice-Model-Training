@@ -16,12 +16,14 @@ GROUPS = {
 }
 
 
-def fetch(repo):
-    dest = ROOT / repo
+def fetch(repo, *, root=ROOT, revision=None):
+    dest = root / repo
     manifest = dest / "manifest.json"
     if manifest.exists():
         return
     url = f"https://api.github.com/repos/standardebooks/{repo}/tarball"
+    if revision:
+        url += "/" + revision
     r = requests.get(url, timeout=60)
     r.raise_for_status()
     dest.mkdir(exist_ok=True, parents=True)
