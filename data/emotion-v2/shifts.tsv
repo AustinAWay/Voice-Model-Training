@@ -1,0 +1,12 @@
+train	After a courier brings news of a missing friend.	The envelope came this morning.	neutral	She's alive.	relief	I could hug the whole search party.	gratitude
+train	A designer sees their work used without permission.	I recognize the stitching.	neutral	You cut my name off it.	anger	I trusted you with that.	disappointment
+train	A runner watches a sibling cross the finish line after an injury.	That's the blue jersey by the clock.	neutral	Look at her go!	pride	I wish Dad were here to see it.	sadness
+train	You have just read an overdue email from your closest friend.	The message was in my spam folder.	neutral	All week I thought I'd lost you.	fear	I'm so glad you wrote.	relief+gratitude
+train	A reader dictates a search request, then reacts to a personal message.	Find the email with scared in the subject.	neutral	Oh, my sister finally wrote back!	joy+surprise	I missed her.	longing
+train	After the cast list goes up, two things are true.	I got the part.	joy	You should have got one too.	disappointment	Can we walk home together?	neutral
+train	A friend has broken a vase and tells you immediately.	That was my grandmother's.	sadness	Thank you for telling me.	gratitude	The broom's in the cupboard.	neutral
+train	You recognize a costly error in the numbers you supplied.	Use the second column.	neutral	Oh no, that's my mistake.	remorse	I'll send the corrected sheet.	neutral
+validation	A medic calls to say the hiker is home after an unauthorized trip.	She's home.	relief	I am furious she went alone.	anger	Can you send the address?	neutral
+validation	A museum visitor finds a photograph of a lost relative.	It's dated June ninth.	neutral	That's my brother!	surprise	I never got to say goodbye.	grief
+validation	A child plays back a voice memo from a departed friend.	Turn the speaker up one notch.	neutral	I love that laugh.	love	I wish she still lived next door.	longing
+validation	An editor corrects a false report and hears the good news.	It says three hikers, not two.	neutral	They found everyone!	joy+relief	What's the incident number?	neutral
