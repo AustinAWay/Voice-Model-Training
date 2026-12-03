@@ -1,0 +1,48 @@
+"""Compare the baseline and event reader with entire training authors held out in turn."""
+import json
+import os
+
+import numpy as np
+from sklearn.model_selection import GroupKFold
+
+from literary_events import event_examples
+from literary_segments import examples, independent, partitions, shingles
+from literary_tales import training_sentences
+from train_literary_tale_votes import fit_grid
+from train_literary_windows import scores
+from train_literary_wordnet import OUT
+
+
+def run():
+    tr,dev,_,historical = partitions()
+    groups=[r['author'] for r in tr]
+    path=OUT/'event-author-folds.json'
+    results=json.loads(path.read_text()) if path.exists() else []
+    for index,(fit,valid) in enumerate(GroupKFold(5).split(tr,groups=groups)):
+        if index<len(results):
+            assert results[index]['fold']==index
+            continue
+        validation=[tr[i] for i in valid]
+        train=independent([tr[i] for i in fit], validation)
+        held=validation+dev+historical
+        extra=list(training_sentences(held,individual=True))
+        excluded={r['text'].casefold() for r in held}
+        blocked=set().union(*(shingles(text) for text in excluded))
+        events=[(t,y,.25*w) for t,y,w in event_examples() if t not in excluded and blocked.isdisjoint(shingles(t))]
+        rows=examples(validation)
+        gold=np.array([r[2] for r in rows])
+        result=dict(fold=index,authors=len({r['author'] for r in validation}),cues=len(rows))
+        for name,mix in [('baseline',extra),('events',extra+events)]:
+            model=next(fit_grid(examples(train),mix,[('logistic',4.,.7)]))
+            whole,peak=scores(model,[r[0] for r in rows])
+            logits=whole if name=='baseline' else whole+peak
+            result[name]=int((model['head'].classes_[logits.argmax(1)]==gold).sum())
+        results.append(result)
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(results,indent=2)+'\n')
+        os.replace(tmp,path)
+        print(result,flush=True)
+
+
+if __name__=='__main__':
+    run()
