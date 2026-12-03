@@ -7,10 +7,13 @@ import joblib
 import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.decomposition import TruncatedSVD
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC, SVC
 from sklearn.metrics import confusion_matrix
 
-from literary_segments import LABELS, examples, partitions
+from literary_segments import LABELS, additional_cues, examples, partitions
 from literary_tales import training_sentences
 from train_literary_wordnet import CK, OUT, design, features
 
@@ -22,6 +25,12 @@ def fit_grid(rows, extra, settings):
     x = design(vec,texts)
     for method, c, weight in settings:
         w = np.r_[np.ones(2*len(rows)),[weight*p for _,_,p in extra]]
+        if method == 'boosting':
+            head = make_pipeline(TruncatedSVD(n_components=64, random_state=17),
+                                 HistGradientBoostingClassifier(max_leaf_nodes=int(c), random_state=17))
+            head.fit(x, labels, histgradientboostingclassifier__sample_weight=w)
+            yield dict(vec=vec, head=head)
+            continue
         if method == 'kernel-svm':
             head = SVC(C=c, kernel='rbf')
         elif method == 'linear-svm':
@@ -32,21 +41,27 @@ def fit_grid(rows, extra, settings):
         yield dict(vec=vec, head=head)
 
 
-def run(compare_methods=False):
+def run(compare_methods=False, cues=False):
     tr,dv,pool,test=partitions()
     extra = list(training_sentences(dv + test, individual=True))
     dev=examples(dv)
-    if compare_methods:
+    fitting_extra = extra + additional_cues(tr) if cues else extra
+    if cues:
+        settings = [('logistic', c, w) for c in (2., 8.) for w in (.4, 1.)]
+        settings += [('boosting', leaves, .7) for leaves in (7, 15)]
+    elif compare_methods:
         settings = [(method, c, .7) for method in ('logistic', 'linear-svm', 'kernel-svm') for c in (1., 4.)]
     else:
         settings = [('logistic', c, w) for c in (4.,32.) for w in (.2,.7,2.)]
     trials=[]
-    for (method,c,w),m in zip(settings,fit_grid(examples(tr),extra,settings)):
+    for (method,c,w),m in zip(settings,fit_grid(examples(tr),fitting_extra,settings)):
         pred=m['head'].predict(design(m['vec'],[r[0] for r in dev]))
         trials.append(dict(method=method, C=c, weight=w,correct=int(sum(pred==[r[2] for r in dev]))))
     best=max(trials,key=lambda t:t['correct'])
+    if cues:
+        extra.extend(additional_cues(pool))
     model=next(fit_grid(examples(pool),extra,[(best['method'],best['C'],best['weight'])]))
-    name = 'tale-methods' if compare_methods else 'tale-votes'
+    name = 'expanded-cues' if cues else ('tale-methods' if compare_methods else 'tale-votes')
     path=CK.with_name(f'literary-{name}.joblib')
     joblib.dump(model,path,compress=3)
     m=joblib.load(path);rows=examples(test)
@@ -62,4 +77,5 @@ def run(compare_methods=False):
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--compare-methods", action="store_true")
-    run(parser.parse_args().compare_methods)
+    parser.add_argument("--cues", action="store_true")
+    run(**vars(parser.parse_args()))
