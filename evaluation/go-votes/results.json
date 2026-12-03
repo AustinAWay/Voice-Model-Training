@@ -1,0 +1,175 @@
+{
+  "validation": {
+    "two-vote": [
+      {
+        "C": 2.0,
+        "log_loss": 0.12256594740486568,
+        "vote_share_rmse": 0.11638578495036783
+      },
+      {
+        "C": 12.0,
+        "log_loss": 0.14164478937665592,
+        "vote_share_rmse": 0.12531341441149035
+      }
+    ],
+    "vote-share": [
+      {
+        "C": 2.0,
+        "log_loss": 0.11758181989985107,
+        "vote_share_rmse": 0.11367104223885245
+      },
+      {
+        "C": 12.0,
+        "log_loss": 0.12233650762970254,
+        "vote_share_rmse": 0.1185931378129815
+      }
+    ]
+  },
+  "chosen": {
+    "two-vote": 2.0,
+    "vote-share": 2.0
+  },
+  "test": {
+    "train-prevalence": {
+      "log_loss": 0.157608953529768,
+      "vote_share_rmse": 0.14339242940159236
+    },
+    "two-vote": {
+      "log_loss": 0.121764234811704,
+      "vote_share_rmse": 0.11613236702705973
+    },
+    "vote-share": {
+      "log_loss": 0.11696355424171849,
+      "vote_share_rmse": 0.1136145952096757
+    }
+  },
+  "disputed_comments": {
+    "train-prevalence": {
+      "log_loss": 0.16516481708337266,
+      "vote_share_rmse": 0.13758860409442675
+    },
+    "two-vote": {
+      "log_loss": 0.13571676302845712,
+      "vote_share_rmse": 0.11722740716160714
+    },
+    "vote-share": {
+      "log_loss": 0.1283868175157303,
+      "vote_share_rmse": 0.11261648480042498
+    }
+  },
+  "per_label": {
+    "admiration": {
+      "log_loss": 0.19745867425853064,
+      "vote_share_rmse": 0.16325470860429472
+    },
+    "amusement": {
+      "log_loss": 0.09761290104627134,
+      "vote_share_rmse": 0.10817431565170407
+    },
+    "anger": {
+      "log_loss": 0.12134450035694662,
+      "vote_share_rmse": 0.11384963508800047
+    },
+    "annoyance": {
+      "log_loss": 0.19818686678974262,
+      "vote_share_rmse": 0.14064277567568667
+    },
+    "approval": {
+      "log_loss": 0.25094251209098734,
+      "vote_share_rmse": 0.16396427092298554
+    },
+    "caring": {
+      "log_loss": 0.10269068877622184,
+      "vote_share_rmse": 0.10207892662291251
+    },
+    "confusion": {
+      "log_loss": 0.11474451529114199,
+      "vote_share_rmse": 0.10938889392503716
+    },
+    "curiosity": {
+      "log_loss": 0.13876129824754974,
+      "vote_share_rmse": 0.13210831110679883
+    },
+    "desire": {
+      "log_loss": 0.06591723654311972,
+      "vote_share_rmse": 0.07984046718667917
+    },
+    "disappointment": {
+      "log_loss": 0.13735900022041905,
+      "vote_share_rmse": 0.11116300471968761
+    },
+    "disapproval": {
+      "log_loss": 0.17269109718282058,
+      "vote_share_rmse": 0.13760987457194873
+    },
+    "disgust": {
+      "log_loss": 0.08849596100812057,
+      "vote_share_rmse": 0.09083899948133123
+    },
+    "embarrassment": {
+      "log_loss": 0.04653035379783819,
+      "vote_share_rmse": 0.058284758755849514
+    },
+    "excitement": {
+      "log_loss": 0.09521743752746625,
+      "vote_share_rmse": 0.09244638359851727
+    },
+    "fear": {
+      "log_loss": 0.04630439836694595,
+      "vote_share_rmse": 0.07006988363807667
+    },
+    "gratitude": {
+      "log_loss": 0.07457213479514117,
+      "vote_share_rmse": 0.08396003888762167
+    },
+    "grief": {
+      "log_loss": 0.014602092593229345,
+      "vote_share_rmse": 0.028768495697751455
+    },
+    "joy": {
+      "log_loss": 0.11587722889915184,
+      "vote_share_rmse": 0.10768236607070285
+    },
+    "love": {
+      "log_loss": 0.08547861678204667,
+      "vote_share_rmse": 0.10325087740031137
+    },
+    "nervousness": {
+      "log_loss": 0.040183570833737435,
+      "vote_share_rmse": 0.05525612912043815
+    },
+    "optimism": {
+      "log_loss": 0.12080924279678966,
+      "vote_share_rmse": 0.10678656753510633
+    },
+    "pride": {
+      "log_loss": 0.030297869287649087,
+      "vote_share_rmse": 0.04739456249542644
+    },
+    "realization": {
+      "log_loss": 0.15673787051261187,
+      "vote_share_rmse": 0.11881115197081395
+    },
+    "relief": {
+      "log_loss": 0.028505395401248187,
+      "vote_share_rmse": 0.041950476759831504
+    },
+    "remorse": {
+      "log_loss": 0.03244877671430312,
+      "vote_share_rmse": 0.057139985557684944
+    },
+    "sadness": {
+      "log_loss": 0.09670675311151065,
+      "vote_share_rmse": 0.10281681606457388
+    },
+    "surprise": {
+      "log_loss": 0.096731214568847,
+      "vote_share_rmse": 0.10363967676052396
+    },
+    "neutral": {
+      "log_loss": 0.5077713109677284,
+      "vote_share_rmse": 0.27120167858881317
+    }
+  },
+  "sha256": "4d4a0612126d17fca048f5d37af23c69c388c3e6f59b05a75c3f61a8d5a0c938"
+}
