@@ -14,7 +14,7 @@ from sklearn.svm import LinearSVC, SVC
 from sklearn.metrics import confusion_matrix
 
 from literary_segments import LABELS, additional_cues, examples, partitions
-from literary_tales import training_sentences
+from literary_tales import story_cues, training_sentences
 from train_literary_wordnet import CK, OUT, design, features
 
 
@@ -41,9 +41,13 @@ def fit_grid(rows, extra, settings):
         yield dict(vec=vec, head=head)
 
 
-def run(compare_methods=False, cues=False):
+def run(compare_methods=False, cues=False, highlights=False):
     tr,dv,pool,test=partitions()
     extra = list(training_sentences(dv + test, individual=True))
+    if highlights:
+        allowed = {text.casefold() for text, _, _ in extra}
+        extra += sorted({(cue, label, .5) for sentence, cue, label in story_cues()
+                         if sentence.casefold() in allowed})
     dev=examples(dv)
     fitting_extra = extra + additional_cues(tr) if cues else extra
     if cues:
@@ -62,6 +66,8 @@ def run(compare_methods=False, cues=False):
         extra.extend(additional_cues(pool))
     model=next(fit_grid(examples(pool),extra,[(best['method'],best['C'],best['weight'])]))
     name = 'expanded-cues' if cues else ('tale-methods' if compare_methods else 'tale-votes')
+    if highlights:
+        name = 'story-highlights'
     path=CK.with_name(f'literary-{name}.joblib')
     joblib.dump(model,path,compress=3)
     m=joblib.load(path);rows=examples(test)
@@ -78,4 +84,5 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--compare-methods", action="store_true")
     parser.add_argument("--cues", action="store_true")
+    parser.add_argument("--highlights", action="store_true")
     run(**vars(parser.parse_args()))
