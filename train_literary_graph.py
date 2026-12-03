@@ -1,4 +1,6 @@
 """Learn dense word vectors from the WordNet graph and test them on literary segments."""
+import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -50,7 +52,18 @@ def pooled(vectors, texts):
     return csr_matrix(normalize(np.stack(out)))
 
 
-def run():
+def book_vectors(held, method):
+    from gensim.models import Word2Vec
+    from literary_books import training_paragraphs
+
+    paragraphs = [tokens(t) for t in training_paragraphs(held)]
+    model = Word2Vec(paragraphs, vector_size=128, window=5, min_count=2, workers=1,
+                     epochs=30, sg=int(method=='skipgram'), seed=17,
+                     hashfxn=lambda word:int.from_bytes(hashlib.sha256(word.encode()).digest()[:4],'little'))
+    return dict(zip(model.wv.index_to_key, model.wv.get_normed_vectors()))
+
+
+def run(method='graph'):
     tr,dv,_,historical = partitions()
     protected = [r['text'] for r in dv+historical]
     exact = {t.casefold() for t in protected}
@@ -61,7 +74,7 @@ def run():
     texts = [r[0] for r in train]+[r[1] for r in train]+[t for t,_,_ in extra]
     y = [r[2] for r in train]*2+[y for _,y,_ in extra]
     weights = [1.]*(2*len(train))+[.7*w for _,_,w in extra]
-    vectors = graph_vectors(texts)
+    vectors = graph_vectors(texts) if method=='graph' else book_vectors(dv+historical, method)
     vec = joblib.load(CK.with_name('literary-events.joblib'))['vec']
     main = design(vec,texts)
     graph = pooled(vectors,texts)
@@ -81,11 +94,13 @@ def run():
         trials.append(dict(graph_weight=weight,hits=hits))
         if hits>best:
             best=hits
-            joblib.dump(dict(head=head,vec=vec,vectors=vectors,graph_weight=weight),CK.with_name('literary-graph.joblib'),compress=3)
+            joblib.dump(dict(head=head,vec=vec,vectors=vectors,graph_weight=weight),CK.with_name(f'literary-{method}.joblib'),compress=3)
     report=dict(dev=len(dev), training_vocabulary=len(vectors),trials=trials)
-    (OUT/'graph.json').write_text(json.dumps(report,indent=2)+'\n')
+    (OUT/f'{method}.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report,flush=True)
 
 
 if __name__=='__main__':
-    run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--method',choices=('graph','skipgram','cbow'),default='graph')
+    run(parser.parse_args().method)
