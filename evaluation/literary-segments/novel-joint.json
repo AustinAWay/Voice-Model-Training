@@ -1,0 +1,26 @@
+{
+  "dev": 118,
+  "narratives": 17917,
+  "tagged_passages": 3323,
+  "completed_epoch": 0,
+  "best": 32,
+  "runs": [
+    {
+      "masked_epochs": 0,
+      "dev_correct": [
+        28,
+        27,
+        27,
+        28,
+        24,
+        32,
+        32,
+        32,
+        29,
+        31,
+        26,
+        29
+      ]
+    }
+  ]
+}
