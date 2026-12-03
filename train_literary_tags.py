@@ -1,4 +1,5 @@
 """Predict masked narrative tokens, then tag emotion cues from passage text."""
+import argparse
 import hashlib
 import json
 import os
@@ -17,8 +18,7 @@ from train_literary_segments import OUT, ROOT
 DIRECTORY = ROOT / 'models/literary-tags'
 
 
-def save(value, name):
-    path = DIRECTORY / name
+def save(value, path):
     temporary = path.with_suffix('.tmp')
     torch.save(value, temporary)
     os.replace(temporary, path)
@@ -41,7 +41,26 @@ def targets(tokenizer, passages):
     return pad(sequences, batch_first=True), pad(labels, batch_first=True)
 
 
-def run():
+def chunks(tokenizer, texts):
+    chunks = [torch.tensor(encoded.ids[i:i+LENGTH]) for encoded in tokenizer.encode_batch(texts)
+              for i in range(0,len(encoded.ids),LENGTH)]
+    return torch.nn.utils.rnn.pad_sequence(chunks, batch_first=True)
+
+
+def ranking_examples(rows, held):
+    from literary_events import event_examples
+    from literary_tales import training_sentences
+    protected = {r['text'].casefold() for r in held}
+    blocked = set().union(*(shingles(t) for t in protected))
+    examples_by_label = [(r[0],r[2],1.) for r in examples(rows)]
+    examples_by_label.extend((t,y,.7*w) for t,y,w in training_sentences(held,individual=True))
+    examples_by_label.extend((t,y,.175*w) for t,y,w in event_examples()
+                             if t not in protected and blocked.isdisjoint(shingles(t)))
+    return examples_by_label
+
+
+def run(joint=False):
+    directory = DIRECTORY.with_name('literary-novel-joint') if joint else DIRECTORY
     torch.manual_seed(17)
     torch.set_num_threads(3)
     train, dev, _, historical = partitions()
@@ -53,6 +72,11 @@ def run():
         return text.casefold() not in exact and blocked.isdisjoint(shingles(text))
 
     corpus = sorted({r['text'] for r in train} | {t for t, _ in primary_votes() if t and allowed(t)})
+    ranking = []
+    if joint:
+        from literary_books import training_paragraphs
+        corpus = sorted(set(corpus).union(training_paragraphs(dev+historical)))
+        ranking = ranking_examples(train,dev+historical)
     passages = defaultdict(set)
     for row in train:
         for edge in row['relations']:
@@ -64,8 +88,8 @@ def run():
             a = text.index(cue)
             passages[text].add((a, a + len(cue), label))
 
-    DIRECTORY.mkdir(exist_ok=True)
-    token_path = DIRECTORY / 'tokenizer.json'
+    directory.mkdir(exist_ok=True)
+    token_path = directory / 'tokenizer.json'
     if token_path.exists():
         tok = Tokenizer.from_file(str(token_path))
     else:
@@ -75,7 +99,11 @@ def run():
         tok.train_from_iterator(corpus, trainers.BpeTrainer(vocab_size=2048,
             special_tokens=['[PAD]', '[UNK]', '[MASK]'], show_progress=False))
         tok.save(str(token_path))
-    x = encode(tok, corpus)
+    x = chunks(tok, corpus) if joint else encode(tok, corpus)
+    if joint:
+        rx = encode(tok,[t for t,_,_ in ranking])
+        ry = torch.tensor([LABELS.index(y) for _,y,_ in ranking])
+        rw = torch.tensor([w for _,_,w in ranking])
     sx, sy = targets(tok, passages)
     dev_rows = examples(dev)
     dx = encode(tok, [r[0] for r in dev_rows])
@@ -84,7 +112,9 @@ def run():
     opt = torch.optim.AdamW(model.parameters(), lr=.0006)
     fingerprint = hashlib.sha256(json.dumps([corpus, [(t, sorted(s)) for t, s in passages.items()],
         token_path.read_text(), dev_rows], ensure_ascii=False).encode()).hexdigest()
-    state_path = DIRECTORY / 'resume.pt'
+    if joint:
+        fingerprint = hashlib.sha256((fingerprint + json.dumps(ranking)).encode()).hexdigest()
+    state_path = directory / 'resume.pt'
     start, best, results = 0, -1, []
     if state_path.exists():
         state = torch.load(state_path, map_location='cpu', weights_only=True)
@@ -116,12 +146,28 @@ def run():
                     logits = net.emotions(net(batch))
                     valid = batch.ne(0)
                     gold = sy[ids, :batch.size(1)][valid]
-                    loss = F.binary_cross_entropy_with_logits(logits[valid], gold,
-                        pos_weight=torch.full((len(LABELS),), 12.))
+                    if joint:
+                        annotated = gold.sum(1)>0
+                        if not annotated.any():
+                            continue
+                        soft = gold[annotated]
+                        soft = soft / soft.sum(1,keepdim=True)
+                        loss = -(soft*logits[valid][annotated].log_softmax(1)).sum(1).mean()
+                    else:
+                        loss = F.binary_cross_entropy_with_logits(logits[valid], gold,
+                            pos_weight=torch.full((len(LABELS),), 12.))
                     tune.zero_grad()
                     loss.backward()
                     torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
                     tune.step()
+                if joint:
+                    for ids,batch in minibatches(rx,48):
+                        logits = net.emotions(net(batch)).masked_fill(batch.eq(0).unsqueeze(-1),-1e4).amax(1)
+                        loss = (F.cross_entropy(logits,ry[ids],reduction='none')*rw[ids]).mean()
+                        tune.zero_grad()
+                        loss.backward()
+                        torch.nn.utils.clip_grad_norm_(net.parameters(),1.)
+                        tune.step()
                 net.eval()
                 with torch.no_grad():
                     scores = net.emotions(net(dx)).masked_fill(dx.eq(0).unsqueeze(-1), -1e4).amax(1)
@@ -129,11 +175,11 @@ def run():
                 curve.append(hits)
                 if hits > best:
                     best = hits
-                    save(dict(state=net.state_dict(), epoch=epoch, step=step+1, dev=hits), 'selected.pt')
+                    save(dict(state=net.state_dict(), epoch=epoch, step=step+1, dev=hits), directory/'selected.pt')
             results.append(dict(masked_epochs=epoch, dev_correct=curve))
         save(dict(model=model.state_dict(), optimizer=opt.state_dict(), rng=torch.get_rng_state(),
-            next_epoch=epoch+1, best=best, results=results, fingerprint=fingerprint), 'resume.pt')
-        report = OUT / 'narrative-tags.json'
+            next_epoch=epoch+1, best=best, results=results, fingerprint=fingerprint), directory/'resume.pt')
+        report = OUT / ('novel-joint.json' if joint else 'narrative-tags.json')
         tmp = report.with_suffix('.tmp')
         tmp.write_text(json.dumps(dict(dev=len(dy), narratives=len(corpus), tagged_passages=len(passages),
             completed_epoch=epoch, best=best, runs=results), indent=2) + '\n')
@@ -142,4 +188,6 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--joint',action='store_true')
+    run(parser.parse_args().joint)
