@@ -32,7 +32,7 @@ def run(source='glosses'):
     protected = [r['text'] for r in dev + historical]
     exact = {t.casefold() for t in protected}
     blocked = set().union(*(shingles(t) for t in protected))
-    candidates = glossary() if source == 'glosses' else event_examples()
+    candidates = glossary() if source == 'glosses' else event_examples(reader_votes=source=='readers')
     additions = [(t,y,w) for t,y,w in candidates if t not in exact and blocked.isdisjoint(shingles(t))]
     extra = list(training_sentences(dev + historical, individual=True))
     rows = examples(dev)
@@ -56,5 +56,5 @@ def run(source='glosses'):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', choices=('glosses', 'events'), default='glosses')
+    parser.add_argument('--source', choices=('glosses', 'events', 'readers'), default='glosses')
     run(parser.parse_args().source)
