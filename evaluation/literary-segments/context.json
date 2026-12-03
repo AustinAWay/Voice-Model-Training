@@ -1,0 +1,241 @@
+{
+  "trials": [
+    {
+      "names": [
+        "own"
+      ],
+      "context": false,
+      "C": 0.01,
+      "correct": 52
+    },
+    {
+      "names": [
+        "own"
+      ],
+      "context": false,
+      "C": 0.1,
+      "correct": 47
+    },
+    {
+      "names": [
+        "own"
+      ],
+      "context": false,
+      "C": 1.0,
+      "correct": 45
+    },
+    {
+      "names": [
+        "own"
+      ],
+      "context": true,
+      "C": 0.01,
+      "correct": 51
+    },
+    {
+      "names": [
+        "own"
+      ],
+      "context": true,
+      "C": 0.1,
+      "correct": 50
+    },
+    {
+      "names": [
+        "own"
+      ],
+      "context": true,
+      "C": 1.0,
+      "correct": 49
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 0.01,
+      "correct": 70
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 0.1,
+      "correct": 69
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 1.0,
+      "correct": 69
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 0.01,
+      "correct": 71
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 0.1,
+      "correct": 69
+    },
+    {
+      "names": [
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 1.0,
+      "correct": 70
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 0.01,
+      "correct": 72
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 0.1,
+      "correct": 72
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": false,
+      "C": 1.0,
+      "correct": 63
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 0.01,
+      "correct": 71
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 0.1,
+      "correct": 68
+    },
+    {
+      "names": [
+        "own",
+        "goemotions",
+        "hartmann"
+      ],
+      "context": true,
+      "C": 1.0,
+      "correct": 61
+    }
+  ],
+  "selected": {
+    "names": [
+      "own",
+      "goemotions",
+      "hartmann"
+    ],
+    "context": false,
+    "C": 0.01,
+    "correct": 72
+  },
+  "dev": 118,
+  "train": 661,
+  "test": {
+    "correct": 158,
+    "total": 256,
+    "confusion": [
+      [
+        15,
+        4,
+        3,
+        5,
+        2,
+        5
+      ],
+      [
+        8,
+        5,
+        4,
+        5,
+        7,
+        1
+      ],
+      [
+        2,
+        3,
+        32,
+        5,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        41,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        4,
+        13,
+        27,
+        1
+      ],
+      [
+        3,
+        1,
+        1,
+        9,
+        2,
+        38
+      ]
+    ]
+  },
+  "labels": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "checkpoint_sha256": "ed1748f74cbd31ae08624cb59eeee54019c416c42a638fe85cecc8937fa5c971"
+}
