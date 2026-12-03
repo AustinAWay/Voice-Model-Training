@@ -11,7 +11,7 @@ from train_literary_tale_votes import fit_grid
 from train_literary_wordnet import CK, OUT, design
 
 
-def scores(model, texts):
+def phrase_windows(texts):
     windows = []
     starts = []
     for text in texts:
@@ -20,6 +20,11 @@ def scores(model, texts):
         windows.append(text)
         windows.extend(dict.fromkeys(" ".join(words[i:i + width])
                        for width in (1, 3) for i in range(len(words) - width + 1)))
+    return starts, windows
+
+
+def scores(model, texts):
+    starts, windows = phrase_windows(texts)
     logits = model['head'].decision_function(design(model['vec'], windows))
     return logits[starts], np.maximum.reduceat(logits, starts, axis=0)
 
