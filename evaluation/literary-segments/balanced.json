@@ -1,0 +1,41 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "power": 0.0,
+      "hits": 71,
+      "per_class": {
+        "anger": 5,
+        "disgust": 8,
+        "fear": 9,
+        "joy": 24,
+        "sadness": 9,
+        "surprise": 16
+      }
+    },
+    {
+      "power": 0.5,
+      "hits": 71,
+      "per_class": {
+        "anger": 6,
+        "disgust": 8,
+        "fear": 9,
+        "joy": 24,
+        "sadness": 9,
+        "surprise": 15
+      }
+    },
+    {
+      "power": 1.0,
+      "hits": 71,
+      "per_class": {
+        "anger": 6,
+        "disgust": 8,
+        "fear": 10,
+        "joy": 24,
+        "sadness": 8,
+        "surprise": 15
+      }
+    }
+  ]
+}
