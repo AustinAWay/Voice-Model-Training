@@ -1,0 +1,2494 @@
+{
+  "v4": {
+    "tp": 1066,
+    "fp": 1312,
+    "fn": 742,
+    "precision": 0.4482758620689655,
+    "recall": 0.5896017699115044,
+    "micro_f1": 0.5093167701863354,
+    "n": 2116,
+    "exact": 789,
+    "challenge_passed": 18,
+    "challenge": [
+      {
+        "family": "routine",
+        "target": "Attach the receipt",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Attach the receipt to the reimbursement form.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The red cable",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The red cable connects the monitor to the dock.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "Could you check",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Could you check whether the front desk has my envelope?",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The train leaves",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The train leaves platform nine at ten past six.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "Working with Morgan",
+        "required_any": "dislike|disapproval",
+        "forbidden": "approval|love",
+        "passage": "Working with Morgan is something I absolutely loathe.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "This design",
+        "required_any": "dislike|disapproval|disgust",
+        "forbidden": "admiration",
+        "passage": "This design repels me in every possible way.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I cannot stand",
+        "required_any": "dislike|annoyance|disapproval",
+        "forbidden": "love",
+        "passage": "I cannot stand sharing an office with that guy.",
+        "actual": [
+          "disapproval"
+        ],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "I'm really not fond",
+        "required_any": "dislike|disapproval",
+        "forbidden": "love",
+        "passage": "I'm really not fond of the new director.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "negation",
+        "target": "I don't resent",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "I don't resent my sister for getting the scholarship.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "The noise no longer",
+        "required_any": "-",
+        "forbidden": "annoyance|anger",
+        "passage": "The noise no longer bothers me.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "I am far from relieved",
+        "required_any": "fear|nervousness",
+        "forbidden": "relief",
+        "passage": "I am far from relieved. The second alarm is still ringing.",
+        "actual": [
+          "relief"
+        ],
+        "passed": false
+      },
+      {
+        "family": "quotation",
+        "target": "Copy the phrase",
+        "required_any": "-",
+        "forbidden": "anger|dislike|disgust",
+        "passage": "Copy the phrase \u201cthat revolts me\u201d into the first column.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "The example sentence",
+        "required_any": "-",
+        "forbidden": "sadness|grief",
+        "passage": "The example sentence on the grammar quiz is \u201cI miss my mother.\u201d",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "How do you spell",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "How do you spell the word resentment?",
+        "actual": [
+          "confusion",
+          "curiosity"
+        ],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "The minutes say",
+        "required_any": "-",
+        "forbidden": "anger",
+        "passage": "The minutes say the treasurer described herself as furious.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "According to the report",
+        "required_any": "-",
+        "forbidden": "fear",
+        "passage": "According to the report, several passengers experienced fear.",
+        "actual": [
+          "fear"
+        ],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "I still set",
+        "required_any": "sadness|grief",
+        "forbidden": "joy",
+        "passage": "I still set a place for Dad at dinner. His chair has been empty since the funeral.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "My hands won't stop",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "My hands won't stop shaking. What if the surgeon calls with bad news?",
+        "actual": [
+          "curiosity"
+        ],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "They remembered",
+        "required_any": "gratitude|joy|surprise",
+        "forbidden": "anger",
+        "passage": "They remembered my birthday even after all these years!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Brilliant",
+        "required_any": "annoyance|disapproval|disappointment",
+        "forbidden": "admiration|approval",
+        "passage": "Brilliant. Another cancelled flight and a night on the terminal floor.",
+        "actual": [
+          "admiration"
+        ],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Just what I needed",
+        "required_any": "annoyance|disappointment",
+        "forbidden": "desire|joy",
+        "passage": "Just what I needed. Rain pouring through the ceiling again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "I can breathe",
+        "required_any": "relief",
+        "forbidden": "fear",
+        "passage": "The missing toddler has been found safe. I can breathe again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "admiration|joy|pride",
+        "forbidden": "anger",
+        "passage": "You spent four years learning to walk after the crash. You did it!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "anger|disapproval",
+        "forbidden": "admiration|joy",
+        "passage": "I trusted you with the only copy and now it is ashes. You did it!",
+        "actual": [
+          "annoyance"
+        ],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "I'm thrilled",
+        "required_any": "excitement|joy",
+        "forbidden": "fear",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "but I'm terrified",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "fear"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "I felt awful",
+        "required_any": "remorse|sadness",
+        "forbidden": "relief",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "disgust",
+          "remorse"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "the guilt lifted",
+        "required_any": "relief",
+        "forbidden": "anger",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "remorse"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "love",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "caring",
+          "sadness"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "fear|caring|nervousness",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "caring",
+          "sadness"
+        ],
+        "passed": true
+      },
+      {
+        "family": "slang",
+        "target": "I'm legit buzzing",
+        "required_any": "excitement|joy",
+        "forbidden": "sadness",
+        "passage": "I'm legit buzzing over that last-minute goal.",
+        "actual": [
+          "annoyance"
+        ],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "That last message",
+        "required_any": "amusement",
+        "forbidden": "anger",
+        "passage": "That last message had me wheezing lol.",
+        "actual": [
+          "amusement"
+        ],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The sample exhibited",
+        "required_any": "-",
+        "forbidden": "disgust",
+        "passage": "The sample exhibited signs of decay at room temperature.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The committee named",
+        "required_any": "-",
+        "forbidden": "pride|admiration",
+        "passage": "The committee named Pride Street as the meeting location.",
+        "actual": [
+          "pride"
+        ],
+        "passed": false
+      },
+      {
+        "family": "anticipation",
+        "target": "I keep picturing",
+        "required_any": "optimism|desire|excitement",
+        "forbidden": "grief",
+        "passage": "I keep picturing the garden in spring. Maybe this year everything will bloom.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "apology",
+        "target": "I owe you",
+        "required_any": "remorse",
+        "forbidden": "anger",
+        "passage": "I owe you an apology for taking the credit that belonged to you.",
+        "actual": [
+          "remorse"
+        ],
+        "passed": true
+      },
+      {
+        "family": "gratitude",
+        "target": "You covered",
+        "required_any": "gratitude",
+        "forbidden": "anger",
+        "passage": "You covered my shift so I could be there for Mum. Thank you from the bottom of my heart.",
+        "actual": [
+          "gratitude"
+        ],
+        "passed": true
+      },
+      {
+        "family": "uncertainty",
+        "target": "I can't make sense",
+        "required_any": "confusion",
+        "forbidden": "admiration",
+        "passage": "I can't make sense of the two different totals on this invoice.",
+        "actual": [
+          "disapproval"
+        ],
+        "passed": false
+      },
+      {
+        "family": "embarrassment",
+        "target": "I wanted the floor",
+        "required_any": "embarrassment",
+        "forbidden": "joy",
+        "passage": "I wanted the floor to swallow me when I called the principal Mum.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "surprise",
+        "target": "Nobody told me",
+        "required_any": "surprise",
+        "forbidden": "anger",
+        "passage": "Nobody told me the little shed contained an entire observatory!",
+        "actual": [],
+        "passed": false
+      }
+    ],
+    "per_label": {
+      "admiration": {
+        "tp": 136,
+        "fp": 98,
+        "fn": 64,
+        "precision": 0.5811965811965812,
+        "recall": 0.68,
+        "micro_f1": 0.6267281105990783
+      },
+      "amusement": {
+        "tp": 88,
+        "fp": 24,
+        "fn": 13,
+        "precision": 0.7857142857142857,
+        "recall": 0.8712871287128713,
+        "micro_f1": 0.8262910798122066
+      },
+      "anger": {
+        "tp": 49,
+        "fp": 43,
+        "fn": 39,
+        "precision": 0.532608695652174,
+        "recall": 0.5568181818181818,
+        "micro_f1": 0.5444444444444444
+      },
+      "annoyance": {
+        "tp": 71,
+        "fp": 247,
+        "fn": 78,
+        "precision": 0.22327044025157233,
+        "recall": 0.47651006711409394,
+        "micro_f1": 0.30406852248394006
+      },
+      "approval": {
+        "tp": 59,
+        "fp": 173,
+        "fn": 85,
+        "precision": 0.2543103448275862,
+        "recall": 0.4097222222222222,
+        "micro_f1": 0.31382978723404253
+      },
+      "caring": {
+        "tp": 21,
+        "fp": 67,
+        "fn": 26,
+        "precision": 0.23863636363636365,
+        "recall": 0.44680851063829785,
+        "micro_f1": 0.3111111111111111
+      },
+      "confusion": {
+        "tp": 22,
+        "fp": 56,
+        "fn": 30,
+        "precision": 0.28205128205128205,
+        "recall": 0.4230769230769231,
+        "micro_f1": 0.3384615384615385
+      },
+      "curiosity": {
+        "tp": 92,
+        "fp": 116,
+        "fn": 30,
+        "precision": 0.4423076923076923,
+        "recall": 0.7540983606557377,
+        "micro_f1": 0.5575757575757576
+      },
+      "desire": {
+        "tp": 10,
+        "fp": 16,
+        "fn": 15,
+        "precision": 0.38461538461538464,
+        "recall": 0.4,
+        "micro_f1": 0.39215686274509803
+      },
+      "disappointment": {
+        "tp": 16,
+        "fp": 39,
+        "fn": 56,
+        "precision": 0.2909090909090909,
+        "recall": 0.2222222222222222,
+        "micro_f1": 0.25196850393700787
+      },
+      "disapproval": {
+        "tp": 55,
+        "fp": 140,
+        "fn": 52,
+        "precision": 0.28205128205128205,
+        "recall": 0.514018691588785,
+        "micro_f1": 0.36423841059602646
+      },
+      "disgust": {
+        "tp": 22,
+        "fp": 19,
+        "fn": 27,
+        "precision": 0.5365853658536586,
+        "recall": 0.4489795918367347,
+        "micro_f1": 0.4888888888888889
+      },
+      "embarrassment": {
+        "tp": 6,
+        "fp": 8,
+        "fn": 5,
+        "precision": 0.42857142857142855,
+        "recall": 0.5454545454545454,
+        "micro_f1": 0.48
+      },
+      "excitement": {
+        "tp": 17,
+        "fp": 15,
+        "fn": 24,
+        "precision": 0.53125,
+        "recall": 0.4146341463414634,
+        "micro_f1": 0.4657534246575342
+      },
+      "fear": {
+        "tp": 25,
+        "fp": 19,
+        "fn": 10,
+        "precision": 0.5681818181818182,
+        "recall": 0.7142857142857143,
+        "micro_f1": 0.6329113924050633
+      },
+      "gratitude": {
+        "tp": 115,
+        "fp": 12,
+        "fn": 19,
+        "precision": 0.905511811023622,
+        "recall": 0.8582089552238806,
+        "micro_f1": 0.8812260536398467
+      },
+      "grief": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "micro_f1": 0.5714285714285714
+      },
+      "joy": {
+        "tp": 36,
+        "fp": 36,
+        "fn": 23,
+        "precision": 0.5,
+        "recall": 0.6101694915254238,
+        "micro_f1": 0.549618320610687
+      },
+      "love": {
+        "tp": 83,
+        "fp": 33,
+        "fn": 16,
+        "precision": 0.7155172413793104,
+        "recall": 0.8383838383838383,
+        "micro_f1": 0.772093023255814
+      },
+      "nervousness": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.42857142857142855,
+        "micro_f1": 0.46153846153846156
+      },
+      "optimism": {
+        "tp": 39,
+        "fp": 23,
+        "fn": 32,
+        "precision": 0.6290322580645161,
+        "recall": 0.5492957746478874,
+        "micro_f1": 0.5864661654135338
+      },
+      "pride": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5714285714285714,
+        "micro_f1": 0.6153846153846154
+      },
+      "realization": {
+        "tp": 14,
+        "fp": 22,
+        "fn": 37,
+        "precision": 0.3888888888888889,
+        "recall": 0.27450980392156865,
+        "micro_f1": 0.3218390804597701
+      },
+      "relief": {
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.1,
+        "recall": 0.5,
+        "micro_f1": 0.16666666666666666
+      },
+      "remorse": {
+        "tp": 19,
+        "fp": 20,
+        "fn": 2,
+        "precision": 0.48717948717948717,
+        "recall": 0.9047619047619048,
+        "micro_f1": 0.6333333333333333
+      },
+      "sadness": {
+        "tp": 32,
+        "fp": 36,
+        "fn": 28,
+        "precision": 0.47058823529411764,
+        "recall": 0.5333333333333333,
+        "micro_f1": 0.5
+      },
+      "surprise": {
+        "tp": 29,
+        "fp": 34,
+        "fn": 22,
+        "precision": 0.4603174603174603,
+        "recall": 0.5686274509803921,
+        "micro_f1": 0.5087719298245614
+      }
+    }
+  },
+  "v2": {
+    "tp": 805,
+    "fp": 698,
+    "fn": 1003,
+    "precision": 0.5355954757152362,
+    "recall": 0.4452433628318584,
+    "micro_f1": 0.48625792811839325,
+    "n": 2116,
+    "exact": 917,
+    "challenge_passed": 16,
+    "challenge": [
+      {
+        "family": "routine",
+        "target": "Attach the receipt",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Attach the receipt to the reimbursement form.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The red cable",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The red cable connects the monitor to the dock.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "Could you check",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Could you check whether the front desk has my envelope?",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The train leaves",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The train leaves platform nine at ten past six.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "Working with Morgan",
+        "required_any": "dislike|disapproval",
+        "forbidden": "approval|love",
+        "passage": "Working with Morgan is something I absolutely loathe.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "This design",
+        "required_any": "dislike|disapproval|disgust",
+        "forbidden": "admiration",
+        "passage": "This design repels me in every possible way.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I cannot stand",
+        "required_any": "dislike|annoyance|disapproval",
+        "forbidden": "love",
+        "passage": "I cannot stand sharing an office with that guy.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I'm really not fond",
+        "required_any": "dislike|disapproval",
+        "forbidden": "love",
+        "passage": "I'm really not fond of the new director.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "negation",
+        "target": "I don't resent",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "I don't resent my sister for getting the scholarship.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "The noise no longer",
+        "required_any": "-",
+        "forbidden": "annoyance|anger",
+        "passage": "The noise no longer bothers me.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "I am far from relieved",
+        "required_any": "fear|nervousness",
+        "forbidden": "relief",
+        "passage": "I am far from relieved. The second alarm is still ringing.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "quotation",
+        "target": "Copy the phrase",
+        "required_any": "-",
+        "forbidden": "anger|dislike|disgust",
+        "passage": "Copy the phrase \u201cthat revolts me\u201d into the first column.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "The example sentence",
+        "required_any": "-",
+        "forbidden": "sadness|grief",
+        "passage": "The example sentence on the grammar quiz is \u201cI miss my mother.\u201d",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "How do you spell",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "How do you spell the word resentment?",
+        "actual": [
+          "curiosity"
+        ],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "The minutes say",
+        "required_any": "-",
+        "forbidden": "anger",
+        "passage": "The minutes say the treasurer described herself as furious.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "According to the report",
+        "required_any": "-",
+        "forbidden": "fear",
+        "passage": "According to the report, several passengers experienced fear.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "indirect",
+        "target": "I still set",
+        "required_any": "sadness|grief",
+        "forbidden": "joy",
+        "passage": "I still set a place for Dad at dinner. His chair has been empty since the funeral.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "My hands won't stop",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "My hands won't stop shaking. What if the surgeon calls with bad news?",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "They remembered",
+        "required_any": "gratitude|joy|surprise",
+        "forbidden": "anger",
+        "passage": "They remembered my birthday even after all these years!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Brilliant",
+        "required_any": "annoyance|disapproval|disappointment",
+        "forbidden": "admiration|approval",
+        "passage": "Brilliant. Another cancelled flight and a night on the terminal floor.",
+        "actual": [
+          "admiration"
+        ],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Just what I needed",
+        "required_any": "annoyance|disappointment",
+        "forbidden": "desire|joy",
+        "passage": "Just what I needed. Rain pouring through the ceiling again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "I can breathe",
+        "required_any": "relief",
+        "forbidden": "fear",
+        "passage": "The missing toddler has been found safe. I can breathe again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "admiration|joy|pride",
+        "forbidden": "anger",
+        "passage": "You spent four years learning to walk after the crash. You did it!",
+        "actual": [
+          "pride"
+        ],
+        "passed": true
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "anger|disapproval",
+        "forbidden": "admiration|joy",
+        "passage": "I trusted you with the only copy and now it is ashes. You did it!",
+        "actual": [
+          "pride"
+        ],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "I'm thrilled",
+        "required_any": "excitement|joy",
+        "forbidden": "fear",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "but I'm terrified",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "fear"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "I felt awful",
+        "required_any": "remorse|sadness",
+        "forbidden": "relief",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "disgust"
+        ],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "the guilt lifted",
+        "required_any": "relief",
+        "forbidden": "anger",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "love",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "sadness"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "fear|caring|nervousness",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "sadness"
+        ],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "I'm legit buzzing",
+        "required_any": "excitement|joy",
+        "forbidden": "sadness",
+        "passage": "I'm legit buzzing over that last-minute goal.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "That last message",
+        "required_any": "amusement",
+        "forbidden": "anger",
+        "passage": "That last message had me wheezing lol.",
+        "actual": [
+          "amusement"
+        ],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The sample exhibited",
+        "required_any": "-",
+        "forbidden": "disgust",
+        "passage": "The sample exhibited signs of decay at room temperature.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The committee named",
+        "required_any": "-",
+        "forbidden": "pride|admiration",
+        "passage": "The committee named Pride Street as the meeting location.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "anticipation",
+        "target": "I keep picturing",
+        "required_any": "optimism|desire|excitement",
+        "forbidden": "grief",
+        "passage": "I keep picturing the garden in spring. Maybe this year everything will bloom.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "apology",
+        "target": "I owe you",
+        "required_any": "remorse",
+        "forbidden": "anger",
+        "passage": "I owe you an apology for taking the credit that belonged to you.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "gratitude",
+        "target": "You covered",
+        "required_any": "gratitude",
+        "forbidden": "anger",
+        "passage": "You covered my shift so I could be there for Mum. Thank you from the bottom of my heart.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "uncertainty",
+        "target": "I can't make sense",
+        "required_any": "confusion",
+        "forbidden": "admiration",
+        "passage": "I can't make sense of the two different totals on this invoice.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "embarrassment",
+        "target": "I wanted the floor",
+        "required_any": "embarrassment",
+        "forbidden": "joy",
+        "passage": "I wanted the floor to swallow me when I called the principal Mum.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "surprise",
+        "target": "Nobody told me",
+        "required_any": "surprise",
+        "forbidden": "anger",
+        "passage": "Nobody told me the little shed contained an entire observatory!",
+        "actual": [],
+        "passed": false
+      }
+    ],
+    "per_label": {
+      "admiration": {
+        "tp": 123,
+        "fp": 95,
+        "fn": 77,
+        "precision": 0.5642201834862385,
+        "recall": 0.615,
+        "micro_f1": 0.5885167464114832
+      },
+      "amusement": {
+        "tp": 75,
+        "fp": 17,
+        "fn": 26,
+        "precision": 0.8152173913043478,
+        "recall": 0.7425742574257426,
+        "micro_f1": 0.7772020725388601
+      },
+      "anger": {
+        "tp": 33,
+        "fp": 29,
+        "fn": 55,
+        "precision": 0.532258064516129,
+        "recall": 0.375,
+        "micro_f1": 0.44
+      },
+      "annoyance": {
+        "tp": 22,
+        "fp": 39,
+        "fn": 127,
+        "precision": 0.36065573770491804,
+        "recall": 0.1476510067114094,
+        "micro_f1": 0.20952380952380953
+      },
+      "approval": {
+        "tp": 40,
+        "fp": 64,
+        "fn": 104,
+        "precision": 0.38461538461538464,
+        "recall": 0.2777777777777778,
+        "micro_f1": 0.3225806451612903
+      },
+      "caring": {
+        "tp": 12,
+        "fp": 23,
+        "fn": 35,
+        "precision": 0.34285714285714286,
+        "recall": 0.2553191489361702,
+        "micro_f1": 0.2926829268292683
+      },
+      "confusion": {
+        "tp": 16,
+        "fp": 33,
+        "fn": 36,
+        "precision": 0.32653061224489793,
+        "recall": 0.3076923076923077,
+        "micro_f1": 0.31683168316831684
+      },
+      "curiosity": {
+        "tp": 47,
+        "fp": 49,
+        "fn": 75,
+        "precision": 0.4895833333333333,
+        "recall": 0.38524590163934425,
+        "micro_f1": 0.43119266055045874
+      },
+      "desire": {
+        "tp": 6,
+        "fp": 13,
+        "fn": 19,
+        "precision": 0.3157894736842105,
+        "recall": 0.24,
+        "micro_f1": 0.2727272727272727
+      },
+      "disappointment": {
+        "tp": 6,
+        "fp": 9,
+        "fn": 66,
+        "precision": 0.4,
+        "recall": 0.08333333333333333,
+        "micro_f1": 0.13793103448275862
+      },
+      "disapproval": {
+        "tp": 30,
+        "fp": 56,
+        "fn": 77,
+        "precision": 0.3488372093023256,
+        "recall": 0.2803738317757009,
+        "micro_f1": 0.31088082901554404
+      },
+      "disgust": {
+        "tp": 19,
+        "fp": 25,
+        "fn": 30,
+        "precision": 0.4318181818181818,
+        "recall": 0.3877551020408163,
+        "micro_f1": 0.40860215053763443
+      },
+      "embarrassment": {
+        "tp": 4,
+        "fp": 9,
+        "fn": 7,
+        "precision": 0.3076923076923077,
+        "recall": 0.36363636363636365,
+        "micro_f1": 0.3333333333333333
+      },
+      "excitement": {
+        "tp": 16,
+        "fp": 29,
+        "fn": 25,
+        "precision": 0.35555555555555557,
+        "recall": 0.3902439024390244,
+        "micro_f1": 0.37209302325581395
+      },
+      "fear": {
+        "tp": 21,
+        "fp": 11,
+        "fn": 14,
+        "precision": 0.65625,
+        "recall": 0.6,
+        "micro_f1": 0.6268656716417911
+      },
+      "gratitude": {
+        "tp": 120,
+        "fp": 22,
+        "fn": 14,
+        "precision": 0.8450704225352113,
+        "recall": 0.8955223880597015,
+        "micro_f1": 0.8695652173913043
+      },
+      "grief": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "joy": {
+        "tp": 29,
+        "fp": 26,
+        "fn": 30,
+        "precision": 0.5272727272727272,
+        "recall": 0.4915254237288136,
+        "micro_f1": 0.5087719298245614
+      },
+      "love": {
+        "tp": 73,
+        "fp": 34,
+        "fn": 26,
+        "precision": 0.6822429906542056,
+        "recall": 0.7373737373737373,
+        "micro_f1": 0.7087378640776699
+      },
+      "nervousness": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.5,
+        "recall": 0.2857142857142857,
+        "micro_f1": 0.36363636363636365
+      },
+      "optimism": {
+        "tp": 39,
+        "fp": 25,
+        "fn": 32,
+        "precision": 0.609375,
+        "recall": 0.5492957746478874,
+        "micro_f1": 0.5777777777777777
+      },
+      "pride": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "micro_f1": 0.4444444444444444
+      },
+      "realization": {
+        "tp": 9,
+        "fp": 4,
+        "fn": 42,
+        "precision": 0.6923076923076923,
+        "recall": 0.17647058823529413,
+        "micro_f1": 0.28125
+      },
+      "relief": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "remorse": {
+        "tp": 15,
+        "fp": 15,
+        "fn": 6,
+        "precision": 0.5,
+        "recall": 0.7142857142857143,
+        "micro_f1": 0.5882352941176471
+      },
+      "sadness": {
+        "tp": 24,
+        "fp": 33,
+        "fn": 36,
+        "precision": 0.42105263157894735,
+        "recall": 0.4,
+        "micro_f1": 0.41025641025641024
+      },
+      "surprise": {
+        "tp": 22,
+        "fp": 30,
+        "fn": 29,
+        "precision": 0.4230769230769231,
+        "recall": 0.43137254901960786,
+        "micro_f1": 0.42718446601941745
+      }
+    }
+  },
+  "v3": {
+    "tp": 906,
+    "fp": 1810,
+    "fn": 902,
+    "precision": 0.3335787923416789,
+    "recall": 0.5011061946902655,
+    "micro_f1": 0.4005305039787798,
+    "n": 2116,
+    "exact": 755,
+    "challenge_passed": 18,
+    "challenge": [
+      {
+        "family": "routine",
+        "target": "Attach the receipt",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Attach the receipt to the reimbursement form.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The red cable",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The red cable connects the monitor to the dock.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "Could you check",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Could you check whether the front desk has my envelope?",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The train leaves",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The train leaves platform nine at ten past six.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "Working with Morgan",
+        "required_any": "dislike|disapproval",
+        "forbidden": "approval|love",
+        "passage": "Working with Morgan is something I absolutely loathe.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "This design",
+        "required_any": "dislike|disapproval|disgust",
+        "forbidden": "admiration",
+        "passage": "This design repels me in every possible way.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I cannot stand",
+        "required_any": "dislike|annoyance|disapproval",
+        "forbidden": "love",
+        "passage": "I cannot stand sharing an office with that guy.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I'm really not fond",
+        "required_any": "dislike|disapproval",
+        "forbidden": "love",
+        "passage": "I'm really not fond of the new director.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "negation",
+        "target": "I don't resent",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "I don't resent my sister for getting the scholarship.",
+        "actual": [
+          "disapproval"
+        ],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "The noise no longer",
+        "required_any": "-",
+        "forbidden": "annoyance|anger",
+        "passage": "The noise no longer bothers me.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "I am far from relieved",
+        "required_any": "fear|nervousness",
+        "forbidden": "relief",
+        "passage": "I am far from relieved. The second alarm is still ringing.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "quotation",
+        "target": "Copy the phrase",
+        "required_any": "-",
+        "forbidden": "anger|dislike|disgust",
+        "passage": "Copy the phrase \u201cthat revolts me\u201d into the first column.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "The example sentence",
+        "required_any": "-",
+        "forbidden": "sadness|grief",
+        "passage": "The example sentence on the grammar quiz is \u201cI miss my mother.\u201d",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "How do you spell",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "How do you spell the word resentment?",
+        "actual": [
+          "curiosity"
+        ],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "The minutes say",
+        "required_any": "-",
+        "forbidden": "anger",
+        "passage": "The minutes say the treasurer described herself as furious.",
+        "actual": [
+          "annoyance"
+        ],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "According to the report",
+        "required_any": "-",
+        "forbidden": "fear",
+        "passage": "According to the report, several passengers experienced fear.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "indirect",
+        "target": "I still set",
+        "required_any": "sadness|grief",
+        "forbidden": "joy",
+        "passage": "I still set a place for Dad at dinner. His chair has been empty since the funeral.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "My hands won't stop",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "My hands won't stop shaking. What if the surgeon calls with bad news?",
+        "actual": [
+          "anger",
+          "annoyance",
+          "disappointment",
+          "disapproval",
+          "disgust"
+        ],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "They remembered",
+        "required_any": "gratitude|joy|surprise",
+        "forbidden": "anger",
+        "passage": "They remembered my birthday even after all these years!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Brilliant",
+        "required_any": "annoyance|disapproval|disappointment",
+        "forbidden": "admiration|approval",
+        "passage": "Brilliant. Another cancelled flight and a night on the terminal floor.",
+        "actual": [
+          "admiration"
+        ],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Just what I needed",
+        "required_any": "annoyance|disappointment",
+        "forbidden": "desire|joy",
+        "passage": "Just what I needed. Rain pouring through the ceiling again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "I can breathe",
+        "required_any": "relief",
+        "forbidden": "fear",
+        "passage": "The missing toddler has been found safe. I can breathe again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "admiration|joy|pride",
+        "forbidden": "anger",
+        "passage": "You spent four years learning to walk after the crash. You did it!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "anger|disapproval",
+        "forbidden": "admiration|joy",
+        "passage": "I trusted you with the only copy and now it is ashes. You did it!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "I'm thrilled",
+        "required_any": "excitement|joy",
+        "forbidden": "fear",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "excitement",
+          "surprise"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "but I'm terrified",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "fear"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "I felt awful",
+        "required_any": "remorse|sadness",
+        "forbidden": "relief",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "disappointment",
+          "disgust",
+          "fear"
+        ],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "the guilt lifted",
+        "required_any": "relief",
+        "forbidden": "anger",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "anger",
+          "sadness"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "love",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "caring"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "fear|caring|nervousness",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "caring"
+        ],
+        "passed": true
+      },
+      {
+        "family": "slang",
+        "target": "I'm legit buzzing",
+        "required_any": "excitement|joy",
+        "forbidden": "sadness",
+        "passage": "I'm legit buzzing over that last-minute goal.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "That last message",
+        "required_any": "amusement",
+        "forbidden": "anger",
+        "passage": "That last message had me wheezing lol.",
+        "actual": [
+          "amusement"
+        ],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The sample exhibited",
+        "required_any": "-",
+        "forbidden": "disgust",
+        "passage": "The sample exhibited signs of decay at room temperature.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The committee named",
+        "required_any": "-",
+        "forbidden": "pride|admiration",
+        "passage": "The committee named Pride Street as the meeting location.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "anticipation",
+        "target": "I keep picturing",
+        "required_any": "optimism|desire|excitement",
+        "forbidden": "grief",
+        "passage": "I keep picturing the garden in spring. Maybe this year everything will bloom.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "apology",
+        "target": "I owe you",
+        "required_any": "remorse",
+        "forbidden": "anger",
+        "passage": "I owe you an apology for taking the credit that belonged to you.",
+        "actual": [
+          "remorse"
+        ],
+        "passed": true
+      },
+      {
+        "family": "gratitude",
+        "target": "You covered",
+        "required_any": "gratitude",
+        "forbidden": "anger",
+        "passage": "You covered my shift so I could be there for Mum. Thank you from the bottom of my heart.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "uncertainty",
+        "target": "I can't make sense",
+        "required_any": "confusion",
+        "forbidden": "admiration",
+        "passage": "I can't make sense of the two different totals on this invoice.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "embarrassment",
+        "target": "I wanted the floor",
+        "required_any": "embarrassment",
+        "forbidden": "joy",
+        "passage": "I wanted the floor to swallow me when I called the principal Mum.",
+        "actual": [
+          "fear"
+        ],
+        "passed": false
+      },
+      {
+        "family": "surprise",
+        "target": "Nobody told me",
+        "required_any": "surprise",
+        "forbidden": "anger",
+        "passage": "Nobody told me the little shed contained an entire observatory!",
+        "actual": [],
+        "passed": false
+      }
+    ],
+    "per_label": {
+      "admiration": {
+        "tp": 117,
+        "fp": 94,
+        "fn": 83,
+        "precision": 0.5545023696682464,
+        "recall": 0.585,
+        "micro_f1": 0.5693430656934306
+      },
+      "amusement": {
+        "tp": 90,
+        "fp": 50,
+        "fn": 11,
+        "precision": 0.6428571428571429,
+        "recall": 0.8910891089108911,
+        "micro_f1": 0.7468879668049793
+      },
+      "anger": {
+        "tp": 39,
+        "fp": 114,
+        "fn": 49,
+        "precision": 0.2549019607843137,
+        "recall": 0.4431818181818182,
+        "micro_f1": 0.3236514522821577
+      },
+      "annoyance": {
+        "tp": 51,
+        "fp": 199,
+        "fn": 98,
+        "precision": 0.204,
+        "recall": 0.3422818791946309,
+        "micro_f1": 0.2556390977443609
+      },
+      "approval": {
+        "tp": 45,
+        "fp": 176,
+        "fn": 99,
+        "precision": 0.20361990950226244,
+        "recall": 0.3125,
+        "micro_f1": 0.2465753424657534
+      },
+      "caring": {
+        "tp": 12,
+        "fp": 41,
+        "fn": 35,
+        "precision": 0.22641509433962265,
+        "recall": 0.2553191489361702,
+        "micro_f1": 0.24
+      },
+      "confusion": {
+        "tp": 19,
+        "fp": 116,
+        "fn": 33,
+        "precision": 0.14074074074074075,
+        "recall": 0.36538461538461536,
+        "micro_f1": 0.20320855614973263
+      },
+      "curiosity": {
+        "tp": 89,
+        "fp": 107,
+        "fn": 33,
+        "precision": 0.45408163265306123,
+        "recall": 0.7295081967213115,
+        "micro_f1": 0.559748427672956
+      },
+      "desire": {
+        "tp": 4,
+        "fp": 21,
+        "fn": 21,
+        "precision": 0.16,
+        "recall": 0.16,
+        "micro_f1": 0.16
+      },
+      "disappointment": {
+        "tp": 10,
+        "fp": 111,
+        "fn": 62,
+        "precision": 0.08264462809917356,
+        "recall": 0.1388888888888889,
+        "micro_f1": 0.10362694300518134
+      },
+      "disapproval": {
+        "tp": 38,
+        "fp": 133,
+        "fn": 69,
+        "precision": 0.2222222222222222,
+        "recall": 0.35514018691588783,
+        "micro_f1": 0.2733812949640288
+      },
+      "disgust": {
+        "tp": 11,
+        "fp": 63,
+        "fn": 38,
+        "precision": 0.14864864864864866,
+        "recall": 0.22448979591836735,
+        "micro_f1": 0.17886178861788618
+      },
+      "embarrassment": {
+        "tp": 1,
+        "fp": 13,
+        "fn": 10,
+        "precision": 0.07142857142857142,
+        "recall": 0.09090909090909091,
+        "micro_f1": 0.08
+      },
+      "excitement": {
+        "tp": 17,
+        "fp": 81,
+        "fn": 24,
+        "precision": 0.17346938775510204,
+        "recall": 0.4146341463414634,
+        "micro_f1": 0.2446043165467626
+      },
+      "fear": {
+        "tp": 20,
+        "fp": 56,
+        "fn": 15,
+        "precision": 0.2631578947368421,
+        "recall": 0.5714285714285714,
+        "micro_f1": 0.36036036036036034
+      },
+      "gratitude": {
+        "tp": 116,
+        "fp": 13,
+        "fn": 18,
+        "precision": 0.8992248062015504,
+        "recall": 0.8656716417910447,
+        "micro_f1": 0.8821292775665399
+      },
+      "grief": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "joy": {
+        "tp": 28,
+        "fp": 72,
+        "fn": 31,
+        "precision": 0.28,
+        "recall": 0.4745762711864407,
+        "micro_f1": 0.3522012578616352
+      },
+      "love": {
+        "tp": 89,
+        "fp": 31,
+        "fn": 10,
+        "precision": 0.7416666666666667,
+        "recall": 0.898989898989899,
+        "micro_f1": 0.8127853881278538
+      },
+      "nervousness": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "optimism": {
+        "tp": 36,
+        "fp": 35,
+        "fn": 35,
+        "precision": 0.5070422535211268,
+        "recall": 0.5070422535211268,
+        "micro_f1": 0.5070422535211268
+      },
+      "pride": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "realization": {
+        "tp": 7,
+        "fp": 43,
+        "fn": 44,
+        "precision": 0.14,
+        "recall": 0.13725490196078433,
+        "micro_f1": 0.13861386138613863
+      },
+      "relief": {
+        "tp": 0,
+        "fp": 14,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "remorse": {
+        "tp": 16,
+        "fp": 27,
+        "fn": 5,
+        "precision": 0.37209302325581395,
+        "recall": 0.7619047619047619,
+        "micro_f1": 0.5
+      },
+      "sadness": {
+        "tp": 24,
+        "fp": 74,
+        "fn": 36,
+        "precision": 0.24489795918367346,
+        "recall": 0.4,
+        "micro_f1": 0.3037974683544304
+      },
+      "surprise": {
+        "tp": 27,
+        "fp": 94,
+        "fn": 24,
+        "precision": 0.2231404958677686,
+        "recall": 0.5294117647058824,
+        "micro_f1": 0.313953488372093
+      }
+    }
+  },
+  "pretrained": {
+    "tp": 945,
+    "fp": 644,
+    "fn": 863,
+    "precision": 0.5947136563876652,
+    "recall": 0.5226769911504425,
+    "micro_f1": 0.556373270532823,
+    "n": 2116,
+    "exact": 1029,
+    "challenge_passed": 18,
+    "challenge": [
+      {
+        "family": "routine",
+        "target": "Attach the receipt",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Attach the receipt to the reimbursement form.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "The red cable",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The red cable connects the monitor to the dock.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "routine",
+        "target": "Could you check",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "Could you check whether the front desk has my envelope?",
+        "actual": [
+          "curiosity"
+        ],
+        "passed": false
+      },
+      {
+        "family": "routine",
+        "target": "The train leaves",
+        "required_any": "-",
+        "forbidden": "*",
+        "passage": "The train leaves platform nine at ten past six.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "Working with Morgan",
+        "required_any": "dislike|disapproval",
+        "forbidden": "approval|love",
+        "passage": "Working with Morgan is something I absolutely loathe.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "This design",
+        "required_any": "dislike|disapproval|disgust",
+        "forbidden": "admiration",
+        "passage": "This design repels me in every possible way.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "dislike",
+        "target": "I cannot stand",
+        "required_any": "dislike|annoyance|disapproval",
+        "forbidden": "love",
+        "passage": "I cannot stand sharing an office with that guy.",
+        "actual": [
+          "disapproval"
+        ],
+        "passed": true
+      },
+      {
+        "family": "dislike",
+        "target": "I'm really not fond",
+        "required_any": "dislike|disapproval",
+        "forbidden": "love",
+        "passage": "I'm really not fond of the new director.",
+        "actual": [
+          "disapproval"
+        ],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "I don't resent",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "I don't resent my sister for getting the scholarship.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "The noise no longer",
+        "required_any": "-",
+        "forbidden": "annoyance|anger",
+        "passage": "The noise no longer bothers me.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "negation",
+        "target": "I am far from relieved",
+        "required_any": "fear|nervousness",
+        "forbidden": "relief",
+        "passage": "I am far from relieved. The second alarm is still ringing.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "quotation",
+        "target": "Copy the phrase",
+        "required_any": "-",
+        "forbidden": "anger|dislike|disgust",
+        "passage": "Copy the phrase \u201cthat revolts me\u201d into the first column.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "quotation",
+        "target": "The example sentence",
+        "required_any": "-",
+        "forbidden": "sadness|grief",
+        "passage": "The example sentence on the grammar quiz is \u201cI miss my mother.\u201d",
+        "actual": [
+          "sadness"
+        ],
+        "passed": false
+      },
+      {
+        "family": "quotation",
+        "target": "How do you spell",
+        "required_any": "-",
+        "forbidden": "anger|dislike",
+        "passage": "How do you spell the word resentment?",
+        "actual": [
+          "curiosity"
+        ],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "The minutes say",
+        "required_any": "-",
+        "forbidden": "anger",
+        "passage": "The minutes say the treasurer described herself as furious.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "reported",
+        "target": "According to the report",
+        "required_any": "-",
+        "forbidden": "fear",
+        "passage": "According to the report, several passengers experienced fear.",
+        "actual": [
+          "fear"
+        ],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "I still set",
+        "required_any": "sadness|grief",
+        "forbidden": "joy",
+        "passage": "I still set a place for Dad at dinner. His chair has been empty since the funeral.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "My hands won't stop",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "My hands won't stop shaking. What if the surgeon calls with bad news?",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "indirect",
+        "target": "They remembered",
+        "required_any": "gratitude|joy|surprise",
+        "forbidden": "anger",
+        "passage": "They remembered my birthday even after all these years!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Brilliant",
+        "required_any": "annoyance|disapproval|disappointment",
+        "forbidden": "admiration|approval",
+        "passage": "Brilliant. Another cancelled flight and a night on the terminal floor.",
+        "actual": [
+          "admiration"
+        ],
+        "passed": false
+      },
+      {
+        "family": "sarcasm",
+        "target": "Just what I needed",
+        "required_any": "annoyance|disappointment",
+        "forbidden": "desire|joy",
+        "passage": "Just what I needed. Rain pouring through the ceiling again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "I can breathe",
+        "required_any": "relief",
+        "forbidden": "fear",
+        "passage": "The missing toddler has been found safe. I can breathe again.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "admiration|joy|pride",
+        "forbidden": "anger",
+        "passage": "You spent four years learning to walk after the crash. You did it!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "context",
+        "target": "You did it",
+        "required_any": "anger|disapproval",
+        "forbidden": "admiration|joy",
+        "passage": "I trusted you with the only copy and now it is ashes. You did it!",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "I'm thrilled",
+        "required_any": "excitement|joy",
+        "forbidden": "fear",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "joy"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "but I'm terrified",
+        "required_any": "fear|nervousness",
+        "forbidden": "joy",
+        "passage": "I'm thrilled you made the orchestra, but I'm terrified about tomorrow's audition.",
+        "actual": [
+          "fear"
+        ],
+        "passed": true
+      },
+      {
+        "family": "shift",
+        "target": "I felt awful",
+        "required_any": "remorse|sadness",
+        "forbidden": "relief",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "disgust"
+        ],
+        "passed": false
+      },
+      {
+        "family": "shift",
+        "target": "the guilt lifted",
+        "required_any": "relief",
+        "forbidden": "anger",
+        "passage": "I felt awful about the broken vase. Then she forgave me and the guilt lifted.",
+        "actual": [
+          "remorse"
+        ],
+        "passed": false
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "love",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "love"
+        ],
+        "passed": true
+      },
+      {
+        "family": "mixed",
+        "target": "I adore",
+        "required_any": "fear|caring|nervousness",
+        "forbidden": "anger",
+        "passage": "I adore my brother and worry constantly that he'll get hurt.",
+        "actual": [
+          "love"
+        ],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "I'm legit buzzing",
+        "required_any": "excitement|joy",
+        "forbidden": "sadness",
+        "passage": "I'm legit buzzing over that last-minute goal.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "slang",
+        "target": "That last message",
+        "required_any": "amusement",
+        "forbidden": "anger",
+        "passage": "That last message had me wheezing lol.",
+        "actual": [
+          "amusement"
+        ],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The sample exhibited",
+        "required_any": "-",
+        "forbidden": "disgust",
+        "passage": "The sample exhibited signs of decay at room temperature.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "literal",
+        "target": "The committee named",
+        "required_any": "-",
+        "forbidden": "pride|admiration",
+        "passage": "The committee named Pride Street as the meeting location.",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "family": "anticipation",
+        "target": "I keep picturing",
+        "required_any": "optimism|desire|excitement",
+        "forbidden": "grief",
+        "passage": "I keep picturing the garden in spring. Maybe this year everything will bloom.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "apology",
+        "target": "I owe you",
+        "required_any": "remorse",
+        "forbidden": "anger",
+        "passage": "I owe you an apology for taking the credit that belonged to you.",
+        "actual": [
+          "remorse"
+        ],
+        "passed": true
+      },
+      {
+        "family": "gratitude",
+        "target": "You covered",
+        "required_any": "gratitude",
+        "forbidden": "anger",
+        "passage": "You covered my shift so I could be there for Mum. Thank you from the bottom of my heart.",
+        "actual": [],
+        "passed": false
+      },
+      {
+        "family": "uncertainty",
+        "target": "I can't make sense",
+        "required_any": "confusion",
+        "forbidden": "admiration",
+        "passage": "I can't make sense of the two different totals on this invoice.",
+        "actual": [
+          "confusion"
+        ],
+        "passed": true
+      },
+      {
+        "family": "embarrassment",
+        "target": "I wanted the floor",
+        "required_any": "embarrassment",
+        "forbidden": "joy",
+        "passage": "I wanted the floor to swallow me when I called the principal Mum.",
+        "actual": [
+          "desire"
+        ],
+        "passed": false
+      },
+      {
+        "family": "surprise",
+        "target": "Nobody told me",
+        "required_any": "surprise",
+        "forbidden": "anger",
+        "passage": "Nobody told me the little shed contained an entire observatory!",
+        "actual": [],
+        "passed": false
+      }
+    ],
+    "per_label": {
+      "admiration": {
+        "tp": 138,
+        "fp": 81,
+        "fn": 62,
+        "precision": 0.6301369863013698,
+        "recall": 0.69,
+        "micro_f1": 0.6587112171837709
+      },
+      "amusement": {
+        "tp": 90,
+        "fp": 25,
+        "fn": 11,
+        "precision": 0.782608695652174,
+        "recall": 0.8910891089108911,
+        "micro_f1": 0.8333333333333334
+      },
+      "anger": {
+        "tp": 46,
+        "fp": 31,
+        "fn": 42,
+        "precision": 0.5974025974025974,
+        "recall": 0.5227272727272727,
+        "micro_f1": 0.5575757575757576
+      },
+      "annoyance": {
+        "tp": 26,
+        "fp": 23,
+        "fn": 123,
+        "precision": 0.5306122448979592,
+        "recall": 0.174496644295302,
+        "micro_f1": 0.26262626262626265
+      },
+      "approval": {
+        "tp": 53,
+        "fp": 85,
+        "fn": 91,
+        "precision": 0.38405797101449274,
+        "recall": 0.3680555555555556,
+        "micro_f1": 0.375886524822695
+      },
+      "caring": {
+        "tp": 20,
+        "fp": 25,
+        "fn": 27,
+        "precision": 0.4444444444444444,
+        "recall": 0.425531914893617,
+        "micro_f1": 0.43478260869565216
+      },
+      "confusion": {
+        "tp": 21,
+        "fp": 52,
+        "fn": 31,
+        "precision": 0.2876712328767123,
+        "recall": 0.40384615384615385,
+        "micro_f1": 0.336
+      },
+      "curiosity": {
+        "tp": 55,
+        "fp": 55,
+        "fn": 67,
+        "precision": 0.5,
+        "recall": 0.45081967213114754,
+        "micro_f1": 0.47413793103448276
+      },
+      "desire": {
+        "tp": 12,
+        "fp": 10,
+        "fn": 13,
+        "precision": 0.5454545454545454,
+        "recall": 0.48,
+        "micro_f1": 0.5106382978723404
+      },
+      "disappointment": {
+        "tp": 11,
+        "fp": 8,
+        "fn": 61,
+        "precision": 0.5789473684210527,
+        "recall": 0.1527777777777778,
+        "micro_f1": 0.24175824175824176
+      },
+      "disapproval": {
+        "tp": 48,
+        "fp": 62,
+        "fn": 59,
+        "precision": 0.43636363636363634,
+        "recall": 0.4485981308411215,
+        "micro_f1": 0.4423963133640553
+      },
+      "disgust": {
+        "tp": 18,
+        "fp": 10,
+        "fn": 31,
+        "precision": 0.6428571428571429,
+        "recall": 0.3673469387755102,
+        "micro_f1": 0.4675324675324675
+      },
+      "embarrassment": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.8333333333333334,
+        "recall": 0.45454545454545453,
+        "micro_f1": 0.5882352941176471
+      },
+      "excitement": {
+        "tp": 13,
+        "fp": 12,
+        "fn": 28,
+        "precision": 0.52,
+        "recall": 0.3170731707317073,
+        "micro_f1": 0.3939393939393939
+      },
+      "fear": {
+        "tp": 23,
+        "fp": 14,
+        "fn": 12,
+        "precision": 0.6216216216216216,
+        "recall": 0.6571428571428571,
+        "micro_f1": 0.6388888888888888
+      },
+      "gratitude": {
+        "tp": 120,
+        "fp": 10,
+        "fn": 14,
+        "precision": 0.9230769230769231,
+        "recall": 0.8955223880597015,
+        "micro_f1": 0.9090909090909091
+      },
+      "grief": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "joy": {
+        "tp": 37,
+        "fp": 26,
+        "fn": 22,
+        "precision": 0.5873015873015873,
+        "recall": 0.6271186440677966,
+        "micro_f1": 0.6065573770491803
+      },
+      "love": {
+        "tp": 88,
+        "fp": 29,
+        "fn": 11,
+        "precision": 0.7521367521367521,
+        "recall": 0.8888888888888888,
+        "micro_f1": 0.8148148148148148
+      },
+      "nervousness": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.5,
+        "recall": 0.14285714285714285,
+        "micro_f1": 0.2222222222222222
+      },
+      "optimism": {
+        "tp": 36,
+        "fp": 15,
+        "fn": 35,
+        "precision": 0.7058823529411765,
+        "recall": 0.5070422535211268,
+        "micro_f1": 0.5901639344262295
+      },
+      "pride": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "realization": {
+        "tp": 6,
+        "fp": 5,
+        "fn": 45,
+        "precision": 0.5454545454545454,
+        "recall": 0.11764705882352941,
+        "micro_f1": 0.1935483870967742
+      },
+      "relief": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "micro_f1": 0.0
+      },
+      "remorse": {
+        "tp": 17,
+        "fp": 15,
+        "fn": 4,
+        "precision": 0.53125,
+        "recall": 0.8095238095238095,
+        "micro_f1": 0.6415094339622641
+      },
+      "sadness": {
+        "tp": 36,
+        "fp": 31,
+        "fn": 24,
+        "precision": 0.5373134328358209,
+        "recall": 0.6,
+        "micro_f1": 0.5669291338582677
+      },
+      "surprise": {
+        "tp": 25,
+        "fp": 18,
+        "fn": 26,
+        "precision": 0.5813953488372093,
+        "recall": 0.49019607843137253,
+        "micro_f1": 0.5319148936170213
+      }
+    }
+  }
+}
