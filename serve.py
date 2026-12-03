@@ -13,7 +13,6 @@ def interpret(text):
     return run_reader(text)
 from passage_v3 import Predictor, OUT as V3_OUT
 
-# Publish only checkpoints from a completed training run.
 from threading import Lock
 from functools import lru_cache
 from dialogue_v5 import predict as predict_dialogue
@@ -65,6 +64,19 @@ TAGGERS = {
 MODELS = {name: load(name) for name in ("jev-like", "bigru")}
 
 
+PAGES = {
+    "/": ROOT / "compare.html",
+    "/dialogue": ROOT / "dialogue-v5.html",
+    "/benchmark": ROOT / "benchmark-v4.html",
+    "/dialogue-results": DIALOGUE_AUDIT / "results.json",
+    "/dialogue-predictions": DIALOGUE_AUDIT / "predictions.jsonl",
+    "/held-out-comments": ROOT / "evaluation/v4/comment-predictions.jsonl",
+    "/stance-results": V4_OUT / "literary-evaluation.json",
+    "/benchmark-results": V4_OUT / "evaluation.json",
+}
+CONTENT_TYPES = {".html": "text/html; charset=utf-8", ".json": "application/json", ".jsonl": "application/x-ndjson"}
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 20
 
@@ -77,26 +89,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
-        if self.path == "/dialogue":
-            return self.reply(200,(ROOT/"dialogue-v5.html").read_bytes(),"text/html; charset=utf-8")
-        if self.path == "/dialogue-results":
-            return self.reply(200,(DIALOGUE_AUDIT/"results.json").read_bytes(),"application/json")
-        if self.path == "/dialogue-predictions":
-            return self.reply(200,(DIALOGUE_AUDIT/"predictions.jsonl").read_bytes(),"application/x-ndjson")
-        if self.path == "/benchmark":
-            return self.reply(200,(ROOT/"benchmark-v4.html").read_bytes(),"text/html; charset=utf-8")
-        if self.path == "/held-out-comments":
-            return self.reply(200,(ROOT/"evaluation/v4/comment-predictions.jsonl").read_bytes(),"application/x-ndjson")
-        if self.path == "/stance-results":
-            return self.reply(200,(V4_OUT/"literary-evaluation.json").read_bytes(),"application/json")
-        if self.path == "/benchmark-results":
-            return self.reply(200,(V4_OUT/"evaluation.json").read_bytes(),"application/json")
-        if self.path == "/":
-            self.reply(
-                200, (ROOT / "compare.html").read_bytes(), "text/html; charset=utf-8"
-            )
-        else:
-            self.send_error(404)
+        page = PAGES.get(self.path)
+        if page is None:
+            return self.send_error(404)
+        self.reply(200, page.read_bytes(), CONTENT_TYPES[page.suffix])
 
     def do_POST(self):
         if self.path != "/predict":
