@@ -1,0 +1,61 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "mode": "segment",
+      "weight": 0.0,
+      "hits": 69,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "mode": "surrounding",
+      "weight": 0.125,
+      "hits": 70,
+      "gained": 2,
+      "lost": 1
+    },
+    {
+      "mode": "surrounding",
+      "weight": 0.25,
+      "hits": 69,
+      "gained": 4,
+      "lost": 4
+    },
+    {
+      "mode": "surrounding",
+      "weight": 0.5,
+      "hits": 67,
+      "gained": 5,
+      "lost": 7
+    },
+    {
+      "mode": "learned surrounding",
+      "weight": 0.125,
+      "hits": 68,
+      "gained": 1,
+      "lost": 2
+    },
+    {
+      "mode": "learned surrounding",
+      "weight": 0.25,
+      "hits": 67,
+      "gained": 2,
+      "lost": 4
+    },
+    {
+      "mode": "learned surrounding",
+      "weight": 0.5,
+      "hits": 65,
+      "gained": 3,
+      "lost": 7
+    }
+  ],
+  "selected": {
+    "mode": "surrounding",
+    "weight": 0.125,
+    "hits": 70,
+    "gained": 2,
+    "lost": 1
+  }
+}
