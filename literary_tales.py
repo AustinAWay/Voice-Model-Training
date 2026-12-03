@@ -84,15 +84,20 @@ def story_cues():
         'HCAndersen-other.tar.gz': '6fd76babaa8585bfc34f66dc2ce991814aa6191ad768e164f270e0d202372672',
     }
     for name, digest in archives.items():
-        with tarfile.open(source_file(name, digest)) as archive:
-            for member in archive:
-                if not member.isfile():
+        for _, sentence, cue, label in annotated_cues(name, digest):
+            yield sentence, cue, label
+
+
+def annotated_cues(name, digest):
+    with tarfile.open(source_file(name, digest)) as archive:
+        for member in archive:
+            if not member.isfile():
+                continue
+            for line in archive.extractfile(member):
+                fields = line.decode('cp1252', errors='replace').split('\t')
+                if len(fields) < 14 or fields[1] not in CODES or not fields[11].startswith('['):
                     continue
-                for line in archive.extractfile(member):
-                    fields = line.decode('cp1252', errors='replace').split('\t')
-                    if len(fields) < 14 or fields[1] not in CODES or not fields[11].startswith('['):
-                        continue
-                    for cue in ast.literal_eval(fields[11]):
-                        cue = cue.strip()
-                        if cue and cue.casefold() in fields[13].casefold():
-                            yield fields[13].strip(), cue, CODES[fields[1]]
+                for cue in ast.literal_eval(fields[11]):
+                    cue = cue.strip()
+                    if cue and cue.casefold() in fields[13].casefold():
+                        yield member.name, fields[13].strip(), cue, CODES[fields[1]]

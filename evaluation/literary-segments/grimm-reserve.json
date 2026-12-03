@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "f2e885934c53a8bde8f4fd98eed43106ac8e1a718881c7f03d534b829293f06f",
+  "scheme": "Two annotators marked the same unique phrase and primary emotion; exclude trained and previously scored sentences and eight-word overlaps.",
+  "count": 163,
+  "labels": {
+    "sadness": 17,
+    "anger": 82,
+    "fear": 16,
+    "joy": 32,
+    "surprise": 11,
+    "disgust": 5
+  },
+  "rows_sha256": "0cffbf9291b136e9398458a95fecbabeeb5da70c4f2832fd100292a0feedc788"
+}
