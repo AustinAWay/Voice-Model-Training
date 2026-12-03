@@ -1,0 +1,111 @@
+{
+  "extra_texts": 3207,
+  "dev": 118,
+  "trials": [
+    {
+      "method": "logistic",
+      "C": 2.0,
+      "weight": 0.4,
+      "correct": 62
+    },
+    {
+      "method": "logistic",
+      "C": 2.0,
+      "weight": 1.0,
+      "correct": 65
+    },
+    {
+      "method": "logistic",
+      "C": 8.0,
+      "weight": 0.4,
+      "correct": 65
+    },
+    {
+      "method": "logistic",
+      "C": 8.0,
+      "weight": 1.0,
+      "correct": 65
+    },
+    {
+      "method": "boosting",
+      "C": 7,
+      "weight": 0.7,
+      "correct": 61
+    },
+    {
+      "method": "boosting",
+      "C": 15,
+      "weight": 0.7,
+      "correct": 59
+    }
+  ],
+  "selected": {
+    "method": "logistic",
+    "C": 2.0,
+    "weight": 1.0,
+    "correct": 65
+  },
+  "test": {
+    "correct": 152,
+    "total": 256,
+    "confusion": [
+      [
+        9,
+        4,
+        2,
+        8,
+        1,
+        10
+      ],
+      [
+        3,
+        10,
+        3,
+        6,
+        6,
+        2
+      ],
+      [
+        0,
+        3,
+        31,
+        7,
+        4,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        39,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        5,
+        12,
+        24,
+        3
+      ],
+      [
+        1,
+        1,
+        2,
+        11,
+        0,
+        39
+      ]
+    ]
+  },
+  "labels": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "checkpoint_sha256": "5d5b50cd8c60b4a11bc7975bdf4d38165f59eefe8126dd6c1926a3630694e16e"
+}
