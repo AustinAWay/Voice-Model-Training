@@ -1,0 +1,37 @@
+[
+  {
+    "fold": 0,
+    "authors": 1,
+    "cues": 128,
+    "baseline": 84,
+    "events": 79
+  },
+  {
+    "fold": 1,
+    "authors": 15,
+    "cues": 114,
+    "baseline": 65,
+    "events": 61
+  },
+  {
+    "fold": 2,
+    "authors": 15,
+    "cues": 95,
+    "baseline": 50,
+    "events": 53
+  },
+  {
+    "fold": 3,
+    "authors": 14,
+    "cues": 100,
+    "baseline": 55,
+    "events": 58
+  },
+  {
+    "fold": 4,
+    "authors": 15,
+    "cues": 105,
+    "baseline": 57,
+    "events": 57
+  }
+]
