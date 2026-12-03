@@ -1,0 +1,15 @@
+{
+  "test": {
+    "dialogs": 1000,
+    "turns": 7740
+  },
+  "validation": {
+    "dialogs": 949,
+    "turns": 7576
+  },
+  "train": {
+    "dialogs": 10029,
+    "turns": 77308
+  },
+  "archive_sha256": "b1f38f3bf5431f9384107011a943f1a3446027721292e3a248a894b7766fa9d3"
+}
