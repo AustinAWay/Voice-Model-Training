@@ -1,0 +1,51 @@
+{
+  "dev": 118,
+  "unique_support": 3861,
+  "trials": [
+    {
+      "k": 3,
+      "weight": 0.0,
+      "hits": 71
+    },
+    {
+      "k": 3,
+      "weight": 0.25,
+      "hits": 71
+    },
+    {
+      "k": 3,
+      "weight": 1.0,
+      "hits": 64
+    },
+    {
+      "k": 15,
+      "weight": 0.0,
+      "hits": 71
+    },
+    {
+      "k": 15,
+      "weight": 0.25,
+      "hits": 70
+    },
+    {
+      "k": 15,
+      "weight": 1.0,
+      "hits": 69
+    },
+    {
+      "k": 63,
+      "weight": 0.0,
+      "hits": 71
+    },
+    {
+      "k": 63,
+      "weight": 0.25,
+      "hits": 70
+    },
+    {
+      "k": 63,
+      "weight": 1.0,
+      "hits": 67
+    }
+  ]
+}
