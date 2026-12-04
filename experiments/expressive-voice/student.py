@@ -242,27 +242,42 @@ def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform):
                              prosody=profile, synthesizer=synthesizer)
 
 
-def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform):
-    vec,scale,model=checkpoint
-    cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
-    blocks=[];cue="neutral" if "neutral" in cues else "curious"
-    for segment in re.split(r"(\[[a-zA-Z -]{1,40}\])|(?<=[.!?;,:])\s+",text):
-        if not segment:continue
-        if segment.startswith("["):
-            name=segment[1:-1].lower()
+def phrasing(text, cues):
+    cue="neutral" if "neutral" in cues else "curious"
+    phones, phone_cues, ending = [], [], ""
+    for fragment in re.split(r"(\[[a-zA-Z -]{1,40}\])",text):
+        if fragment.startswith("["):
+            name=fragment[1:-1].lower()
             if name=="matter-of-fact":name="neutral"
             if name not in cues: raise ValueError("Supported cues: "+", ".join(sorted(cues)))
             cue=name;continue
-        phones=[phone for w in tokens(segment) for phone in pronunciation(w).split()]
-        if not phones:continue
-        inputs=features(phones,[cue]*len(phones))
+        for segment in re.split(r"(?<=[.!?;,:])\s+",fragment):
+            addition=[p for w in tokens(segment) for p in pronunciation(w).split()]
+            if addition and phones and ending:
+                yield phones, phone_cues, ending
+                phones, phone_cues = [], []
+            mark=segment.rstrip(" \t\r\n\"'”’)]")[-1:]
+            if addition or mark:
+                ending=mark if mark in {".","!","?",";",",",":"} else ""
+            phones.extend(addition)
+            phone_cues.extend([cue]*len(addition))
+    if phones:
+        yield phones, phone_cues, ending
+
+
+def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform):
+    vec,scale,model=checkpoint
+    cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
+    blocks=[]
+    for phones,phone_cues,ending in phrasing(text,cues):
+        inputs=features(phones,phone_cues)
         if "start_distance" in vec.vocabulary_:
             inputs=phrase_context(inputs)
         with threadpool_limits(limits=1):
             y=scale.inverse_transform(model.predict(vec.transform(inputs)))
-        profile=prosody.get(cue,{}) if prosody else {}
         track=[]
-        for row in y:
+        for row,cue in zip(y,phone_cues):
+            profile=prosody.get(cue,{}) if prosody else {}
             duration=int(np.clip(np.exp(row[0])*profile.get("duration_scale",1.),3,30))
             frame=row[1:].reshape(STEPS,-1)
             pos=np.linspace(0,STEPS-1,duration)
@@ -275,13 +290,19 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
             # Training used log(60 Hz) on unvoiced frames. Undo that mixture on voiced frames.
             voiced = np.clip(tr[:,-1], .48, 1.)
             log_pitch = (log_pitch - (1 - voiced) * np.log(60.)) / voiced
-        if profile:
-            log_pitch=profile["target_log_center"]+profile["pitch_scale"]*(log_pitch-profile["source_log_center"])
+        if prosody:
+            frame_cues=np.repeat(phone_cues,[len(frames) for frames in track])
+            log_pitch=log_pitch.copy()
+            for cue in set(phone_cues):
+                if cue in prosody:
+                    profile=prosody[cue]
+                    use=frame_cues==cue
+                    log_pitch[use]=profile["target_log_center"]+profile["pitch_scale"]*(log_pitch[use]-profile["source_log_center"])
         f=np.where(tr[:,-1]>.48,np.exp(log_pitch).clip(65,350),0.)
         sound=synthesizer(f,spec,ap,RATE)
+        profile=prosody.get(phone_cues[-1],{}) if prosody else {}
         pause=profile.get("pause_s",.10)
         if "boundary_pauses" in profile:
-            ending=segment.rstrip(" \t\r\n\"'”’)]")[-1:]
             pause=profile["boundary_pauses"].get(ending,pause)
         blocks.extend([sound,np.zeros(int(RATE*pause))])
     if not blocks:raise ValueError("Enter English words to read aloud.")
