@@ -1,0 +1,22 @@
+{
+  "dev_phones": 197,
+  "skipped": [
+    "s03-amused",
+    "s30-relieved",
+    "s30-neutral"
+  ],
+  "scores": {
+    "base": {
+      "sha256": "4a0d5be8e903aa7691e5c7c00da265ec0b0b4bb8fde3e6d1c60d2c73d4c308bf",
+      "standardized_mse": 0.7718069936055412
+    },
+    "plus-20": {
+      "sha256": "2a86904643287df2c31667a3e2e1871060b930b1bfc7d1130a2ac2f8014f340c",
+      "standardized_mse": 0.7828576759978814
+    },
+    "plus-60": {
+      "sha256": "3e8fbedcf97e5d1597d30d06957d4bba22c3c02f22aca5dc1b58d89e616a01c1",
+      "standardized_mse": 0.8016919512771798
+    }
+  }
+}
