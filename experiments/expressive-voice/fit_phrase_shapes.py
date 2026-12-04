@@ -39,9 +39,7 @@ def contour(pitch):
     return curve - curve.mean()
 
 
-def train():
-    parent = ROOT / "six-4m5-pauses"
-    destination = ROOT / "six-4m5-phrase-shapes"
+def train(parent=ROOT / "six-4m5-pauses", destination=ROOT / "six-4m5-phrase-shapes"):
     source = parent / "acoustic.joblib"
     captured = []
     def capture(pitch, spectrum, noise, rate):

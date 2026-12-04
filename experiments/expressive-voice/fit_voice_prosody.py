@@ -34,7 +34,7 @@ def fit(version="six-4m5-pooled"):
     save_json(path.with_name('prosody.json'),dict(checkpoint=fingerprint(path),profiles=profiles))
 
 
-def fit_boundaries(version):
+def fit_boundaries(version, dest=None):
     from sequence_voice_data import load
     parent=ROOT/version
     source=parent/"acoustic.joblib"
@@ -60,7 +60,8 @@ def fit_boundaries(version):
             group=by_cue[cue,mark]
             # Eight pooled observations stabilize combinations with few examples.
             settings["boundary_pauses"][mark]=(sum(group)+8*np.mean(gaps))/(len(group)+8)
-    dest=ROOT/"six-4m5-pauses"
+    if dest is None:
+        dest=ROOT/"six-4m5-pauses"
     dest.mkdir(exist_ok=True)
     tmp=dest/"acoustic.tmp"
     shutil.copyfile(source,tmp)
