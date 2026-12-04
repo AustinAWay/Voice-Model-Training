@@ -12,7 +12,7 @@ from scipy.io import wavfile
 from scipy.signal import resample_poly
 
 from six_emotions import DEST
-from student import ROOT, RATE, BANDS, load_voice
+from student import ROOT, RATE, BANDS, load_voice, world_waveform
 
 
 def player(signal):
@@ -24,15 +24,14 @@ def player(signal):
     return '<audio controls src="data:audio/wav;base64,' + b64encode(out.getvalue()).decode() + '"></audio>'
 
 
-def reconstruct(signal):
+def reconstruct(signal, synthesizer=world_waveform):
     pitch, times = world.dio(signal, RATE, frame_period=10.)
     pitch = world.stonemask(signal, pitch, times, RATE)
     fft = world.get_cheaptrick_fft_size(RATE)
     spectrum = world.code_spectral_envelope(world.cheaptrick(signal, pitch, times, RATE), RATE, BANDS)
     noise = world.code_aperiodicity(world.d4c(signal, pitch, times, RATE), RATE)
-    reconstructed = world.synthesize(pitch, world.decode_spectral_envelope(spectrum, RATE, fft),
-                                      world.decode_aperiodicity(noise, RATE, fft), RATE, frame_period=10.)
-    return reconstructed
+    return synthesizer(pitch, world.decode_spectral_envelope(spectrum, RATE, fft),
+                       world.decode_aperiodicity(noise, RATE, fft), RATE)
 
 
 def compare():

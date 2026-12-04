@@ -1,0 +1,140 @@
+{
+  "split": "dev",
+  "recordings": 36,
+  "distinct_texts": 6,
+  "medians": {
+    "recording": {
+      "active_span_s": 4.99,
+      "pitch_span_semitones": 16.944,
+      "short_voiced_runs_per_voiced_s": 0.879,
+      "short_gaps_per_active_s": 0.721,
+      "internal_pause_s": 0.46
+    },
+    "recorded_controls_world": {
+      "active_span_s": 4.98,
+      "pitch_span_semitones": 15.674,
+      "short_voiced_runs_per_voiced_s": 1.015,
+      "short_gaps_per_active_s": 0.835,
+      "internal_pause_s": 0.46
+    },
+    "recorded_controls_project": {
+      "active_span_s": 4.975,
+      "pitch_span_semitones": 15.991,
+      "short_voiced_runs_per_voiced_s": 0.792,
+      "short_gaps_per_active_s": 0.534,
+      "internal_pause_s": 0.45
+    },
+    "pause_world": {
+      "active_span_s": 4.365,
+      "pitch_span_semitones": 13.368,
+      "short_voiced_runs_per_voiced_s": 1.293,
+      "short_gaps_per_active_s": 0.572,
+      "internal_pause_s": 0.46
+    },
+    "pause_project": {
+      "active_span_s": 4.37,
+      "pitch_span_semitones": 13.44,
+      "short_voiced_runs_per_voiced_s": 1.296,
+      "short_gaps_per_active_s": 0.475,
+      "internal_pause_s": 0.46
+    },
+    "phrase_world": {
+      "active_span_s": 4.23,
+      "pitch_span_semitones": 14.029,
+      "short_voiced_runs_per_voiced_s": 1.274,
+      "short_gaps_per_active_s": 0.599,
+      "internal_pause_s": 0.46
+    },
+    "phrase_project": {
+      "active_span_s": 4.24,
+      "pitch_span_semitones": 14.263,
+      "short_voiced_runs_per_voiced_s": 1.172,
+      "short_gaps_per_active_s": 0.489,
+      "internal_pause_s": 0.46
+    }
+  },
+  "paired_median_absolute_errors": {
+    "recording": {
+      "active_span_s": 0.0,
+      "pitch_span_semitones": 0.0,
+      "short_voiced_runs_per_voiced_s": 0.0,
+      "short_gaps_per_active_s": 0.0,
+      "internal_pause_s": 0.0,
+      "contour_mae_semitones": 0.0,
+      "contour_readings": 36
+    },
+    "recorded_controls_world": {
+      "active_span_s": 0.01,
+      "pitch_span_semitones": 0.884,
+      "short_voiced_runs_per_voiced_s": 0.549,
+      "short_gaps_per_active_s": 0.166,
+      "internal_pause_s": 0.01,
+      "contour_mae_semitones": 0.523,
+      "contour_readings": 36
+    },
+    "recorded_controls_project": {
+      "active_span_s": 0.01,
+      "pitch_span_semitones": 0.717,
+      "short_voiced_runs_per_voiced_s": 0.432,
+      "short_gaps_per_active_s": 0.213,
+      "internal_pause_s": 0.01,
+      "contour_mae_semitones": 0.53,
+      "contour_readings": 36
+    },
+    "pause_world": {
+      "active_span_s": 0.3,
+      "pitch_span_semitones": 3.155,
+      "short_voiced_runs_per_voiced_s": 0.707,
+      "short_gaps_per_active_s": 0.262,
+      "internal_pause_s": 0.15,
+      "contour_mae_semitones": 3.4,
+      "contour_readings": 36
+    },
+    "pause_project": {
+      "active_span_s": 0.31,
+      "pitch_span_semitones": 2.258,
+      "short_voiced_runs_per_voiced_s": 0.692,
+      "short_gaps_per_active_s": 0.31,
+      "internal_pause_s": 0.15,
+      "contour_mae_semitones": 3.414,
+      "contour_readings": 36
+    },
+    "phrase_world": {
+      "active_span_s": 0.205,
+      "pitch_span_semitones": 2.512,
+      "short_voiced_runs_per_voiced_s": 0.812,
+      "short_gaps_per_active_s": 0.281,
+      "internal_pause_s": 0.15,
+      "contour_mae_semitones": 3.377,
+      "contour_readings": 36
+    },
+    "phrase_project": {
+      "active_span_s": 0.2,
+      "pitch_span_semitones": 2.389,
+      "short_voiced_runs_per_voiced_s": 0.531,
+      "short_gaps_per_active_s": 0.347,
+      "internal_pause_s": 0.15,
+      "contour_mae_semitones": 3.177,
+      "contour_readings": 36
+    }
+  },
+  "project_renderer_word_scores": {
+    "pause": {
+      "words": 630,
+      "edits": 47
+    },
+    "phrase": {
+      "words": 630,
+      "edits": 45
+    }
+  },
+  "human_naturalness": "unmeasured",
+  "profile_sha256": {
+    "pause": "53e6fc249a07930cdd01b56f34bfb2902bce873313d1760525dcccd2cf226eec",
+    "phrase": "d713dc7427772da2cdc03a4ee6d8356700141db870e3f2a7b0b947bdcbdde527"
+  },
+  "acoustic_sha256": {
+    "pause": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+    "phrase": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a"
+  }
+}
