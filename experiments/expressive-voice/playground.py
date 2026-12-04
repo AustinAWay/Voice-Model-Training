@@ -70,7 +70,7 @@ def versions():
     preview = CHECKPOINT.parent / "darian-tiny-voca" / "preview.pt"
     if preview.is_file():
         from darian_voca import playground_voice
-        choices["darian-tiny-voca"] = VoiceOption("Darian · Tiny-Voca architecture pilot · 24 kHz",
+        choices["darian-tiny-voca"] = VoiceOption("Darian · trained from scratch · 24 kHz",
                                                   preview, sample_rate=24000, checkpoint_loader=playground_voice)
     compact = CHECKPOINT.parent / "contrastive-phone" / CHECKPOINT.name
     decoder = CHECKPOINT.parent / "contrastive-bandwidth" / "decoder.pt"

@@ -29,8 +29,8 @@ def playground_voice(path):
     def speak(text):
         tags = re.findall(r"\[([^\]]+)\]", text)
         cue = tags[0].lower() if tags else "curious"
-        if cue not in CUES or any(tag.lower() != cue for tag in tags) or (tags and not text.lstrip().startswith("[")):
-            raise ValueError("Choose one of the six styles at the beginning of this reading.")
+        if cue not in model.config.speakers or any(tag.lower() != cue for tag in tags) or (tags and not text.lstrip().startswith("[")):
+            raise ValueError("Begin with one delivery cue from " + ", ".join(model.config.speakers) + ".")
         script = re.sub(r"\[[^\]]+\]", "", text).strip()
         samples, _ = speak_text(model, script, cue, seed=73)
         return (samples.numpy().clip(-1, 1)*32767).round().astype("<i2")
