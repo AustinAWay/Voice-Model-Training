@@ -27,27 +27,38 @@ from darian_voca import ASSETS, RUN
 from pilot import fingerprint
 
 
-def window_batch(dataset, indices, width, token_width, rng, device):
+def window_batch(dataset, indices, width, token_width, rng, device, full_context=False):
     items = [dataset[int(i)] for i in indices]
     hop = dataset.config.hop
+    context_width = width
+    if full_context:
+        longest = max(len(item["mel"]) for item in items)
+        context_width = max(width, ((longest + 127) // 128) * 128)
     rows = []
     for item in items:
         durations = item["durations"]
         frames = len(item["mel"])
         start = int(rng.integers(max(frames - width, 0) + 1))
         count = min(width, frames)
-        t = torch.arange(start, start + count)
+        context_start, context_count = (0, frames) if full_context else (start, count)
+        t = torch.arange(context_start, context_start + context_count)
         ends = durations.cumsum(0)
         owner = torch.searchsorted(ends, t, right=True)
         span = durations[owner]
         relative = (t - (ends[owner] - span) + 0.5) / span
         position = torch.stack((relative, 1 - relative, span.float().log1p() / 4), dim=-1)
         row = dict(speaker=torch.tensor(item["speaker"]), token_length=torch.tensor(len(durations)),
-                   frame_length=torch.tensor(count), owner=F.pad(owner, (0, width - count)),
-                   position=F.pad(position, (0, 0, 0, width - count)))
+                   frame_length=torch.tensor(count), owner=F.pad(owner, (0, context_width - context_count)),
+                   position=F.pad(position, (0, 0, 0, context_width - context_count)))
+        if full_context:
+            row.update(context_length=torch.tensor(frames), window_start=torch.tensor(start))
         for key in ("tokens", "stress", "durations"):
             row[key] = F.pad(item[key], (0, token_width - len(durations)))
         for key in ("prosody", "mel", "pitch_trusted", "wave"):
+            if full_context and key in ("prosody", "pitch_trusted"):
+                pad = (0, context_width - frames)
+                row[key] = F.pad(item[key], (0, 0, *pad) if item[key].ndim == 2 else pad)
+                continue
             scale = hop if key == "wave" else 1
             excerpt = item[key][start * scale:(start + count) * scale]
             pad = (0, (width - count) * scale)
@@ -65,7 +76,8 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
                             token_mask & present)
     pause_loss = masked_mean(F.binary_cross_entropy_with_logits(duration[..., 1], present.float(),
                              reduction="none"), token_mask & ~m.phone_tokens[b["tokens"]])
-    mask = torch.arange(b["owner"].shape[1], device=hidden.device)[None] < b["frame_length"][:, None]
+    lengths = b.get("context_length", b["frame_length"])
+    mask = torch.arange(b["owner"].shape[1], device=hidden.device)[None] < lengths[:, None]
     frames = hidden.gather(1, b["owner"][..., None].expand(-1, -1, c.channels))
     frames = frames + m.frame_position(b["position"]) + m.frame_voices(b["speaker"])[:, None]
     prosody_hidden, prediction = m.predict_prosody(frames * mask[..., None], mask)
@@ -81,6 +93,13 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
     teacher = torch.rand(len(frames), device=frames.device) < teacher_probability
     condition = torch.where(teacher[:, None, None], target, m.hard_prosody(prediction.detach()))
     acoustic = m.decode(prosody_hidden, condition, mask)
+    # Keep full contextual attention but render the same aligned waveform excerpt.
+    if "window_start" in b:
+        offset = torch.arange(b["mel"].shape[1], device=hidden.device)[None]
+        indices = (b["window_start"][:, None] + offset).clamp_max(acoustic.shape[1] - 1)
+        mask = offset < b["frame_length"][:, None]
+        acoustic = acoustic.gather(1, indices[..., None].expand(-1, -1, acoustic.shape[2])) * mask[..., None]
+        target = target.gather(1, indices[..., None].expand(-1, -1, target.shape[2]))
     mel_head = masked_mean((system.mel_head(acoustic) - (b["mel"] - c.mel_mean) / c.mel_scale
                             ).abs().mean(-1), mask)
     phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
@@ -192,6 +211,8 @@ def fit(args):
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
                   source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    if args.full_context:
+        recipe["full_context"] = True
     if args.decoder_only:
         recipe["decoder_only"] = True
     if args.speaker_weight:
@@ -275,7 +296,7 @@ def fit(args):
     logged = 0
     while step < args.steps:
         indices = rng.choice(len(data), size=args.batch, p=probabilities)
-        b = window_batch(data, indices, args.frames, token_width, rng, args.device)
+        b = window_batch(data, indices, args.frames, token_width, rng, args.device, args.full_context)
         lr = args.learning_rate * min(1., (step + 1) / 30) * 0.5 ** (step / 2500)
         for group in optimizer.param_groups:
             group["lr"] = lr * group.get("scale", 1.)
@@ -315,6 +336,8 @@ if __name__ == "__main__":
     parser.add_argument("--allow-intermediate-over-budget", action="store_true",
                         help="Reproduce an intermediate trainer before structural pruning for deployment.")
     parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
+    parser.add_argument("--full-context", action="store_true",
+                        help="Use full-utterance attention and prosody targets, cropping only the waveform decoder.")
     parser.add_argument("--decoder-only", action="store_true", help="Freeze the text, duration, and prosody networks.")
     parser.add_argument("--adapt", action="store_true", help="Use separate rates for text, acoustic and style weights.")
     parser.add_argument("--output", type=Path, required=True)

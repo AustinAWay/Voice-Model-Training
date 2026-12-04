@@ -20,8 +20,19 @@ from speak_darian import speak_text
 from student import tokens
 
 
-def test_chapters(checkpoint, corpus):
+def window_scores(predictor, audio, sample_rate):
+    # Fixed-duration, equally spaced windows keep attention and sample counts comparable.
+    size = min(len(audio), 6 * sample_rate)
+    starts = np.linspace(0, len(audio) - size, 8, dtype=int)
+    return [predictor.score(audio[start:start + size]) for start in starts]
+
+
+def test_chapters(checkpoint, corpus, predictor_path=None):
     model = load_checkpoint(checkpoint)
+    predictor = None
+    if predictor_path is not None:
+        from evaluate_darian_naturalness import NaturalnessPredictor
+        predictor = NaturalnessPredictor(predictor_path)
     six = json.loads((DEST / "manifest.json").read_text())["scripts"]
     authors = {r["source"].split("_")[0] for r in six if r["split"] != "train" and r["source"] != "original"}
     training = [json.loads(line) for line in (corpus / "train.jsonl").read_text().splitlines()]
@@ -53,12 +64,20 @@ def test_chapters(checkpoint, corpus):
                             words=len(words), reference_edits=edits[0], model_edits=edits[1],
                             reference_seconds=len(pcm)/rate, generated_seconds=len(samples)/rate,
                             synthesis_seconds=elapsed))
-    return dict(checkpoint_sha256=fingerprint(checkpoint), corpus_manifest_sha256=fingerprint(corpus/"train.jsonl"),
+        if predictor is not None:
+            results[-1]["reference_predicted_mos"] = window_scores(predictor, pcm.astype(np.float32)/32768, rate)
+            results[-1]["model_predicted_mos"] = window_scores(predictor, samples.numpy(), rate)
+    report = dict(checkpoint_sha256=fingerprint(checkpoint), corpus_manifest_sha256=fingerprint(corpus/"train.jsonl"),
                 test="complete original chapter excerpts; authors excluded from all voice training",
                 recognizer="Whisper base.en, beam 1, seed 73, no previous-text conditioning",
                 passages=len(rows), words=sum(r["words"] for r in results),
                 model_edits=sum(r["model_edits"] for r in results),
                 reference_edits=sum(r["reference_edits"] for r in results), readings=results)
+    if predictor is not None:
+        report["predictor_sha256"] = fingerprint(predictor_path)
+        for name in ("reference_predicted_mos", "model_predicted_mos"):
+            report[name] = float(np.mean([r[name] for r in results]))
+    return report
 
 
 if __name__ == "__main__":
@@ -66,9 +85,10 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("corpus", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--predictor", type=Path, help="Optional UTMOS22 ONNX file for 6-second narration windows.")
     args = parser.parse_args()
     torch.set_num_threads(2)
     with torch.inference_mode():
-        report = test_chapters(args.checkpoint, args.corpus)
+        report = test_chapters(args.checkpoint, args.corpus, args.predictor)
     save_json(args.output, report)
     print({k:v for k,v in report.items() if k != "readings"})

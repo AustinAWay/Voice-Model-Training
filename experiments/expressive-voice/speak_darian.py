@@ -17,11 +17,58 @@ def load_voice(path, phonemizer):
     metadata = torch.load(path, map_location="cpu", weights_only=True)
     model.delivery = metadata.get("delivery", {})
     model.whole_script = metadata.get("whole_script", False)
+    model.context_tokens = metadata.get("context_tokens")
     return model
+
+
+def sentence_groups(text, token_limit):
+    """Keep adjacent sentences together when their combined phones fit the trained context."""
+    pending = []
+    for sentence in sentences(finished(text)):
+        if pending:
+            joined = " ".join([*pending, sentence])
+            # Long individual sentences go through the native recursive splitter.
+            if len(joined.split(None, token_limit)) <= token_limit:
+                try:
+                    if len(phonemize(joined)) <= token_limit:
+                        pending.append(sentence)
+                        continue
+                except NothingToPronounce:
+                    pass
+            yield pending
+        pending = [sentence]
+    if pending:
+        yield pending
+
+
+def speak_groups(model, text, style, seed, controls, token_limit):
+    waves, spoken = [], []
+    for parts in sentence_groups(text, token_limit):
+        group = " ".join(parts)
+        try:
+            if len(parts) > 1:
+                try:
+                    wave, phones, _ = speak(model, group, style, seed=seed + len(spoken), **controls)
+                    waves.append(wave)
+                    spoken.append(phones)
+                    continue
+                except UtteranceTooLong:
+                    pass
+            wave, phones = upstream_speak(model, group, style, seed=seed + len(spoken), peak=None, **controls)
+        except NothingToPronounce:
+            continue
+        waves.append(wave)
+        spoken.extend(phones)
+    if not waves:
+        raise NothingToPronounce("No pronounceable English in this text.")
+    return limit_peak(torch.cat(waves)), spoken
 
 
 def speak_text(model, text, style, seed=73, whole_script=None):
     controls = getattr(model, "delivery", {}).get(style, {})
+    context = getattr(model, "context_tokens", None)
+    if context is not None and whole_script is None:
+        return speak_groups(model, text, style, seed, controls, min(context, model.config.max_tokens - 12))
     continuous = getattr(model, "whole_script", False) if whole_script is None else whole_script
     # Avoid running the full phonemizer over an entire chapter only to split it again.
     limit = model.config.max_tokens

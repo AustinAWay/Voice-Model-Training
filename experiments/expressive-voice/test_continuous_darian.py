@@ -40,6 +40,13 @@ class WholeScriptTests(unittest.TestCase):
             joined, parts = speak_text(m, text, "M2", whole_script=True)
             self.assertEqual(len(parts), 1)
             self.assertFalse(torch.equal(base, joined))
+            # Bounded context keeps nearby sentences together and covers long passages in order.
+            m.context_tokens = len(parts[0])
+            grouped, groups = speak_text(m, " ".join([text] * 3), "M2")
+            self.assertEqual(len(groups), 3)
+            self.assertTrue(all(group.ids == parts[0].ids for group in groups))
+            self.assertGreater(torch.nn.functional.cosine_similarity(grouped[:len(joined)], joined, dim=0).item(), 0.99999)
+            del m.context_tokens
             for attribute, limit in [
                 ("max_frames", len(joined) // m.config.hop - 1),
                 ("max_tokens", len(parts[0]) - 1),
