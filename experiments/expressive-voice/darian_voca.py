@@ -3,7 +3,7 @@ import argparse
 import fcntl
 import json
 import os
-from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -16,6 +16,28 @@ STUDENT = OUTPUT / "student"
 RUN = STUDENT / "darian-tiny-voca"
 ASSETS = STUDENT / "tiny-voca-assets"
 UPSTREAM = "b1088725a65b55253ff225bff693a2929ed95c71"
+
+
+def load_checkpoint(path):
+    from tiny_voca.infer import load_model
+    from tiny_voca.text import set_frontend
+    os.environ["DIZIONE_DATA"] = str(ASSETS/"phonemizer")
+    set_frontend("own")
+    return load_model(path)
+
+
+def playground_voice(path):
+    from tiny_voca.infer import speak_text
+    model = load_checkpoint(path)
+    def speak(text):
+        tags = re.findall(r"\[([^\]]+)\]", text)
+        cue = tags[0].lower() if tags else "curious"
+        if cue not in CUES or any(tag.lower() != cue for tag in tags) or (tags and not text.lstrip().startswith("[")):
+            raise ValueError("Choose one of the six styles at the beginning of this reading.")
+        script = re.sub(r"\[[^\]]+\]", "", text).strip()
+        samples, _ = speak_text(model, script, cue, seed=73)
+        return (samples.numpy().clip(-1, 1)*32767).round().astype("<i2")
+    return speak
 
 
 def prepare_inputs():

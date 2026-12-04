@@ -25,12 +25,16 @@ class VoiceOption:
     label: str
     checkpoint: Path
     profiled_waveform: Callable | None = None
+    sample_rate: int = RATE
+    checkpoint_loader: Callable | None = None
 
     def revision(self):
         profile_time = self.checkpoint.with_name("prosody.json").stat().st_mtime_ns if self.profiled_waveform else None
         return self, self.checkpoint.stat().st_mtime_ns, profile_time
 
     def load(self):
+        if self.checkpoint_loader is not None:
+            return self.checkpoint_loader(self.checkpoint)
         if self.profiled_waveform is not None:
             return load_voice(self.checkpoint, adjusted=True, synthesizer=self.profiled_waveform)
         if self.checkpoint.suffix == ".pt":
@@ -57,6 +61,11 @@ def versions():
     phrased = CHECKPOINT.parent / "six-4m5-phrase-shapes" / CHECKPOINT.name
     if all(p.is_file() for p in (phrased, phrased.with_name("prosody.json"), phrased.with_name("training.json"))):
         choices["six-4m5-phrase-shapes-project"] = VoiceOption("Darian · phrase timing and intonation · our waveform generator", phrased, synthesize)
+    preview = CHECKPOINT.parent / "darian-tiny-voca" / "preview.pt"
+    if preview.is_file():
+        from darian_voca import playground_voice
+        choices["darian-tiny-voca"] = VoiceOption("Darian · Tiny-Voca architecture pilot · 24 kHz",
+                                                  preview, sample_rate=24000, checkpoint_loader=playground_voice)
     for key,label in (("sequence-periodicity","Own synthesizer · learned voicing mix"),
                       ("sequence-full","Own synthesizer · full-reading training"),
                       ("sequence-wave","Own synthesizer · excerpt training")):
@@ -136,7 +145,7 @@ class Playground(BaseHTTPRequestHandler):
             return self.reply(400,str(exc).encode(),"text/plain")
         buf=io.BytesIO()
         with wave.open(buf,"wb") as wav:
-            wav.setparams((1,2,RATE,0,"NONE",""))
+            wav.setparams((1,2,choice.sample_rate,0,"NONE",""))
             wav.writeframes(audio.tobytes())
         self.reply(200,buf.getvalue(),"audio/wav")
 
