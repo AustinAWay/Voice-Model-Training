@@ -20,9 +20,7 @@ DIGEST = '56f234d77b7dd1f005fd365bb17769cfe346c3c84295b69bc069c8ccb83be03d'
 LABEL = dict(angry='anger', disgusted='disgust', afraid='fear', joyful='joy', sad='sadness', surprised='surprise')
 
 
-def situations(held):
-    if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != DIGEST:
-        raise ValueError('Unexpected EmpatheticDialogues archive')
+def protected_prose(held):
     excluded = {r['text'].casefold() for r in held}
     with tarfile.open(ROOT/'data/literary-tales/raw/Grimms-other.tar.gz') as archive:
         for member in archive:
@@ -32,6 +30,13 @@ def situations(held):
                     if len(fields)>=14:
                         excluded.add(fields[13].strip().casefold())
     blocked = set().union(*(shingles(t) for t in excluded))
+    return excluded, blocked
+
+
+def situations(held):
+    if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != DIGEST:
+        raise ValueError('Unexpected EmpatheticDialogues archive')
+    excluded, blocked = protected_prose(held)
     samples = {}
     speakers = set()
     with tarfile.open(SOURCE) as archive:
