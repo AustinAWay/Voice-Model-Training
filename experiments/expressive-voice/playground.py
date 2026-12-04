@@ -2,6 +2,7 @@
 from html import escape
 import io
 import json
+import os
 import threading
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,8 +11,8 @@ import joblib
 from pilot import HERE
 from student import CHECKPOINT, RATE, render
 
-ADDRESS = ("127.0.0.1", 18783)
-ORIGIN = "http://127.0.0.1:18783"
+ADDRESS = ("127.0.0.1", int(os.environ.get("VOICE_PLAYGROUND_PORT", "18783")))
+ORIGIN = f"http://{ADDRESS[0]}:{ADDRESS[1]}"
 
 
 def fit_label(checkpoint):
