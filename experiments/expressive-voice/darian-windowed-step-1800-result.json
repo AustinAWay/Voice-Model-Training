@@ -1,0 +1,69 @@
+{
+  "initialization": "Continued from full-utterance scratch step 400 for 1800 additional windowed training steps.",
+  "optimizer_steps": 1800,
+  "annotations_sha256": "feae6788b44b34b617621611d24a9c4478a72b62f060240c8ff5299e37d8028e",
+  "accepted_training_clips": 256,
+  "benchmark": "Matched full six-style development split; fixed local base.en ASR. CPU RTF measured with other local jobs running.",
+  "human_naturalness": "unmeasured",
+  "dev": {
+    "checkpoint_sha256": "3a3d38492b6a00d1ceb49fff63cff54dcc14ad5d6ff1d33e4dafc83169ee91e8",
+    "split": "dev",
+    "distinct_texts": 6,
+    "readings": 36,
+    "words": 630,
+    "word_edits": 70,
+    "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+    "manifest_sha256": "5018ae3029b3bf6b51aac8adcc730e60e44d10b1a10b3ff25e96ba7f948fb393",
+    "reference_wavs_sha256": "d609b0a3f7a255c4072eb1447a4b8820f72b169fccd4b0f51e0a89194c690ba3",
+    "inference_parameters": 4538827,
+    "sample_rate_hz": 24000,
+    "torch_cpu_threads": 2,
+    "median_warm_rtf": 0.022115906811945106,
+    "p90_warm_rtf": 0.030985807316172682,
+    "median_duration_error_s": 0.16999999999999993,
+    "pitch_measurable": 36,
+    "median_contour_error_semitones": 3.5172125439481903,
+    "median_relative_octave_band_error_db": 2.151910470063224
+  },
+  "development_style": {
+    "training_scenes": 48,
+    "training_readings": 288,
+    "evaluation_scenes": 6,
+    "readings": 36,
+    "correct": 35,
+    "accuracy": 0.9722222222222222,
+    "macro_recall": 0.9722222222222222,
+    "recall_by_cue": {
+      "angry": 1.0,
+      "excited": 1.0,
+      "sad": 1.0,
+      "curious": 1.0,
+      "amused": 0.8333333333333334,
+      "worried": 1.0
+    },
+    "chance": 0.16666666666666666,
+    "reference_features_sha256": "071e28a34d5ad5f2066978971d2c5ffa95c198d3519853b63db0f9d1e14dd83a"
+  },
+  "parameter_accounting": {
+    "speech_network": 4538827,
+    "phonemizer_network": 458682,
+    "phonemizer_learned_tables": 3044,
+    "total_inference": 5000553
+  },
+  "parent_training_checkpoint_sha256": "966badab39fa7d8ea8536f5b8e1104398feb52f00314b384026c178ad6271168",
+  "dialogue": {
+    "checkpoint_sha256": "3a3d38492b6a00d1ceb49fff63cff54dcc14ad5d6ff1d33e4dafc83169ee91e8",
+    "split": "dialogue",
+    "distinct_texts": 12,
+    "readings": 12,
+    "words": 141,
+    "word_edits": 25,
+    "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+    "manifest_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+    "inference_parameters": 4538827,
+    "sample_rate_hz": 24000,
+    "torch_cpu_threads": 2,
+    "median_warm_rtf": 0.02234817226104635,
+    "p90_warm_rtf": 0.029936208996934322
+  }
+}
