@@ -192,6 +192,8 @@ def fit(args):
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
                   source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    if args.speaker_weight:
+        recipe["speaker_weight"] = args.speaker_weight
     last = args.output / "last.pt"
     if last.exists():
         state = torch.load(last, map_location="cpu", weights_only=True)
@@ -225,6 +227,10 @@ def fit(args):
         from darian_perceptual import AcousticFeatureLoss
         snapshot = ASSETS / "hf/hub/models--facebook--wav2vec2-lv-60-espeak-cv-ft/snapshots/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4"
         perceptual = AcousticFeatureLoss(snapshot).to(args.device)
+    speaker_features = None
+    if args.speaker_weight:
+        from darian_speaker_loss import SpeakerFeatureLoss
+        speaker_features = SpeakerFeatureLoss().to(args.device)
     system.to(args.device).train()
     if args.adapt:
         # Fit style vectors rapidly while keeping the pretrained phone mapping stable.
@@ -268,6 +274,8 @@ def fit(args):
             group["lr"] = lr * group.get("scale", 1.)
         optimizer.zero_grad(set_to_none=True)
         loss, mel, wave, reconstruction = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight)
+        if speaker_features is not None:
+            loss = loss + args.speaker_weight * speaker_features(wave, b["wave"], b["frame_length"] * c.hop)
         if critics is not None:
             strength = args.adversarial * min(1., (step + 1) / 300)
             loss = loss + critic_update(critics, critic_optimizer, wave, b["wave"], b["frame_length"] * c.hop,
@@ -309,6 +317,8 @@ if __name__ == "__main__":
     parser.add_argument("--learning-rate", type=float, default=0.00015)
     parser.add_argument("--matched-share", type=float, help="Sampling mass for the paired six-style training scripts.")
     parser.add_argument("--adversarial", type=float, default=0., help="Critic to reconstruction gradient ratio.")
+    parser.add_argument("--speaker-weight", type=float, default=0.,
+                        help="Weight of the frozen speaker encoder distance on aligned excerpts.")
     parser.add_argument("--perceptual-weight", type=float, default=0.)
     parser.add_argument("--save-every", type=int, default=400)
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
@@ -316,7 +326,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if min(args.steps, args.batch, args.frames, args.save_every, args.learning_rate) <= 0:
         parser.error("steps, batch, frames, learning rate and save interval must be positive")
-    if min(args.adversarial, args.perceptual_weight) < 0:
+    if min(args.adversarial, args.perceptual_weight, args.speaker_weight) < 0:
         parser.error("loss weights must be nonnegative")
     if args.matched_share is not None and not 0 < args.matched_share < 1:
         parser.error("--matched-share must lie strictly between zero and one")
