@@ -47,3 +47,7 @@ Use the existing vocal-tract Python 3.12 environment plus pyworld 0.3.5 and setu
     python playground.py
 
 Local artifacts are in outputs/expressive-voice/student, including acoustic.joblib, training.json and dev.json. The reported development word edits count insertions, deletions and substitutions. They measure recognition on five lines; they do not measure whether it sounds like Darian. Model bytes and licensed audio stay on the Mac. All listened-to outputs from the older teacher playground are outside the student fitting data.
+
+### Sentence-to-waveform pilot
+
+With PyTorch installed alongside the student dependencies, run `python sequence_voice.py`, then `python evaluate_sequence_voice.py`. Training starts from random weights and uses only six-emotion training readings. The validation loss selects the checkpoint from fixed excerpts of separate development readings. Training uses aligned phone and word-gap durations, measured pitch and Fourier magnitudes, plus a loss on synthesized waveforms at two resolutions. At inference, the sentence encoder predicts durations and frame controls. A harmonic-and-noise source and inverse Fourier transform produce audio without WORLD synthesis, reference audio, or pretrained neural weights. PocketSphinx supplies pronunciations and offline alignments; WORLD supplies offline pitch labels. Choose the experimental sentence encoder in the playground to audition arbitrary text. Recordings and checkpoints stay local.

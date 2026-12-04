@@ -103,6 +103,9 @@ def train():
     usable=[r for r in rows if len(r['pitch'])>=WINDOW]
     training=[r for r in usable if r['split']=='train']
     dev=[r for r in usable if r['split']=='dev']
+    for name,split in (("training",training),("development",dev)):
+        if {r["cue"] for r in split} != set(CUES):
+            raise ValueError(f"Aligned {name} readings must include all six cues.")
     vocab={p:i+1 for i,p in enumerate(sorted({p for r in training for p in r['phones']}))}
     model=Reader(vocab);optim=torch.optim.AdamW(model.parameters(),lr=.0004)
     gen=random.Random(127);best=float('inf');curve=[]
