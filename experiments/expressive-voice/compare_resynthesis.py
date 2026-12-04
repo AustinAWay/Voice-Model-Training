@@ -43,15 +43,16 @@ def compare():
     divisor = gcd(sr, RATE)
     signal = resample_poly(raw.astype(float) / 32768, RATE // divisor, sr // divisor)
     reconstructed = reconstruct(signal)
-    clips = [("ElevenLabs recording", signal), ("WORLD using measurements from the recording", reconstructed)]
-    for label, version in [("18-minute fit", "six-4m5"), ("Expanded training audio", "six-4m5-pooled")]:
+    clips = [("ElevenLabs recording", signal), ("WORLD reconstruction of the ElevenLabs recording", reconstructed)]
+    for label, version in [("Our text-to-speech model · 18 min 29 s of training audio", "six-4m5"),
+                           ("Our text-to-speech model · 47 min 02 s of training audio", "six-4m5-pooled")]:
         clips.append((label, render(row["text"], joblib.load(ROOT / version / "acoustic.joblib")).astype(float)))
     profile_path = ROOT / "six-4m5-pooled" / "prosody.json"
     if profile_path.exists():
         profile = json.loads(profile_path.read_text())["profiles"]
         trial = render(row["text"], joblib.load(profile_path.with_name("acoustic.joblib")),
                        conditional_pitch=True, prosody=profile)
-        clips.append(("Same model with learned pitch and timing adjustments", trial.astype(float)))
+        clips.append(("Our 47-minute audio model with learned pitch and timing adjustments", trial.astype(float)))
     page = "<title>Speech comparison</title><h1>Speech comparison</h1><p>" + escape(row["text"]) + "</p>"
     for label, clip in clips:
         page += "<h2>" + label + "</h2>" + player(clip)

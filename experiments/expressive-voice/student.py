@@ -7,6 +7,7 @@ import re
 import sys
 import unicodedata
 import warnings
+from time import perf_counter
 
 import joblib
 import numpy as np
@@ -179,11 +180,13 @@ def train(expanded=False, six=False, pooled=False):
                        batch_size=min(128,len(X)),early_stopping=True,validation_fraction=.08)
     with threadpool_limits(limits=2),warnings.catch_warnings():
         warnings.simplefilter("ignore",ConvergenceWarning)
+        fit_started = perf_counter()
         model.fit(X,Y)
+        fit_seconds = perf_counter() - fit_started
     tmp=checkpoint.with_suffix(".tmp")
     joblib.dump((vec,scale,model),tmp,compress=3)
     os.replace(tmp,checkpoint)
-    report=dict(training_audio_ids=used,skipped=skipped,phone_examples=len(X),aligned_phone_seconds=round(duration_frames/100,2),epochs=model.n_iter_,
+    report=dict(optimizer_wall_seconds=round(fit_seconds,2), optimizer_steps=model._optimizer.t, training_audio_ids=used,skipped=skipped,phone_examples=len(X),aligned_phone_seconds=round(duration_frames/100,2),epochs=model.n_iter_,
                 acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(checkpoint))
     save_json(destination/"training.json",report)
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
