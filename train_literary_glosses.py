@@ -37,24 +37,27 @@ def run(source='glosses'):
     candidates = glossary() if source == 'glosses' else event_examples(reader_votes=source=='readers')
     additions = [(t,y,w) for t,y,w in candidates if t not in exact and blocked.isdisjoint(shingles(t))]
     extra = list(training_sentences(dev + historical, individual=True))
-    if source in ('unlinked', 'synonyms', 'affect'):
+    if source in ('unlinked', 'synonyms', 'affect', 'senses'):
         extra.extend((t,y,.25*w) for t,y,w in additions)
-        if source in ('synonyms','affect'):
+        if source in ('synonyms','affect','senses'):
             additions = [(t,y,w) for t,y,w in cue_paraphrases(train)
                          if t not in exact and blocked.isdisjoint(shingles(t))]
         else:
             additions = [(piece,label,1.) for _,segment,cue,label in extra_segments(train,dev+historical)
                          for piece in dict.fromkeys((segment,cue))]
-    if source == 'affect':
+    if source in ('affect','senses'):
         from literary_affect import training_terms
         extra.extend((t,y,4*w) for t,y,w in additions)
         additions = training_terms(exact,blocked)
+        if source == 'senses':
+            extra.extend((t,y,4*w) for t,y,w in additions)
+            additions = training_terms(exact,blocked,'senses.tsv')
     rows = examples(dev)
     texts = [r[0] for r in rows]
     gold = np.array([r[2] for r in rows])
     trials = []
     best = -1
-    for weight in ((0., .25, 1., 4.) if source=='affect' else (.25, 1., 4.)):
+    for weight in ((0., .25, 1., 4.) if source in ('affect','senses') else (.25, 1., 4.)):
         mix = extra + ([(t,y,w*weight) for t,y,w in additions] if weight else [])
         model = next(fit_grid(examples(train), mix, [('logistic',4.,.7)]))
         whole, peak = scores(model, texts)
@@ -70,5 +73,5 @@ def run(source='glosses'):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', choices=('glosses', 'events', 'readers', 'unlinked', 'synonyms', 'affect'), default='glosses')
+    parser.add_argument('--source', choices=('glosses', 'events', 'readers', 'unlinked', 'synonyms', 'affect', 'senses'), default='glosses')
     run(parser.parse_args().source)

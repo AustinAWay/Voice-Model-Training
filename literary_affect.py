@@ -15,9 +15,9 @@ DIRECTORY = ROOT/'data/wordnet-affect'
 BASE = 'https://raw.githubusercontent.com/leslie-huang/r-corpus/1d09062e01c68be6d4dfbe5d62e4a09a6c5c069b/data/affect_wordnet/'
 
 
-def training_terms(exact, blocked):
+def training_terms(exact, blocked, filename='terms.tsv'):
     from literary_segments import shingles
-    with (DIRECTORY/'terms.tsv').open() as f:
+    with (DIRECTORY/filename).open() as f:
         return [(t,y,1.) for t,y in csv.reader(f,delimiter='\t')
                 if t not in exact and blocked.isdisjoint(shingles(t))]
 
@@ -59,6 +59,7 @@ def prepare():
         if node.get('noun-id'):
             synsets[node.get('id')].update(synsets[node.get('noun-id')])
     terms = defaultdict(set)
+    glosses = defaultdict(set)
     for pos in ('noun','verb','adj','adv'):
         prefix = dict(noun='n',verb='v',adj='a',adv='r')[pos]
         for line in (DIRECTORY/'raw'/('data.'+pos)).read_text(encoding='latin1').splitlines():
@@ -67,12 +68,18 @@ def prepare():
             fields = line.split('|',1)[0].split()
             labels = synsets.get(prefix+'#'+fields[0])
             if labels:
+                gloss = line.partition('|')[2].strip()
+                definition = gloss.split('; "')[0].strip()
+                for text in [definition, *re.findall(r'"([^"]+)"',gloss)]:
+                    if text:
+                        glosses[text.casefold()].update(labels)
                 for lemma in fields[4:4+2*int(fields[3],16):2]:
                     term = re.sub(r'\((?:p|a|ip)\)$','',lemma).replace('_',' ').casefold()
                     terms[term].update(labels)
-    with (DIRECTORY/'terms.tsv').open('w') as f:
-        writer = csv.writer(f,delimiter='\t',lineterminator='\n')
-        writer.writerows((t,y) for t,ys in sorted(terms.items()) for y in sorted(ys))
+    for name,items in [('terms.tsv',terms),('senses.tsv',glosses)]:
+        with (DIRECTORY/name).open('w') as f:
+            writer = csv.writer(f,delimiter='\t',lineterminator='\n')
+            writer.writerows((t,y) for t,ys in sorted(items.items()) for y in sorted(ys))
 
 
 if __name__ == '__main__':
