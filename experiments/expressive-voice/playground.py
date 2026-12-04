@@ -21,7 +21,11 @@ def fit_label(checkpoint):
 
 
 def versions():
-    choices={"latest":(fit_label(CHECKPOINT),CHECKPOINT)}
+    choices={}
+    six=CHECKPOINT.parent/"six-4m5"/CHECKPOINT.name
+    if six.is_file() and six.with_name("training.json").is_file():
+        choices["six-4m5"]=(fit_label(six),six)
+    choices["latest"]=(fit_label(CHECKPOINT),CHECKPOINT)
     expanded=CHECKPOINT.parent/"expanded-300k"/CHECKPOINT.name
     if expanded.is_file() and expanded.with_name("training.json").is_file():
         choices["expanded-300k"]=(fit_label(expanded),expanded)

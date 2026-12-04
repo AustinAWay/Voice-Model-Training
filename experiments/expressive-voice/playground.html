@@ -3,9 +3,15 @@
 <main><h1>Voice playground</h1><p>Local model · trained on Darian recordings</p><form><label for="version">Model version</label><select id="version" style="font:inherit;padding:.5rem;margin-bottom:1rem;max-width:100%">MODEL_OPTIONS</select><label for="script">What should the model say?</label><textarea id="script" maxlength="3000" required placeholder="Type a line, or try [relieved] You made it."></textarea><div id="tags" aria-label="Insert a cue"></div><small>Click a cue to insert it at the cursor. Speech is generated on this Mac.</small><br><button id="go">Generate speech</button></form><p id="status" role="status"></p><audio hidden controls></audio><a hidden download="student.wav">Download WAV</a></main>
 <script>
 const field=document.querySelector('textarea'), audio=document.querySelector('audio'), link=document.querySelector('a'), go=document.querySelector('#go'), statusText=document.querySelector('#status');
-for(const cue of ['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral']){
+function showCues(){
+ const six=document.querySelector('#version').value==='six-4m5';
+ field.placeholder=six?'Try [excited] You made it.':'Try [relieved] You made it.';
+ document.querySelector('#tags').replaceChildren();
+ for(const cue of six?['angry','excited','sad','curious','amused','worried']:['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral']){
  const b=document.createElement('button');b.type='button';b.textContent='['+cue+']';b.onclick=()=>{field.setRangeText(b.textContent+' ',field.selectionStart,field.selectionEnd,'end');field.focus()};document.querySelector('#tags').append(b)
 }
+}
+document.querySelector('#version').onchange=showCues;showCues();
 document.querySelector('form').onsubmit=async e=>{
  e.preventDefault();if(go.disabled||!field.value.trim())return;go.disabled=true;statusText.textContent='Generating…';
  try{const r=await fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:document.querySelector("#version").value,text:field.value})});if(!r.ok)throw Error(await r.text());
