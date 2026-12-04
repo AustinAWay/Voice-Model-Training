@@ -1,0 +1,15 @@
+{
+  "sha256": "e6eeeb32294795bc8ceebbe3192c93ce1cb6f7d20100696ede8b91f63869b66b",
+  "epochs": 23,
+  "phone_examples": 9604,
+  "aligned_phone_seconds": 783.56,
+  "acoustic_parameters": 297596,
+  "training_files": 92,
+  "development": {
+    "scenes": 5,
+    "words": 26,
+    "student_edits": 2,
+    "teacher_edits": 0
+  },
+  "new_paid_clips": 0
+}
