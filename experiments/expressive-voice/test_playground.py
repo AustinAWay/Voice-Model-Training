@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import joblib
 import playground
+from source_filter import synthesize
 from student import ROOT, render
 
 
@@ -21,7 +22,9 @@ class PlaygroundAudio(unittest.TestCase):
         text = "[worried] Wait, are you sure?"
         baseline = render(text, model).tobytes()
         adjusted = render(text, model, conditional_pitch=True, prosody=profiles).tobytes()
+        project = render(text, model, conditional_pitch=True, prosody=profiles, synthesizer=synthesize).tobytes()
         self.assertNotEqual(baseline, adjusted)
+        self.assertNotEqual(project, adjusted)
         with playground.ThreadingHTTPServer(("127.0.0.1", 0), playground.Playground) as server:
             origin = f"http://127.0.0.1:{server.server_port}"
             server.version = None
@@ -33,7 +36,8 @@ class PlaygroundAudio(unittest.TestCase):
                     with urllib.request.urlopen(origin) as response:
                         first_option = re.search(r'<option value="([^"]+)"', response.read().decode())
                         self.assertEqual(first_option.group(1), "six-4m5-prosody")
-                    for selection, expected in (({}, adjusted), ({"version":"six-4m5-pooled"}, baseline), ({}, adjusted)):
+                    for selection, expected in (({}, adjusted), ({"version":"six-4m5-project"}, project),
+                                                ({"version":"six-4m5-pooled"}, baseline), ({}, adjusted)):
                         req = urllib.request.Request(origin + "/generate", data=json.dumps(dict(text=text, **selection)).encode(),
                                                      headers={"Content-Type":"application/json", "Origin":origin})
                         with urllib.request.urlopen(req) as response, wave.open(io.BytesIO(response.read())) as wav:

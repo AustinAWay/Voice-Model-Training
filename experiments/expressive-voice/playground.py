@@ -1,6 +1,9 @@
 """Loopback-only inference using the locally trained acoustic checkpoint."""
 from html import escape
 from functools import partial
+from dataclasses import dataclass
+from pathlib import Path
+from collections.abc import Callable
 import io
 import json
 import os
@@ -9,10 +12,30 @@ import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from pilot import HERE
-from student import CHECKPOINT, RATE, load_voice
+from source_filter import synthesize
+from student import CHECKPOINT, RATE, load_voice, world_waveform
 
 ADDRESS = ("127.0.0.1", int(os.environ.get("VOICE_PLAYGROUND_PORT", "18783")))
 ORIGIN = f"http://{ADDRESS[0]}:{ADDRESS[1]}"
+
+
+@dataclass(frozen=True)
+class VoiceOption:
+    label: str
+    checkpoint: Path
+    profiled_waveform: Callable | None = None
+
+    def revision(self):
+        profile_time = self.checkpoint.with_name("prosody.json").stat().st_mtime_ns if self.profiled_waveform else None
+        return self, self.checkpoint.stat().st_mtime_ns, profile_time
+
+    def load(self):
+        if self.profiled_waveform is not None:
+            return load_voice(self.checkpoint, adjusted=True, synthesizer=self.profiled_waveform)
+        if self.checkpoint.suffix == ".pt":
+            from sequence_voice import restore, speak
+            return partial(speak, restore(self.checkpoint))
+        return load_voice(self.checkpoint)
 
 
 def fit_label(checkpoint):
@@ -24,21 +47,22 @@ def versions():
     choices={}
     pooled = CHECKPOINT.parent / "six-4m5-pooled" / CHECKPOINT.name
     if all(p.is_file() for p in (pooled, pooled.with_name("prosody.json"), pooled.with_name("training.json"))):
-        choices["six-4m5-prosody"] = ("Darian · trained pitch and pauses · WORLD", pooled)
+        choices["six-4m5-prosody"] = VoiceOption("Darian · trained pitch and pauses · WORLD", pooled, world_waveform)
+        choices["six-4m5-project"] = VoiceOption("Darian · same model · our waveform generator", pooled, synthesize)
     for key,label in (("sequence-periodicity","Own synthesizer · learned voicing mix"),
                       ("sequence-full","Own synthesizer · full-reading training"),
                       ("sequence-wave","Own synthesizer · excerpt training")):
         sequence=CHECKPOINT.parent/key/"reader.pt"
         if sequence.is_file() and sequence.with_name("training.json").is_file():
-            choices[key]=(label,sequence)
+            choices[key]=VoiceOption(label,sequence)
     for key in ("six-4m5-pooled","six-4m5"):
         six=CHECKPOINT.parent/key/CHECKPOINT.name
         if six.is_file() and six.with_name("training.json").is_file():
-            choices[key]=(fit_label(six),six)
-    choices["latest"]=(fit_label(CHECKPOINT),CHECKPOINT)
+            choices[key]=VoiceOption(fit_label(six),six)
+    choices["latest"]=VoiceOption(fit_label(CHECKPOINT),CHECKPOINT)
     expanded=CHECKPOINT.parent/"expanded-300k"/CHECKPOINT.name
     if expanded.is_file() and expanded.with_name("training.json").is_file():
-        choices["expanded-300k"]=(fit_label(expanded),expanded)
+        choices["expanded-300k"]=VoiceOption(fit_label(expanded),expanded)
     for directory in sorted(CHECKPOINT.parent.glob("continuation-*")):
         comparison=directory/"comparison.json"
         if not comparison.is_file():continue
@@ -49,7 +73,7 @@ def versions():
             path=directory/(name+".joblib")
             if path.is_file():
                 label="Original fit" if passes==0 else f"+{passes} training passes"
-                choices[f"{directory.name}/{name}"]=(f"{label} · {report['phone_examples']:,} sound examples",path)
+                choices[f"{directory.name}/{name}"]=VoiceOption(f"{label} · {report['phone_examples']:,} sound examples",path)
     return choices
 
 
@@ -67,7 +91,7 @@ class Playground(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/" and self.headers.get("Host") == ORIGIN[7:]:
-            options="".join(f'<option value="{escape(k)}">{escape(label)}</option>' for k,(label,_) in versions().items())
+            options="".join(f'<option value="{escape(k)}">{escape(v.label)}</option>' for k,v in versions().items())
             page=(HERE/"playground.html").read_text().replace("MODEL_OPTIONS",options)
             self.reply(200, page.encode(), "text/html; charset=utf-8")
         elif self.path == "/compare" and self.headers.get("Host") == ORIGIN[7:] and (CHECKPOINT.parent/"resynthesis.html").is_file():
@@ -87,20 +111,14 @@ class Playground(BaseHTTPRequestHandler):
             text=data["text"].strip()
             choices = versions()
             selected = data.get("version", next(iter(choices)))
-            _,checkpoint=choices[selected]
-            profile_path = checkpoint.with_name("prosody.json") if selected == "six-4m5-prosody" else None
+            choice=choices[selected]
             if not 1 <= len(text) <= 3000:
                 raise ValueError("Enter 1 to 3,000 characters.")
             with self.server.inference_lock:
                 # Atomic checkpoint replacement lets later fits go live between requests.
-                version = (checkpoint,checkpoint.stat().st_mtime_ns,
-                           profile_path.stat().st_mtime_ns if profile_path else None)
+                version = choice.revision()
                 if self.server.version != version:
-                    if checkpoint.suffix == ".pt":
-                        from sequence_voice import restore, speak
-                        self.server.speak = partial(speak, restore(checkpoint))
-                    else:
-                        self.server.speak = load_voice(checkpoint, adjusted=profile_path is not None)
+                    self.server.speak = choice.load()
                     self.server.version = version
                 audio = self.server.speak(text)
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
