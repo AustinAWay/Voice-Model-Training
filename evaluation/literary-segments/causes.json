@@ -1,0 +1,27 @@
+{
+  "dev": 118,
+  "unseen": 80,
+  "distinct_causes": 252,
+  "trials": [
+    {
+      "cause_weight": 0.0,
+      "correct": 73,
+      "unseen_correct": 36
+    },
+    {
+      "cause_weight": 0.25,
+      "correct": 70,
+      "unseen_correct": 33
+    },
+    {
+      "cause_weight": 0.5,
+      "correct": 67,
+      "unseen_correct": 31
+    },
+    {
+      "cause_weight": 1.0,
+      "correct": 25,
+      "unseen_correct": 18
+    }
+  ]
+}
