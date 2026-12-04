@@ -1,0 +1,11 @@
+{
+  "dev": 118,
+  "hits": {
+    "generative_segment": 64,
+    "generative_selected_word": 61,
+    "synonym_selected_word": 61,
+    "segment_plus_selected_word": 67
+  },
+  "selected_word_ends_in_cue_text": 63,
+  "story_passages": 2928
+}
