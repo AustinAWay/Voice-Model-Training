@@ -1,0 +1,17 @@
+{
+  "previous_checkpoint": "e6eeeb32294795bc8ceebbe3192c93ce1cb6f7d20100696ede8b91f63869b66b",
+  "checkpoint": "4a0d5be8e903aa7691e5c7c00da265ec0b0b4bb8fde3e6d1c60d2c73d4c308bf",
+  "new_clips_verified": 24,
+  "new_clip_seconds": 1980.0,
+  "new_clips_used": 24,
+  "sound_examples": 24051,
+  "aligned_seconds": 1933.12,
+  "parameters": 297596,
+  "epochs": 21,
+  "development": {
+    "scenes": 5,
+    "words": 26,
+    "student_edits": 0,
+    "teacher_edits": 0
+  }
+}
