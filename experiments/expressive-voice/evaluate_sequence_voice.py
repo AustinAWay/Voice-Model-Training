@@ -1,4 +1,5 @@
 """Transcribe fresh text-to-waveform predictions for the full matched development set."""
+import argparse
 import json
 import numpy as np
 import torch
@@ -13,9 +14,9 @@ from student import RATE,tokens
 from sequence_voice_data import acoustic_targets
 
 
-def evaluate():
+def evaluate(directory=OUT):
     torch.manual_seed(31);torch.set_num_threads(2)
-    model=restore();scores={};measured_edits=0;recording_edits=0
+    model=restore(directory/"reader.pt");scores={};measured_edits=0;recording_edits=0
     for row in json.loads((DEST/"manifest.json").read_text())["scripts"]:
         if row["split"]!="dev":continue
         words=tokens(row["transcript"])
@@ -31,11 +32,14 @@ def evaluate():
         measured_edits+=Levenshtein.distance(words,recognize(control/max(1e-6,np.abs(control).max())*.885))
         recording_edits+=Levenshtein.distance(words,recognize(reference.astype("float32")))
         scores[row["id"]]=[len(words),Levenshtein.distance(words,heard)]
-    report=dict(checkpoint=fingerprint(OUT/"reader.pt"),clips=len(scores),
+    report=dict(checkpoint=fingerprint(directory/"reader.pt"),clips=len(scores),
                 words=sum(x[0] for x in scores.values()),edits=sum(x[1] for x in scores.values()),
                 measured_acoustics_edits=measured_edits,recording_edits=recording_edits, per_clip=scores)
-    save_json(OUT/"dev.json",report)
+    save_json(directory/"dev.json",report)
     print(report['clips'],report['words'],report['edits'],flush=True)
 
 
-if __name__=="__main__":evaluate()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--version",choices=("sequence-wave","sequence-full"),default="sequence-wave")
+    evaluate(OUT.parent/parser.parse_args().version)

@@ -22,9 +22,11 @@ def fit_label(checkpoint):
 
 def versions():
     choices={}
-    sequence=CHECKPOINT.parent/"sequence-wave"/"reader.pt"
-    if sequence.is_file() and sequence.with_name("training.json").is_file():
-        choices["sequence-wave"]=("Experimental · sentence encoder and waveform head",sequence)
+    for key,label in (("sequence-full","Own synthesizer · full-reading training"),
+                      ("sequence-wave","Own synthesizer · excerpt training")):
+        sequence=CHECKPOINT.parent/key/"reader.pt"
+        if sequence.is_file() and sequence.with_name("training.json").is_file():
+            choices[key]=(label,sequence)
     for key in ("six-4m5-pooled","six-4m5"):
         six=CHECKPOINT.parent/key/CHECKPOINT.name
         if six.is_file() and six.with_name("training.json").is_file():
@@ -88,7 +90,7 @@ class Playground(BaseHTTPRequestHandler):
                 if self.server.version != version:
                     if checkpoint.suffix == ".pt":
                         from sequence_voice import restore
-                        self.server.model = restore()
+                        self.server.model = restore(checkpoint)
                     else:
                         self.server.model = joblib.load(checkpoint)
                     self.server.version = version

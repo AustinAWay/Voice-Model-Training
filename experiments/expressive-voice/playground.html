@@ -12,7 +12,7 @@ if(pooled){
 }
 function showCues(){
  const version=document.querySelector('#version').value;
- const six=version.startsWith('six-4m5') || version==='sequence-wave';
+ const six=version.startsWith('six-4m5') || version.startsWith('sequence-');
  field.placeholder=six?'Try [excited] You made it.':'Try [relieved] You made it.';
  document.querySelector('#tags').replaceChildren();
  for(const cue of six?['angry','excited','sad','curious','amused','worried']:['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral']){
