@@ -1,4 +1,5 @@
 """Loopback-only inference using the locally trained acoustic checkpoint."""
+from html import escape
 import io
 import json
 import threading
@@ -11,6 +12,22 @@ from student import CHECKPOINT, RATE, render
 
 ADDRESS = ("127.0.0.1", 18783)
 ORIGIN = "http://127.0.0.1:18783"
+
+
+def versions():
+    choices={"latest":("Latest local fit",CHECKPOINT)}
+    for directory in sorted(CHECKPOINT.parent.glob("continuation-*")):
+        comparison=directory/"comparison.json"
+        if not comparison.is_file():continue
+        report=json.loads(comparison.read_text())
+        for trial in report["trials"]:
+            passes=trial["extra_passes"]
+            name="base" if passes==0 else f"plus-{passes}"
+            path=directory/(name+".joblib")
+            if path.is_file():
+                label="Original fit" if passes==0 else f"+{passes} training passes"
+                choices[f"{directory.name}/{name}"]=(f"{label} · {report['phone_examples']:,} sound examples",path)
+    return choices
 
 
 class Playground(BaseHTTPRequestHandler):
@@ -27,7 +44,9 @@ class Playground(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/" and self.headers.get("Host") == ORIGIN[7:]:
-            self.reply(200, (HERE/"playground.html").read_bytes(), "text/html; charset=utf-8")
+            options="".join(f'<option value="{escape(k)}">{escape(label)}</option>' for k,(label,_) in versions().items())
+            page=(HERE/"playground.html").read_text().replace("MODEL_OPTIONS",options)
+            self.reply(200, page.encode(), "text/html; charset=utf-8")
         else:
             self.send_error(404)
 
@@ -39,14 +58,16 @@ class Playground(BaseHTTPRequestHandler):
             size = int(self.headers.get("Content-Length", 0))
             if not 0 < size <= 64000:
                 raise ValueError("Invalid request length.")
-            text = json.loads(self.rfile.read(size))["text"].strip()
+            data=json.loads(self.rfile.read(size))
+            text=data["text"].strip()
+            _,checkpoint=versions()[data.get("version","latest")]
             if not 1 <= len(text) <= 3000:
                 raise ValueError("Enter 1 to 3,000 characters.")
             with self.server.inference_lock:
                 # Atomic checkpoint replacement lets later fits go live between requests.
-                version = CHECKPOINT.stat().st_mtime_ns
+                version = (checkpoint,checkpoint.stat().st_mtime_ns)
                 if self.server.version != version:
-                    self.server.model = joblib.load(CHECKPOINT)
+                    self.server.model = joblib.load(checkpoint)
                     self.server.version = version
                 audio = render(text, self.server.model)
         except (ValueError, KeyError, TypeError, AttributeError) as exc:

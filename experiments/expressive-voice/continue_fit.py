@@ -1,4 +1,5 @@
 """Compare additional optimization passes with a frozen copy of the live checkpoint."""
+import argparse
 import fcntl
 from hashlib import sha256
 import json
@@ -13,7 +14,7 @@ from pilot import OUTPUT, fingerprint, save_json
 from student import CHECKPOINT, ROOT
 
 
-def compare():
+def compare(passes):
     metadata=json.loads((ROOT/"training.json").read_text())
     out=ROOT/("continuation-"+metadata["sha256"][:12])
     out.mkdir(exist_ok=True)
@@ -40,10 +41,10 @@ def compare():
     model.learning_rate_init=.0002
     del model._optimizer
     report={"base":metadata["sha256"],"phone_examples":len(X),"additional_learning_rate":model.learning_rate_init,"trials":[]}
-    for epoch in range(61):
+    for epoch in range(max(passes)+1):
         if epoch:
             model.partial_fit(X,Y)
-        if epoch in (0,20,60):
+        if epoch==0 or epoch in passes:
             p=base if epoch==0 else out/f"plus-{epoch}.joblib"
             if epoch:joblib.dump((vec,scaler,model),p,compress=3)
             report["trials"].append(dict(extra_passes=epoch,train_mse=float(np.mean((model.predict(X)-Y)**2)),dev=evaluate(p)))
@@ -52,6 +53,10 @@ def compare():
 
 
 if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--passes",type=int,nargs="+",default=[20,60])
+    args=parser.parse_args()
+    if min(args.passes)<1: parser.error("Pass counts must be positive.")
     with (ROOT/"compute.lock").open("a") as lock, threadpool_limits(limits=2):
         fcntl.flock(lock,fcntl.LOCK_EX)
-        compare()
+        compare(args.passes)
