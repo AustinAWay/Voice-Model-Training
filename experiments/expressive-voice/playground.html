@@ -4,7 +4,7 @@
 <script>
 const field=document.querySelector('textarea'), audio=document.querySelector('audio'), link=document.querySelector('a'), go=document.querySelector('#go'), statusText=document.querySelector('#status');
 function showCues(){
- const six=document.querySelector('#version').value==='six-4m5';
+ const six=document.querySelector('#version').value.startsWith('six-4m5');
  field.placeholder=six?'Try [excited] You made it.':'Try [relieved] You made it.';
  document.querySelector('#tags').replaceChildren();
  for(const cue of six?['angry','excited','sad','curious','amused','worried']:['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral']){

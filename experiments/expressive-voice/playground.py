@@ -22,9 +22,10 @@ def fit_label(checkpoint):
 
 def versions():
     choices={}
-    six=CHECKPOINT.parent/"six-4m5"/CHECKPOINT.name
-    if six.is_file() and six.with_name("training.json").is_file():
-        choices["six-4m5"]=(fit_label(six),six)
+    for key in ("six-4m5-pooled","six-4m5"):
+        six=CHECKPOINT.parent/key/CHECKPOINT.name
+        if six.is_file() and six.with_name("training.json").is_file():
+            choices[key]=(fit_label(six),six)
     choices["latest"]=(fit_label(CHECKPOINT),CHECKPOINT)
     expanded=CHECKPOINT.parent/"expanded-300k"/CHECKPOINT.name
     if expanded.is_file() and expanded.with_name("training.json").is_file():

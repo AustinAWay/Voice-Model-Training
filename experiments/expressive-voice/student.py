@@ -119,13 +119,18 @@ def tiny_voca_width(inputs, outputs):
     return round((sqrt(linear ** 2 + 4 * (4_500_000 - outputs)) - linear) / 2)
 
 
-def train(expanded=False, six=False):
+def train(expanded=False, six=False, pooled=False):
+    six = six or pooled
     ROOT.mkdir(exist_ok=True)
     destination=ROOT/"expanded-300k" if expanded else ROOT
     if six:
         from six_emotions import verified_rows
         six_rows = verified_rows()
-        destination = ROOT/"six-4m5"
+        destination = ROOT/("six-4m5-pooled" if pooled else "six-4m5")
+        heldout = [r for r in six_rows if r["split"] != "train"]
+        heldout_authors = {r["source"].split("_")[0] for r in heldout if r["source"] != "original"}
+        heldout_texts = [" ".join(tokens(r["transcript"])) for r in heldout]
+        wanted_cues = {r["cue"] for r in six_rows}
         expanded = True
     destination.mkdir(exist_ok=True)
     checkpoint=destination/CHECKPOINT.name
@@ -133,14 +138,21 @@ def train(expanded=False, six=False):
     cache.mkdir(exist_ok=True)
     xs=[]; ys=[]; used=[]; skipped={}; duration_frames=0
     from hashlib import sha256
-    for group in (("six-emotions",) if six else ("live","student-data")):
+    groups=("live","student-data","six-emotions") if pooled else (("six-emotions",) if six else ("live","student-data"))
+    for group in groups:
         folder=OUTPUT/group
         manifest=json.loads((folder/"manifest.json").read_text())
-        rows=six_rows if six else (manifest["scripts"] if group=="live" else manifest)
+        rows=six_rows if group=="six-emotions" else (manifest["scripts"] if group=="live" else manifest)
         for r in rows:
             p=folder/(r["id"]+".wav")
             if r["split"]!="train" or not p.exists():
                 continue
+            if pooled and group!="six-emotions":
+                if r.get("source","").split("_")[0] in heldout_authors:
+                    continue
+                text=" ".join(tokens(r["transcript"]))
+                if any(t in text or text in t for t in heldout_texts):
+                    continue
             token=sha256((fingerprint(p)+json.dumps(r,sort_keys=True)).encode()).hexdigest()
             c=cache/(token+".joblib")
             try:
@@ -151,10 +163,12 @@ def train(expanded=False, six=False):
             except (RuntimeError,ValueError) as err:
                 skipped[r["id"]]=str(err)
                 continue
+            if pooled:
+                x=[f if f["cue"] in wanted_cues else {k:v for k,v in f.items() if k!="cue"} for f in x]
             xs.extend(x); ys.append(y)
             duration_frames+=int(np.rint(np.exp(y[:,0])).sum())
             used.append(r["id"])
-    if six and {f["cue"] for f in xs} != {r["cue"] for r in six_rows}:
+    if six and {f["cue"] for f in xs if "cue" in f} != {r["cue"] for r in six_rows}:
         raise ValueError("The aligned training examples must cover all six emotions.")
     vec=DictVectorizer(sparse=False)
     X=vec.fit_transform(xs).astype("float32")
@@ -216,5 +230,6 @@ if __name__=="__main__":
         parser=argparse.ArgumentParser()
         parser.add_argument("--expanded",action="store_true")
         parser.add_argument("--six",action="store_true")
+        parser.add_argument("--pooled",action="store_true")
         args=parser.parse_args()
-        train(args.expanded,args.six)
+        train(args.expanded,args.six,args.pooled)
