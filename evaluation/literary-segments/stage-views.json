@@ -1,0 +1,53 @@
+{
+  "dev": 118,
+  "unseen": 80,
+  "paired_lines": 5584,
+  "books": {
+    "george-bernard-shaw_arms-and-the-man": 341,
+    "george-bernard-shaw_back-to-methuselah": 525,
+    "george-bernard-shaw_candida": 398,
+    "george-bernard-shaw_fannys-first-play": 173,
+    "george-bernard-shaw_getting-married": 249,
+    "george-bernard-shaw_heartbreak-house": 342,
+    "george-bernard-shaw_major-barbara": 332,
+    "george-bernard-shaw_man-and-superman": 446,
+    "george-bernard-shaw_misalliance": 196,
+    "george-bernard-shaw_mrs-warrens-profession": 278,
+    "george-bernard-shaw_pygmalion": 337,
+    "george-bernard-shaw_saint-joan": 337,
+    "george-bernard-shaw_the-doctors-dilemma": 253,
+    "george-bernard-shaw_the-man-of-destiny": 205,
+    "george-bernard-shaw_you-never-can-tell": 583,
+    "oscar-wilde_a-woman-of-no-importance": 50,
+    "oscar-wilde_an-ideal-husband": 255,
+    "oscar-wilde_lady-windermeres-fan": 158,
+    "oscar-wilde_the-importance-of-being-earnest": 126
+  },
+  "trials": [
+    {
+      "weight": 0.0,
+      "correct": 73,
+      "unseen_correct": 36
+    },
+    {
+      "weight": 0.125,
+      "correct": 70,
+      "unseen_correct": 34
+    },
+    {
+      "weight": 0.25,
+      "correct": 69,
+      "unseen_correct": 33
+    },
+    {
+      "weight": 0.5,
+      "correct": 63,
+      "unseen_correct": 29
+    },
+    {
+      "weight": 1.0,
+      "correct": 31,
+      "unseen_correct": 15
+    }
+  ]
+}
