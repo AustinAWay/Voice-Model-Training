@@ -31,6 +31,17 @@ def spelling(text):
     return words, boundaries
 
 
+def acoustic_targets(y):
+    pitch,t=pyworld.dio(y,RATE,frame_period=10.)
+    pitch=pyworld.stonemask(y,pitch,t,RATE)[:len(y)//HOP]
+    frames=np.lib.stride_tricks.sliding_window_view(np.pad(y,(FFT//2,FFT//2)),FFT)[::HOP][:len(pitch)]
+    magnitude=np.abs(np.fft.rfft(frames*np.hanning(FFT)))
+    # Smoothed amplitudes on a linear-frequency grid. Output phase is generated separately.
+    xp=np.linspace(0,FFT//2,BINS)
+    bands=np.stack([np.interp(xp,np.arange(FFT//2+1),a) for a in magnitude])
+    return pitch.astype("float32"),np.log(bands+.001).astype("float32")
+
+
 def targets(row):
     path = DEST / (row["id"] + ".wav")
     sr, raw = wavfile.read(path)
@@ -61,15 +72,9 @@ def targets(row):
         gap=max(0,alignment[i+1][1]-pad-end) if i+1<len(words) else 0
         phones.append("break"+marks[i]);counts.append(gap);end+=gap
     y=np.ascontiguousarray(audio[start*HOP:end*HOP])
-    pitch,t=pyworld.dio(y,RATE,frame_period=10.)
-    pitch=pyworld.stonemask(y,pitch,t,RATE)[:sum(counts)]
-    frames=np.lib.stride_tricks.sliding_window_view(np.pad(y,(FFT//2,FFT//2)),FFT)[::HOP][:len(pitch)]
-    magnitude=np.abs(np.fft.rfft(frames*np.hanning(FFT)))
-    # Smoothed amplitudes on a linear-frequency grid. Output phase is generated separately.
-    xp=np.linspace(0,FFT//2,BINS)
-    bands=np.stack([np.interp(xp,np.arange(FFT//2+1),a) for a in magnitude])
+    pitch,bands=acoustic_targets(y)
     return dict(id=row["id"],cue=row["cue"],split=row["split"],phones=phones,durations=np.array(counts),
-                pitch=pitch.astype("float32"),bands=np.log(bands+.001).astype("float32"),wave=y.astype("float32"))
+                pitch=pitch,bands=bands,wave=y.astype("float32"))
 
 
 def load():
