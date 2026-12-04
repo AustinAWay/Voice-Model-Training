@@ -70,11 +70,13 @@ def fit(args):
     if "waveform_residual" in parent:
         raise ValueError("Expected the native source-filter parent.")
     c = model.config
-    dataset = AnnotatedDataset(args.corpus / "annotations/train.jsonl", c, voiced_vowels=True)
+    dataset = AnnotatedDataset(args.corpus / "annotations/train.jsonl", c, cache=False, voiced_vowels=True)
     probabilities = sampling_weights(dataset.rows, 0.5)
     recipe = dict(parent=fingerprint(args.parent), corpus=dataset.fingerprint, width=args.frames,
                   batch=args.batch, seed=args.seed, learning_rate=args.learning_rate,
                   annotation=dataset.annotation, frontend=parent["frontend"], format=1)
+    if args.cycle_weight:
+        recipe["cycle_weight"] = args.cycle_weight
     name = hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest()
     cache = args.output / name
     cache.mkdir(exist_ok=True)
@@ -100,6 +102,11 @@ def fit(args):
     from darian_periodicity import PeriodicityLoss
     periodicity = PeriodicityLoss(c.sample_rate, c.hop)
     optimizer = torch.optim.AdamW(residual.parameters(), lr=args.learning_rate, betas=(.8,.99))
+    critic = None
+    if args.cycle_weight:
+        from darian_cycle_critic import CycleCritic, generator_loss
+        critic = CycleCritic()
+        critic_optimizer = torch.optim.AdamW(critic.parameters(), lr=.0004, betas=(.5,.9))
     last = args.output / "last.pt"
     step = 0
     if last.exists():
@@ -110,6 +117,9 @@ def fit(args):
         optimizer.load_state_dict(previous["optimizer"])
         rng.bit_generator.state = previous["rng"]
         step = previous["step"]
+        if critic is not None:
+            critic.load_state_dict(previous["critic"])
+            critic_optimizer.load_state_dict(previous["critic_optimizer"])
     print("Trainable correction parameters", n, "total learned scalars", total, flush=True)
     while step < args.steps:
         indices = rng.choice(len(dataset), size=args.batch, p=probabilities)
@@ -125,6 +135,10 @@ def fit(args):
         periodic = periodicity(estimate, target, b["frequency"][:, margin:-margin].clamp_min(50),
                                b["voiced"][:, margin:-margin], valid_lengths)
         loss = 2*stft + 10*mel + 2*periodic
+        if critic is not None:
+            loss = loss + args.cycle_weight * generator_loss(
+                critic, critic_optimizer, estimate, target, b["frequency"][:, margin:-margin],
+                b["voiced"][:, margin:-margin], valid_lengths, c.sample_rate, c.hop)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(residual.parameters(), 5., error_if_nonfinite=True)
@@ -135,8 +149,11 @@ def fit(args):
         if step % args.save_every == 0 or step == args.steps:
             export = dict(parent, waveform_residual=residual.state_dict(), context_tokens=131)
             atomic_save(export, args.output/f"voice-{step:05d}.pt")
-            atomic_save(dict(step=step, recipe=recipe, optimizer=optimizer.state_dict(),
-                             residual=residual.state_dict(), rng=rng.bit_generator.state),last)
+            state = dict(step=step, recipe=recipe, optimizer=optimizer.state_dict(),
+                         residual=residual.state_dict(), rng=rng.bit_generator.state)
+            if critic is not None:
+                state.update(critic=critic.state_dict(), critic_optimizer=critic_optimizer.state_dict())
+            atomic_save(state,last)
 
 
 if __name__ == "__main__":
@@ -148,10 +165,11 @@ if __name__ == "__main__":
     p.add_argument("--batch",type=int,default=4)
     p.add_argument("--frames",type=int,default=96)
     p.add_argument("--learning-rate",type=float,default=0.0003)
+    p.add_argument("--cycle-weight",type=float,default=0.)
     p.add_argument("--seed",type=int,default=1204)
     p.add_argument("--save-every",type=int,default=400)
     args = p.parse_args()
-    if min(args.steps,args.batch,args.save_every,args.learning_rate) <= 0 or args.frames < 16:
+    if min(args.steps,args.batch,args.save_every,args.learning_rate) <= 0 or args.frames < 16 or not np.isfinite(args.cycle_weight) or args.cycle_weight < 0:
         p.error("Use positive training settings and at least 16 frames.")
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/"fit.lock").open("a") as lock:
