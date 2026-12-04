@@ -1,0 +1,30 @@
+{
+  "sha256": "4bdbb08faf2f6c028a65f21b8bf6188b2fb5885b5dc9245b90e27c2b5b2c28dc",
+  "matched_baseline_sha256": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+  "phone_examples": 34317,
+  "aligned_phone_seconds": 2822.38,
+  "epochs": 16,
+  "optimizer_steps": 3952,
+  "optimizer_wall_seconds": 69.03,
+  "acoustic_parameters": 4500546,
+  "development": {
+    "clips": 36,
+    "words": 630,
+    "edits": 66,
+    "median_absolute_error": {
+      "median_pitch_hz": 24.373556906882627,
+      "pitch_span_semitones": 5.065345050120889,
+      "active_span_s": 0.2899999999999998,
+      "internal_pause_s": 0.16500000000000004,
+      "energy_span_db": 2.9380936578358945
+    },
+    "measured_clips": {
+      "median_pitch_hz": 36,
+      "pitch_span_semitones": 36,
+      "active_span_s": 36,
+      "internal_pause_s": 36,
+      "energy_span_db": 36
+    }
+  },
+  "baseline_word_edits": 41
+}
