@@ -33,3 +33,17 @@ Give the three individual listener HTML files to three different people through 
 A clip passes if at least two listeners each identify the cue, score naturalness at least 4/5 and confirm the transcript. Inspect counts by cue and require 84/105 overall before expanding. Each approved JSONL record includes the clean text, cue and character offset, original tagged text, split, model, voice, WAV path, duration, SHA-256 and votes. Keep train and development files separate. The validation rule measures cue recognition among three options, with a fourth “none” option. It does not establish general emotional speech quality.
 
 Provider references: [create speech](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), [v4 audio tags](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4), [custom rates](https://elevenlabs.io/docs/help-center/product/voices/voice-library/what-are-custom-rates-and-credit-multipliers), [API pricing](https://elevenlabs.io/pricing/api).
+
+## Local student
+
+Open http://127.0.0.1:18783/ on the Mac. The playground synthesizes from the latest local checkpoint. Inference uses a pronunciation dictionary, a fitted two-layer acoustic network, and a WORLD waveform synthesizer. Neither the checkpoint nor the inference process needs a teacher API key. The initial fit uses unreviewed synthetic labels. Recognition of emotion, resemblance and naturalness have no human score yet.
+
+The additional recordings use paragraphs from the licensed Standard Ebooks texts pinned in data/narrative-pretraining. student_data.py holds a worker lock, charges the shared ledger before each request and atomically saves the WAVs. Its run manifest retains the source chapter, transcript and requested cue. Never restart an uncertain paid request without reconciling it. Student training reads only training rows. For longer clips local Whisper supplies candidate word boundaries. Exact transcript matches are force-aligned with PocketSphinx. Unmatched passages and failed alignments are excluded from fitting. The model learns phone duration, spectral shape, noise and pitch. fit_expansion.py trains at corpus milestones, verifies each checkpoint on five separate development scenes, and updates the live model by atomic file replacement. The reserved test scenes are excluded.
+
+Use the existing vocal-tract Python 3.12 environment plus pyworld 0.3.5 and setuptools 80.9.0. From this directory:
+
+    python student.py
+    python evaluate_student.py
+    python playground.py
+
+Local artifacts are in outputs/expressive-voice/student, including acoustic.joblib, training.json and dev.json. The reported development word edits count insertions, deletions and substitutions. They measure recognition on five lines; they do not measure whether it sounds like Darian. Model bytes and licensed audio stay on the Mac. All listened-to outputs from the older teacher playground are outside the student fitting data.

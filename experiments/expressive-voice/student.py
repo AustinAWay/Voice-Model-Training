@@ -109,7 +109,7 @@ def train():
     ROOT.mkdir(exist_ok=True)
     cache=ROOT/"features-v1"
     cache.mkdir(exist_ok=True)
-    xs=[]; ys=[]; used=[]; skipped={}
+    xs=[]; ys=[]; used=[]; skipped={}; duration_frames=0
     from hashlib import sha256
     for group in ("live","student-data"):
         folder=OUTPUT/group
@@ -130,6 +130,7 @@ def train():
                 skipped[r["id"]]=str(err)
                 continue
             xs.extend(x); ys.append(y)
+            duration_frames+=int(np.rint(np.exp(y[:,0])).sum())
             used.append(r["id"])
     vec=DictVectorizer(sparse=False)
     X=vec.fit_transform(xs).astype("float32")
@@ -143,7 +144,7 @@ def train():
     tmp=CHECKPOINT.with_suffix(".tmp")
     joblib.dump((vec,scale,model),tmp,compress=3)
     os.replace(tmp,CHECKPOINT)
-    report=dict(training_audio_ids=used,skipped=skipped,phone_examples=len(X),epochs=model.n_iter_,
+    report=dict(training_audio_ids=used,skipped=skipped,phone_examples=len(X),aligned_phone_seconds=round(duration_frames/100,2),epochs=model.n_iter_,
                 acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(CHECKPOINT))
     save_json(ROOT/"training.json",report)
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)

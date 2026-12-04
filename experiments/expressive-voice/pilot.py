@@ -46,6 +46,12 @@ def charge(text, rate):
     return int((Decimal(len(text)) * rate * 1000).to_integral_value(rounding=ROUND_CEILING))
 
 
+def reserved_spend(db):
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    return sum(db.execute(f"SELECT COALESCE(SUM(reserved),0) FROM {name}").fetchone()[0]
+               for name in ("clips","playground","expansion") if name in tables)
+
+
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -103,7 +109,7 @@ def generate(root, voice, rate, limit, fetch):
                 if count == limit:
                     break
                 reserve = charge(row["text"], rate)
-                used = db.execute("SELECT COALESCE(SUM(reserved),0) FROM clips").fetchone()[0]
+                used = reserved_spend(db)
                 if used + reserve > CAP:
                     raise ValueError("Next request would exceed $10 at the specified all-in character rate.")
                 with db:

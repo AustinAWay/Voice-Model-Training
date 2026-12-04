@@ -9,7 +9,7 @@ import sys
 import wave
 import xml.etree.ElementTree as ET
 from decimal import Decimal
-from pilot import CAP, HERE, OUTPUT, charge, fingerprint, save_json, synthesis
+from pilot import CAP, HERE, OUTPUT, charge, reserved_spend, fingerprint, save_json, synthesis
 
 LIVE = OUTPUT / "live"
 DATA = OUTPUT / "student-data"
@@ -66,7 +66,7 @@ if __name__=="__main__":
         cost=charge(r["text"],rate)
         with db:
             db.execute("BEGIN IMMEDIATE")
-            used=sum(db.execute("SELECT COALESCE(SUM(reserved),0) FROM "+t).fetchone()[0] for t in ("clips","playground","expansion"))
+            used=reserved_spend(db)
             if used+cost>CAP:
                 print("Reached pilot budget",flush=True)
                 break
