@@ -1,0 +1,32 @@
+{
+  "dev": 118,
+  "calibration_examples": 542,
+  "trials": [
+    {
+      "width": 0,
+      "penalty": 0,
+      "hits": 74
+    },
+    {
+      "width": 1,
+      "penalty": 10,
+      "hits": 73
+    },
+    {
+      "width": 1,
+      "penalty": 50,
+      "hits": 74
+    },
+    {
+      "width": 13,
+      "penalty": 10,
+      "hits": 73
+    },
+    {
+      "width": 13,
+      "penalty": 50,
+      "hits": 72
+    }
+  ],
+  "sha256": "7bdb5eecf15b731ed7b19f73ec8b12120dd56ee3b753d6ac7346d9228ecfbe65"
+}
