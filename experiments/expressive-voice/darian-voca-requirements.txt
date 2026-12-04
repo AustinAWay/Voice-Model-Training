@@ -1,0 +1,6 @@
+tiny-voca @ git+https://github.com/n4ze3m/tiny-voca.git@b1088725a65b55253ff225bff693a2929ed95c71
+dizione @ git+https://github.com/n4ze3m/dizione.git@8cd889e4de7be6bd1dd2e6891344a0729fa14dd4
+torch==2.8.0
+torchaudio==2.8.0
+librosa==0.11.0
+transformers==4.57.6
