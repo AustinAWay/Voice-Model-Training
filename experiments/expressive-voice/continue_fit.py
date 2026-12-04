@@ -14,12 +14,14 @@ from pilot import OUTPUT, fingerprint, save_json
 from student import CHECKPOINT, ROOT
 
 
-def compare(passes):
-    metadata=json.loads((ROOT/"training.json").read_text())
+def compare(passes,expanded=False):
+    source=ROOT/"expanded-300k" if expanded else ROOT
+    cache=ROOT/("features-padded-v1" if expanded else "features-v1")
+    metadata=json.loads((source/"training.json").read_text())
     out=ROOT/("continuation-"+metadata["sha256"][:12])
     out.mkdir(exist_ok=True)
     base=out/"base.joblib"
-    shutil.copyfile(CHECKPOINT,base)
+    shutil.copyfile(source/CHECKPOINT.name,base)
     assert fingerprint(base)==metadata["sha256"]
     used=set(metadata["training_audio_ids"])
     x=[]; y=[]
@@ -31,7 +33,7 @@ def compare(passes):
             if r["id"] not in used: continue
             assert r["split"]=="train"
             digest=sha256((fingerprint(folder/(r["id"]+".wav"))+json.dumps(r,sort_keys=True)).encode()).hexdigest()
-            features,targets=joblib.load(ROOT/"features-v1"/(digest+".joblib"))
+            features,targets=joblib.load(cache/(digest+".joblib"))
             x.extend(features);y.append(targets)
     vec,scaler,model=joblib.load(base)
     X=vec.transform(x).astype("float32");Y=scaler.transform(np.vstack(y)).astype("float32")
@@ -55,8 +57,9 @@ def compare(passes):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--passes",type=int,nargs="+",default=[20,60])
+    parser.add_argument("--expanded",action="store_true")
     args=parser.parse_args()
     if min(args.passes)<1: parser.error("Pass counts must be positive.")
     with (ROOT/"compute.lock").open("a") as lock, threadpool_limits(limits=2):
         fcntl.flock(lock,fcntl.LOCK_EX)
-        compare(args.passes)
+        compare(args.passes,args.expanded)
