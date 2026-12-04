@@ -53,5 +53,5 @@ def evaluate(directory=OUT):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--version",choices=("sequence-wave","sequence-full"),default="sequence-wave")
+    parser.add_argument("--version",choices=("sequence-wave","sequence-full","sequence-periodicity"),default="sequence-wave")
     evaluate(OUT.parent/parser.parse_args().version)
