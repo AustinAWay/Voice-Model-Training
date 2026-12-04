@@ -1,4 +1,5 @@
 """Learn how much to trust each score from predictions on excluded training authors."""
+import argparse
 import hashlib
 import json
 
@@ -42,22 +43,27 @@ def fit(base,x,gold,penalty):
     return result.x.reshape(x.shape[1],len(LABELS))
 
 
-def run():
-    train,dev,_,historical=partitions()
+def crossfit(train,held,reference=None):
     blocks=[]
-    reference=json.loads((OUT/'affect-4-author-folds.json').read_text())
     for fold,(tr,va) in enumerate(GroupKFold(5).split(train,groups=[r['author'] for r in train])):
         validation=[train[i] for i in va]
         fitting=independent([train[i] for i in tr],validation)
-        model=fitting_scores(fitting,validation+dev+historical)
+        model=fitting_scores(fitting,validation+held)
         rows=examples(validation)
         base,x=inputs(model,rows)
         y=np.array([LABELS.index(r[2]) for r in rows])
         hits=int((base.argmax(1)==y).sum())
-        assert hits==reference[fold]['affect']
+        if reference is not None:
+            assert hits==reference[fold]['affect']
         blocks.append((base,x,y))
         print('Verified author fold',fold,hits,flush=True)
-    base,x,y=map(np.concatenate,zip(*blocks))
+    return tuple(map(np.concatenate,zip(*blocks)))
+
+
+def run():
+    train,dev,_,historical=partitions()
+    reference=json.loads((OUT/'affect-4-author-folds.json').read_text())
+    base,x,y=crossfit(train,dev+historical,reference)
     path=CK.with_name('literary-affect.joblib')
     reader=joblib.load(path)
     rows=examples(dev)
@@ -84,5 +90,44 @@ def run():
     print(report,flush=True)
 
 
+def nested_folds():
+    train,dev,_,historical=partitions()
+    trials=json.loads((OUT/'readout.json').read_text())['trials']
+    selected=max(trials,key=lambda r:r['hits'])
+    width=selected['width']
+    if not width:
+        raise ValueError('Calibration did not improve on the control')
+    reference=json.loads((OUT/'affect-4-author-folds.json').read_text())
+    path=OUT/'readout-author-folds.json'
+    results=json.loads(path.read_text()) if path.exists() else []
+    groups=[r['author'] for r in train]
+    for fold,(tr,va) in enumerate(GroupKFold(5).split(train,groups=groups)):
+        if fold<len(results):
+            assert results[fold]['fold']==fold and results[fold]['settings']==selected
+            continue
+        validation=[train[i] for i in va]
+        fitting=independent([train[i] for i in tr],validation)
+        held=validation+dev+historical
+        base,x,y=crossfit(fitting,held)
+        w=fit(base,x[:,:width],y,selected['penalty'])
+        reader=fitting_scores(fitting,held)
+        rows=examples(validation)
+        raw,dx=inputs(reader,rows)
+        gold=np.array([LABELS.index(r[2]) for r in rows])
+        control=int((raw.argmax(1)==gold).sum())
+        assert control==reference[fold]['affect']
+        hits=int(((raw+dx[:,:width]@w).argmax(1)==gold).sum())
+        results.append(dict(fold=fold,settings=selected,cues=len(rows),affect=control,readout=hits))
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(results,indent=2)+'\n')
+        tmp.replace(path)
+        print(results[-1],flush=True)
+
+
 if __name__=='__main__':
-    run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--folds',action='store_true')
+    if parser.parse_args().folds:
+        nested_folds()
+    else:
+        run()
