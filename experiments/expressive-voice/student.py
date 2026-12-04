@@ -112,19 +112,31 @@ def aligned(row,words,audio,edge_padding=False):
     return features(phones,cues),np.asarray(ys)
 
 
-def train(expanded=False):
+def tiny_voca_width(inputs, outputs):
+    # Two equally wide hidden layers, counting every bias as a parameter.
+    from math import sqrt
+    linear = inputs + outputs + 2
+    return round((sqrt(linear ** 2 + 4 * (4_500_000 - outputs)) - linear) / 2)
+
+
+def train(expanded=False, six=False):
     ROOT.mkdir(exist_ok=True)
     destination=ROOT/"expanded-300k" if expanded else ROOT
+    if six:
+        from six_emotions import verified_rows
+        six_rows = verified_rows()
+        destination = ROOT/"six-4m5"
+        expanded = True
     destination.mkdir(exist_ok=True)
     checkpoint=destination/CHECKPOINT.name
     cache=ROOT/("features-padded-v1" if expanded else "features-v1")
     cache.mkdir(exist_ok=True)
     xs=[]; ys=[]; used=[]; skipped={}; duration_frames=0
     from hashlib import sha256
-    for group in ("live","student-data"):
+    for group in (("six-emotions",) if six else ("live","student-data")):
         folder=OUTPUT/group
         manifest=json.loads((folder/"manifest.json").read_text())
-        rows=manifest["scripts"] if group=="live" else manifest
+        rows=six_rows if six else (manifest["scripts"] if group=="live" else manifest)
         for r in rows:
             p=folder/(r["id"]+".wav")
             if r["split"]!="train" or not p.exists():
@@ -142,11 +154,14 @@ def train(expanded=False):
             xs.extend(x); ys.append(y)
             duration_frames+=int(np.rint(np.exp(y[:,0])).sum())
             used.append(r["id"])
+    if six and {f["cue"] for f in xs} != {r["cue"] for r in six_rows}:
+        raise ValueError("The aligned training examples must cover all six emotions.")
     vec=DictVectorizer(sparse=False)
     X=vec.fit_transform(xs).astype("float32")
     scale=StandardScaler()
     Y=scale.fit_transform(np.concatenate(ys)).astype("float32")
-    model=MLPRegressor(hidden_layer_sizes=(428,428) if expanded else (160,160),random_state=42,max_iter=85,
+    width=tiny_voca_width(X.shape[1],Y.shape[1]) if six else (428 if expanded else 160)
+    model=MLPRegressor(hidden_layer_sizes=(width,width),random_state=42,max_iter=85,
                        batch_size=min(128,len(X)),early_stopping=True,validation_fraction=.08)
     with threadpool_limits(limits=2),warnings.catch_warnings():
         warnings.simplefilter("ignore",ConvergenceWarning)
@@ -162,13 +177,14 @@ def train(expanded=False):
 
 def render(text, checkpoint):
     vec,scale,model=checkpoint
-    blocks=[];cue="neutral"
+    cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
+    blocks=[];cue="neutral" if "neutral" in cues else "curious"
     for segment in re.split(r"(\[[a-zA-Z -]{1,40}\])|(?<=[.!?;,:])\s+",text):
         if not segment:continue
         if segment.startswith("["):
             name=segment[1:-1].lower()
             if name=="matter-of-fact":name="neutral"
-            if name not in CUES: raise ValueError("Supported cues: "+", ".join(sorted(CUES)))
+            if name not in cues: raise ValueError("Supported cues: "+", ".join(sorted(cues)))
             cue=name;continue
         phones=[phone for w in tokens(segment) for phone in pronunciation(w).split()]
         if not phones:continue
@@ -199,4 +215,6 @@ if __name__=="__main__":
         import argparse
         parser=argparse.ArgumentParser()
         parser.add_argument("--expanded",action="store_true")
-        train(parser.parse_args().expanded)
+        parser.add_argument("--six",action="store_true")
+        args=parser.parse_args()
+        train(args.expanded,args.six)

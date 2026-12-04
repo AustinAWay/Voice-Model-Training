@@ -8,7 +8,7 @@ import random
 import sqlite3
 import xml.etree.ElementTree as ET
 
-from pilot import CAP, HERE, OUTPUT, charge, generate, reserved_spend, save_json, synthesis
+from pilot import CAP, HERE, OUTPUT, charge, fingerprint, generate, reserved_spend, save_json, synthesis
 
 CUES = ("angry", "excited", "sad", "curious", "amused", "worried")
 LIVE = OUTPUT / "live"
@@ -51,6 +51,21 @@ def scripts():
             rows.append(dict(id=f"six-{scene}-{cue}", scene=scene, cue=cue, split=split,
                              offset=0, transcript=text, text=f"[{cue}] {text}", source=source))
     assert len({r["id"] for r in rows}) == 360
+    return rows
+
+
+def verified_rows():
+    rows = scripts()
+    with sqlite3.connect(LIVE / "ledger.sqlite") as db:
+        hashes = dict(db.execute("SELECT id,sha FROM clips WHERE id LIKE 'six-%'"))
+    missing = [r["id"] for r in rows if not hashes.get(r["id"])]
+    if missing:
+        raise SystemExit(f"Awaiting {len(missing)} of {len(rows)} six-emotion recordings.")
+    for r in rows:
+        if fingerprint(DEST / (r["id"] + ".wav")) != hashes[r["id"]]:
+            raise ValueError(f"Restore the recording for {r['id']}.")
+    if json.loads((DEST/"manifest.json").read_text())["scripts"] != rows:
+        raise ValueError("Recorded manifest differs from the planned scripts.")
     return rows
 
 
