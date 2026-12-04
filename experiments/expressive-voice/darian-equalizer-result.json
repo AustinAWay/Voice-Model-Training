@@ -1,0 +1,73 @@
+{
+  "split": "development",
+  "words": 630,
+  "readings": 36,
+  "distinct_texts": 6,
+  "filter": "Median paired training log-power differences on 21 one-third-octave bands, regularized toward flat and smooth across frequency, clamped to 5 dB per band. Minimum-phase FIR with 257 taps. Scalar gain fitted separately on training speech-active levels.",
+  "trials": [
+    {
+      "fit": "perceptual-900",
+      "checkpoint_sha256": "968bc2d280f2b73c48131b0a638f6ee14b6e5119bdcbfd267fea55efd7897f3b",
+      "equalizer_sha256": "382f13281d322ca0ac19cb83986bcfa96422bf972700f92cbcc97094b9b6d52d",
+      "training_readings": 288,
+      "training_texts": 48,
+      "training_wavs_sha256": "96a1028bc21566125a8a3b1df1d2d02c87611230e38ad6342172050f94234031",
+      "scalar_gain_db": 1.4701795200063188,
+      "min_spectral_gain_db": -1.175799856025054,
+      "max_spectral_gain_db": 1.3163715696343148,
+      "native": {
+        "word_edits": 40,
+        "median_relative_octave_band_error_db": 1.9269076434370995,
+        "median_duration_error_s": 0.21999999999999997,
+        "median_contour_error_semitones": 3.5831102469584923,
+        "median_speaker_cosine": 0.8267590999603271
+      },
+      "equalized": {
+        "word_edits": 44,
+        "median_relative_octave_band_error_db": 1.4358694433019066,
+        "median_duration_error_s": 0.21500000000000008,
+        "median_contour_error_semitones": 3.5262890869355146,
+        "median_speaker_cosine": 0.8245257437229156
+      },
+      "shape_only_word_edits": 44,
+      "separate_dialogue_words": 141,
+      "native_dialogue_edits": 11,
+      "equalized_dialogue_edits": 16,
+      "style_correct_before_after": [
+        35,
+        35
+      ],
+      "active_level_error_db_before_after": [
+        0.8630983086844939,
+        0.7283725113662705
+      ],
+      "readings_requiring_limiter": 0
+    },
+    {
+      "fit": "wide-600",
+      "checkpoint_sha256": "1793038de1c4d4aa3610979966b91ac416daa45b5d403c5a727024b6e41c704c",
+      "equalizer_sha256": "17f20abbadfd25f9576edd30de4e5944c5fd18f40b8bf899d090812b5d84c824",
+      "training_readings": 288,
+      "training_texts": 48,
+      "training_wavs_sha256": "96a1028bc21566125a8a3b1df1d2d02c87611230e38ad6342172050f94234031",
+      "scalar_gain_db": 2.0556185165758976,
+      "min_spectral_gain_db": -1.5595268482860107,
+      "max_spectral_gain_db": 1.762565298112813,
+      "native": {
+        "word_edits": 35,
+        "median_relative_octave_band_error_db": 1.8939497527586515,
+        "median_duration_error_s": 0.42500000000000027,
+        "median_contour_error_semitones": 3.17648480359013,
+        "median_speaker_cosine": 0.7727066278457642
+      },
+      "equalized": {
+        "word_edits": 36,
+        "median_relative_octave_band_error_db": 1.3361533120026552,
+        "median_duration_error_s": 0.42500000000000027,
+        "median_contour_error_semitones": 3.206168499598493,
+        "median_speaker_cosine": 0.764648050069809
+      }
+    }
+  ],
+  "decision": "Keep native output. EQ reduces spectral error for both checkpoints while increasing transcription edits and reducing frozen speaker similarity. Human preference is unmeasured."
+}
