@@ -1,0 +1,26 @@
+{
+  "six-4m5": {
+    "sha256": "6c6ffe4557dd2ab839c886b4ebe8a938c036716e5be1aef03ff8f034563ef6d7",
+    "aligned_phone_seconds": 1109.12,
+    "phone_examples": 13070,
+    "acoustic_parameters": 4498600,
+    "epochs": 18,
+    "development": {
+      "clips": 36,
+      "words": 630,
+      "edits": 85
+    }
+  },
+  "six-4m5-pooled": {
+    "sha256": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+    "aligned_phone_seconds": 2822.38,
+    "phone_examples": 34317,
+    "acoustic_parameters": 4500330,
+    "epochs": 16,
+    "development": {
+      "clips": 36,
+      "words": 630,
+      "edits": 49
+    }
+  }
+}
