@@ -1,0 +1,173 @@
+{
+  "criterion": "Fewest development word edits among the four new fits. Break ties by lower pitch-span error.",
+  "baseline": "six-4m5-pooled",
+  "candidate": "six-4m5-pauses",
+  "bindings": {
+    "six-4m5-pooled": {
+      "acoustic.joblib": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+      "prosody.json": "53ce406e2a8d8ac9341617f1d9a23b3e1545172525483ba5066703e807aee506"
+    },
+    "six-4m5-pauses": {
+      "acoustic.joblib": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+      "prosody.json": "53e6fc249a07930cdd01b56f34bfb2902bce873313d1760525dcccd2cf226eec"
+    }
+  },
+  "dialogue_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+  "acoustic_weights_changed_in_selected_variant": false,
+  "training_boundaries": 512,
+  "training_readings_for_pauses": 232,
+  "recognizer": "faster-whisper base.en, beam 1, seed 73 per reading",
+  "scores": {
+    "dev": {
+      "distinct_texts": 6,
+      "readings": 36,
+      "words": 630,
+      "world": {
+        "baseline": {
+          "word_edits": 41,
+          "median_absolute_error": {
+            "median_pitch_hz": 23.196478716140845,
+            "pitch_span_semitones": 3.0817906102559824,
+            "active_span_s": 0.2200000000000002,
+            "internal_pause_s": 0.18,
+            "energy_span_db": 2.0936279328468093
+          }
+        },
+        "candidate": {
+          "word_edits": 52,
+          "median_absolute_error": {
+            "median_pitch_hz": 22.685379949660813,
+            "pitch_span_semitones": 3.155297663746513,
+            "active_span_s": 0.2999999999999998,
+            "internal_pause_s": 0.15,
+            "energy_span_db": 2.2317895899385753
+          }
+        },
+        "texts_with_fewer_equal_more_edits": [
+          0,
+          5,
+          1
+        ]
+      },
+      "project": {
+        "baseline": {
+          "word_edits": 50,
+          "median_absolute_error": {
+            "median_pitch_hz": 23.324175928122585,
+            "pitch_span_semitones": 2.4051532585100914,
+            "active_span_s": 0.2200000000000002,
+            "internal_pause_s": 0.175,
+            "energy_span_db": 1.9392743436496787
+          }
+        },
+        "candidate": {
+          "word_edits": 47,
+          "median_absolute_error": {
+            "median_pitch_hz": 23.009683201807164,
+            "pitch_span_semitones": 2.2579069234782474,
+            "active_span_s": 0.3100000000000003,
+            "internal_pause_s": 0.15,
+            "energy_span_db": 1.8012910808994214
+          }
+        },
+        "texts_with_fewer_equal_more_edits": [
+          1,
+          4,
+          1
+        ]
+      }
+    },
+    "dialogue": {
+      "distinct_texts": 12,
+      "readings": 12,
+      "words": 141,
+      "world": {
+        "baseline": {
+          "word_edits": 6
+        },
+        "candidate": {
+          "word_edits": 6
+        },
+        "texts_with_fewer_equal_more_edits": [
+          0,
+          12,
+          0
+        ]
+      },
+      "project": {
+        "baseline": {
+          "word_edits": 7
+        },
+        "candidate": {
+          "word_edits": 7
+        },
+        "texts_with_fewer_equal_more_edits": [
+          0,
+          12,
+          0
+        ]
+      }
+    },
+    "test": {
+      "distinct_texts": 6,
+      "readings": 36,
+      "words": 552,
+      "world": {
+        "baseline": {
+          "word_edits": 51,
+          "median_absolute_error": {
+            "median_pitch_hz": 17.560907101742302,
+            "pitch_span_semitones": 1.7668716738472936,
+            "active_span_s": 0.32000000000000006,
+            "internal_pause_s": 0.13,
+            "energy_span_db": 1.8690417628029934
+          }
+        },
+        "candidate": {
+          "word_edits": 44,
+          "median_absolute_error": {
+            "median_pitch_hz": 17.71038177395586,
+            "pitch_span_semitones": 1.7834034249099453,
+            "active_span_s": 0.405,
+            "internal_pause_s": 0.1,
+            "energy_span_db": 1.910533183389072
+          }
+        },
+        "texts_with_fewer_equal_more_edits": [
+          3,
+          2,
+          1
+        ]
+      },
+      "project": {
+        "baseline": {
+          "word_edits": 54,
+          "median_absolute_error": {
+            "median_pitch_hz": 19.32758495123275,
+            "pitch_span_semitones": 1.8606346869352146,
+            "active_span_s": 0.3199999999999996,
+            "internal_pause_s": 0.135,
+            "energy_span_db": 1.9358425199032183
+          }
+        },
+        "candidate": {
+          "word_edits": 48,
+          "median_absolute_error": {
+            "median_pitch_hz": 19.502251919337183,
+            "pitch_span_semitones": 1.963972310103573,
+            "active_span_s": 0.4049999999999998,
+            "internal_pause_s": 0.11,
+            "energy_span_db": 1.9078522436413294
+          }
+        },
+        "texts_with_fewer_equal_more_edits": [
+          2,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  "default": "six-4m5-prosody",
+  "listening_preference": "unmeasured for the retrained pause variant"
+}
