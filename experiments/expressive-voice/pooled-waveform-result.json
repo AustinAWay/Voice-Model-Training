@@ -1,0 +1,33 @@
+{
+  "checkpoint_sha256": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+  "profile_sha256": "53ce406e2a8d8ac9341617f1d9a23b3e1545172525483ba5066703e807aee506",
+  "recognizer": "faster-whisper base.en",
+  "recognizer_seed": 73,
+  "split": "six-emotions development",
+  "distinct_texts": 6,
+  "readings": 36,
+  "words": 630,
+  "word_edits": {
+    "world": 41,
+    "project": 50
+  },
+  "median_audio_measurements": {
+    "WORLD": {
+      "median_pitch_hz": 151.63,
+      "pitch_span_semitones": 13.46,
+      "active_span_s": 4.46,
+      "internal_pause_s": 0.29,
+      "energy_span_db": 21.57,
+      "clips_with_measurable_pitch": 36
+    },
+    "project": {
+      "median_pitch_hz": 153.53,
+      "pitch_span_semitones": 13.42,
+      "active_span_s": 4.47,
+      "internal_pause_s": 0.28,
+      "energy_span_db": 22.42,
+      "clips_with_measurable_pitch": 36
+    }
+  },
+  "listener_feedback": "Austin preferred the earlier voice over sequence-periodicity. Preference for the new project renderer has not been measured."
+}
