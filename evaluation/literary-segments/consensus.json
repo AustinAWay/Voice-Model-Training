@@ -1,0 +1,28 @@
+{
+  "dev": 118,
+  "unseen": 80,
+  "training_passages": 447,
+  "unique_cues": 447,
+  "trials": [
+    {
+      "weight": 0.0,
+      "correct": 73,
+      "unseen_correct": 36
+    },
+    {
+      "weight": 0.25,
+      "correct": 72,
+      "unseen_correct": 35
+    },
+    {
+      "weight": 0.5,
+      "correct": 70,
+      "unseen_correct": 33
+    },
+    {
+      "weight": 1.0,
+      "correct": 65,
+      "unseen_correct": 30
+    }
+  ]
+}
