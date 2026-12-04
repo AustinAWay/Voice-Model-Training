@@ -59,3 +59,21 @@ Run `python fit_full_readings.py` for the continuation that covers each aligned 
 `python student.py --context` retrains the 4.50M network on the original 34,317 aligned phones with wider context. `python fit_phone_readout.py` refits its pooled baseline's output layer with phoneme balancing. Add `--voiced-pitch` to refit only the pitch outputs on voiced targets. The three runs write separate directories named `six-4m5-context`, `six-4m5-balanced` and `six-4m5-voiced`.
 
 Run `python fit_voice_prosody.py VERSION` to fit delivery profiles on training recordings. The pause experiment used `python fit_voice_prosody.py six-4m5-pooled --boundary-pauses`. Replay a comparison with `python evaluate_six_voice.py six-4m5-pooled six-4m5-pauses --adjusted --split test`. Use `--split dialogue` for the 12 new prompts and `--waveform project` for the project generator. The dialogue prompts have transcripts only.
+
+### Darian on Tiny-Voca
+
+From this directory, install `darian-voca-requirements.txt` into a Python 3.12 environment. The following commands use the project's recorded WAVs and its existing train, development and test splits.
+
+```sh
+assets="../../outputs/expressive-voice/student/tiny-voca-assets"
+export HF_HOME="$assets/hf"
+hf download n4ze3m/tiny-voca --revision 5fe06641d0afecb3c04bc9faca2cf64d9b2b1600 --include 'phonemizer/*' --local-dir "$assets"
+hf download facebook/wav2vec2-lv-60-espeak-cv-ft --revision ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4
+mkdir -p "$HF_HOME/hub/models--facebook--wav2vec2-lv-60-espeak-cv-ft/refs"
+printf '%s' ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4 > "$HF_HOME/hub/models--facebook--wav2vec2-lv-60-espeak-cv-ft/refs/main"
+python darian_voca.py --steps 600
+```
+
+The six conditioning slots represent Darian's six speaking styles. The back end trains fresh weights on complete 24 kHz readings. The pretrained phoneme recognizer supplies duration labels. The pilot starts adversarial training at step 400. A higher `--steps` resumes the last optimizer checkpoint.
+
+For comparison, download the same release's `tiny-voca.pt` as `$assets/upstream.pt`. In the project evaluation environment run `python evaluate_darian_voca.py --released` for its M2 voice and `python evaluate_darian_voca.py` for all six Darian styles.
