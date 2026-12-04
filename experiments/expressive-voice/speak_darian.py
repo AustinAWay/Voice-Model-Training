@@ -15,6 +15,11 @@ def load_voice(path, phonemizer):
     set_frontend("own")
     model = load_model(path)
     metadata = torch.load(path, map_location="cpu", weights_only=True)
+    if "pulse_shape" in metadata:
+        from darian_pulse import PulseVocoder
+        model.vocoder = PulseVocoder(model.vocoder)
+        model.vocoder.pulse.load_state_dict(metadata["pulse_shape"])
+        model.vocoder.eval()
     if "waveform_residual" in metadata:
         from darian_waveform_residual import ResidualVocoder, WaveformResidual
         residual = WaveformResidual(model.config.channels, model.config.hop)

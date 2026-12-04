@@ -13,15 +13,14 @@ from tiny_voca.data import AnnotatedDataset
 from tiny_voca.losses import SpectralLoss
 from tiny_voca.train import atomic_save
 
-from darian_periodicity import PeriodicityLoss
 from darian_voca import ASSETS, load_checkpoint
 from darian_waveform_residual import WaveformResidual
 from fit_darian_windows import frontend_size, sampling_weights
 from pilot import fingerprint
 
 
-@torch.inference_mode()
-def make_example(model, item, seed):
+@torch.no_grad()
+def aligned_conditioning(model, item):
     tokens = item["tokens"][None]
     length = torch.tensor([tokens.shape[1]])
     voice = torch.tensor([item["speaker"]])
@@ -34,6 +33,12 @@ def make_example(model, item, seed):
     acoustic = model.decode(hidden, model.hard_prosody(prosody), mask)
     # The pitch and boundaries align this reconstruction with the reference for training.
     frequency = model.frequency(item["prosody"][None, :, 0])
+    return acoustic, frequency, lengths
+
+
+@torch.inference_mode()
+def make_example(model, item, seed):
+    acoustic, frequency, lengths = aligned_conditioning(model, item)
     noise = torch.randn(1, int(lengths[0]) * model.config.hop, generator=torch.Generator().manual_seed(seed))
     base = model.vocoder(acoustic, frequency, lengths, noise=noise)
     return dict(base=base[0].half(), target=item["wave"].half(), hidden=acoustic[0].half(),
@@ -92,6 +97,7 @@ def fit(args):
     if total > 5000000:
         raise ValueError(f"Speech network with residual has {speech} parameters before pronunciation.")
     spectral = SpectralLoss(c.sample_rate)
+    from darian_periodicity import PeriodicityLoss
     periodicity = PeriodicityLoss(c.sample_rate, c.hop)
     optimizer = torch.optim.AdamW(residual.parameters(), lr=args.learning_rate, betas=(.8,.99))
     last = args.output / "last.pt"
