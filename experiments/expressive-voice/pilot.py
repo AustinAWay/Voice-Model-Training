@@ -78,20 +78,21 @@ def save_json(path, data):
     tmp.replace(path)
 
 
-def generate(root, voice, rate, limit, fetch):
-    rows = manifest()
+def generate(root, voice, rate, limit, fetch, *, rows=None, ledger_root=None):
+    rows = manifest() if rows is None else rows
+    ledger_root = root if ledger_root is None else ledger_root
     root.mkdir(parents=True, exist_ok=True)
     identity = dict(voice=voice, model=MODEL, output_format=FORMAT, usd_per_1000=str(rate.normalize()),
                     cap_micro_usd=CAP, scripts=rows)
     # The Mac process lock also covers manifest creation and file finalization.
     import fcntl
-    with (root / "worker.lock").open("a") as lock:
+    with (ledger_root / "worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         config = root / "manifest.json"
         if config.exists() and json.loads(config.read_text()) != identity:
             raise ValueError("Voice, rate or scripts differ from the locked run.")
         save_json(config, identity)
-        db = sqlite3.connect(root / "ledger.sqlite")
+        db = sqlite3.connect(ledger_root / "ledger.sqlite")
         try:
             db.execute("""CREATE TABLE IF NOT EXISTS clips
                 (id TEXT PRIMARY KEY, reserved INTEGER, sha TEXT, request_id TEXT, credits TEXT, frames INTEGER)""")
