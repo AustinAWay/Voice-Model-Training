@@ -19,6 +19,8 @@ def load_voice(path, phonemizer):
         from darian_pulse import PulseVocoder
         model.vocoder = PulseVocoder(model.vocoder)
         model.vocoder.pulse.load_state_dict(metadata["pulse_shape"])
+        if "pitch_smoothing" in metadata:
+            model.vocoder.pitch_smoothing = float(metadata["pitch_smoothing"])
         model.vocoder.eval()
     if "waveform_residual" in metadata:
         from darian_waveform_residual import ResidualVocoder, WaveformResidual
@@ -44,6 +46,12 @@ def load_voice(path, phonemizer):
         from darian_envelope import EnvelopeVocoder, PhoneToneHead
         model.vocoder = EnvelopeVocoder(model.vocoder, model.config, PhoneToneHead)
         model.vocoder.head.load_state_dict(metadata["phone_tone"])
+        model.vocoder.eval()
+    if "wave_detail" in metadata:
+        from darian_detail import DetailFilter
+        model.vocoder = DetailFilter(model.vocoder, model.config.sample_rate)
+        with torch.no_grad():
+            model.vocoder.scales.copy_(metadata["wave_detail"])
         model.vocoder.eval()
     model.delivery = metadata.get("delivery", {})
     model.whole_script = metadata.get("whole_script", False)

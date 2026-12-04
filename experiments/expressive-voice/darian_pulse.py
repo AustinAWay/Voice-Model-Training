@@ -45,6 +45,17 @@ class PulseShape(nn.Module):
         return shaped + 0.25 * weights[..., -1] * breath
 
 
+def smooth_oscillator_pitch(f0, lengths, strength, config):
+    """Damp short pitch deviations without averaging across register breaks."""
+    index = torch.arange(f0.shape[1], device=f0.device)[None]
+    log_pitch = f0.gather(1, torch.minimum(index, lengths[:, None] - 1)).log()
+    nearby = F.pad(log_pitch[:, None], (2, 2), mode="replicate")[:, 0].unfold(1, 5, 1)
+    deviations = nearby - log_pitch[:, :, None]
+    weights = (1 - deviations.abs() / 0.14).clamp_min(0)
+    correction = (deviations * weights).sum(-1) / weights.sum(-1)
+    return (log_pitch + strength * correction).exp().clamp(config.f0_min, config.f0_max)
+
+
 class PulseVocoder(nn.Module):
     def __init__(self, source):
         super().__init__()
@@ -62,7 +73,10 @@ class PulseVocoder(nn.Module):
             audible = length_mask(lengths * c.hop, frames * c.hop)
             if noise is None:
                 noise = torch.randn(audible.shape, device=hidden.device)
-            pulses = self.pulse(hidden, f0.float(), lengths, noise, phase, c)
+            f0 = f0.float()
+            if hasattr(self, "pitch_smoothing"):
+                f0 = smooth_oscillator_pitch(f0, lengths, self.pitch_smoothing, c)
+            pulses = self.pulse(hidden, f0, lengths, noise, phase, c)
             # Reuse the pinned native filter responses and sub-frame conventions.
             h = s.harmonic(hidden)
             sub = s._subframes(frames, lengths, s.harmonic_steps)
