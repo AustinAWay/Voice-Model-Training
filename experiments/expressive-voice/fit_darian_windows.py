@@ -184,7 +184,7 @@ def fit(args):
         return int(type(value) in (float, int))
     table_parameters = sum(numeric_entries(json.loads((ASSETS / "phonemizer" / name).read_text()))
                            for name in ("align.json", "homographs.json"))
-    if n + frontend_parameters + table_parameters > 5_000_000:
+    if n + frontend_parameters + table_parameters > 5_000_000 and not args.allow_intermediate_over_budget:
         raise ValueError(f"{n} speech + {frontend_parameters} G2P + {table_parameters} frontend table parameters exceeds the cap")
     recipe = dict(corpus=data.fingerprint, validation=validation.fingerprint, annotation=data.annotation,
                   frontend=frontend_fingerprint(), config=c.to_dict(), seed=args.seed, batch=args.batch,
@@ -297,6 +297,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=RUN)
     parser.add_argument("--parent", type=Path, default=RUN / "fit/last.pt")
+    parser.add_argument("--allow-intermediate-over-budget", action="store_true",
+                        help="Reproduce an intermediate trainer before structural pruning for deployment.")
     parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
     parser.add_argument("--adapt", action="store_true", help="Use separate rates for text, acoustic and style weights.")
     parser.add_argument("--output", type=Path, required=True)
