@@ -19,9 +19,9 @@ from torch.nn import functional as F
 from tiny_voca import model as architecture
 from tiny_voca.config import Config
 from tiny_voca.data import AnnotatedDataset
-from tiny_voca.losses import masked_mean
+from tiny_voca.losses import Discriminators, discriminator_loss, generator_gan_loss, masked_mean
 from tiny_voca.text import frontend_fingerprint, set_frontend
-from tiny_voca.train import TrainingSystem, atomic_save, check_leakage, export_model, masked_std
+from tiny_voca.train import TrainingSystem, atomic_save, check_leakage, crops, export_model, masked_std
 
 from darian_voca import ASSETS, RUN
 from pilot import fingerprint
@@ -89,7 +89,26 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
     loss = time_loss + pause_loss + 2*pitch + 2*spread + voicing + energy + 2*mel_head + 2*spectral + 10*mel
     if perceptual is not None:
         loss = loss + perceptual_weight * perceptual(wave, b["wave"], b["frame_length"] * c.hop)
-    return loss, mel
+    return loss, mel, wave, 2*spectral + 10*mel
+
+
+def critic_update(critics, optimizer, wave, target, sample_lengths, reconstruction, strength):
+    fake, real, index = crops(wave, target, sample_lengths, 4096, 1)
+    optimizer.zero_grad(set_to_none=True)
+    loss = discriminator_loss(critics(real), critics(fake.detach()))
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(critics.parameters(), 10, error_if_nonfinite=True)
+    optimizer.step()
+    critics.requires_grad_(False)
+    with torch.no_grad():
+        real_features = critics(real)
+    adversarial, matching = generator_gan_loss(real_features, critics(fake))
+    gan = adversarial + 20 * matching
+    # Balance the two generator gradients on exactly the samples the critics heard.
+    spectral_gradient = torch.autograd.grad(reconstruction, wave, retain_graph=True)[0].gather(1, index)
+    gan_gradient = torch.autograd.grad(gan, wave, retain_graph=True)[0].gather(1, index)
+    ratio = (strength * spectral_gradient.norm() / gan_gradient.norm().clamp_min(1e-9)).clamp(max=1000)
+    return ratio.detach() * gan
 
 
 def initialize(system, parent, source_voice=None):
@@ -171,11 +190,15 @@ def fit(args):
                   frontend=frontend_fingerprint(), config=c.to_dict(), seed=args.seed, batch=args.batch,
                   frames=args.frames, learning_rate=args.learning_rate, device=args.device,
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
-                  source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+                  source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
+                  adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
     last = args.output / "last.pt"
     if last.exists():
         state = torch.load(last, map_location="cpu", weights_only=True)
-        if state["recipe"] != recipe:
+        previous_recipe = dict(state["recipe"])
+        previous_recipe.setdefault("matched_share", None)
+        previous_recipe.setdefault("adversarial", 0.)
+        if previous_recipe != recipe:
             raise ValueError("Recipe differs from the saved run. Use another directory.")
         system.load_state_dict(state["system"])
         step = state["step"]
@@ -218,7 +241,14 @@ def fit(args):
     else:
         parameters = system.parameters()
     optimizer = torch.optim.AdamW(parameters, lr=args.learning_rate, betas=(0.8, 0.99))
+    critics = critic_optimizer = None
+    if args.adversarial:
+        critics = Discriminators(periods=(2, 3, 5), resolutions=((1024, 256),)).to(args.device)
+        critic_optimizer = torch.optim.AdamW(critics.parameters(), lr=1e-4, betas=(0.8, 0.99), weight_decay=0.)
     if last.exists():
+        if critics is not None:
+            critics.load_state_dict(state["critics"])
+            critic_optimizer.load_state_dict(state["critic_optimizer"])
         optimizer.load_state_dict(state["optimizer"])
         rng.bit_generator.state = state["rng"]
         torch.set_rng_state(state["torch_rng"])
@@ -237,8 +267,14 @@ def fit(args):
         for group in optimizer.param_groups:
             group["lr"] = lr * group.get("scale", 1.)
         optimizer.zero_grad(set_to_none=True)
-        loss, mel = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight)
+        loss, mel, wave, reconstruction = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight)
+        if critics is not None:
+            strength = args.adversarial * min(1., (step + 1) / 300)
+            loss = loss + critic_update(critics, critic_optimizer, wave, b["wave"], b["frame_length"] * c.hop,
+                                        reconstruction, strength)
         loss.backward()
+        if critics is not None:
+            critics.requires_grad_(True)
         torch.nn.utils.clip_grad_norm_(system.parameters(), 10, error_if_nonfinite=True)
         optimizer.step()
         total_loss += float(loss.detach())
@@ -251,6 +287,8 @@ def fit(args):
         if step % args.save_every == 0 or step == args.steps:
             export_model(system.model, args.output / f"voice-{step:05d}.pt", step, data.annotation)
             atomic_save(dict(step=step, recipe=recipe, system=system.state_dict(), optimizer=optimizer.state_dict(),
+                             critics=critics.state_dict() if critics is not None else None,
+                             critic_optimizer=critic_optimizer.state_dict() if critic_optimizer is not None else None,
                              rng=rng.bit_generator.state, torch_rng=torch.get_rng_state(),
                              metal_rng=torch.mps.get_rng_state() if args.device == "mps" else None), last)
 
@@ -268,6 +306,7 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=6)
     parser.add_argument("--learning-rate", type=float, default=0.00015)
     parser.add_argument("--matched-share", type=float, help="Sampling mass for the paired six-style training scripts.")
+    parser.add_argument("--adversarial", type=float, default=0., help="Critic to reconstruction gradient ratio.")
     parser.add_argument("--perceptual-weight", type=float, default=0.)
     parser.add_argument("--save-every", type=int, default=400)
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
@@ -275,6 +314,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if min(args.steps, args.batch, args.frames, args.save_every, args.learning_rate) <= 0:
         parser.error("steps, batch, frames, learning rate and save interval must be positive")
+    if min(args.adversarial, args.perceptual_weight) < 0:
+        parser.error("loss weights must be nonnegative")
     if args.matched_share is not None and not 0 < args.matched_share < 1:
         parser.error("--matched-share must lie strictly between zero and one")
     args.output.mkdir(parents=True, exist_ok=True)
