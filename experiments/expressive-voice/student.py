@@ -51,9 +51,24 @@ def features(phones,cues):
 
 
 def examples(row,path):
+    if row["id"].startswith("chapter-"):
+        from chapter_features import chunks
+        xs=[]; ys=[]
+        for words,audio in chunks(path,row["transcript"],tokens):
+            try:
+                x,y=aligned(row,words,audio)
+            except (RuntimeError,ValueError):
+                continue
+            xs.extend(x); ys.append(y)
+        if not ys:
+            raise ValueError("No matching word groups aligned")
+        return xs,np.vstack(ys)
     sr,raw=wavfile.read(path)
     audio=np.ascontiguousarray(resample_poly(raw.astype(float)/32768,RATE,sr))
-    words=tokens(row["transcript"])
+    return aligned(row,tokens(row["transcript"]),audio)
+
+
+def aligned(row,words,audio):
     dec=dictionary()
     for w in set(words):
         if not dec.lookup_word(w):
@@ -141,6 +156,7 @@ def render(text, checkpoint):
         if not segment:continue
         if segment.startswith("["):
             name=segment[1:-1].lower()
+            if name=="matter-of-fact":name="neutral"
             if name not in CUES: raise ValueError("Supported cues: "+", ".join(sorted(CUES)))
             cue=name;continue
         phones=[phone for w in tokens(segment) for phone in pronunciation(w).split()]
