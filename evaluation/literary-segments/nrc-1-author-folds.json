@@ -1,0 +1,37 @@
+[
+  {
+    "fold": 0,
+    "authors": 1,
+    "cues": 128,
+    "affect": 86,
+    "nrc": 87
+  },
+  {
+    "fold": 1,
+    "authors": 15,
+    "cues": 114,
+    "affect": 69,
+    "nrc": 70
+  },
+  {
+    "fold": 2,
+    "authors": 15,
+    "cues": 95,
+    "affect": 57,
+    "nrc": 59
+  },
+  {
+    "fold": 3,
+    "authors": 14,
+    "cues": 100,
+    "affect": 60,
+    "nrc": 61
+  },
+  {
+    "fold": 4,
+    "authors": 15,
+    "cues": 105,
+    "affect": 57,
+    "nrc": 63
+  }
+]
