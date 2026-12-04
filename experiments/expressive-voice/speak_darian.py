@@ -35,6 +35,16 @@ def load_voice(path, phonemizer):
         model.vocoder = EnvelopeVocoder(model.vocoder, model.config, ModulationHead)
         model.vocoder.head.load_state_dict(metadata["envelope_modulation"])
         model.vocoder.eval()
+    if "speaker_color" in metadata:
+        from darian_envelope import EnvelopeVocoder, SpeakerColorHead
+        model.vocoder = EnvelopeVocoder(model.vocoder, model.config, SpeakerColorHead)
+        model.vocoder.head.load_state_dict(metadata["speaker_color"])
+        model.vocoder.eval()
+    if "phone_tone" in metadata:
+        from darian_envelope import EnvelopeVocoder, PhoneToneHead
+        model.vocoder = EnvelopeVocoder(model.vocoder, model.config, PhoneToneHead)
+        model.vocoder.head.load_state_dict(metadata["phone_tone"])
+        model.vocoder.eval()
     model.delivery = metadata.get("delivery", {})
     model.whole_script = metadata.get("whole_script", False)
     model.context_tokens = metadata.get("context_tokens")

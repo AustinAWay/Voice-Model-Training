@@ -96,3 +96,50 @@ class ModulationHead(BandEnvelope):
         color = native.gather(1, idx[...,None].expand_as(native)).clamp(-8,6)
         components = self.components(color)
         return (components * self.delta[None,:,None]).sum(1).clamp(-1.2,1.2)
+
+
+class SpeakerColorHead(BandEnvelope):
+    """Move and reshape broad resonances while keeping the source pitch and frame energy."""
+    anchors = 12
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.control = nn.Sequential(nn.Linear(self.bands, 32), nn.Tanh(),
+                                     nn.Linear(32, 2*self.anchors))
+        nn.init.zeros_(self.control[-1].weight)
+        nn.init.zeros_(self.control[-1].bias)
+
+    def gains(self, hidden, native, lengths):
+        color = native.clamp(-8, 6)
+        # Average adjacent bands so a resonance move does not transpose individual harmonics.
+        smooth = F.avg_pool1d(F.pad(color,(2,2),mode="replicate"),5,stride=1)
+        controls = self.control(smooth).tanh()
+        # Condition on nearby frames and hold the last real frame through padding.
+        frames = torch.arange(native.shape[1],device=native.device)[None]
+        idx = torch.minimum(frames, lengths[:,None]-1)
+        controls = controls.gather(1,idx[...,None].expand_as(controls)).transpose(1,2)
+        controls = F.avg_pool1d(F.pad(controls,(2,2),mode="replicate"),5,stride=1).transpose(1,2)
+        warp, gain = controls.chunk(2,dim=-1)
+        def expand(anchors):
+            return F.interpolate(anchors,size=self.bands,mode="linear",align_corners=True)
+        position = (torch.arange(self.bands,device=native.device) + 2.5*expand(warp)).clamp(0,self.bands-1)
+        low = position.long()
+        shifted = torch.lerp(smooth.gather(2,low),smooth.gather(2,(low+1).clamp_max(self.bands-1)),position-low)
+        return (shifted-smooth + .95*expand(gain)).clamp(-1.2,1.2)
+
+
+class PhoneToneHead(BandEnvelope):
+    """Match phoneme-specific resonance means and spectral detail."""
+    def __init__(self, config):
+        super().__init__(config)
+        self.phone = nn.Linear(config.channels, config.vocab_size)
+        self.profile = nn.Parameter(torch.zeros(config.vocab_size, self.bands))
+        self.contrast = nn.Parameter(torch.zeros(config.vocab_size, self.bands))
+
+    def correction(self, probabilities, color):
+        broad = F.avg_pool1d(F.pad(color,(4,4),mode="replicate"),9,stride=1)
+        return (probabilities @ self.profile + (probabilities @ self.contrast) * (color-broad)).clamp(-1.25,1.25)
+
+    def gains(self, hidden, native, lengths):
+        probabilities = self.phone(hidden).softmax(-1)
+        return self.correction(probabilities, native.clamp(-8,6))
