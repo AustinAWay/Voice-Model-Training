@@ -1,0 +1,20 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "mode": "control",
+      "extra": 0,
+      "hits": 73
+    },
+    {
+      "mode": "replace",
+      "extra": 1157,
+      "hits": 69
+    },
+    {
+      "mode": "omit",
+      "extra": 491,
+      "hits": 69
+    }
+  ]
+}
