@@ -53,6 +53,9 @@ def versions():
     if all(p.is_file() for p in (pauses, pauses.with_name("prosody.json"), pauses.with_name("training.json"))):
         choices["six-4m5-pauses-world"] = VoiceOption("Darian · retrained pauses · WORLD", pauses, world_waveform)
         choices["six-4m5-pauses-project"] = VoiceOption("Darian · retrained pauses · our waveform generator", pauses, synthesize)
+    phrased = CHECKPOINT.parent / "six-4m5-phrase-shapes" / CHECKPOINT.name
+    if all(p.is_file() for p in (phrased, phrased.with_name("prosody.json"), phrased.with_name("training.json"))):
+        choices["six-4m5-phrase-shapes-project"] = VoiceOption("Darian · phrase timing and intonation · our waveform generator", phrased, synthesize)
     for key,label in (("sequence-periodicity","Own synthesizer · learned voicing mix"),
                       ("sequence-full","Own synthesizer · full-reading training"),
                       ("sequence-wave","Own synthesizer · excerpt training")):
