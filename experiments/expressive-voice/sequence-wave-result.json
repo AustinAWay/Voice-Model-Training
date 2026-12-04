@@ -1,0 +1,23 @@
+{
+  "trainer": "sequence_voice.py",
+  "checkpoint_sha256": "a108e678655d49b3a915f2d8d9bd1e648ff60f405a29757f473575368ae7e05f",
+  "parameters": 4473956,
+  "train_clips": 232,
+  "unique_training_texts": 42,
+  "training_audio_seconds": 1236.11,
+  "validation_loss_clips": 18,
+  "epochs_completed": 20,
+  "selected_epoch": 14,
+  "optimizer_steps": 580,
+  "optimizer_steps_at_selection": 406,
+  "optimizer_loop_seconds": 45.3465856249677,
+  "development": {
+    "unique_texts": 6,
+    "clips": 36,
+    "words": 630,
+    "recognized_word_edits": 243,
+    "recording_edits": 5,
+    "renderer_with_measured_acoustics_edits": 7,
+    "prior_adjusted_pooled_model_edits": 41
+  }
+}
