@@ -51,6 +51,25 @@ def features(phones,cues):
                  cue=cue, initial=i==0, final=i==len(phones)-1) for i,(p,cue) in enumerate(zip(phones,cues))]
 
 
+def phrase_context(rows):
+    """Keep context within each aligned phrase, including chunks stored together in the chapter cache."""
+    result = []
+    start = 0
+    for end, row in enumerate(rows):
+        if not row["final"]:
+            continue
+        for i in range(start, end + 1):
+            result.append(dict(rows[i],
+                               previous_two=rows[i-2]["phone"] if i >= start+2 else "SIL",
+                               next_two=rows[i+2]["phone"] if i+2 <= end else "SIL",
+                               start_distance=min(i-start, 12)/12,
+                               end_distance=min(end-i, 12)/12))
+        start = end + 1
+    if start != len(rows):
+        raise ValueError("Incomplete aligned phrase.")
+    return result
+
+
 def examples(row,path,edge_padding=False):
     if row["id"].startswith("chapter-"):
         from chapter_features import chunks
@@ -120,7 +139,8 @@ def tiny_voca_width(inputs, outputs):
     return round((sqrt(linear ** 2 + 4 * (4_500_000 - outputs)) - linear) / 2)
 
 
-def train(expanded=False, six=False, pooled=False):
+def train(expanded=False, six=False, pooled=False, contextual=False):
+    pooled = pooled or contextual
     six = six or pooled
     ROOT.mkdir(exist_ok=True)
     destination=ROOT/"expanded-300k" if expanded else ROOT
@@ -133,6 +153,13 @@ def train(expanded=False, six=False, pooled=False):
         heldout_texts = [" ".join(tokens(r["transcript"])) for r in heldout]
         wanted_cues = {r["cue"] for r in six_rows}
         expanded = True
+    baseline = None
+    if contextual:
+        baseline = json.loads((destination / "training.json").read_text())
+        baseline_ids = set(baseline["training_audio_ids"])
+        if fingerprint(destination / CHECKPOINT.name) != baseline["sha256"]:
+            raise ValueError("Pooled training manifest and checkpoint differ.")
+        destination = ROOT / "six-4m5-context"
     destination.mkdir(exist_ok=True)
     checkpoint=destination/CHECKPOINT.name
     cache=ROOT/("features-padded-v1" if expanded else "features-v1")
@@ -147,6 +174,8 @@ def train(expanded=False, six=False, pooled=False):
         for r in rows:
             p=folder/(r["id"]+".wav")
             if r["split"]!="train" or not p.exists():
+                continue
+            if contextual and r["id"] not in baseline_ids:
                 continue
             if pooled and group!="six-emotions":
                 if r.get("source","").split("_")[0] in heldout_authors:
@@ -166,11 +195,15 @@ def train(expanded=False, six=False, pooled=False):
                 continue
             if pooled:
                 x=[f if f["cue"] in wanted_cues else {k:v for k,v in f.items() if k!="cue"} for f in x]
+            if contextual:
+                x=phrase_context(x)
             xs.extend(x); ys.append(y)
             duration_frames+=int(np.rint(np.exp(y[:,0])).sum())
             used.append(r["id"])
     if six and {f["cue"] for f in xs if "cue" in f} != {r["cue"] for r in six_rows}:
         raise ValueError("The aligned training examples must cover all six emotions.")
+    if contextual and (set(used) != baseline_ids or len(xs) != baseline["phone_examples"]):
+        raise ValueError("Matched-data retraining requires all baseline training recordings and phones.")
     vec=DictVectorizer(sparse=False)
     X=vec.fit_transform(xs).astype("float32")
     scale=StandardScaler()
@@ -188,6 +221,8 @@ def train(expanded=False, six=False, pooled=False):
     os.replace(tmp,checkpoint)
     report=dict(optimizer_wall_seconds=round(fit_seconds,2), optimizer_steps=model._optimizer.t, training_audio_ids=used,skipped=skipped,phone_examples=len(X),aligned_phone_seconds=round(duration_frames/100,2),epochs=model.n_iter_,
                 acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(checkpoint))
+    if contextual:
+        report["matched_baseline_sha256"] = baseline["sha256"]
     save_json(destination/"training.json",report)
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
 
@@ -220,8 +255,11 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
             cue=name;continue
         phones=[phone for w in tokens(segment) for phone in pronunciation(w).split()]
         if not phones:continue
+        inputs=features(phones,[cue]*len(phones))
+        if "start_distance" in vec.vocabulary_:
+            inputs=phrase_context(inputs)
         with threadpool_limits(limits=1):
-            y=scale.inverse_transform(model.predict(vec.transform(features(phones,[cue]*len(phones)))))
+            y=scale.inverse_transform(model.predict(vec.transform(inputs)))
         profile=prosody.get(cue,{}) if prosody else {}
         track=[]
         for row in y:
@@ -258,5 +296,6 @@ if __name__=="__main__":
         parser.add_argument("--expanded",action="store_true")
         parser.add_argument("--six",action="store_true")
         parser.add_argument("--pooled",action="store_true")
+        parser.add_argument("--context",action="store_true")
         args=parser.parse_args()
-        train(args.expanded,args.six,args.pooled)
+        train(args.expanded,args.six,args.pooled,args.context)
