@@ -1,0 +1,41 @@
+line	deliveries
+You made it.	relieved,surprised,annoyed
+That's the last one.	relieved,disappointed,neutral
+I thought it was tomorrow.	surprised,worried,amused
+There's still time.	relieved,worried,neutral
+You kept the note.	surprised,amused,curious
+Let me see that again.	curious,annoyed,worried
+We can walk from here.	neutral,disappointed,relieved
+Is that your answer?	curious,surprised,annoyed
+It was in the drawer.	relieved,annoyed,amused
+I saved you a seat.	neutral,amused,annoyed
+So that's how it works.	curious,disappointed,amused
+I heard the door.	worried,relieved,neutral
+It's already Thursday?	surprised,relieved,worried
+Someone moved the chairs.	annoyed,curious,neutral
+We have another minute.	relieved,disappointed,surprised
+I can hear you now.	relieved,annoyed,neutral
+Did you write this?	curious,amused,worried
+They picked the blue one.	surprised,disappointed,neutral
+You're early.	relieved,annoyed,surprised
+He remembered my name.	surprised,relieved,worried
+Which door did you try?	curious,annoyed,worried
+That's my handwriting.	neutral,surprised,amused
+The lights are still on.	relieved,worried,annoyed
+There's a second page.	curious,disappointed,surprised
+I found the other shoe.	amused,neutral,relieved
+You brought both of them?	surprised,annoyed,relieved
+It says twelve fifteen.	neutral,worried,amused
+You can keep the change.	neutral,annoyed,amused
+What happened to the first plan?	curious,worried,disappointed
+I suppose that settles it.	relieved,disappointed,neutral
+I called on Tuesday. | Nobody answered.	neutral,worried,annoyed
+We did it. | Where's Sam?	relieved,curious,worried
+The box was empty. | Look underneath.	disappointed,curious,amused
+She said yes. | Read the last line.	relieved,worried,surprised
+The map ends here. | There's another trail.	neutral,relieved,curious
+I counted twice. | There's one missing.	neutral,worried,annoyed
+Don't open it yet. | Now you can look.	neutral,amused,relieved
+I thought we were alone. | Did you hear that?	neutral,curious,worried
+The clock stopped. | It's only half past four.	worried,relieved,surprised
+That was the rehearsal. | We do it again tonight.	amused,disappointed,neutral
