@@ -1,0 +1,128 @@
+{
+  "selected": "Acoustic modulation, full correction",
+  "training_readings": 881,
+  "acoustic_parameters": 4510280,
+  "pronunciation_parameters": 461726,
+  "deployed_parameters": 4972006,
+  "newly_fitted_scalars": 240,
+  "new_scalars": "Five time/frequency modulation components in 48 bands",
+  "development": [
+    {
+      "name": "Previous pulse voice",
+      "sha256": "65e101d4aba8db43844716113a0954041c8fdfa283ca04bb4cddc52a979a2bb0",
+      "predicted_mean_36_readings": 2.792007499270969,
+      "narration_mean_seven_chunks": 3.0636414800371443
+    },
+    {
+      "name": "Envelope regression, 500 updates",
+      "sha256": "e8b8cdc3febbe10f5b492da31cbf34af92efa227fb804d16617a0e1668a8a103",
+      "predicted_mean_36_readings": 2.707981937461429
+    },
+    {
+      "name": "Envelope regression, 2000 updates",
+      "sha256": "91a28e9fac8153ed9365491632b88ad7d7f50420902e3fbe98247bbac87a9c96",
+      "predicted_mean_36_readings": 2.7701290945212045,
+      "narration_mean_seven_chunks": 3.0837679590497697
+    },
+    {
+      "name": "Cycle critic, 300 updates",
+      "sha256": "c698bb7877132a3af5d25a6d238ccd06813c8151aade4dbb4eab8626f03a1da1",
+      "predicted_mean_36_readings": 2.7708117100927563,
+      "narration_mean_seven_chunks": 3.044926949909755
+    },
+    {
+      "name": "Cycle critic, 900 updates",
+      "sha256": "a7d21f86ee227749a0ee1f2ea29688a77fca6e1f5196633f234a92c0e557a566",
+      "predicted_mean_36_readings": 2.4244362811247506,
+      "narration_mean_seven_chunks": 2.6702370984213695
+    },
+    {
+      "name": "Acoustic modulation, half correction",
+      "sha256": "76d6d20f01906f1c2e10aa52991e9d0797e6aedef2102611cac9de7978a7bc6e",
+      "predicted_mean_36_readings": 2.839437186717987,
+      "narration_mean_seven_chunks": 3.116924830845424
+    },
+    {
+      "name": "Acoustic modulation, full correction",
+      "sha256": "c1b3076277666071959599c90696d4da8562271cbb2f4ce648ea0296646f2ed9",
+      "predicted_mean_36_readings": 2.8689224554432764,
+      "narration_mean_seven_chunks": 3.1497415474482944
+    }
+  ],
+  "held_out": {
+    "previous": {
+      "checkpoint_sha256": "65e101d4aba8db43844716113a0954041c8fdfa283ca04bb4cddc52a979a2bb0",
+      "readings": 36,
+      "scripts": 6,
+      "predicted_naturalness": 2.8385309875011444,
+      "emotion_cues_correct": 36,
+      "word_edits": 23,
+      "reference_words": 552,
+      "speaker_similarity": {
+        "enrolled": 0.4683635534837978,
+        "paired": 0.44575035112164035,
+        "ref_enrolled": 0.8133846475513951
+      },
+      "mean_upper_band_error_db": 1.1371047738119822,
+      "chapter_test": {
+        "passages": 5,
+        "words": 1321,
+        "model_edits": 91,
+        "reference_edits": 72,
+        "model_predicted_mos": 3.1173541963100435,
+        "reference_predicted_mos": 4.069213271141052
+      }
+    },
+    "candidate": {
+      "checkpoint_sha256": "c1b3076277666071959599c90696d4da8562271cbb2f4ce648ea0296646f2ed9",
+      "readings": 36,
+      "scripts": 6,
+      "predicted_naturalness": 2.9190455906920962,
+      "emotion_cues_correct": 36,
+      "word_edits": 23,
+      "reference_words": 552,
+      "speaker_similarity": {
+        "enrolled": 0.5419950040761509,
+        "paired": 0.5065041595268447,
+        "ref_enrolled": 0.8133846475513951
+      },
+      "mean_upper_band_error_db": 1.1040777763184302,
+      "chapter_test": {
+        "passages": 5,
+        "words": 1321,
+        "model_edits": 92,
+        "reference_edits": 72,
+        "model_predicted_mos": 3.1732968926429748,
+        "reference_predicted_mos": 4.069213271141052
+      }
+    }
+  },
+  "held_out_improved_predictions": 36,
+  "exact_delivery_checks": [
+    {
+      "style": "curious",
+      "seconds": 57.80266666666667,
+      "groups": 8,
+      "identical_decoder_inputs": true
+    },
+    {
+      "style": "excited",
+      "seconds": 6.058666666666666,
+      "groups": 1,
+      "identical_decoder_inputs": true
+    },
+    {
+      "style": "worried",
+      "seconds": 6.272,
+      "groups": 1,
+      "identical_decoder_inputs": true
+    },
+    {
+      "style": "sad",
+      "seconds": 6.570666666666667,
+      "groups": 1,
+      "identical_decoder_inputs": true
+    }
+  ],
+  "human_preference": "Unrated"
+}
