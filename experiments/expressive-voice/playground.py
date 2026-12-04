@@ -14,11 +14,16 @@ ADDRESS = ("127.0.0.1", 18783)
 ORIGIN = "http://127.0.0.1:18783"
 
 
+def fit_label(checkpoint):
+    report=json.loads(checkpoint.with_name("training.json").read_text())
+    return f"{report['acoustic_parameters']:,} parameters · {report['phone_examples']:,} sound examples"
+
+
 def versions():
-    choices={"latest":("Latest local fit",CHECKPOINT)}
+    choices={"latest":(fit_label(CHECKPOINT),CHECKPOINT)}
     expanded=CHECKPOINT.parent/"expanded-300k"/CHECKPOINT.name
-    if expanded.is_file():
-        choices["expanded-300k"]=("Expanded audio · larger model",expanded)
+    if expanded.is_file() and expanded.with_name("training.json").is_file():
+        choices["expanded-300k"]=(fit_label(expanded),expanded)
     for directory in sorted(CHECKPOINT.parent.glob("continuation-*")):
         comparison=directory/"comparison.json"
         if not comparison.is_file():continue
