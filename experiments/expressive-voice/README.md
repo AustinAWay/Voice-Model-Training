@@ -9,7 +9,7 @@ Run from this directory using Python 3.9+ on the Mac. No extra packages.
     python3 pilot.py rehearse --limit 120
     python3 review.py rehearsal ballots
 
-Rehearsal uses local test tones and never calls ElevenLabs. Its ledger and ballot IDs are separate. All generated outputs are ignored by Git. Do not place the API key in this checkout or paste it into chat. Enter it in the same local zsh session that launches live generation:
+Rehearsal uses local test tones and never calls ElevenLabs. Its ledger and ballot IDs are separate. All generated outputs are ignored by Git. Do not place the API key in this checkout or paste it into chat. For agent-run generation, create a password item in macOS Keychain Access named `Voice-Model-Training ElevenLabs` and put the API key in the password field. Alternatively, enter it in the same local zsh session that launches live generation:
 
     read -rs 'ELEVENLABS_API_KEY?ElevenLabs key: ' && export ELEVENLABS_API_KEY
 

@@ -8,9 +8,8 @@ import random
 import re
 import sqlite3
 import struct
-import urllib.error
+import subprocess
 import urllib.request
-import uuid
 import wave
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
@@ -150,7 +149,13 @@ def main():
         parser.error("Supply the licensed voice ID and its confirmed all-in USD price per 1,000 characters.")
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
-        parser.error("Set ELEVENLABS_API_KEY in the local environment.")
+        found = subprocess.run(["/usr/bin/security", "find-generic-password",
+                                "-s", "Voice-Model-Training ElevenLabs", "-w"],
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if found.returncode == 0:
+            key = found.stdout.decode().strip()
+    if not key:
+        parser.error("Set ELEVENLABS_API_KEY locally or use the project Keychain item.")
     generate(OUTPUT/"live",args.voice,rate,args.limit,lambda v,t:synthesis(v,t,key))
 
 
