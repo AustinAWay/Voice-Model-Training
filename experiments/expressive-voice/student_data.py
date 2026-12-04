@@ -41,6 +41,13 @@ def plan():
 
 
 if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--plan",action="store_true")
+    parser.add_argument("--new-clips",type=int,help="Generate up to this many new clips, leaving unresolved reservations charged.")
+    args=parser.parse_args()
+    if args.new_clips is not None and args.new_clips<1:
+        parser.error("--new-clips must be positive")
     DATA.mkdir(exist_ok=True)
     lock=(LIVE/"worker.lock").open("a")
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -51,15 +58,19 @@ if __name__=="__main__":
     config=json.loads((LIVE/"manifest.json").read_text())
     rate=Decimal(config["usd_per_1000"])
     print(len(rows),"paragraph groups planned",flush=True)
-    if "--plan" in sys.argv:
+    if args.plan:
         sys.exit()
     key=getpass.getpass("ElevenLabs credential: ")
     db=sqlite3.connect(LIVE/"ledger.sqlite")
     db.execute("CREATE TABLE IF NOT EXISTS expansion(id TEXT PRIMARY KEY,reserved INTEGER,sha TEXT,credits TEXT,request TEXT)")
+    generated=0
     for r in rows:
         prior=db.execute("SELECT sha FROM expansion WHERE id=?",(r["id"],)).fetchone()
         dest=DATA/(r["id"]+".wav")
         if prior:
+            if prior[0] is None and args.new_clips is not None:
+                print("Keeping outstanding reservation",r["id"],flush=True)
+                continue
             if not prior[0] or fingerprint(dest)!=prior[0]:
                 raise SystemExit("Reconcile outstanding request "+r["id"])
             continue
@@ -81,3 +92,6 @@ if __name__=="__main__":
         with db:
             db.execute("UPDATE expansion SET sha=?,credits=?,request=? WHERE id=?",(fingerprint(dest),credits,req,r["id"]))
         print(r["id"],round(len(pcm)/48000),"sec",flush=True)
+        generated+=1
+        if generated==args.new_clips:
+            break
