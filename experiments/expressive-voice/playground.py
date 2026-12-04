@@ -61,6 +61,8 @@ class Playground(BaseHTTPRequestHandler):
             options="".join(f'<option value="{escape(k)}">{escape(label)}</option>' for k,(label,_) in versions().items())
             page=(HERE/"playground.html").read_text().replace("MODEL_OPTIONS",options)
             self.reply(200, page.encode(), "text/html; charset=utf-8")
+        elif self.path == "/compare" and self.headers.get("Host") == ORIGIN[7:] and (CHECKPOINT.parent/"resynthesis.html").is_file():
+            self.reply(200,(CHECKPOINT.parent/"resynthesis.html").read_bytes(),"text/html; charset=utf-8")
         else:
             self.send_error(404)
 
