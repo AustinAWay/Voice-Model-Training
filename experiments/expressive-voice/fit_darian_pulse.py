@@ -39,6 +39,8 @@ def prepare(args):
     recipe = dict(version=1, parent=fingerprint(args.parent), train=train.fingerprint,
                   validation=dev.fingerprint, annotation=train.annotation, batch=args.batch,
                   frames=args.frames, learning_rate=args.learning_rate, seed=args.seed)
+    if args.periodicity_weight:
+        recipe["periodicity_weight"] = args.periodicity_weight
     print(f"{learned:,} deployed parameters, {sum(p.numel() for p in vocoder.pulse.parameters()):,} trainable. "
           f"{len(train)} train / {len(dev)} development readings.", flush=True)
     return model, train, dev, recipe
@@ -47,7 +49,8 @@ def prepare(args):
 @torch.no_grad()
 def example(model, item):
     hidden, frequency, _ = aligned_conditioning(model, item)
-    return dict(hidden=hidden[0], frequency=frequency[0], target=item["wave"])
+    return dict(hidden=hidden[0], frequency=frequency[0], target=item["wave"],
+                voiced=item["pitch_trusted"] * item["prosody"][:, 1])
 
 
 def fit(args, model, train, recipe):
@@ -55,6 +58,10 @@ def fit(args, model, train, recipe):
     c = model.config
     optimizer = torch.optim.AdamW(vocoder.pulse.parameters(), lr=args.learning_rate)
     spectral = SpectralLoss(c.sample_rate)
+    periodicity = None
+    if recipe.get("periodicity_weight", 0):
+        from darian_periodicity import PeriodicityLoss
+        periodicity = PeriodicityLoss(c.sample_rate, c.hop)
     rng = np.random.default_rng(args.seed)
     torch_rng = torch.Generator().manual_seed(args.seed)
     probabilities = sampling_weights(train.rows, 0.5)
@@ -87,13 +94,19 @@ def fit(args, model, train, recipe):
         lengths = (b["length"] * c.hop - 2 * margin).clamp_min(1)
         stft, mel = spectral(wave[:, margin:-margin], b["target"][:, margin:-margin], lengths)
         loss = 2 * stft + 10 * mel
+        if periodicity is not None:
+            valid_frames = (b["length"] - 4).clamp_min(1)
+            texture = periodicity(wave[:, margin:-margin], b["target"][:, margin:-margin],
+                                  b["frequency"][:, 2:-2].clamp_min(c.f0_min),
+                                  b["voiced"][:, 2:-2], valid_frames)
+            loss = loss + recipe["periodicity_weight"] * texture
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(vocoder.pulse.parameters(), 5, error_if_nonfinite=True)
         optimizer.step()
         step += 1
         if step % 25 == 0:
-            print(f"Step {step}, spectral loss {loss.detach().item():.4f}", flush=True)
+            print(f"Step {step}, loss {loss.detach().item():.4f}", flush=True)
         if step % args.save_every == 0 or step == args.steps:
             pulse = vocoder.pulse.state_dict()
             atomic_save(dict(parent, pulse_shape=pulse, pulse_step=step, pulse_parent=recipe["parent"]),
@@ -112,11 +125,14 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--frames", type=int, default=96)
     parser.add_argument("--learning-rate", type=float, default=0.0005)
+    parser.add_argument("--periodicity-weight", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=1204)
     parser.add_argument("--checkpoint", type=Path, help="Choose an exported pulse voice for review.")
     args = parser.parse_args()
     if min(args.batch, args.steps, args.save_every, args.learning_rate) <= 0 or args.frames < 16:
         parser.error("Use positive training settings and at least 16 frames.")
+    if not math.isfinite(args.periodicity_weight) or args.periodicity_weight < 0:
+        parser.error("The periodicity weight must be finite and nonnegative.")
     model, train, dev, recipe = prepare(args)
     if args.action == "check":
         # Exercise the real annotated features and both source paths without an optimizer.
