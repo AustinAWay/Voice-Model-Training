@@ -26,12 +26,20 @@ def measure(signal):
     hop = RATE // 100
     energy = np.sqrt(np.mean(signal[:len(signal)//hop*hop].reshape(-1, hop)**2, axis=1))
     active = energy > .01 * energy.max()
-    first, last = np.flatnonzero(active)[[0, -1]]
+    activity = np.flatnonzero(active)
+    if not activity.size:
+        return dict(active_span_s=0., pitch_span_semitones=None, short_voiced_runs_per_voiced_s=None,
+                    short_gaps_per_active_s=0., internal_pause_s=0.), None
+    first, last = activity[[0, -1]]
     duration = (last - first + 1) / 100
     gaps = [len(list(group)) for on, group in groupby(active[first:last+1]) if not on]
-    lo, hi = np.percentile(pitch[voiced], [10, 90])
-    return dict(active_span_s=duration, pitch_span_semitones=12*np.log2(hi/lo),
-                short_voiced_runs_per_voiced_s=100*sum(n <= 3 for n in islands)/voiced.sum(),
+    spread = short_runs = None
+    if voiced.any():
+        lo, hi = np.percentile(pitch[voiced], [10, 90])
+        spread = 12*np.log2(hi/lo)
+        short_runs = 100*sum(n <= 3 for n in islands)/voiced.sum()
+    return dict(active_span_s=duration, pitch_span_semitones=spread,
+                short_voiced_runs_per_voiced_s=short_runs,
                 short_gaps_per_active_s=sum(2 <= n <= 8 for n in gaps)/duration,
                 internal_pause_s=sum(n for n in gaps if n >= 12)/100), contour(pitch[first:last+1])
 
