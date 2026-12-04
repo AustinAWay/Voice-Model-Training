@@ -182,4 +182,8 @@ def render(text, checkpoint):
 
 
 if __name__=="__main__":
-    train()
+    import fcntl
+    ROOT.mkdir(exist_ok=True)
+    with (ROOT/"compute.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        train()

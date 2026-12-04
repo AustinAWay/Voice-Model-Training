@@ -16,9 +16,9 @@ def recognize(signal):
     return tokens(" ".join(x.text for x in parts))
 
 
-if __name__=="__main__":
-    model=joblib.load(CHECKPOINT)
-    digest=fingerprint(CHECKPOINT)
+def evaluate(checkpoint):
+    model=joblib.load(checkpoint)
+    digest=fingerprint(checkpoint)
     live=OUTPUT/"live"
     rows=json.loads((live/"manifest.json").read_text())["scripts"]
     results=[]; seen=set()
@@ -35,5 +35,10 @@ if __name__=="__main__":
     report=dict(sha256=digest,scenes=len(results),words=sum(r["words"] for r in results),
                 teacher_edits=sum(r["teacher"] for r in results),student_edits=sum(r["student"] for r in results),
                 per_scene=results)
+    return report
+
+
+if __name__=="__main__":
+    report=evaluate(CHECKPOINT)
     save_json(ROOT/"dev.json",report)
     print(json.dumps(report))
