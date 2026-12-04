@@ -19,14 +19,16 @@ from darian_voca import ASSETS, RUN, load_checkpoint
 from evaluate_student import recognize
 from evaluate_six_voice import dialogue_rows
 from pilot import HERE, fingerprint, save_json
-from six_emotions import DEST
+from six_emotions import DEST, LIVE
 from student import tokens
 
 
 def select_rows(split, training_probe, released):
     if split == "dialogue":
         return dialogue_rows()
-    rows = [r for r in json.loads((DEST / "manifest.json").read_text())["scripts"] if r["split"] == split]
+    source = LIVE if split == "pilot-test" else DEST
+    partition = "test" if split == "pilot-test" else split
+    rows = [r for r in json.loads((source / "manifest.json").read_text())["scripts"] if r["split"] == partition]
     if training_probe:
         accepted = {json.loads(line)["id"] for line in (RUN / "annotations/train.jsonl").read_text().splitlines()}
         scenes = sorted({r["scene"] for r in rows})
@@ -83,12 +85,13 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
         # Exclude dictionary/model initialization. Time complete text-to-wave calls.
         speak("Good morning.", "M2" if released else rows[0]["cue"])
     counts, timing, pitch, spectral, speed = {}, [], [], [], []
+    source = LIVE if split == "pilot-test" else DEST
     source_hashes = hashlib.sha256()
     for row in rows:
         text = row["transcript"]
         voice = "M2" if released else row["cue"]
         if has_reference:
-            wav = DEST / (row["id"] + ".wav")
+            wav = source / (row["id"] + ".wav")
             source_hashes.update(f"{row['id']} {fingerprint(wav)}\n".encode())
             rate, pcm = wavfile.read(wav)
             if rate != 24000 or pcm.dtype != np.int16 or pcm.ndim != 1:
@@ -123,7 +126,7 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
                   word_edits=sum(e for _, e in counts.values()), per_reading=counts,
                   recognizer="base.en, beam 1, seed 73; 16 kHz ASR input",
                   manifest_sha256=fingerprint(HERE / "retrain-dialogue-check.tsv" if split == "dialogue"
-                                              else DEST / "manifest.json"))
+                                              else source / "manifest.json"))
     if has_reference:
         report["reference_wavs_sha256"] = source_hashes.hexdigest()
     if speak is not None:
@@ -145,7 +148,7 @@ if __name__ == "__main__":
     source.add_argument("--teacher", action="store_true", help="Transcribe the reference recordings.")
     split_group = parser.add_mutually_exclusive_group()
     split_group.add_argument("--training-probe", action="store_true")
-    split_group.add_argument("--split", choices=("dev", "test", "dialogue"), default="dev")
+    split_group.add_argument("--split", choices=("dev", "test", "dialogue", "pilot-test"), default="dev")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.checkpoint and not args.output:

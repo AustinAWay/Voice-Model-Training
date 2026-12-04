@@ -67,11 +67,14 @@ def versions():
     phrased = CHECKPOINT.parent / "six-4m5-phrase-shapes" / CHECKPOINT.name
     if all(p.is_file() for p in (phrased, phrased.with_name("prosody.json"), phrased.with_name("training.json"))):
         choices["six-4m5-phrase-shapes-project"] = VoiceOption("Darian · phrase timing and intonation · our waveform generator", phrased, synthesize)
-    preview = CHECKPOINT.parent / "darian-tiny-voca" / "preview.pt"
-    if preview.is_file():
-        from darian_voca import playground_voice
-        choices["darian-tiny-voca"] = VoiceOption("Darian · trained from scratch · 24 kHz",
-                                                  preview, sample_rate=24000, checkpoint_loader=playground_voice)
+    for version, filename, label in (
+        ("darian-tiny-voca", "preview.pt", "Darian · trained from scratch · 24 kHz"),
+        ("darian-speaker-decoder", "speaker-preview.pt", "Darian · speaker-matched decoder · 24 kHz"),
+    ):
+        preview = CHECKPOINT.parent / "darian-tiny-voca" / filename
+        if preview.is_file():
+            from darian_voca import playground_voice
+            choices[version] = VoiceOption(label, preview, sample_rate=24000, checkpoint_loader=playground_voice)
     compact = CHECKPOINT.parent / "contrastive-phone" / CHECKPOINT.name
     decoder = CHECKPOINT.parent / "contrastive-bandwidth" / "decoder.pt"
     profile = compact.with_name("prosody.json")
