@@ -1,0 +1,40 @@
+{
+  "dev": 118,
+  "unseen": 80,
+  "speakers": 285,
+  "training_counts": {
+    "joy": 939,
+    "surprise": 1587,
+    "anger": 1105,
+    "fear": 1007,
+    "sadness": 1071,
+    "disgust": 983
+  },
+  "trials": [
+    {
+      "weight": 0.0,
+      "correct": 73,
+      "unseen_correct": 36
+    },
+    {
+      "weight": 0.125,
+      "correct": 71,
+      "unseen_correct": 34
+    },
+    {
+      "weight": 0.25,
+      "correct": 68,
+      "unseen_correct": 34
+    },
+    {
+      "weight": 0.5,
+      "correct": 65,
+      "unseen_correct": 34
+    },
+    {
+      "weight": 1.0,
+      "correct": 44,
+      "unseen_correct": 24
+    }
+  ]
+}
