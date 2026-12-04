@@ -192,6 +192,8 @@ def fit(args):
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
                   source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    if args.decoder_only:
+        recipe["decoder_only"] = True
     if args.speaker_weight:
         recipe["speaker_weight"] = args.speaker_weight
     last = args.output / "last.pt"
@@ -232,6 +234,11 @@ def fit(args):
         from darian_speaker_loss import SpeakerFeatureLoss
         speaker_features = SpeakerFeatureLoss().to(args.device)
     system.to(args.device).train()
+    if args.decoder_only:
+        # The decoder sees the same text, timing and prosody features as deployment.
+        for name, module in system.model.named_children():
+            if name not in {"prosody_projection", "acoustic_stack", "vocoder"}:
+                module.requires_grad_(False).eval()
     if args.adapt:
         # Fit style vectors rapidly while keeping the pretrained phone mapping stable.
         groups = {0.15: [], 1.: [], 60.: []}
@@ -308,6 +315,7 @@ if __name__ == "__main__":
     parser.add_argument("--allow-intermediate-over-budget", action="store_true",
                         help="Reproduce an intermediate trainer before structural pruning for deployment.")
     parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
+    parser.add_argument("--decoder-only", action="store_true", help="Freeze the text, duration, and prosody networks.")
     parser.add_argument("--adapt", action="store_true", help="Use separate rates for text, acoustic and style weights.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--steps", type=int, required=True)
