@@ -16,6 +16,9 @@ ORIGIN = "http://127.0.0.1:18783"
 
 def versions():
     choices={"latest":("Latest local fit",CHECKPOINT)}
+    expanded=CHECKPOINT.parent/"expanded-300k"/CHECKPOINT.name
+    if expanded.is_file():
+        choices["expanded-300k"]=("Expanded audio · larger model",expanded)
     for directory in sorted(CHECKPOINT.parent.glob("continuation-*")):
         comparison=directory/"comparison.json"
         if not comparison.is_file():continue

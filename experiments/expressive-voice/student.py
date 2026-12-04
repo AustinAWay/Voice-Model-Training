@@ -50,13 +50,13 @@ def features(phones,cues):
                  cue=cue, initial=i==0, final=i==len(phones)-1) for i,(p,cue) in enumerate(zip(phones,cues))]
 
 
-def examples(row,path):
+def examples(row,path,edge_padding=False):
     if row["id"].startswith("chapter-"):
         from chapter_features import chunks
         xs=[]; ys=[]
         for words,audio in chunks(path,row["transcript"],tokens):
             try:
-                x,y=aligned(row,words,audio)
+                x,y=aligned(row,words,audio,edge_padding)
             except (RuntimeError,ValueError):
                 continue
             xs.extend(x); ys.append(y)
@@ -65,16 +65,18 @@ def examples(row,path):
         return xs,np.vstack(ys)
     sr,raw=wavfile.read(path)
     audio=np.ascontiguousarray(resample_poly(raw.astype(float)/32768,RATE,sr))
-    return aligned(row,tokens(row["transcript"]),audio)
+    return aligned(row,tokens(row["transcript"]),audio,edge_padding)
 
 
-def aligned(row,words,audio):
+def aligned(row,words,audio,edge_padding=False):
     dec=dictionary()
     for w in set(words):
         if not dec.lookup_word(w):
             dec.add_word(w,pronunciation(w))
     dec.set_align_text(" ".join(words))
-    pcm=(audio.clip(-1,.9999)*32768).astype("<i2").tobytes()
+    pad=2400 if edge_padding else 0
+    alignment_audio=np.pad(audio,pad) if pad else audio
+    pcm=(alignment_audio.clip(-1,.9999)*32768).astype("<i2").tobytes()
     for pass_i in range(2):
         dec.start_utt(); dec.process_raw(pcm,False,True); dec.end_utt()
         if pass_i==0:
@@ -86,9 +88,14 @@ def aligned(row,words,audio):
         if word.name.startswith("<"):
             continue
         for p in word:
-            if p.duration>0:
+            start=p.start-pad//160
+            end=start+p.duration
+            if edge_padding:
+                start=max(0,start)
+                end=min(len(audio)//160,end)
+            if end>start:
                 phones.append(p.name)
-                spans.append((p.start,p.duration))
+                spans.append((start,end-start))
                 cues.append("neutral" if nword<offset else row["cue"])
         nword+=1
     if nword!=len(words) or not phones:
@@ -105,9 +112,12 @@ def aligned(row,words,audio):
     return features(phones,cues),np.asarray(ys)
 
 
-def train():
+def train(expanded=False):
     ROOT.mkdir(exist_ok=True)
-    cache=ROOT/"features-v1"
+    destination=ROOT/"expanded-300k" if expanded else ROOT
+    destination.mkdir(exist_ok=True)
+    checkpoint=destination/CHECKPOINT.name
+    cache=ROOT/("features-padded-v1" if expanded else "features-v1")
     cache.mkdir(exist_ok=True)
     xs=[]; ys=[]; used=[]; skipped={}; duration_frames=0
     from hashlib import sha256
@@ -123,7 +133,7 @@ def train():
             c=cache/(token+".joblib")
             try:
                 if not c.exists():
-                    batch=examples(r,p)
+                    batch=examples(r,p,expanded)
                     joblib.dump(batch,c)
                 x,y=joblib.load(c)
             except (RuntimeError,ValueError) as err:
@@ -136,17 +146,17 @@ def train():
     X=vec.fit_transform(xs).astype("float32")
     scale=StandardScaler()
     Y=scale.fit_transform(np.concatenate(ys)).astype("float32")
-    model=MLPRegressor(hidden_layer_sizes=(160,160),random_state=42,max_iter=85,
+    model=MLPRegressor(hidden_layer_sizes=(428,428) if expanded else (160,160),random_state=42,max_iter=85,
                        batch_size=min(128,len(X)),early_stopping=True,validation_fraction=.08)
     with threadpool_limits(limits=2),warnings.catch_warnings():
         warnings.simplefilter("ignore",ConvergenceWarning)
         model.fit(X,Y)
-    tmp=CHECKPOINT.with_suffix(".tmp")
+    tmp=checkpoint.with_suffix(".tmp")
     joblib.dump((vec,scale,model),tmp,compress=3)
-    os.replace(tmp,CHECKPOINT)
+    os.replace(tmp,checkpoint)
     report=dict(training_audio_ids=used,skipped=skipped,phone_examples=len(X),aligned_phone_seconds=round(duration_frames/100,2),epochs=model.n_iter_,
-                acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(CHECKPOINT))
-    save_json(ROOT/"training.json",report)
+                acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(checkpoint))
+    save_json(destination/"training.json",report)
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
 
 
@@ -186,4 +196,7 @@ if __name__=="__main__":
     ROOT.mkdir(exist_ok=True)
     with (ROOT/"compute.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        train()
+        import argparse
+        parser=argparse.ArgumentParser()
+        parser.add_argument("--expanded",action="store_true")
+        train(parser.parse_args().expanded)
