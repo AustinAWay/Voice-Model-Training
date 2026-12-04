@@ -8,7 +8,7 @@ import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import joblib
-from pilot import HERE
+from pilot import HERE, fingerprint
 from student import CHECKPOINT, RATE, render
 
 ADDRESS = ("127.0.0.1", int(os.environ.get("VOICE_PLAYGROUND_PORT", "18783")))
@@ -22,6 +22,9 @@ def fit_label(checkpoint):
 
 def versions():
     choices={}
+    pooled = CHECKPOINT.parent / "six-4m5-pooled" / CHECKPOINT.name
+    if all(p.is_file() for p in (pooled, pooled.with_name("prosody.json"), pooled.with_name("training.json"))):
+        choices["six-4m5-prosody"] = ("Darian · trained pitch and pauses · WORLD", pooled)
     for key,label in (("sequence-periodicity","Own synthesizer · learned voicing mix"),
                       ("sequence-full","Own synthesizer · full-reading training"),
                       ("sequence-wave","Own synthesizer · excerpt training")):
@@ -82,24 +85,36 @@ class Playground(BaseHTTPRequestHandler):
                 raise ValueError("Invalid request length.")
             data=json.loads(self.rfile.read(size))
             text=data["text"].strip()
-            _,checkpoint=versions()[data.get("version","latest")]
+            choices = versions()
+            selected = data.get("version", next(iter(choices)))
+            _,checkpoint=choices[selected]
+            profile_path = checkpoint.with_name("prosody.json") if selected == "six-4m5-prosody" else None
             if not 1 <= len(text) <= 3000:
                 raise ValueError("Enter 1 to 3,000 characters.")
             with self.server.inference_lock:
                 # Atomic checkpoint replacement lets later fits go live between requests.
-                version = (checkpoint,checkpoint.stat().st_mtime_ns)
+                version = (checkpoint,checkpoint.stat().st_mtime_ns,
+                           profile_path.stat().st_mtime_ns if profile_path else None)
                 if self.server.version != version:
+                    profile = None
+                    if profile_path:
+                        saved = json.loads(profile_path.read_text())
+                        if saved["checkpoint"] != fingerprint(checkpoint):
+                            raise ValueError("The pitch and pause settings belong to a different checkpoint.")
+                        profile = saved["profiles"]
                     if checkpoint.suffix == ".pt":
                         from sequence_voice import restore
                         self.server.model = restore(checkpoint)
                     else:
                         self.server.model = joblib.load(checkpoint)
+                    self.server.prosody = profile
                     self.server.version = version
                 if checkpoint.suffix == ".pt":
                     from sequence_voice import speak
                     audio=speak(self.server.model,text)
                 else:
-                    audio = render(text, self.server.model)
+                    audio = render(text, self.server.model, conditional_pitch=self.server.prosody is not None,
+                                   prosody=self.server.prosody)
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             return self.reply(400,str(exc).encode(),"text/plain")
         buf=io.BytesIO()
