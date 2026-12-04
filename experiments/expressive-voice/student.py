@@ -271,7 +271,7 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
         spec=world.decode_spectral_envelope(np.ascontiguousarray(tr[:,:BANDS]),RATE,world.get_cheaptrick_fft_size(RATE))
         ap=world.decode_aperiodicity(np.ascontiguousarray(tr[:,BANDS:-2].clip(-60,-.001)),RATE,world.get_cheaptrick_fft_size(RATE))
         log_pitch = tr[:,-2]
-        if conditional_pitch:
+        if conditional_pitch and not getattr(model,"direct_voiced_pitch_",False):
             # Training used log(60 Hz) on unvoiced frames. Undo that mixture on voiced frames.
             voiced = np.clip(tr[:,-1], .48, 1.)
             log_pitch = (log_pitch - (1 - voiced) * np.log(60.)) / voiced
