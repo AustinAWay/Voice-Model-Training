@@ -16,6 +16,21 @@ from six_emotions import DEST
 
 def evaluate(checkpoint, split, source_voice=None):
     torch.set_num_threads(2)
+    digest = fingerprint(checkpoint) if checkpoint else None
+    model = load_checkpoint(checkpoint) if checkpoint else None
+    def render(text, cue):
+        audio, _ = speak_text(model, text, source_voice or cue, seed=73)
+        return audio.numpy()
+
+    report = evaluate_voice_identity(render if model is not None else None, split,
+                                     model.config.sample_rate if model is not None else None, bool(source_voice))
+    if checkpoint and fingerprint(checkpoint) != digest:
+        raise ValueError("Checkpoint changed during speaker evaluation.")
+    return dict(report, checkpoint_sha256=digest, voice=source_voice)
+
+
+def evaluate_voice_identity(render, split, sample_rate, single_voice=False):
+    """Evaluate a mono float PCM render(text, cue) against a fixed Darian enrollment."""
     encoder = VoiceEncoder("cpu", verbose=False)
     def embed(audio, rate):
         signal = preprocess_wav(np.asarray(audio, dtype=np.float32), source_sr=rate)
@@ -32,21 +47,18 @@ def evaluate(checkpoint, split, source_voice=None):
     enrolled = [r for r in rows if r["split"] == "train" and r["scene"] in scenes]
     prototype = np.mean([recording(r) for r in enrolled], axis=0)
     prototype /= np.linalg.norm(prototype)
-    model = load_checkpoint(checkpoint) if checkpoint else None
     scores = []
     held = [r for r in rows if r["split"] == split]
-    if source_voice:
+    if single_voice:
         held = list({r["scene"]: r for r in held}.values())
     for r in held:
-        if model is None:
+        if render is None:
             vector = recording(r)
         else:
-            audio, _ = speak_text(model, r["transcript"], source_voice or r["cue"], seed=73)
-            vector = embed(audio.numpy(), model.config.sample_rate)
+            vector = embed(render(r["transcript"], r["cue"]), sample_rate)
         scores.append(float(vector @ prototype))
     return dict(verifier="Resemblyzer 0.1.4", split=split, enrollment=[r["id"] for r in enrolled],
-                checkpoint_sha256=fingerprint(checkpoint) if checkpoint else None,
-                voice=source_voice, readings=len(held), distinct_texts=len({r["scene"] for r in held}),
+                readings=len(held), distinct_texts=len({r["scene"] for r in held}),
                 median_cosine=float(np.median(scores)), mean_cosine=float(np.mean(scores)),
                 per_reading={r["id"]: v for r,v in zip(held, scores)})
 
