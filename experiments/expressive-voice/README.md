@@ -77,3 +77,9 @@ python darian_voca.py --steps 600
 The six conditioning slots represent Darian's six speaking styles. The back end trains fresh weights on complete 24 kHz readings. The pretrained phoneme recognizer supplies duration labels. The pilot starts adversarial training at step 400. A higher `--steps` resumes the last optimizer checkpoint.
 
 For comparison, download the same release's `tiny-voca.pt` as `$assets/upstream.pt`. In the project evaluation environment run `python evaluate_darian_voca.py --released` for its M2 voice and `python evaluate_darian_voca.py` for all six Darian styles.
+
+### More distinct sentences from the local Darian recordings
+
+Run `python prepare_darian_chapters.py inputs` in the local evaluation environment with faster-whisper. It verifies the audio hashes in the existing ledger, retains six-style pilot splits, and adds training-only, single-cue live readings and chapter excerpts. An excerpt must match consecutive words in the original transcript and local Whisper output. Punctuation and case come from the script. The cut uses original 24 kHz samples. Chapters by the two six-style evaluation authors stay out of training. The existing six style indices keep their order, with additional observed labels appended.
+
+Run `python prepare_darian_chapters.py annotate` in the Tiny-Voca training environment. The upstream feature and CTC alignment stages write resumable results under `outputs/expressive-voice/student/darian-tiny-voca-wide/`. Use that directory's config and annotation manifests together. Excerpt timestamps and the requested cue describe the available supervision. A chapter cue applies to the whole recording.
