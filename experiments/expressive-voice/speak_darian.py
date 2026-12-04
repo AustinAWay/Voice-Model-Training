@@ -15,6 +15,11 @@ def load_voice(path, phonemizer):
     set_frontend("own")
     model = load_model(path)
     metadata = torch.load(path, map_location="cpu", weights_only=True)
+    if "waveform_residual" in metadata:
+        from darian_waveform_residual import ResidualVocoder, WaveformResidual
+        residual = WaveformResidual(model.config.channels, model.config.hop)
+        residual.load_state_dict(metadata["waveform_residual"])
+        model.vocoder = ResidualVocoder(model.vocoder, residual).eval()
     model.delivery = metadata.get("delivery", {})
     model.whole_script = metadata.get("whole_script", False)
     model.context_tokens = metadata.get("context_tokens")

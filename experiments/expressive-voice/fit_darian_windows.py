@@ -67,7 +67,7 @@ def window_batch(dataset, indices, width, token_width, rng, device, full_context
     return {key: torch.stack([row[key] for row in rows]).to(device) for key in rows[0]}
 
 
-def objective(system, b, teacher_probability, perceptual=None, perceptual_weight=0.):
+def objective(system, b, teacher_probability, perceptual=None, perceptual_weight=0., periodicity=None, periodicity_weight=0.):
     m, c = system.model, system.model.config
     hidden, token_mask = m.encode(b["tokens"], b["stress"], b["token_length"], b["speaker"])
     duration = m.duration(hidden, token_mask)
@@ -100,12 +100,16 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
         mask = offset < b["frame_length"][:, None]
         acoustic = acoustic.gather(1, indices[..., None].expand(-1, -1, acoustic.shape[2])) * mask[..., None]
         target = target.gather(1, indices[..., None].expand(-1, -1, target.shape[2]))
+        trusted = trusted.gather(1, indices)
     mel_head = masked_mean((system.mel_head(acoustic) - (b["mel"] - c.mel_mean) / c.mel_scale
                             ).abs().mean(-1), mask)
     phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
-    wave = m.vocoder(acoustic, m.frequency(target[..., 0]), b["frame_length"], phase=phase)
+    frequency = m.frequency(target[..., 0])
+    wave = m.vocoder(acoustic, frequency, b["frame_length"], phase=phase)
     spectral, mel = system.spectral(wave, b["wave"], b["frame_length"] * c.hop)
     loss = time_loss + pause_loss + 2*pitch + 2*spread + voicing + energy + 2*mel_head + 2*spectral + 10*mel
+    if periodicity is not None:
+        loss = loss + periodicity_weight * periodicity(wave, b["wave"], frequency, trusted * target[..., 1], b["frame_length"])
     if perceptual is not None:
         loss = loss + perceptual_weight * perceptual(wave, b["wave"], b["frame_length"] * c.hop)
     return loss, mel, wave, 2*spectral + 10*mel
@@ -176,6 +180,20 @@ def sampling_weights(rows, matched_share):
     return np.where(matched, matched_share / matched.sum(), (1 - matched_share) / (~matched).sum())
 
 
+def frontend_size(folder):
+    with np.load(folder / "g2p.npz") as arrays:
+        frontend_parameters = sum(array.size for array in arrays.values())
+    def numeric_entries(value):
+        if isinstance(value, dict):
+            return sum(numeric_entries(v) for v in value.values())
+        if isinstance(value, list):
+            return sum(numeric_entries(v) for v in value)
+        return int(type(value) in (float, int))
+    table_parameters = sum(numeric_entries(json.loads((folder / name).read_text()))
+                           for name in ("align.json", "homographs.json"))
+    return frontend_parameters, table_parameters
+
+
 def fit(args):
     os.environ["DIZIONE_DATA"] = str(ASSETS / "phonemizer")
     set_frontend("own")
@@ -193,16 +211,7 @@ def fit(args):
     token_width = max(len(r["tokens"]) for r in data.rows)
     system = TrainingSystem(c)
     n = sum(p.numel() for p in system.model.parameters())
-    with np.load(ASSETS / "phonemizer/g2p.npz") as arrays:
-        frontend_parameters = sum(array.size for array in arrays.values())
-    def numeric_entries(value):
-        if isinstance(value, dict):
-            return sum(numeric_entries(v) for v in value.values())
-        if isinstance(value, list):
-            return sum(numeric_entries(v) for v in value)
-        return int(type(value) in (float, int))
-    table_parameters = sum(numeric_entries(json.loads((ASSETS / "phonemizer" / name).read_text()))
-                           for name in ("align.json", "homographs.json"))
+    frontend_parameters, table_parameters = frontend_size(ASSETS / "phonemizer")
     if n + frontend_parameters + table_parameters > 5_000_000 and not args.allow_intermediate_over_budget:
         raise ValueError(f"{n} speech + {frontend_parameters} G2P + {table_parameters} frontend table parameters exceeds the cap")
     recipe = dict(corpus=data.fingerprint, validation=validation.fingerprint, annotation=data.annotation,
@@ -211,8 +220,12 @@ def fit(args):
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
                   source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    if args.periodicity_weight:
+        recipe["periodicity_weight"] = args.periodicity_weight
     if args.full_context:
         recipe["full_context"] = True
+    if args.vocoder_only:
+        recipe["vocoder_only"] = True
     if args.decoder_only:
         recipe["decoder_only"] = True
     if args.speaker_weight:
@@ -250,15 +263,20 @@ def fit(args):
         from darian_perceptual import AcousticFeatureLoss
         snapshot = ASSETS / "hf/hub/models--facebook--wav2vec2-lv-60-espeak-cv-ft/snapshots/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4"
         perceptual = AcousticFeatureLoss(snapshot).to(args.device)
+    periodicity = None
+    if args.periodicity_weight:
+        from darian_periodicity import PeriodicityLoss
+        periodicity = PeriodicityLoss(c.sample_rate, c.hop).to(args.device)
     speaker_features = None
     if args.speaker_weight:
         from darian_speaker_loss import SpeakerFeatureLoss
         speaker_features = SpeakerFeatureLoss().to(args.device)
     system.to(args.device).train()
-    if args.decoder_only:
+    if args.decoder_only or args.vocoder_only:
         # The decoder sees the same text, timing and prosody features as deployment.
+        trainable = {"vocoder"} if args.vocoder_only else {"prosody_projection", "acoustic_stack", "vocoder"}
         for name, module in system.model.named_children():
-            if name not in {"prosody_projection", "acoustic_stack", "vocoder"}:
+            if name not in trainable:
                 module.requires_grad_(False).eval()
     if args.adapt:
         # Fit style vectors rapidly while keeping the pretrained phone mapping stable.
@@ -301,7 +319,8 @@ def fit(args):
         for group in optimizer.param_groups:
             group["lr"] = lr * group.get("scale", 1.)
         optimizer.zero_grad(set_to_none=True)
-        loss, mel, wave, reconstruction = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight)
+        loss, mel, wave, reconstruction = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight,
+                                                    periodicity, args.periodicity_weight)
         if speaker_features is not None:
             loss = loss + args.speaker_weight * speaker_features(wave, b["wave"], b["frame_length"] * c.hop)
         if critics is not None:
@@ -338,7 +357,9 @@ if __name__ == "__main__":
     parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
     parser.add_argument("--full-context", action="store_true",
                         help="Use full-utterance attention and prosody targets, cropping only the waveform decoder.")
-    parser.add_argument("--decoder-only", action="store_true", help="Freeze the text, duration, and prosody networks.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--vocoder-only", action="store_true", help="Train only the harmonic and noise heads of the speech model.")
+    scope.add_argument("--decoder-only", action="store_true", help="Freeze the text, duration, and prosody networks.")
     parser.add_argument("--adapt", action="store_true", help="Use separate rates for text, acoustic and style weights.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--steps", type=int, required=True)
@@ -350,6 +371,7 @@ if __name__ == "__main__":
     parser.add_argument("--adversarial", type=float, default=0., help="Critic to reconstruction gradient ratio.")
     parser.add_argument("--speaker-weight", type=float, default=0.,
                         help="Weight of the frozen speaker encoder distance on aligned excerpts.")
+    parser.add_argument("--periodicity-weight", type=float, default=0., help="Weight of the pitch-lag band correlation loss.")
     parser.add_argument("--perceptual-weight", type=float, default=0.)
     parser.add_argument("--save-every", type=int, default=400)
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
@@ -357,7 +379,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if min(args.steps, args.batch, args.frames, args.save_every, args.learning_rate) <= 0:
         parser.error("steps, batch, frames, learning rate and save interval must be positive")
-    if min(args.adversarial, args.perceptual_weight, args.speaker_weight) < 0:
+    if min(args.adversarial, args.perceptual_weight, args.speaker_weight, args.periodicity_weight) < 0:
         parser.error("loss weights must be nonnegative")
     if args.matched_share is not None and not 0 < args.matched_share < 1:
         parser.error("--matched-share must lie strictly between zero and one")
