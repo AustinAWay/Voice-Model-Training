@@ -22,6 +22,9 @@ def fit_label(checkpoint):
 
 def versions():
     choices={}
+    sequence=CHECKPOINT.parent/"sequence-wave"/"reader.pt"
+    if sequence.is_file() and sequence.with_name("training.json").is_file():
+        choices["sequence-wave"]=("Experimental · sentence encoder and waveform head",sequence)
     for key in ("six-4m5-pooled","six-4m5"):
         six=CHECKPOINT.parent/key/CHECKPOINT.name
         if six.is_file() and six.with_name("training.json").is_file():
@@ -83,9 +86,17 @@ class Playground(BaseHTTPRequestHandler):
                 # Atomic checkpoint replacement lets later fits go live between requests.
                 version = (checkpoint,checkpoint.stat().st_mtime_ns)
                 if self.server.version != version:
-                    self.server.model = joblib.load(checkpoint)
+                    if checkpoint.suffix == ".pt":
+                        from sequence_voice import restore
+                        self.server.model = restore()
+                    else:
+                        self.server.model = joblib.load(checkpoint)
                     self.server.version = version
-                audio = render(text, self.server.model)
+                if checkpoint.suffix == ".pt":
+                    from sequence_voice import speak
+                    audio=speak(self.server.model,text)
+                else:
+                    audio = render(text, self.server.model)
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             return self.reply(400,str(exc).encode(),"text/plain")
         buf=io.BytesIO()
