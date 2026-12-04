@@ -1,0 +1,18 @@
+{
+  "dev": 118,
+  "authors": 58,
+  "trials": [
+    {
+      "mode": "pooled",
+      "hits": 73
+    },
+    {
+      "mode": "equal_author",
+      "hits": 68
+    },
+    {
+      "mode": "higher_loss",
+      "hits": 72
+    }
+  ]
+}
