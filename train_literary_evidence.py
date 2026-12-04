@@ -1,4 +1,5 @@
 """Compare generative emotion likelihoods and a separately supervised evidence selector."""
+import argparse
 import json
 import re
 from collections import defaultdict
@@ -27,12 +28,16 @@ def location_features(matches, index):
     return row
 
 
-def fit_locator(train):
+def fit_locator(train, stories=()):
     spans = defaultdict(list)
     for text,cue,_,pid,a,b in examples(train):
         if text.count(cue)==1:
             i=text.index(cue)
             spans[pid,a,b,text].append((i,i+len(cue)))
+    for text,cue,_ in stories:
+        if text.count(cue)==1:
+            i=text.index(cue)
+            spans['story',0,len(text),text].append((i,i+len(cue)))
     features_by_token, labels = [], []
     for (_,_,_,text),ranges in spans.items():
         tokens=words(text)
@@ -55,13 +60,18 @@ def select(locator,text):
     return token.group(),token.span()
 
 
-def run():
+def run(story_labels=False):
     train,dev,_,historical=partitions()
     texts,labels,weights=zip(*event_training_rows(train,dev+historical))
     vec=DictVectorizer()
     x=vec.fit_transform([features(t) for t in texts])
     nb=ComplementNB(alpha=.2).fit(x,labels,sample_weight=weights)
-    locator=fit_locator(train)
+    stories = []
+    if story_labels:
+        from literary_tales import story_cues, training_sentences
+        allowed = {t for t,_,_ in training_sentences(dev+historical,individual=True)}
+        stories = [r for r in story_cues() if r[0] in allowed]
+    locator=fit_locator(train, stories)
     reader=joblib.load(CK.with_name('literary-synonyms.joblib'))
     rows=examples(dev)
     pieces=[r[0] for r in rows]
@@ -82,10 +92,14 @@ def run():
         # Score against all occurrences because the legacy rows retain the cue text only.
         identified+=any(m.start()<end<=m.end() for m in re.finditer(re.escape(cue),text))
     report=dict(dev=len(rows),hits=hits,selected_word_ends_in_cue_text=identified)
-    joblib.dump(dict(locator=locator,vec=vec,generative=nb),CK.with_name('literary-evidence.joblib'),compress=3)
-    (OUT/'evidence.json').write_text(json.dumps(report,indent=2)+'\n')
+    report['story_passages'] = len({r[0] for r in stories})
+    name = 'story-evidence' if story_labels else 'evidence'
+    joblib.dump(dict(locator=locator,vec=vec,generative=nb),CK.with_name(f'literary-{name}.joblib'),compress=3)
+    (OUT/f'{name}.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report,flush=True)
 
 
 if __name__=='__main__':
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--story-labels',action='store_true')
+    run(parser.parse_args().story_labels)
