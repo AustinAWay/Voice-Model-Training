@@ -1,0 +1,38 @@
+{
+  "sha256": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+  "aligned_phone_seconds": 2822.38,
+  "acoustic_parameters": 4500330,
+  "phone_examples": 34317,
+  "parent_version": "six-4m5-pooled",
+  "parent_profile_sha256": "53ce406e2a8d8ac9341617f1d9a23b3e1545172525483ba5066703e807aee506",
+  "boundary_training_readings": 232,
+  "boundary_targets": {
+    "?": 24,
+    ",": 280,
+    ".": 144,
+    ":": 12,
+    "!": 24,
+    ";": 28
+  },
+  "profile_sha256": "53e6fc249a07930cdd01b56f34bfb2902bce873313d1760525dcccd2cf226eec",
+  "baseline_word_edits": 41,
+  "development": {
+    "clips": 36,
+    "words": 630,
+    "edits": 52,
+    "median_absolute_error": {
+      "median_pitch_hz": 22.685379949660813,
+      "pitch_span_semitones": 3.155297663746513,
+      "active_span_s": 0.2999999999999998,
+      "internal_pause_s": 0.15,
+      "energy_span_db": 2.2317895899385753
+    },
+    "measured_clips": {
+      "median_pitch_hz": 36,
+      "pitch_span_semitones": 36,
+      "active_span_s": 36,
+      "internal_pause_s": 36,
+      "energy_span_db": 36
+    }
+  }
+}
