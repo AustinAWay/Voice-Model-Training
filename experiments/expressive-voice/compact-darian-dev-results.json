@@ -1,0 +1,182 @@
+{
+  "split": "six-emotions development",
+  "distinct_texts": 6,
+  "readings": 36,
+  "words": 630,
+  "word_metric": "faster-whisper base.en, greedy beam 1, seed 73 before each reading",
+  "training_only_phone_classifier_parameters": 89127,
+  "experiments": [
+    {
+      "run": "contextual 24 kHz",
+      "checkpoint_sha256": "53730049a8c8f6ec10f1136dfb15d27fc7a34ef6da0f929dd7d1e90b1795328f",
+      "inference_parameters": 392092,
+      "sample_rate_hz": 24000,
+      "word_edits": 230,
+      "median_warm_rtf": 0.009766178804438887,
+      "median_duration_error_s": 0.375,
+      "median_contour_error_semitones": 3.094923079527118,
+      "median_relative_octave_band_error_db": 2.484074293464312,
+      "parameter_scope": "acoustic only, Dizione G2P adds 458682"
+    },
+    {
+      "run": "masked context 24 kHz",
+      "checkpoint_sha256": "bbf83dbaa6e8d5f77bf8c6f654e70d508538e87cba16e88aea797718369070e1",
+      "inference_parameters": 392092,
+      "sample_rate_hz": 24000,
+      "word_edits": 151,
+      "median_warm_rtf": 0.008679389457429559,
+      "median_duration_error_s": 0.5550000000000002,
+      "median_contour_error_semitones": 3.2133254031469294,
+      "median_relative_octave_band_error_db": 2.5131158737570205,
+      "parameter_scope": "acoustic only, Dizione G2P adds 458682"
+    },
+    {
+      "run": "compact MSE",
+      "checkpoint_sha256": "cf0959da7264ca0415d5e4c33d4c973a7f87359c19e05ea8e58f2d522fb5565b",
+      "inference_parameters": 397960,
+      "sample_rate_hz": 16000,
+      "word_edits": 55,
+      "median_warm_rtf": 0.00886113853632101,
+      "median_duration_error_s": 0.28000000000000025,
+      "median_contour_error_semitones": 3.3880743671239344,
+      "median_relative_octave_band_error_db": 2.083334636227618,
+      "profile_sha256": "1c7e3750bcf24b5ec27fb8665ac7608458337ea7911caf3a442d437ebddf1108"
+    },
+    {
+      "run": "discriminative WORLD",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 397960,
+      "sample_rate_hz": 16000,
+      "word_edits": 43,
+      "median_warm_rtf": 0.008643678445659109,
+      "median_duration_error_s": 0.29000000000000004,
+      "median_contour_error_semitones": 3.401710446856316,
+      "median_relative_octave_band_error_db": 2.207583158123419,
+      "profile_sha256": "b0a957382b5dc870aa36e849cc09682fb3eab4e6d1c01258a57e67db12dde94c"
+    },
+    {
+      "run": "discriminative project renderer",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 397960,
+      "sample_rate_hz": 16000,
+      "word_edits": 106,
+      "median_warm_rtf": 0.0048000938845258285,
+      "median_duration_error_s": 0.28500000000000014,
+      "median_contour_error_semitones": 3.5776629606316845,
+      "median_relative_octave_band_error_db": 2.1353501715133776,
+      "profile_sha256": "b0a957382b5dc870aa36e849cc09682fb3eab4e6d1c01258a57e67db12dde94c"
+    },
+    {
+      "run": "spectral variance calibration",
+      "checkpoint_sha256": "1b44711cdd1ccb6eb9386a884937d0bc045049400575aae3002b3dcf36cfa802",
+      "inference_parameters": 397960,
+      "sample_rate_hz": 16000,
+      "word_edits": 57,
+      "median_warm_rtf": 0.009755363902399602,
+      "median_duration_error_s": 0.29000000000000004,
+      "median_contour_error_semitones": 3.7777054699939416,
+      "median_relative_octave_band_error_db": 2.1964679317320437,
+      "profile_sha256": "7476b4da2618d665d444bca1711bf15cd1450c171d4a59ce9b69a4b066715532"
+    },
+    {
+      "run": "phrase profile",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 397960,
+      "sample_rate_hz": 16000,
+      "word_edits": 51,
+      "median_warm_rtf": 0.010773495772188267,
+      "median_duration_error_s": 0.32499999999999973,
+      "median_contour_error_semitones": 4.268954828247102,
+      "median_relative_octave_band_error_db": 2.179105065316489,
+      "profile_sha256": "8c0091da6c65756bc1fc04347abf07adb2ede7fb6df46061c3869c9d61de08f7"
+    },
+    {
+      "run": "OOV model",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 856642,
+      "sample_rate_hz": 16000,
+      "word_edits": 46,
+      "median_warm_rtf": 0.011046216238907655,
+      "median_duration_error_s": 0.30999999999999983,
+      "median_contour_error_semitones": 3.401710446856316,
+      "median_relative_octave_band_error_db": 2.207583158123419,
+      "profile_sha256": "b0a957382b5dc870aa36e849cc09682fb3eab4e6d1c01258a57e67db12dde94c"
+    },
+    {
+      "run": "OOV model with phrase profile",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 856642,
+      "sample_rate_hz": 16000,
+      "word_edits": 45,
+      "median_warm_rtf": 0.010813276859870598,
+      "median_duration_error_s": 0.32499999999999973,
+      "median_contour_error_semitones": 4.268954828247102,
+      "median_relative_octave_band_error_db": 2.179105065316489,
+      "profile_sha256": "8c0091da6c65756bc1fc04347abf07adb2ede7fb6df46061c3869c9d61de08f7"
+    },
+    {
+      "run": "OOV model and quote-aware punctuation",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 856642,
+      "sample_rate_hz": 16000,
+      "word_edits": 38,
+      "median_warm_rtf": 0.008282775541278011,
+      "median_duration_error_s": 0.2400000000000002,
+      "median_contour_error_semitones": 3.401710446856316,
+      "median_relative_octave_band_error_db": 2.207583158123419,
+      "profile_sha256": "b0a957382b5dc870aa36e849cc09682fb3eab4e6d1c01258a57e67db12dde94c",
+      "acoustic_style_correct": 33
+    },
+    {
+      "run": "short phrase timing",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 856642,
+      "sample_rate_hz": 16000,
+      "word_edits": 43,
+      "median_warm_rtf": 0.009366384651055541,
+      "median_duration_error_s": 0.2250000000000003,
+      "median_contour_error_semitones": 3.401710446856316,
+      "median_relative_octave_band_error_db": 2.207583158123419,
+      "profile_sha256": "a5415e988c92139d97ee1feaf20ffd396833cbc5e31c67e77ae98efe15a25e62",
+      "acoustic_style_correct": 33
+    },
+    {
+      "run": "learned high band",
+      "checkpoint_sha256": "46b27efddf1f04bcff8f3f787e13d0f5b6d3a322831116b8bcf6b03d2410b50a",
+      "inference_parameters": 873555,
+      "sample_rate_hz": 24000,
+      "word_edits": 40,
+      "median_warm_rtf": 0.01102191367820963,
+      "median_duration_error_s": 0.2400000000000002,
+      "median_contour_error_semitones": 3.4017234475317535,
+      "median_relative_octave_band_error_db": 2.2311372769973388,
+      "decoder_sha256": "567f4c357085c6ea34f8925ce0132d074c1c3cb1a5e2b5082ed94e0a2bea1cbe",
+      "parameter_breakdown": {
+        "acoustic": 397960,
+        "pronunciation": 458682,
+        "bandwidth": 16913
+      },
+      "upper_band_reference": {
+        "description": "Each of four 1-kHz bands from 8 to 12 kHz, dB relative to total power. Absolute errors averaged across bands, median across readings.",
+        "upsampled_16khz_error_db": 39.252236101890716,
+        "predicted_24khz_error_db": 2.90119203154105,
+        "teacher_downsample_reconstruction_error_db": 0.9510516983268142,
+        "median_teacher_band_db": [
+          -24.953558625241406,
+          -27.404931072931255,
+          -30.13055887115683,
+          -35.55479541124039
+        ],
+        "median_generated_band_db": [
+          -27.46211814880371,
+          -30.340556144714355,
+          -33.410282135009766,
+          -38.66419982910156
+        ]
+      },
+      "profile_sha256": "b0a957382b5dc870aa36e849cc09682fb3eab4e6d1c01258a57e67db12dde94c",
+      "acoustic_style_correct": 33
+    }
+  ],
+  "human_preference": "unmeasured"
+}
