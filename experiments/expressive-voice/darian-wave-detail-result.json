@@ -1,0 +1,635 @@
+{
+  "candidate": {
+    "name": "blend",
+    "mean_quality": 2.9851054085625544,
+    "median_identity": 0.5697377041607024,
+    "params": 4972097,
+    "sha256": "b71fb4be7209bdba635bdf91eb0d5788a65b7eee6b35b0fa6625f8b695b5d50a"
+  },
+  "parent_sha256": "d8cd90a3971f5d3fc47a0afae38a2e0d8c17975e15cde5ce5871ed4c7b3cb3f2",
+  "training": {
+    "detail_readings": 121,
+    "detail": [
+      [
+        0.005305886268615723,
+        0.10381531715393066,
+        -0.01221531629562378,
+        -0.027620971202850342,
+        -0.008846044540405273,
+        0.04525268077850342,
+        0.04085516929626465,
+        -0.000299990177154541,
+        0.029375433921813965,
+        0.034682393074035645,
+        0.03542673587799072,
+        0.0602802038192749,
+        0.05129706859588623,
+        0.03879106044769287,
+        0.02612447738647461,
+        0.021057844161987305,
+        0.013567447662353516,
+        0.002995610237121582,
+        0.01288759708404541,
+        0.017528414726257324
+      ],
+      [
+        -0.25926142930984497,
+        -0.23098886013031006,
+        -0.03188079595565796,
+        0.08236074447631836,
+        0.09589242935180664,
+        0.09282684326171875,
+        0.09905838966369629,
+        0.13586962223052979,
+        0.15565025806427002,
+        0.11405277252197266,
+        0.0876016616821289,
+        0.08699381351470947,
+        0.09108734130859375,
+        0.07611143589019775,
+        0.15001070499420166,
+        0.11879622936248779,
+        0.1539245843887329,
+        0.18208909034729004,
+        0.24927031993865967,
+        0.11908304691314697
+      ],
+      [
+        -0.14081287384033203,
+        -0.10769516229629517,
+        -0.048286497592926025,
+        -0.023458659648895264,
+        -0.0642353892326355,
+        -0.06129080057144165,
+        -0.00825721025466919,
+        0.014832615852355957,
+        -0.009777724742889404,
+        -0.03560894727706909,
+        -0.005794703960418701,
+        0.007470846176147461,
+        -0.006942927837371826,
+        0.0047702789306640625,
+        0.021012306213378906,
+        0.01296687126159668,
+        -0.007571995258331299,
+        0.007643222808837891,
+        0.05924952030181885,
+        0.002686738967895508
+      ],
+      [
+        -0.28691232204437256,
+        -0.0015447139739990234,
+        -0.046517133712768555,
+        -0.07228446006774902,
+        -0.1360301971435547,
+        -0.09830594062805176,
+        0.04245471954345703,
+        0.08550906181335449,
+        0.043488264083862305,
+        0.021230220794677734,
+        0.08472347259521484,
+        0.04720163345336914,
+        -0.002463102340698242,
+        -0.04943549633026123,
+        0.1404663324356079,
+        -0.13259005546569824,
+        -0.23046064376831055,
+        -0.2546464204788208,
+        0.2621619701385498,
+        0.6118409633636475
+      ]
+    ],
+    "pitch_readings": 103,
+    "recorded_cents": 10.114787109713689,
+    "generated_cents": 11.978990643861835,
+    "pitch_smoothing": 0.1556227556704357
+  },
+  "noise_experiment_training": {
+    "readings": 103,
+    "reference": [
+      -42.323979618617436,
+      -20.04452435734148,
+      -3.8034265130995015
+    ],
+    "generated": [
+      -42.23074062314803,
+      -19.851198610919397,
+      -4.064975133140294
+    ],
+    "offset_db": [
+      0.011559399857723918,
+      0.03276502413009652,
+      0.47688398058091774
+    ]
+  },
+  "development_prosody_diagnostic": {
+    "recorded": 2.9285165270169577,
+    "free": 2.886182794968287,
+    "timing": 2.8536169876654944,
+    "timing_pitch_energy": 2.6730877459049225
+  },
+  "held_out_acoustic_measurements": {
+    "readings": 36,
+    "recorded_previous_candidate_median_cents": [
+      10.59949887396624,
+      12.19907308977372,
+      11.694626034332941
+    ],
+    "previous_candidate_median_absolute_error_in_cents": [
+      2.215875019478517,
+      1.8097543175974806
+    ],
+    "previous_candidate_mean_absolute_band_detail_error": [
+      0.05254817345283098,
+      0.05037980247288942
+    ]
+  },
+  "trials": {
+    "screen": {
+      "base": {
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.968652387460073,
+        "median_identity": 0.5550621918796717
+      },
+      "texture": {
+        "strengths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "mean_quality": 2.97987961769104,
+        "median_identity": 0.5564440348815645
+      },
+      "half": {
+        "strengths": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mean_quality": 2.9768742521603904,
+        "median_identity": 0.5553197262133349
+      },
+      "full": {
+        "strengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mean_quality": 2.981457551320394,
+        "median_identity": 0.5559224357310888
+      },
+      "color": {
+        "strengths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "mean_quality": 2.9740167458852134,
+        "median_identity": 0.5550338623747655
+      },
+      "fine": {
+        "strengths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.9743432799975076,
+        "median_identity": 0.554649895426081
+      },
+      "motion": {
+        "strengths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "mean_quality": 2.973710755507151,
+        "median_identity": 0.5559706800395741
+      },
+      "strong": {
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.982073108355204,
+        "median_identity": 0.5579376826043776
+      }
+    },
+    "sources": {
+      "base": {
+        "source": 0,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.968652387460073,
+        "median_identity": 0.5550621918796717
+      },
+      "strong": {
+        "source": 0,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.982073108355204,
+        "median_identity": 0.5579376826043776
+      },
+      "air": {
+        "source": 1,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.96890797217687,
+        "median_identity": 0.5554386436815426
+      },
+      "combined": {
+        "source": 1,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.981631358464559,
+        "median_identity": 0.5582666201038319
+      },
+      "half_air": {
+        "source": 0.5,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.981813927491506,
+        "median_identity": 0.5581968018618046
+      },
+      "extra_air": {
+        "source": 2,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.981358528137207,
+        "median_identity": 0.5586334980877989
+      },
+      "transients": {
+        "source": 1,
+        "strengths": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "mean_quality": 2.9689736564954123,
+        "median_identity": 0.5572105702662427
+      }
+    },
+    "pitch": {
+      "base": {
+        "source": 0,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.968652387460073,
+        "median_identity": 0.5550621918796717
+      },
+      "detail": {
+        "source": 0,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.982073108355204,
+        "median_identity": 0.5579376826043776
+      },
+      "smooth": {
+        "source": 0.1556227556704357,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.986871083577474,
+        "median_identity": 0.5491709916548362
+      },
+      "blend": {
+        "source": 0.1556227556704357,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 3.00290717681249,
+        "median_identity": 0.5556670439740906
+      },
+      "double": {
+        "source": 0.3112455113408714,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 3.00105482339859,
+        "median_identity": 0.5575159112590584
+      },
+      "smooth_only": {
+        "source": 0.3112455113408714,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.989282230536143,
+        "median_identity": 0.5525808697898471
+      },
+      "extra": {
+        "source": 0.6224910226817428,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.9647637406984964,
+        "median_identity": 0.5601785388828041
+      }
+    },
+    "strengths": {
+      "medium": {
+        "strengths": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "mean_quality": 2.9701510270436606,
+        "median_identity": 0.5627826728989017
+      },
+      "crisp": {
+        "strengths": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "mean_quality": 2.9673448403676352,
+        "median_identity": 0.5635742621824482
+      },
+      "attack": {
+        "strengths": [
+          2,
+          4,
+          1,
+          0.5
+        ],
+        "mean_quality": 2.94504185517629,
+        "median_identity": 0.5598275233974914
+      },
+      "deep": {
+        "strengths": [
+          4,
+          4,
+          3,
+          2
+        ],
+        "mean_quality": 2.9495856960614524,
+        "median_identity": 0.5680790849765536
+      },
+      "high": {
+        "strengths": [
+          5,
+          5,
+          5,
+          3
+        ],
+        "mean_quality": 2.9124431212743125,
+        "median_identity": 0.5694364505878986
+      },
+      "focused": {
+        "strengths": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "mean_quality": 2.958517531553904,
+        "median_identity": 0.5598465970741104
+      }
+    },
+    "finaldev": {
+      "base": {
+        "source": 0,
+        "strengths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_quality": 2.9593464732170105,
+        "median_identity": 0.5656972726919305
+      },
+      "blend": {
+        "source": 0.1556227556704357,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.9851054085625544,
+        "median_identity": 0.5697377041607024
+      },
+      "double": {
+        "source": 0.3112455113408714,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.9828730722268424,
+        "median_identity": 0.5703780743743359
+      },
+      "extra": {
+        "source": 0.6224910226817428,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.9775219096077814,
+        "median_identity": 0.5756680109252084
+      },
+      "detail": {
+        "source": 0,
+        "strengths": [
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "mean_quality": 2.979308797253503,
+        "median_identity": 0.5714600562897139
+      }
+    }
+  },
+  "selection_rule": "Highest mean development UTMOS with paired identity no more than 0.005 below parent. First-screen trials used 12 development readings. Final development used 36.",
+  "held_out": {
+    "short_readings": 36,
+    "scripts": 6,
+    "words": 552,
+    "parent": {
+      "median_speaker_cosine": {
+        "enrolled": 0.5717541670877003,
+        "paired": 0.5481608167869846,
+        "ref_enrolled": 0.8133846475513951
+      },
+      "predicted_naturalness": 2.973049978415171,
+      "emotion_cues_correct": 34,
+      "word_edits": 22,
+      "words": 552
+    },
+    "candidate": {
+      "styles": 35,
+      "mos": 2.9752297666337757,
+      "asr": 23,
+      "id": {
+        "enrolled": 0.5783085692292602,
+        "paired": 0.5509160641380721,
+        "ref_enrolled": 0.8133846475513951
+      }
+    },
+    "long_passages": [
+      {
+        "id": "chapter-016",
+        "style": "neutral",
+        "previous": 0.5911656109768532,
+        "candidate": 0.600456292978516,
+        "previous_quality": 3.137373387813568,
+        "candidate_quality": 3.149956703186035
+      },
+      {
+        "id": "chapter-020",
+        "style": "worried",
+        "previous": 0.6409735255919574,
+        "candidate": 0.6477850664341974,
+        "previous_quality": 3.181045114994049,
+        "candidate_quality": 3.220033437013626
+      },
+      {
+        "id": "chapter-021",
+        "style": "disappointed",
+        "previous": 0.6274614463837122,
+        "candidate": 0.637462067102439,
+        "previous_quality": 3.302945077419281,
+        "candidate_quality": 3.3288350105285645
+      },
+      {
+        "id": "chapter-026",
+        "style": "disappointed",
+        "previous": 0.6592969009932004,
+        "candidate": 0.6722403011580929,
+        "previous_quality": 3.18921035528183,
+        "candidate_quality": 3.200598359107971
+      },
+      {
+        "id": "chapter-027",
+        "style": "relieved",
+        "previous": 0.6449609195759848,
+        "candidate": 0.6479347080962483,
+        "previous_quality": 3.168009728193283,
+        "candidate_quality": 3.175446093082428
+      }
+    ],
+    "long_mean": {
+      "candidate": 0.6411756871538987,
+      "previous": 0.6327716807043415,
+      "previous_quality": 3.195716732740402,
+      "candidate_quality": 3.214973920583725
+    }
+  },
+  "listening": [
+    {
+      "style": "worried",
+      "original_seconds": 81.92,
+      "generated_seconds": 78.16533333333334,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "neutral",
+      "original_seconds": 82.32,
+      "generated_seconds": 76.384,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "curious",
+      "original_seconds": 3.84,
+      "generated_seconds": 3.0933333333333333,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "excited",
+      "original_seconds": 3.28,
+      "generated_seconds": 3.2,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "worried",
+      "original_seconds": 3.76,
+      "generated_seconds": 2.8906666666666667,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "sad",
+      "original_seconds": 3.84,
+      "generated_seconds": 3.584,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    },
+    {
+      "style": "curious",
+      "original_seconds": 2.96,
+      "generated_seconds": 2.8693333333333335,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch_input_before_oscillator_smoothing": true
+    }
+  ],
+  "human_preference": "unrated"
+}
