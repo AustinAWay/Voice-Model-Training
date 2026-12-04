@@ -1,0 +1,22 @@
+{
+  "dev": 118,
+  "added_affect": 807,
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 73
+    },
+    {
+      "weight": 0.25,
+      "hits": 73
+    },
+    {
+      "weight": 1.0,
+      "hits": 73
+    },
+    {
+      "weight": 4.0,
+      "hits": 74
+    }
+  ]
+}
