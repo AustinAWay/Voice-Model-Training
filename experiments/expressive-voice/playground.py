@@ -10,6 +10,7 @@ import os
 import threading
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 from pilot import HERE
 from source_filter import synthesize
@@ -97,8 +98,11 @@ class Playground(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
-        if self.path == "/" and self.headers.get("Host") == ORIGIN[7:]:
-            options="".join(f'<option value="{escape(k)}">{escape(v.label)}</option>' for k,v in versions().items())
+        url = urlsplit(self.path)
+        if url.path == "/" and self.headers.get("Host") == ORIGIN[7:]:
+            selected = parse_qs(url.query).get("version", [None])[0]
+            options="".join(f'<option value="{escape(k)}"{" selected" if k == selected else ""}>{escape(v.label)}</option>'
+                            for k,v in versions().items())
             page=(HERE/"playground.html").read_text().replace("MODEL_OPTIONS",options)
             self.reply(200, page.encode(), "text/html; charset=utf-8")
         elif self.path == "/compare" and self.headers.get("Host") == ORIGIN[7:] and (CHECKPOINT.parent/"resynthesis.html").is_file():
