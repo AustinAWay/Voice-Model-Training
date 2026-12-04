@@ -1,0 +1,169 @@
+{
+  "parent_sha256": "65447eef58dde3e8a6ca8d2ad33f98cd673c632fab24981047355aada2b0e11f",
+  "source": "Random speech initialization, continued from the 7,900-update local Darian lineage.",
+  "training_readings": 881,
+  "training_minutes": 66.09,
+  "context_tokens": 131,
+  "selected": {
+    "name": "context-01200",
+    "step": 1200,
+    "quality": 2.798560675647524,
+    "edits": 5,
+    "styles": 32,
+    "identity": 0.4835563270714147,
+    "checkpoint_sha256": "c520ee42012476937084843bee6ffe51362aaac41a0d850c2bba7274b7ecab9d"
+  },
+  "learned_scalars": 4968593,
+  "development": [
+    {
+      "name": "context-00400",
+      "step": 400,
+      "quality": 2.8104164467917547,
+      "edits": 9,
+      "styles": 30,
+      "identity": 0.44820021016436656,
+      "checkpoint_sha256": "4f0a613585ab9086744a48b24f5eb9b1cd89ac73801ae67994e2360b117230f0"
+    },
+    {
+      "name": "context-00800",
+      "step": 800,
+      "quality": 2.826789846022924,
+      "edits": 6,
+      "styles": 31,
+      "identity": 0.45805504737887554,
+      "checkpoint_sha256": "93a3c9b8180855a41163477342876ae184825690aa717dea9fc6cfcfab50e89e"
+    },
+    {
+      "name": "context-01200",
+      "step": 1200,
+      "quality": 2.798560675647524,
+      "edits": 5,
+      "styles": 32,
+      "identity": 0.4835563270714147,
+      "checkpoint_sha256": "c520ee42012476937084843bee6ffe51362aaac41a0d850c2bba7274b7ecab9d"
+    },
+    {
+      "name": "context-01600",
+      "step": 1600,
+      "quality": 2.7642986708217197,
+      "edits": 5,
+      "styles": 30,
+      "identity": 0.4745246487979782,
+      "checkpoint_sha256": "254e325d1eeb37c7a99984f966e328b16c48d856f299f2aad6f491bad401d5a5"
+    },
+    {
+      "name": "conditioned-00400",
+      "step": 400,
+      "quality": 2.7160292168458304,
+      "edits": 11,
+      "styles": 30,
+      "identity": 0.4870999736310626,
+      "checkpoint_sha256": "6cbe4248312e91f8d3fcdc9db74106ba621d54a03919fc334ffecbb5314fa09f"
+    },
+    {
+      "name": "conditioned-00800",
+      "step": 800,
+      "quality": 2.7091801265875497,
+      "edits": 11,
+      "styles": 30,
+      "identity": 0.49221576173305087,
+      "checkpoint_sha256": "e98477417bdb78e524e5527db93ee83851d05686c8e7aeadbbca2e27fba37193"
+    },
+    {
+      "name": "conditioned-01200",
+      "step": 1200,
+      "quality": 2.7025270097785525,
+      "edits": 11,
+      "styles": 30,
+      "identity": 0.495810599275267,
+      "checkpoint_sha256": "e958e81adc9944b12c42aa7ba2d174d5e10c51978a2882d92632410aed881d31"
+    },
+    {
+      "name": "periodicity-00300",
+      "step": 300,
+      "quality": 2.5162397027015686,
+      "edits": 15,
+      "styles": 31,
+      "identity": 0.47718513076785984,
+      "checkpoint_sha256": "62cc34a7fd419256f6c620cc2a92e9b0f205585a9f019bd15905b38b2795c42b"
+    },
+    {
+      "name": "periodicity-00600",
+      "step": 600,
+      "quality": 2.5421219766139984,
+      "edits": 15,
+      "styles": 30,
+      "identity": 0.4735363593293713,
+      "checkpoint_sha256": "74e940e0dd5fbb6e79df3d312ae6c52da72fe3a36a8f53b8d1de5f89bc1c94ac"
+    },
+    {
+      "name": "speaker-grouped",
+      "step": 0,
+      "quality": 2.7265556951363883,
+      "edits": 12,
+      "styles": 30,
+      "identity": 0.4897170098342838,
+      "checkpoint_sha256": "903c6ba8011e582cb6234139e085a061158ddc9e6cb5bb2524aa8b6e977fa097"
+    },
+    {
+      "name": "original-grouped",
+      "step": 0,
+      "quality": 2.7219362523820667,
+      "edits": 12,
+      "styles": 32,
+      "identity": 0.4127171030649363,
+      "checkpoint_sha256": "f31c96256cba4f9619dec8155396661f11ab2c6e9e29c61f8d1930e98e1b42f6"
+    }
+  ],
+  "adversarial": [
+    {
+      "step": 250,
+      "predicted_mean": 2.3878661625915103
+    },
+    {
+      "step": 500,
+      "predicted_mean": 2.291108969185087
+    },
+    {
+      "step": 750,
+      "predicted_mean": 2.4053911566734314
+    },
+    {
+      "step": 1000,
+      "predicted_mean": 2.4429935779836445
+    }
+  ],
+  "held_out": {
+    "expressive_word_edits_over_words": [
+      23,
+      552
+    ],
+    "dialogue_word_edits_over_words": [
+      2,
+      141
+    ],
+    "pilot_word_edits_over_words": [
+      0,
+      69
+    ],
+    "narration_word_edits_over_words": [
+      83,
+      1321
+    ],
+    "style_correct_out_of_36": 36,
+    "speaker_cosine": {
+      "enrolled": 0.44568744866060417,
+      "paired": 0.4247195905549197,
+      "ref_enrolled": 0.8133846475513951
+    },
+    "predicted_naturalness": {
+      "expressive": 2.8334642383787365,
+      "expressive_recorded": 3.2619169420666165,
+      "expressive_previous": 2.7150956557856665,
+      "narration": 3.09387863278389,
+      "narration_recorded": 4.069213271141052,
+      "narration_previous": 2.9781318962574006
+    }
+  },
+  "listening": "Human comparison with the selected checkpoint is pending."
+}
