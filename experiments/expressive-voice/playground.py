@@ -68,6 +68,7 @@ def versions():
     if all(p.is_file() for p in (phrased, phrased.with_name("prosody.json"), phrased.with_name("training.json"))):
         choices["six-4m5-phrase-shapes-project"] = VoiceOption("Darian · phrase timing and intonation · our waveform generator", phrased, synthesize)
     for version, filename, label in (
+        ("darian-context", "context-preview.pt", "Darian · continuous reading · 24 kHz"),
         ("darian-tiny-voca", "preview.pt", "Darian · trained from scratch · 24 kHz"),
         ("darian-speaker-decoder", "speaker-preview.pt", "Darian · speaker-matched decoder · 24 kHz"),
     ):

@@ -12,12 +12,14 @@ if(pooled){
 }
 function showCues(){
  const version=document.querySelector('#version').value;
- const oneStyle=version==='darian-tiny-voca';
+ const oneStyle=['darian-tiny-voca','darian-speaker-decoder','darian-context'].includes(version);
  const six=oneStyle || version.startsWith('six-4m5') || version.startsWith('sequence-');
  document.querySelector('small').textContent=oneStyle?'Choose one style for the whole reading.':'Click a cue to insert it at the cursor. Speech is generated on this Mac.';
  field.placeholder=six?'Try [excited] You made it.':'Try [relieved] You made it.';
  document.querySelector('#tags').replaceChildren();
- for(const cue of six?['angry','excited','sad','curious','amused','worried']:['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral']){
+ const cues=six?['angry','excited','sad','curious','amused','worried']:['relieved','curious','annoyed','surprised','worried','amused','disappointed','neutral'];
+ if(oneStyle) cues.push('neutral','relieved','disappointed','annoyed','surprised');
+ for(const cue of cues){
  const b=document.createElement('button');b.type='button';b.textContent='['+cue+']';b.onclick=()=>{
   if(oneStyle) field.value=b.textContent+' '+field.value.replace(/\[[^\]]+\]\s*/g,'').trimStart();
   else field.setRangeText(b.textContent+' ',field.selectionStart,field.selectionEnd,'end');
