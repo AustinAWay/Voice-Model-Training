@@ -6,14 +6,13 @@ from base64 import b64encode
 from html import escape
 from math import gcd
 
-import joblib
 import numpy as np
 import pyworld as world
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 
 from six_emotions import DEST
-from student import ROOT, RATE, BANDS, render
+from student import ROOT, RATE, BANDS, load_voice
 
 
 def player(signal):
@@ -46,12 +45,10 @@ def compare():
     clips = [("ElevenLabs recording", signal), ("WORLD reconstruction of the ElevenLabs recording", reconstructed)]
     for label, version in [("Our text-to-speech model · 18 min 29 s of training audio", "six-4m5"),
                            ("Our text-to-speech model · 47 min 02 s of training audio", "six-4m5-pooled")]:
-        clips.append((label, render(row["text"], joblib.load(ROOT / version / "acoustic.joblib")).astype(float)))
+        clips.append((label, load_voice(ROOT / version / "acoustic.joblib")(row["text"]).astype(float)))
     profile_path = ROOT / "six-4m5-pooled" / "prosody.json"
     if profile_path.exists():
-        profile = json.loads(profile_path.read_text())["profiles"]
-        trial = render(row["text"], joblib.load(profile_path.with_name("acoustic.joblib")),
-                       conditional_pitch=True, prosody=profile)
+        trial = load_voice(profile_path.with_name("acoustic.joblib"), adjusted=True)(row["text"])
         clips.append(("Our 47-minute audio model with learned pitch and timing adjustments", trial.astype(float)))
     page = "<title>Speech comparison</title><h1>Speech comparison</h1><p>" + escape(row["text"]) + "</p>"
     for label, clip in clips:

@@ -1,5 +1,6 @@
 """Loopback-only inference using the locally trained acoustic checkpoint."""
 from html import escape
+from functools import partial
 import io
 import json
 import os
@@ -7,9 +8,8 @@ import threading
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-import joblib
-from pilot import HERE, fingerprint
-from student import CHECKPOINT, RATE, render
+from pilot import HERE
+from student import CHECKPOINT, RATE, load_voice
 
 ADDRESS = ("127.0.0.1", int(os.environ.get("VOICE_PLAYGROUND_PORT", "18783")))
 ORIGIN = f"http://{ADDRESS[0]}:{ADDRESS[1]}"
@@ -96,25 +96,13 @@ class Playground(BaseHTTPRequestHandler):
                 version = (checkpoint,checkpoint.stat().st_mtime_ns,
                            profile_path.stat().st_mtime_ns if profile_path else None)
                 if self.server.version != version:
-                    profile = None
-                    if profile_path:
-                        saved = json.loads(profile_path.read_text())
-                        if saved["checkpoint"] != fingerprint(checkpoint):
-                            raise ValueError("The pitch and pause settings belong to a different checkpoint.")
-                        profile = saved["profiles"]
                     if checkpoint.suffix == ".pt":
-                        from sequence_voice import restore
-                        self.server.model = restore(checkpoint)
+                        from sequence_voice import restore, speak
+                        self.server.speak = partial(speak, restore(checkpoint))
                     else:
-                        self.server.model = joblib.load(checkpoint)
-                    self.server.prosody = profile
+                        self.server.speak = load_voice(checkpoint, adjusted=profile_path is not None)
                     self.server.version = version
-                if checkpoint.suffix == ".pt":
-                    from sequence_voice import speak
-                    audio=speak(self.server.model,text)
-                else:
-                    audio = render(text, self.server.model, conditional_pitch=self.server.prosody is not None,
-                                   prosody=self.server.prosody)
+                audio = self.server.speak(text)
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             return self.reply(400,str(exc).encode(),"text/plain")
         buf=io.BytesIO()

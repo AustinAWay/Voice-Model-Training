@@ -192,7 +192,22 @@ def train(expanded=False, six=False, pooled=False):
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
 
 
-def render(text, checkpoint, *, conditional_pitch=False, prosody=None):
+world_waveform = functools.partial(world.synthesize, frame_period=10.)
+
+
+def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform):
+    """Bind one acoustic checkpoint to its renderer and optional learned delivery profile."""
+    profile = None
+    if adjusted:
+        saved = json.loads(checkpoint.with_name("prosody.json").read_text())
+        if saved["checkpoint"] != fingerprint(checkpoint):
+            raise ValueError("The pitch and pause settings belong to a different checkpoint.")
+        profile = saved["profiles"]
+    return functools.partial(render, checkpoint=joblib.load(checkpoint), conditional_pitch=adjusted,
+                             prosody=profile, synthesizer=synthesizer)
+
+
+def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform):
     vec,scale,model=checkpoint
     cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
     blocks=[];cue="neutral" if "neutral" in cues else "curious"
@@ -225,7 +240,7 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None):
         if profile:
             log_pitch=profile["target_log_center"]+profile["pitch_scale"]*(log_pitch-profile["source_log_center"])
         f=np.where(tr[:,-1]>.48,np.exp(log_pitch).clip(65,350),0.)
-        sound=world.synthesize(f,spec,ap,RATE,frame_period=10.)
+        sound=synthesizer(f,spec,ap,RATE)
         pause=profile.get("pause_s",.10)
         blocks.extend([sound,np.zeros(int(RATE*pause))])
     if not blocks:raise ValueError("Enter English words to read aloud.")
