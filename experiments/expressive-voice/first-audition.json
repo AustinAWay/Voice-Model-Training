@@ -1,0 +1,14 @@
+{
+  "model": "eleven_v4",
+  "voice": "gOupLcAkjEnguROwi4oS",
+  "requests": 120,
+  "distinct_wavs": 120,
+  "audio_seconds": 251.68,
+  "estimated_usd": 0.35992,
+  "reported_credits": 2160,
+  "cost_headers": 120,
+  "blind_clips": 105,
+  "reserved": 15,
+  "manifest_and_audio_sha256": "3afe932b25cbd46e5cc799a53f8acc49847ad8a76e13b2beb5c6fdc404cbe40b",
+  "human_ratings": "pending"
+}
