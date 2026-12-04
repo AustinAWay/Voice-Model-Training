@@ -11,10 +11,11 @@ from literary_segments import shingles
 
 DIRECTORY = ROOT/'data/narrative-pretraining'
 AUTHORS = {'edgar-rice-burroughs':'burroughs', 'frances-hodgson-burnett':'burnett',
-           'jack-london':'london', 'l-frank-baum':'baum'}
+           'jack-london':'london', 'l-frank-baum':'baum', 'jane-austen':'austen',
+           'charles-dickens':'dickens', 'charlotte-bronte':'bront', 'mary-shelley':'shelley'}
 
 
-def training_paragraphs(held):
+def training_paragraphs(held, *, extended=False):
     protected = {r['text'].casefold() for r in held}
     # Use the sentence column across the entire Grimm source; keep its annotations sealed.
     with tarfile.open(ROOT/'data/literary-tales/raw/Grimms-other.tar.gz') as archive:
@@ -26,10 +27,13 @@ def training_paragraphs(held):
                         protected.add(fields[13].strip().casefold())
     blocked = set().union(*(shingles(t) for t in protected))
     authors = {r['author'].casefold() for r in held}
-    for source in json.loads((DIRECTORY/'books.json').read_text()):
+    books = json.loads((DIRECTORY/'books.json').read_text())
+    if extended:
+        books.extend(json.loads((DIRECTORY/'extended-books.json').read_text()))
+    for source in books:
         book = source['book']
         author = AUTHORS[book.split('_')[0]]
-        if any(re.search(r'\b'+author+r'\b',name) for name in authors):
+        if any(name.split(',')[0].startswith(author) or re.search(r'\b'+author+r'\b',name) for name in authors):
             raise ValueError(f'Reserved author: {author}')
         fetch(book, root=DIRECTORY/'raw', revision=source['revision'])
         for name,digest in source['files'].items():

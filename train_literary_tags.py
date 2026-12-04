@@ -59,8 +59,34 @@ def ranking_examples(rows, held):
     return examples_by_label
 
 
-def run(joint=False):
+def adjacent_loss(model, batch):
+    lengths = batch.ne(0).sum(1)
+    valid = lengths >= 8
+    if valid.sum() < 2:
+        return None
+    batch, lengths = batch[valid], lengths[valid]
+    middle = lengths // 2
+    width = int((lengths-middle).max())
+    offsets = torch.arange(width)[None,:]
+    left = batch[:, :width].masked_fill(offsets >= middle[:,None], 0)
+    indices = (middle[:,None] + offsets).clamp(max=batch.size(1)-1)
+    right = batch.gather(1, indices).masked_fill(offsets >= (lengths-middle)[:,None], 0)
+    views = torch.cat((left,right))
+    hidden = model(views).masked_fill(views.eq(0).unsqueeze(-1),0)
+    pooled = F.normalize(hidden.sum(1),dim=1)
+    first, second = pooled.chunk(2)
+    similarity = first @ second.T / .08
+    target = torch.arange(len(first))
+    return (F.cross_entropy(similarity,target) + F.cross_entropy(similarity.T,target))/2
+
+
+def run(joint=False, adjacent=False, extended=False):
+    if extended and not adjacent:
+        raise ValueError('Extended corpus comparison requires adjacent pretraining')
+    joint = joint or adjacent
     directory = DIRECTORY.with_name('literary-novel-joint') if joint else DIRECTORY
+    if adjacent:
+        directory = DIRECTORY.with_name('literary-adjacent-extended' if extended else 'literary-adjacent')
     torch.manual_seed(17)
     torch.set_num_threads(3)
     train, dev, _, historical = partitions()
@@ -75,7 +101,7 @@ def run(joint=False):
     ranking = []
     if joint:
         from literary_books import training_paragraphs
-        corpus = sorted(set(corpus).union(training_paragraphs(dev+historical)))
+        corpus = sorted(set(corpus).union(training_paragraphs(dev+historical, extended=extended)))
         ranking = ranking_examples(train,dev+historical)
     passages = defaultdict(set)
     for row in train:
@@ -128,15 +154,21 @@ def run(joint=False):
     for epoch in range(start, 9):
         if epoch:
             for _, batch in minibatches(x, 48):
-                mask = batch.ne(0) & (torch.rand(batch.shape) < .15)
-                if mask.any():
+                if adjacent:
+                    loss = adjacent_loss(model,batch)
+                else:
+                    mask = batch.ne(0) & (torch.rand(batch.shape) < .15)
+                    if not mask.any():
+                        continue
                     hidden = model(batch.masked_fill(mask, 2))[mask]
                     loss = F.cross_entropy(F.linear(hidden, model.words.weight), batch[mask])
-                    opt.zero_grad()
-                    loss.backward()
-                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
-                    opt.step()
-        if epoch in (0, 1, 4, 8):
+                if loss is None:
+                    continue
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+                opt.step()
+        if epoch in ((1, 4, 8) if adjacent else (0, 1, 4, 8)):
             net = deepcopy(model)
             tune = torch.optim.AdamW(net.parameters(), lr=.001)
             curve = []
@@ -176,10 +208,12 @@ def run(joint=False):
                 if hits > best:
                     best = hits
                     save(dict(state=net.state_dict(), epoch=epoch, step=step+1, dev=hits), directory/'selected.pt')
-            results.append(dict(masked_epochs=epoch, dev_correct=curve))
+            results.append({('adjacent_epochs' if adjacent else 'masked_epochs'): epoch, 'dev_correct': curve})
         save(dict(model=model.state_dict(), optimizer=opt.state_dict(), rng=torch.get_rng_state(),
             next_epoch=epoch+1, best=best, results=results, fingerprint=fingerprint), directory/'resume.pt')
         report = OUT / ('novel-joint.json' if joint else 'narrative-tags.json')
+        if adjacent:
+            report = OUT / (directory.name.removeprefix('literary-')+'.json')
         tmp = report.with_suffix('.tmp')
         tmp.write_text(json.dumps(dict(dev=len(dy), narratives=len(corpus), tagged_passages=len(passages),
             completed_epoch=epoch, best=best, runs=results), indent=2) + '\n')
@@ -190,4 +224,6 @@ def run(joint=False):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--joint',action='store_true')
-    run(parser.parse_args().joint)
+    parser.add_argument('--adjacent',action='store_true')
+    parser.add_argument('--extended',action='store_true')
+    run(**vars(parser.parse_args()))
