@@ -1,0 +1,23 @@
+{
+  "dev": 118,
+  "training_glosses": 4080,
+  "gloss_only": 68,
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 73
+    },
+    {
+      "weight": 0.25,
+      "hits": 70
+    },
+    {
+      "weight": 0.5,
+      "hits": 72
+    },
+    {
+      "weight": 1.0,
+      "hits": 71
+    }
+  ]
+}
