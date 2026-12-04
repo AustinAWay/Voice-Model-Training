@@ -1,0 +1,87 @@
+{
+  "recipe": "prepare_darian_chapters.py",
+  "sample_rate": 24000,
+  "annotation_fingerprint": "abe57951a7ce549fd08af726d57a1da7a2aff9eebedb7babe0ea3392544ad24f",
+  "training_chapter_recordings": 33,
+  "excluded_evaluation_author_recordings": 5,
+  "verification": "Loaded all accepted feature tensors through the upstream training dataset and checked disjoint normalized transcripts across splits.",
+  "splits": {
+    "train": {
+      "count": 881,
+      "minutes": 66.087,
+      "source": {
+        "six": 256,
+        "live": 45,
+        "chapter": 580
+      },
+      "pilot_acceptance_difference": 0,
+      "styles": {
+        "excited": 47,
+        "curious": 87,
+        "amused": 104,
+        "worried": 158,
+        "angry": 43,
+        "sad": 36,
+        "relieved": 61,
+        "surprised": 5,
+        "annoyed": 8,
+        "neutral": 234,
+        "disappointed": 98
+      },
+      "manifest_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0",
+      "distinct_texts": 648,
+      "rejected": 94,
+      "rejection_reasons": {
+        "vowels_not_voiced": 75,
+        "overlong_phone": 9,
+        "weak_alignment": 14,
+        "low_confidence": 5
+      }
+    },
+    "validation": {
+      "count": 24,
+      "minutes": 2.138,
+      "source": {
+        "six": 24
+      },
+      "pilot_acceptance_difference": 0,
+      "styles": {
+        "angry": 5,
+        "excited": 5,
+        "curious": 4,
+        "sad": 5,
+        "amused": 1,
+        "worried": 4
+      },
+      "manifest_sha256": "fce6fee8e4432b202d5729eab1fe6ceec5ab0a2f9ef934e2f5704483c6a82e32",
+      "distinct_texts": 6,
+      "rejected": 12,
+      "rejection_reasons": {
+        "vowels_not_voiced": 11,
+        "overlong_phone": 1
+      }
+    },
+    "test": {
+      "count": 34,
+      "minutes": 3.055,
+      "source": {
+        "six": 34
+      },
+      "pilot_acceptance_difference": 0,
+      "styles": {
+        "angry": 6,
+        "excited": 6,
+        "sad": 4,
+        "curious": 6,
+        "amused": 6,
+        "worried": 6
+      },
+      "manifest_sha256": "8e6e243e23f3151aa604bc3523318f648f972474d9123fb28f41246d4c6b009e",
+      "distinct_texts": 6,
+      "rejected": 2,
+      "rejection_reasons": {
+        "vowels_not_voiced": 2
+      }
+    }
+  }
+}
