@@ -25,3 +25,7 @@ python3 train_literary_tale_votes.py
 ```
 
 Story votes come from Potter and Andersen. Grimm is reserved for evaluation. Source: Cecilia Ovesdotter Alm, *Affect in Text and Speech* (2008). [Data, terms and label definitions](https://people.rc.rit.edu/coagla/affectdata/)
+
+## December 4 development result
+
+The research-only NRC reader ranked the human label first on 77/118 development segments. It scored 36/38 with familiar cue wording and 41/80 with unfamiliar wording. Across five held-out training-author folds it improved from 329/542 to 340/542, gaining in every fold. These checks measure emotion ranking on supplied segments. Shift detection and the two final accuracy targets remain unverified. [Checkpoint digest and development replay](nrc-replay.json) · [Fold counts](nrc-1-author-folds.json)
