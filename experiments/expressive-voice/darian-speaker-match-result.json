@@ -1,0 +1,320 @@
+{
+  "sha256": "d8cd90a3971f5d3fc47a0afae38a2e0d8c17975e15cde5ce5871ed4c7b3cb3f2",
+  "parent": "Darian texture",
+  "train_recordings": 881,
+  "deployed_parameters": 4972016,
+  "register_offsets_semitones": {
+    "excited": -0.632826694428429,
+    "curious": -0.92646550843559,
+    "amused": -0.7280340947624973,
+    "worried": -0.8009772040933957,
+    "angry": -1.0148589952414768,
+    "relieved": -1.1112324925283994,
+    "surprised": -0.7849347657915869,
+    "annoyed": -1.014501942243332,
+    "neutral": -0.26951048869409006,
+    "disappointed": -0.4310421188854174
+  },
+  "training_register_measurements": {
+    "excited": {
+      "clips": 47,
+      "reference_hz": 198.459900980569,
+      "generated_hz": 205.09408106520937,
+      "offset_semitones": -0.7405418764587998
+    },
+    "curious": {
+      "clips": 48,
+      "reference_hz": 129.1666789740658,
+      "generated_hz": 137.78805604434498,
+      "offset_semitones": -1.0808764265081883
+    },
+    "amused": {
+      "clips": 48,
+      "reference_hz": 132.7062106265512,
+      "generated_hz": 141.85763240131956,
+      "offset_semitones": -0.8493731105562468
+    },
+    "worried": {
+      "clips": 48,
+      "reference_hz": 121.7917072557221,
+      "generated_hz": 128.02696219447566,
+      "offset_semitones": -0.9344734047756282
+    },
+    "angry": {
+      "clips": 43,
+      "reference_hz": 194.41510752152902,
+      "generated_hz": 210.12591552485065,
+      "offset_semitones": -1.2036699711003562
+    },
+    "sad": {
+      "clips": 36,
+      "reference_hz": 115.30422517021609,
+      "generated_hz": 115.55127106034287,
+      "offset_semitones": 0.1967251339122817
+    },
+    "relieved": {
+      "clips": 48,
+      "reference_hz": 130.65894165323255,
+      "generated_hz": 132.57768941678304,
+      "offset_semitones": -1.2964379079497992
+    },
+    "surprised": {
+      "clips": 5,
+      "reference_hz": 179.10426902207075,
+      "generated_hz": 207.97204431063125,
+      "offset_semitones": -2.040830391058126
+    },
+    "annoyed": {
+      "clips": 8,
+      "reference_hz": 202.6863269942163,
+      "generated_hz": 214.8253407240959,
+      "offset_semitones": -2.029003884486664
+    },
+    "neutral": {
+      "clips": 48,
+      "reference_hz": 136.03404547407362,
+      "generated_hz": 135.13518383389777,
+      "offset_semitones": -0.31442890347643837
+    },
+    "disappointed": {
+      "clips": 48,
+      "reference_hz": 124.57098934666804,
+      "generated_hz": 128.5139412231872,
+      "offset_semitones": -0.502882472032987
+    }
+  },
+  "development": {
+    "baseline": {
+      "enrolled": 0.5702583086924871,
+      "paired": 0.5432108376250437,
+      "ref_enrolled": 0.7955362263403842,
+      "naturalness": 2.8689224554432764
+    },
+    "criteria": "Mean of paired and enrolled speaker cosine on development. Both must meet the baseline; naturalness may fall at most 0.03. Among models within 0.01 of the best average speaker score, prefer higher predicted naturalness.",
+    "measurements": [
+      {
+        "name": "00200",
+        "sha256": "f240612227fc13d4075f2aac9aa5c613393be8776a480f3daaa654128e86d735",
+        "enrolled": 0.5715613499453118,
+        "paired": 0.5453075135902787,
+        "naturalness": 2.834472768836551
+      },
+      {
+        "name": "00600",
+        "sha256": "5bf3fafec800103a8b5ab0383a9ea69507aca31eed18e86165799e39d493dd90",
+        "enrolled": 0.5746658655421546,
+        "paired": 0.5465374915818172,
+        "naturalness": 2.8342436154683432
+      },
+      {
+        "name": "contrast-1.6",
+        "sha256": "e3fb20d85bba3effbe29760e7a4578d1580cdb06ea901d91ea7298c788691fa1",
+        "enrolled": 0.5889627534657584,
+        "paired": 0.5589590792210213,
+        "naturalness": 2.8858781192037792
+      },
+      {
+        "name": "contrast-2.2",
+        "sha256": "79f9d4c771aa8eaeb19a32fce9b551adddf235467e435a517e208b4f1ed8d5af",
+        "enrolled": 0.5976137407879173,
+        "paired": 0.5659272303538707,
+        "naturalness": 2.887514806456036
+      },
+      {
+        "name": "contrast-3.0",
+        "sha256": "2e89b4ada791a15d99e566752e46fbb8998d4b01353524fa92fe0e3b240f9c2c",
+        "enrolled": 0.601703253256714,
+        "paired": 0.5701758145274282,
+        "naturalness": 2.8777323398325176
+      },
+      {
+        "name": "phone-00200",
+        "sha256": "22673a010a6a7a779bb173155f6438744fd62aefc8c56504005c52a505a40708",
+        "enrolled": 0.5421209226408241,
+        "paired": 0.5273865325775399,
+        "naturalness": 2.7275388969315424
+      },
+      {
+        "name": "phone-00800",
+        "sha256": "91db17268ec19b110b329830951678251c10943e510cbfb7b155c2603db1ed16",
+        "enrolled": 0.5500690701726916,
+        "paired": 0.5384830774436328,
+        "naturalness": 2.671626773145464
+      },
+      {
+        "name": "register-00200",
+        "sha256": "17f9e2056ae7ad94d27ad1447ba7d6d3ded285f905d07765ccfa32fa2e414eb5",
+        "enrolled": 0.5548567028727258,
+        "paired": 0.5383655369130607,
+        "naturalness": 2.907139331102371
+      },
+      {
+        "name": "register-00600",
+        "sha256": "584cc586d63af81be31fede43d4ca49453796cdee33dc53358753a7073b37242",
+        "enrolled": 0.5598569615133602,
+        "paired": 0.5388550761406351,
+        "naturalness": 2.903591573238373
+      },
+      {
+        "name": "register-base",
+        "sha256": "62496bcd9b5498bbc13d364672a66e17ffb69489768689f87f39594af2b03047",
+        "enrolled": 0.553978586078421,
+        "paired": 0.5389679950028288,
+        "naturalness": 2.93947653637992
+      },
+      {
+        "name": "register-contrast-2.2",
+        "sha256": "d8cd90a3971f5d3fc47a0afae38a2e0d8c17975e15cde5ce5871ed4c7b3cb3f2",
+        "enrolled": 0.5894141534370247,
+        "paired": 0.5656972726919305,
+        "naturalness": 2.9593464732170105
+      },
+      {
+        "name": "register-contrast-3.0",
+        "sha256": "bb069d09bbe7cd2d2751f3325c2ff7e6d834ac05d9899c24fa97562e23cfe2df",
+        "enrolled": 0.5937835964499506,
+        "paired": 0.5680206177123354,
+        "naturalness": 2.9508394996325173
+      },
+      {
+        "name": "register-phone-00800",
+        "sha256": "383e75ce6f25d48f5ec7baab70ed19defa8343c0c4aba3b939cbdcc43231a636",
+        "enrolled": 0.5394273347774522,
+        "paired": 0.5244975818941512,
+        "naturalness": 2.7555253406365714
+      }
+    ],
+    "selected": {
+      "name": "register-contrast-2.2",
+      "sha256": "d8cd90a3971f5d3fc47a0afae38a2e0d8c17975e15cde5ce5871ed4c7b3cb3f2",
+      "enrolled": 0.5894141534370247,
+      "paired": 0.5656972726919305,
+      "naturalness": 2.9593464732170105
+    }
+  },
+  "held_out": {
+    "short_readings": 36,
+    "scripts": 6,
+    "previous": {
+      "median_speaker_cosine": {
+        "enrolled": 0.5419950040761509,
+        "paired": 0.5065041595268447,
+        "ref_enrolled": 0.8133846475513951
+      },
+      "predicted_naturalness": 2.9190455906920962,
+      "emotion_cues_correct": 36,
+      "word_edits": 23,
+      "words": 552
+    },
+    "candidate": {
+      "median_speaker_cosine": {
+        "enrolled": 0.5717541670877003,
+        "paired": 0.5481608167869846,
+        "ref_enrolled": 0.8133846475513951
+      },
+      "predicted_naturalness": 2.973049978415171,
+      "emotion_cues_correct": 34,
+      "word_edits": 22,
+      "words": 552
+    },
+    "pitch": {
+      "readings": 36,
+      "mean_absolute_error_semitones": [
+        2.4135622571237607,
+        2.3515281847227234
+      ],
+      "median_absolute_error_semitones": [
+        1.6743414480084808,
+        1.775124440234507
+      ]
+    },
+    "chapter_identity": {
+      "method": "CAMPPlus cosine for each whole passage using six evenly spaced six-second embeddings per utterance",
+      "passages": [
+        {
+          "id": "chapter-016",
+          "style": "neutral",
+          "previous": 0.5584761617305017,
+          "candidate": 0.5911656109768532
+        },
+        {
+          "id": "chapter-020",
+          "style": "worried",
+          "previous": 0.6047707881135296,
+          "candidate": 0.6409735255919574
+        },
+        {
+          "id": "chapter-021",
+          "style": "disappointed",
+          "previous": 0.600656308436087,
+          "candidate": 0.6274614463837122
+        },
+        {
+          "id": "chapter-026",
+          "style": "disappointed",
+          "previous": 0.6322198449426883,
+          "candidate": 0.6592969009932004
+        },
+        {
+          "id": "chapter-027",
+          "style": "relieved",
+          "previous": 0.607572922486229,
+          "candidate": 0.6449609195759848
+        }
+      ],
+      "previous_mean": 0.6007392051418071,
+      "candidate_mean": 0.6327716807043415
+    }
+  },
+  "review_controls": [
+    {
+      "style": "neutral",
+      "original_seconds": 82.32,
+      "generated_seconds": 76.384,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": false,
+      "maximum_pitch_difference_after_constant_shift_semitones": 0.26951104402542114
+    },
+    {
+      "style": "curious",
+      "original_seconds": 3.84,
+      "generated_seconds": 3.0933333333333333,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": false,
+      "maximum_pitch_difference_after_constant_shift_semitones": 3.337860107421875e-06
+    },
+    {
+      "style": "excited",
+      "original_seconds": 3.28,
+      "generated_seconds": 3.2,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": false,
+      "maximum_pitch_difference_after_constant_shift_semitones": 3.159046173095703e-06
+    },
+    {
+      "style": "worried",
+      "original_seconds": 3.76,
+      "generated_seconds": 2.8906666666666667,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": false,
+      "maximum_pitch_difference_after_constant_shift_semitones": 3.2186508178710938e-06
+    },
+    {
+      "style": "sad",
+      "original_seconds": 3.84,
+      "generated_seconds": 3.584,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": true,
+      "maximum_pitch_difference_after_constant_shift_semitones": 0.0
+    },
+    {
+      "style": "curious",
+      "original_seconds": 2.96,
+      "generated_seconds": 2.8693333333333335,
+      "identical_acoustic_features_and_timing": true,
+      "identical_pitch": false,
+      "maximum_pitch_difference_after_constant_shift_semitones": 3.337860107421875e-06
+    }
+  ],
+  "listening_preference": "Unrated"
+}
