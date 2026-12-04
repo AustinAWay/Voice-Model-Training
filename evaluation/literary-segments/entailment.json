@@ -1,0 +1,30 @@
+{
+  "dev": 118,
+  "pretraining": {
+    "entailments": 183416,
+    "contradictions": 183187,
+    "vocabulary": 14216
+  },
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 74
+    },
+    {
+      "weight": 0.125,
+      "hits": 74
+    },
+    {
+      "weight": 0.25,
+      "hits": 73
+    },
+    {
+      "weight": 0.5,
+      "hits": 68
+    },
+    {
+      "weight": 1.0,
+      "hits": 41
+    }
+  ]
+}

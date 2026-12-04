@@ -1,0 +1,21 @@
+{
+  "dev": 118,
+  "trials": [
+    {
+      "strength": 0.0,
+      "hits": 77
+    },
+    {
+      "strength": 0.5,
+      "hits": 77
+    },
+    {
+      "strength": 1.0,
+      "hits": 73
+    },
+    {
+      "strength": 2.0,
+      "hits": 70
+    }
+  ]
+}
