@@ -1,4 +1,5 @@
 """Estimate six pitch and timing profiles on paired training readings."""
+import argparse
 import json
 import re
 import joblib
@@ -10,8 +11,8 @@ from pilot import fingerprint, save_json
 from six_emotions import DEST
 from student import ROOT, RATE, render
 
-def fit():
-    path=ROOT/'six-4m5-pooled'/'acoustic.joblib'
+def fit(version="six-4m5-pooled"):
+    path=ROOT/version/'acoustic.joblib'
     model=joblib.load(path)
     samples={}
     for row in json.loads((DEST/'manifest.json').read_text())['scripts']:
@@ -28,4 +29,7 @@ def fit():
         for k,v in values.items():group.setdefault(k,[]).append(v)
     profiles={cue:{k:float(np.median(v)) for k,v in group.items()} for cue,group in samples.items()}
     save_json(path.with_name('prosody.json'),dict(checkpoint=fingerprint(path),profiles=profiles))
-if __name__=='__main__':fit()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument("version",nargs="?",default="six-4m5-pooled")
+    fit(parser.parse_args().version)
