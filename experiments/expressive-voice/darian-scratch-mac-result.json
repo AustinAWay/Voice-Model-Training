@@ -1,0 +1,395 @@
+{
+  "selection": {
+    "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+    "step": 1600,
+    "architecture": "Darian 11-style source-filter transformer, feedforward=632",
+    "selection": "Native inference. At 1600, 13/630 development word edits; 2000 tied, 2400 had 12/630. 1600 had best speaker similarity, closest octave-band profile, timing and pitch of these three.",
+    "trained_from_random_initialization": true
+  },
+  "speech_parameters": 4506867,
+  "g2p_parameters": 458682,
+  "alignment_and_homograph_coefficients": 3044,
+  "all_learned_scalars": 4968593,
+  "selected_lineage": [
+    "400 original full-utterance steps from random speech initialization",
+    "1800 full-text/windowed-waveform updates",
+    "900 updates after structured width reduction with a frozen acoustic feature loss",
+    "2400 wide corpus updates",
+    "1600 wide perceptual updates"
+  ],
+  "stages": [
+    {
+      "run": "narrow-perceptual",
+      "development": [
+        {
+          "step": 300,
+          "edits": 61,
+          "words": 630,
+          "median_speaker_cosine": 0.8190751671791077,
+          "median_duration_error_s": 0.23499999999999988,
+          "median_contour_error_semitones": 3.499367800231833,
+          "median_spectral_error_db": 1.6900020274054168,
+          "sha256": "f63e56edc6959f069e18d70eb4a15998009938baf4e0219dc62bfa11afc2dc36"
+        },
+        {
+          "step": 900,
+          "edits": 40,
+          "words": 630,
+          "median_speaker_cosine": 0.8267590999603271,
+          "median_duration_error_s": 0.21999999999999997,
+          "median_contour_error_semitones": 3.5831102469584923,
+          "median_spectral_error_db": 1.9269076434370995,
+          "sha256": "968bc2d280f2b73c48131b0a638f6ee14b6e5119bdcbfd267fea55efd7897f3b"
+        }
+      ]
+    },
+    {
+      "run": "narrow-critic",
+      "development": [
+        {
+          "step": 225,
+          "edits": 60,
+          "words": 630,
+          "median_speaker_cosine": 0.8120033442974091,
+          "median_duration_error_s": 0.22000000000000064,
+          "median_contour_error_semitones": 3.52276067432681,
+          "median_spectral_error_db": 1.779735384308706,
+          "sha256": "aa60e19c770be09bd14d9188bf447cea064411ee22408088261a683be6c2a024"
+        },
+        {
+          "step": 450,
+          "edits": 50,
+          "words": 630,
+          "median_speaker_cosine": 0.8117876350879669,
+          "median_duration_error_s": 0.2250000000000001,
+          "median_contour_error_semitones": 3.2567072955375185,
+          "median_spectral_error_db": 2.049534052998758,
+          "sha256": "607e24b09ca5e8455ba7cc98544cf11fd73656b9b642ce4934da13ab25fa16b6"
+        }
+      ]
+    },
+    {
+      "run": "wide-spectral",
+      "development": [
+        {
+          "step": 600,
+          "edits": 35,
+          "words": 630,
+          "median_speaker_cosine": 0.7727066278457642,
+          "median_duration_error_s": 0.42500000000000027,
+          "median_contour_error_semitones": 3.17648480359013,
+          "median_spectral_error_db": 1.8939497527586515,
+          "sha256": "1793038de1c4d4aa3610979966b91ac416daa45b5d403c5a727024b6e41c704c"
+        },
+        {
+          "step": 1200,
+          "edits": 24,
+          "words": 630,
+          "median_speaker_cosine": 0.7909395694732666,
+          "median_duration_error_s": 0.40500000000000025,
+          "median_contour_error_semitones": 3.126712849680031,
+          "median_spectral_error_db": 1.7707319664024768,
+          "sha256": "83140bda3008ca55496312df90b5e0d60005b463cda8b19ed22eed8294f0463c"
+        },
+        {
+          "step": 2400,
+          "edits": 20,
+          "words": 630,
+          "median_speaker_cosine": 0.8106448352336884,
+          "median_duration_error_s": 0.3999999999999997,
+          "median_contour_error_semitones": 3.392523913627774,
+          "median_spectral_error_db": 1.6490984111148796,
+          "sha256": "c19c5ebbeca5ac0f27399f7cc46b7ad931c60f57d6b40948fe761b891801fa6f"
+        }
+      ]
+    },
+    {
+      "run": "wide-perceptual",
+      "development": [
+        {
+          "step": 400,
+          "edits": 18,
+          "words": 630,
+          "median_speaker_cosine": 0.831399530172348,
+          "median_duration_error_s": 0.2699999999999998,
+          "median_contour_error_semitones": 3.207028272388307,
+          "median_spectral_error_db": 1.511602126922075,
+          "sha256": "f9c8615fc35c269216ee696c3ec86ec5a377683f1da56c9f80c2151ebde6080b"
+        },
+        {
+          "step": 800,
+          "edits": 18,
+          "words": 630,
+          "median_speaker_cosine": 0.8528812229633331,
+          "median_duration_error_s": 0.28500000000000014,
+          "median_contour_error_semitones": 3.198579109185323,
+          "median_spectral_error_db": 1.5477814836557837,
+          "sha256": "9170015a9113204202c65093ac5ea860c83482ed13cc200f694367bab4a27c2c"
+        },
+        {
+          "step": 1200,
+          "edits": 17,
+          "words": 630,
+          "median_speaker_cosine": 0.8519931435585022,
+          "median_duration_error_s": 0.35999999999999965,
+          "median_contour_error_semitones": 3.341521049888023,
+          "median_spectral_error_db": 1.4870025329398686,
+          "sha256": "1556cdd920cf2f0cecb30d44b71113b88c869075b9c24e67a967899f62213d62"
+        },
+        {
+          "step": 1600,
+          "edits": 13,
+          "words": 630,
+          "median_speaker_cosine": 0.8533038198947906,
+          "median_duration_error_s": 0.3150000000000004,
+          "median_contour_error_semitones": 3.1294803141587906,
+          "median_spectral_error_db": 1.54673172116112,
+          "sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314"
+        },
+        {
+          "step": 2000,
+          "edits": 13,
+          "words": 630,
+          "median_speaker_cosine": 0.8498198390007019,
+          "median_duration_error_s": 0.4049999999999998,
+          "median_contour_error_semitones": 3.1722120266265805,
+          "median_spectral_error_db": 1.6902938114615522,
+          "sha256": "c49be95204f6801a8772efa43ea7d726f99a3830fac754532b459465479e3801"
+        },
+        {
+          "step": 2400,
+          "edits": 12,
+          "words": 630,
+          "median_speaker_cosine": 0.8483501076698303,
+          "median_duration_error_s": 0.33499999999999996,
+          "median_contour_error_semitones": 3.3063114141574657,
+          "median_spectral_error_db": 1.5804800749016172,
+          "sha256": "8c32098d03972131a18c4ff1d3c3a616635564e1b8462b5aecffbfcdc32d4d27"
+        }
+      ]
+    }
+  ],
+  "confirmation": {
+    "test-reference-identity": {
+      "verifier": "Resemblyzer 0.1.4",
+      "split": "test",
+      "readings": 36,
+      "distinct_texts": 6,
+      "median_cosine": 0.9184781610965729,
+      "mean_cosine": 0.9178109202120039,
+      "checkpoint_sha256": null,
+      "voice": null
+    },
+    "test-styles": {
+      "split": "test",
+      "training_scenes": 48,
+      "training_readings": 288,
+      "evaluation_scenes": 6,
+      "readings": 36,
+      "correct": 32,
+      "accuracy": 0.8888888888888888,
+      "macro_recall": 0.8888888888888888,
+      "chance": 0.16666666666666666,
+      "labels": [
+        "angry",
+        "excited",
+        "sad",
+        "curious",
+        "amused",
+        "worried"
+      ],
+      "confusion_rows_true": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          5
+        ]
+      ],
+      "reference_features_sha256": "9fea939e9e39852b334f5749b340daee82cd1a5148b89d4957b7eced8692f9cc",
+      "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+      "profile_sha256": null
+    },
+    "test-reference": {
+      "checkpoint_sha256": null,
+      "split": "test",
+      "distinct_texts": 6,
+      "readings": 36,
+      "words": 552,
+      "word_edits": 10,
+      "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+      "manifest_sha256": "5018ae3029b3bf6b51aac8adcc730e60e44d10b1a10b3ff25e96ba7f948fb393",
+      "reference_wavs_sha256": "90fffdfa0d0019e6031ef51f409f64b028bcbb40507cccb5eb86e9ee79bac74c"
+    },
+    "dialogue": {
+      "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+      "split": "dialogue",
+      "distinct_texts": 12,
+      "readings": 12,
+      "words": 141,
+      "word_edits": 2,
+      "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+      "manifest_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+      "inference_parameters": 4506867,
+      "sample_rate_hz": 24000,
+      "torch_cpu_threads": 2,
+      "median_warm_rtf": 0.009689639770271515,
+      "p90_warm_rtf": 0.012398380124623852
+    },
+    "test": {
+      "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+      "split": "test",
+      "distinct_texts": 6,
+      "readings": 36,
+      "words": 552,
+      "word_edits": 30,
+      "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+      "manifest_sha256": "5018ae3029b3bf6b51aac8adcc730e60e44d10b1a10b3ff25e96ba7f948fb393",
+      "reference_wavs_sha256": "90fffdfa0d0019e6031ef51f409f64b028bcbb40507cccb5eb86e9ee79bac74c",
+      "inference_parameters": 4506867,
+      "sample_rate_hz": 24000,
+      "torch_cpu_threads": 2,
+      "median_warm_rtf": 0.007898693171616884,
+      "p90_warm_rtf": 0.012146725676297841,
+      "median_duration_error_s": 0.5750000000000002,
+      "pitch_measurable": 36,
+      "median_contour_error_semitones": 2.749686620759931,
+      "median_relative_octave_band_error_db": 2.0077145922727313
+    },
+    "test-identity": {
+      "verifier": "Resemblyzer 0.1.4",
+      "split": "test",
+      "readings": 36,
+      "distinct_texts": 6,
+      "median_cosine": 0.8759844601154327,
+      "mean_cosine": 0.8694334874550501,
+      "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+      "voice": null
+    },
+    "test-reference-styles": {
+      "split": "test",
+      "training_scenes": 48,
+      "training_readings": 288,
+      "evaluation_scenes": 6,
+      "readings": 36,
+      "correct": 33,
+      "accuracy": 0.9166666666666666,
+      "macro_recall": 0.9166666666666666,
+      "chance": 0.16666666666666666,
+      "labels": [
+        "angry",
+        "excited",
+        "sad",
+        "curious",
+        "amused",
+        "worried"
+      ],
+      "confusion_rows_true": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          5
+        ]
+      ],
+      "reference_features_sha256": "9fea939e9e39852b334f5749b340daee82cd1a5148b89d4957b7eced8692f9cc",
+      "checkpoint_sha256": null,
+      "profile_sha256": null
+    },
+    "chapters": {
+      "checkpoint_sha256": "097cf5c96b4cd3bc3b3be3addadb5acd93b2ad2a4de3d5a21f82bbd3297e3314",
+      "corpus_manifest_sha256": "dd06f95c1a428b484829b26ea999c920df2e6b4d6ff64312b8170925dbbb6389",
+      "test": "complete original chapter excerpts; authors excluded from all voice training",
+      "recognizer": "Whisper base.en, beam 1, seed 73, no previous-text conditioning",
+      "passages": 5,
+      "words": 1321,
+      "model_edits": 95,
+      "reference_edits": 72
+    }
+  },
+  "listening": "One listener preferred the pretrained comparison to an early narrow scratch checkpoint on one development reading. Human equivalence for the selected scratch weights has not been established."
+}
