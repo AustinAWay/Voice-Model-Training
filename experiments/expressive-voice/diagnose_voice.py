@@ -25,9 +25,9 @@ def measure(x):
     active = levels > .01 * levels.max()
     ix = np.flatnonzero(active)
     pauses = [len(list(g)) for silent,g in groupby(~active[ix[0]:ix[-1]+1]) if silent]
-    p10,p50,p90 = np.percentile(pitch,[10,50,90])
+    p10,p50,p90 = np.percentile(pitch,[10,50,90]) if pitch.size else (None,None,None)
     lo,hi = np.percentile(levels[active],[10,90])
-    return dict(median_pitch_hz=p50, pitch_span_semitones=12*np.log2(p90/p10),
+    return dict(median_pitch_hz=p50, pitch_span_semitones=12*np.log2(p90/p10) if pitch.size else None,
                 active_span_s=(ix[-1]-ix[0]+1)*.01,
                 internal_pause_s=.01*sum(n for n in pauses if n>=12),
                 energy_span_db=20*np.log10(hi/lo))
