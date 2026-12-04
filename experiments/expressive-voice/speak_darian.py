@@ -25,6 +25,16 @@ def load_voice(path, phonemizer):
         residual = WaveformResidual(model.config.channels, model.config.hop)
         residual.load_state_dict(metadata["waveform_residual"])
         model.vocoder = ResidualVocoder(model.vocoder, residual).eval()
+    if "envelope_head" in metadata:
+        from darian_envelope import EnvelopeVocoder
+        model.vocoder = EnvelopeVocoder(model.vocoder, model.config)
+        model.vocoder.head.load_state_dict(metadata["envelope_head"])
+        model.vocoder.eval()
+    if "envelope_modulation" in metadata:
+        from darian_envelope import EnvelopeVocoder, ModulationHead
+        model.vocoder = EnvelopeVocoder(model.vocoder, model.config, ModulationHead)
+        model.vocoder.head.load_state_dict(metadata["envelope_modulation"])
+        model.vocoder.eval()
     model.delivery = metadata.get("delivery", {})
     model.whole_script = metadata.get("whole_script", False)
     model.context_tokens = metadata.get("context_tokens")
