@@ -11,26 +11,13 @@ import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 
-from literary_segments import LABELS, examples, partitions, shingles
+from literary_segments import LABELS, examples, partitions, protected_prose, shingles
 from train_literary_windows import scores
 from train_literary_wordnet import CK, OUT, ROOT, design, features
 
 SOURCE = ROOT / 'data/empathetic-dialogues/raw/voice-empathic-narratives.tar.gz'
 DIGEST = '56f234d77b7dd1f005fd365bb17769cfe346c3c84295b69bc069c8ccb83be03d'
 LABEL = dict(angry='anger', disgusted='disgust', afraid='fear', joyful='joy', sad='sadness', surprised='surprise')
-
-
-def protected_prose(held):
-    excluded = {r['text'].casefold() for r in held}
-    with tarfile.open(ROOT/'data/literary-tales/raw/Grimms-other.tar.gz') as archive:
-        for member in archive:
-            if member.isfile():
-                for line in archive.extractfile(member):
-                    fields = line.decode('cp1252',errors='replace').split('\t',14)
-                    if len(fields)>=14:
-                        excluded.add(fields[13].strip().casefold())
-    blocked = set().union(*(shingles(t) for t in excluded))
-    return excluded, blocked
 
 
 def situations(held):

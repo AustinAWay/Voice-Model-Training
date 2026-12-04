@@ -21,6 +21,21 @@ def shingles(text):
     return {tuple(words[i:i+8]) for i in range(len(words)-7)}
 
 
+def protected_prose(held):
+    from go_votes_data import ROOT
+    import tarfile
+    excluded = {r['text'].casefold() for r in held}
+    with tarfile.open(ROOT/'data/literary-tales/raw/Grimms-other.tar.gz') as archive:
+        for member in archive:
+            if member.isfile():
+                for line in archive.extractfile(member):
+                    fields = line.decode('cp1252',errors='replace').split('\t',14)
+                    if len(fields)>=14:
+                        excluded.add(fields[13].strip().casefold())
+    blocked = set().union(*(shingles(t) for t in excluded))
+    return excluded, blocked
+
+
 def independent(rows, reserved):
     authors = {r['author'] for r in reserved}
     phrases = set().union(*(shingles(r['text']) for r in reserved))

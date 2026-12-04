@@ -11,8 +11,7 @@ from sklearn.preprocessing import normalize
 
 from build_data import plays
 from literary_events import event_training_rows
-from literary_segments import examples, partitions, shingles
-from train_literary_situations import protected_prose
+from literary_segments import examples, partitions, protected_prose, shingles
 from train_literary_windows import scores
 from train_literary_wordnet import CK, OUT
 

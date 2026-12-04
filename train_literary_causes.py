@@ -9,7 +9,7 @@ import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 
-from literary_segments import LABELS, examples, partitions, shingles
+from literary_segments import LABELS, examples, partitions, protected_prose, shingles
 from train_literary_windows import scores
 from train_literary_wordnet import CK, OUT, ROOT, design, features
 
@@ -17,8 +17,7 @@ from train_literary_wordnet import CK, OUT, ROOT, design, features
 def causes(train, held):
     authors = {row['author'] for row in train}
     assert authors.isdisjoint(row['author'] for row in held)
-    blocked = set().union(*(shingles(row['text']) for row in held))
-    excluded = {row['text'].casefold() for row in held}
+    excluded, blocked = protected_prose(held)
     with ZipFile(ROOT/'data/emotion-v2/raw/reman.zip') as archive:
         documents = ElementTree.fromstring(archive.read('reman/reman-version1.0.xml'))
     labels = defaultdict(Counter)

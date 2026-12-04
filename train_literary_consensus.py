@@ -9,7 +9,7 @@ import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 
-from literary_segments import LABELS, examples, partitions, shingles
+from literary_segments import LABELS, examples, partitions, protected_prose, shingles
 from train_literary_windows import scores
 from train_literary_wordnet import CK, OUT, ROOT, design, features
 
@@ -17,8 +17,7 @@ from train_literary_wordnet import CK, OUT, ROOT, design, features
 def annotations(train, held):
     authors = {r['author'] for r in train}
     assert authors.isdisjoint(r['author'] for r in held)
-    blocked = set().union(*(shingles(r['text']) for r in held))
-    seen = {r['text'].casefold() for r in held}
+    seen, blocked = protected_prose(held)
     votes = defaultdict(Counter)
     passages = 0
     with ZipFile(ROOT/'data/emotion-v2/raw/reman.zip') as archive:
