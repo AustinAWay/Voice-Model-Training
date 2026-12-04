@@ -1,0 +1,74 @@
+{
+  "dev": 118,
+  "unseen": 80,
+  "weak_training_counts": {
+    "surprise": 2100,
+    "sadness": 6063,
+    "joy": 4847,
+    "anger": 1285,
+    "fear": 2148,
+    "disgust": 300
+  },
+  "trials": [
+    {
+      "reference": "synonyms",
+      "weight": 0.0,
+      "correct": 73,
+      "unseen_correct": 36
+    },
+    {
+      "reference": "synonyms",
+      "weight": 0.125,
+      "correct": 71,
+      "unseen_correct": 34
+    },
+    {
+      "reference": "synonyms",
+      "weight": 0.25,
+      "correct": 70,
+      "unseen_correct": 33
+    },
+    {
+      "reference": "synonyms",
+      "weight": 0.5,
+      "correct": 64,
+      "unseen_correct": 29
+    },
+    {
+      "reference": "synonyms",
+      "weight": 1.0,
+      "correct": 30,
+      "unseen_correct": 17
+    },
+    {
+      "reference": "affect",
+      "weight": 0.0,
+      "correct": 74,
+      "unseen_correct": 38
+    },
+    {
+      "reference": "affect",
+      "weight": 0.125,
+      "correct": 73,
+      "unseen_correct": 39
+    },
+    {
+      "reference": "affect",
+      "weight": 0.25,
+      "correct": 72,
+      "unseen_correct": 38
+    },
+    {
+      "reference": "affect",
+      "weight": 0.5,
+      "correct": 66,
+      "unseen_correct": 34
+    },
+    {
+      "reference": "affect",
+      "weight": 1.0,
+      "correct": 30,
+      "unseen_correct": 17
+    }
+  ]
+}
