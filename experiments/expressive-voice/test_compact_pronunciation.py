@@ -1,7 +1,7 @@
 import importlib.util
 import unittest
 
-from compact_pronunciation import normalize_numbers, pronounce, spelling_model
+from compact_pronunciation import normalize_text, pronounce, spelling_model
 from student import ROOT, phrasing
 
 
@@ -11,10 +11,15 @@ class SpokenWords(unittest.TestCase):
         "Dizione is an optional inference dependency",
     )
     def test_numbers_survive_style_changes(self):
-        text = normalize_numbers("[worried] It costs $5. [curious] At 6:30?")
+        text = normalize_text("[worried] It costs $5. [curious] At 6:30?")
         self.assertIn("five dollars", text)
         self.assertIn("six thirty", text)
         self.assertIn("[curious]", text)
+        quoted = normalize_text("“Wait!” she said.")
+        self.assertEqual(
+            [mark for _, _, mark in phrasing(quoted, {"curious"}, pronounce)],
+            ["!", "."],
+        )
 
     @unittest.skipUnless(
         importlib.util.find_spec("dizione")

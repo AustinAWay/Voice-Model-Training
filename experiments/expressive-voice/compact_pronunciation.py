@@ -35,12 +35,14 @@ def pronounce(word):
     return " ".join(re.sub(r"[012]$", "", phone) for phone in phones)
 
 
-def normalize_numbers(text):
+def normalize_text(text):
     """Keep cue markers, and expand numeric phrases before the letter-only tokenizer."""
     from dizione.normalize import Word, tokens
 
     fragments = re.split(r"(\[[^\]]*\])", text)
     for i in range(0, len(fragments), 2):
+        # Closing quotation marks otherwise hide sentence boundaries from the acoustic reader.
+        fragments[i] = re.sub(r"""(?<=[.!?;,:])["”’)]+(?=\s)""", "", fragments[i])
         if not any(c.isdigit() for c in fragments[i]):
             continue
         parts = []
@@ -62,6 +64,6 @@ def load_compact_voice(checkpoint):
     speaker = load_voice(checkpoint, adjusted=True, pronounce=pronounce)
 
     def read(text):
-        return speaker(normalize_numbers(text))
+        return speaker(normalize_text(text))
 
     return read

@@ -279,9 +279,13 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
         with threadpool_limits(limits=1):
             y=scale.inverse_transform(model.predict(vec.transform(inputs)))
         track=[]
-        for row,cue in zip(y,phone_cues):
+        # Anchor the short-phrase correction on the vowel so consonant closures keep their timing.
+        vowel_index = next((i for i, phone in enumerate(phones) if phone[0] in "AEIOU"), None) if len(phones) <= 4 else None
+        for index,(row,cue) in enumerate(zip(y,phone_cues)):
             profile=prosody.get(cue,{}) if prosody else {}
             duration=int(np.clip(np.exp(row[0])*profile.get("duration_scale",1.),3,30))
+            if index == vowel_index and "short_phrase_extra_frames" in profile:
+                duration=max(3,duration+round(profile["short_phrase_extra_frames"]))
             frame=row[1:].reshape(STEPS,-1)
             pos=np.linspace(0,STEPS-1,duration)
             track.append(np.column_stack([np.interp(pos,np.arange(STEPS),col) for col in frame.T]))
