@@ -1,0 +1,73 @@
+{
+  "recipe": "fit_wave_postfilter.py",
+  "parent": "darian-tiny-voca-wide/scratch-perceptual/voice-00400.pt",
+  "artifacts": "outputs/expressive-voice/student/darian-wave-postfilter",
+  "decision": "Keep the offline trial only. Two fewer ASR edits and improved periodicity accompany a lower speaker cosine and effectively equal spectral error. Human naturalness was not assessed.",
+  "trial": {
+    "parent_sha256": "f9c8615fc35c269216ee696c3ec86ec5a377683f1da56c9f80c2151ebde6080b",
+    "filter_sha256": "a8eb61dad70416e5a0a0c8a1a115d73cc4d84390220c4df2c11c0aeef656d66b",
+    "train_manifest_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0",
+    "train_pairs": 239,
+    "development_pairs_from_training_split": 21,
+    "parameters": 1884,
+    "parent_acoustic_parameters": 4506867,
+    "steps": 350,
+    "best_step": 350,
+    "baseline_spectral_loss": 3.066210627555847,
+    "best_spectral_loss": 3.04564106464386,
+    "elapsed_seconds": 17.551307374960743
+  },
+  "parameters_including_pronunciation_frontend": {
+    "speech_network": 4506867,
+    "g2p_network": 458682,
+    "trained_frontend_table_scalars": 3044,
+    "causal_filter": 1884,
+    "total": 4970477
+  },
+  "free_running_development": {
+    "original": {
+      "word_edits": 18,
+      "words": 630,
+      "readings": 36,
+      "distinct_texts": 6,
+      "median_relative_octave_band_error_db": 1.511602126922075,
+      "median_warm_rtf": 0.012525959440682681,
+      "median_contour_error_semitones": 3.207028272388307,
+      "median_duration_error_s": 0.2699999999999998,
+      "median_cosine": 0.831399530172348,
+      "mean_cosine": 0.8284108622206582
+    },
+    "filtered": {
+      "word_edits": 16,
+      "words": 630,
+      "readings": 36,
+      "distinct_texts": 6,
+      "median_relative_octave_band_error_db": 1.5089091376812815,
+      "median_warm_rtf": 0.01451364209536627,
+      "median_contour_error_semitones": 3.245406910884907,
+      "median_duration_error_s": 0.2699999999999998,
+      "median_cosine": 0.8260762393474579,
+      "mean_cosine": 0.8238320483101739
+    },
+    "periodicity": {
+      "measure": "Median waveform correlation between adjacent pitch periods in 40 ms voiced frames, using WORLD pitch for each recording. Paired absolute recording error, median across development readings.",
+      "readings": 36,
+      "native_periodicity_error": 0.09626596786296998,
+      "postfiltered_periodicity_error": 0.0857679669062964,
+      "median_correction_rms_relative_db": -22.022018432617188
+    },
+    "filtered_cues": {
+      "correct": 33,
+      "readings": 36
+    },
+    "filtered_dialogue": {
+      "word_edits": 3,
+      "words": 141,
+      "readings": 12
+    }
+  },
+  "level_matched_listening_pair": [
+    "original-dialogue.wav",
+    "filtered-dialogue.wav"
+  ]
+}
