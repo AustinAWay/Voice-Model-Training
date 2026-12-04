@@ -27,10 +27,11 @@ class VoiceOption:
     profiled_waveform: Callable | None = None
     sample_rate: int = RATE
     checkpoint_loader: Callable | None = None
+    extra_files: tuple[Path, ...] = ()
 
     def revision(self):
         profile_time = self.checkpoint.with_name("prosody.json").stat().st_mtime_ns if self.profiled_waveform else None
-        return self, self.checkpoint.stat().st_mtime_ns, profile_time
+        return self, self.checkpoint.stat().st_mtime_ns, profile_time, tuple(path.stat().st_mtime_ns for path in self.extra_files)
 
     def load(self):
         if self.checkpoint_loader is not None:
@@ -46,6 +47,11 @@ class VoiceOption:
 def fit_label(checkpoint):
     report=json.loads(checkpoint.with_name("training.json").read_text())
     return f"{report['acoustic_parameters']:,} parameters · {report['phone_examples']:,} sound examples"
+
+
+def compact_wideband(checkpoint):
+    from learn_bandwidth import load_wideband_voice
+    return load_wideband_voice(checkpoint)
 
 
 def versions():
@@ -66,6 +72,13 @@ def versions():
         from darian_voca import playground_voice
         choices["darian-tiny-voca"] = VoiceOption("Darian · Tiny-Voca architecture pilot · 24 kHz",
                                                   preview, sample_rate=24000, checkpoint_loader=playground_voice)
+    compact = CHECKPOINT.parent / "contrastive-phone" / CHECKPOINT.name
+    decoder = CHECKPOINT.parent / "contrastive-bandwidth" / "decoder.pt"
+    profile = compact.with_name("prosody.json")
+    g2p = CHECKPOINT.parent / "tiny-voca-assets" / "phonemizer"
+    if all(p.is_file() for p in (compact, profile, decoder, g2p/"g2p.npz", g2p/"g2p.json")):
+        choices["darian-compact-wideband"] = VoiceOption("Darian · compact wideband · 24 kHz",
+                compact, sample_rate=24000, checkpoint_loader=compact_wideband, extra_files=(profile, decoder))
     for key,label in (("sequence-periodicity","Own synthesizer · learned voicing mix"),
                       ("sequence-full","Own synthesizer · full-reading training"),
                       ("sequence-wave","Own synthesizer · excerpt training")):
