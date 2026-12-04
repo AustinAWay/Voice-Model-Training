@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PILOT_TITLE</title><style>body{font:18px/1.5 system-ui;max-width:34rem;margin:6vh auto;padding:1rem;color:#193032;background:#f8f6f1}label,audio{display:block;margin:1rem 0}select,button{font:inherit;padding:.4rem}button{cursor:pointer}</style>
+<h1>PILOT_TITLE</h1><p id="progress"></p><main></main><script>
+const data=PILOT_STATE, key=data.run+'-'+data.listener, main=document.querySelector('main');
+let answers=JSON.parse(localStorage.getItem(key)||'{}');
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({run:data.run,listener:data.listener,answers})],{type:'application/json'}));a.download='audition-'+data.listener+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function draw(){
+ const n=Object.keys(answers).length,t=data.trials[n];document.querySelector('#progress').textContent=t?'Clip '+(n+1)+' of '+data.trials.length:'Complete';
+ if(!t){main.innerHTML='<button>Download ballot</button>';main.querySelector('button').onclick=download;return}
+ main.innerHTML='<audio controls></audio><form><label>Which delivery do you hear'+(t.shift?' in the second sentence':'')+'? <select name="cue" required></select></label><label>How natural does the voice sound? <select name="quality" required></select></label><label>Did you hear “<span></span>” clearly, without extra words? <select required name="words"></select></label><button>Save and continue</button></form>';
+ main.querySelector('audio').src='data:audio/wav;base64,'+t.audio;
+ main.querySelector('span').textContent=t.transcript;
+ let f=main.querySelector('form');
+ for(const [field,opts] of [[f.cue,t.choices.concat('none')],[f.quality,['1 robotic','2','3','4','5 human']],[f.words,['yes','no']]]){field.add(new Option('Choose',''));for(const v of opts)field.add(new Option(v,v))}
+ f.onsubmit=e=>{e.preventDefault();answers[t.id]={cue:f.cue.value,naturalness:parseInt(f.quality.value),words_ok:f.words.value==='yes'};localStorage.setItem(key,JSON.stringify(answers));draw()}
+}draw();
+</script></html>
