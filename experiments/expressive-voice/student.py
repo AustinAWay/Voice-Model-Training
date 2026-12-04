@@ -280,6 +280,9 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
         f=np.where(tr[:,-1]>.48,np.exp(log_pitch).clip(65,350),0.)
         sound=synthesizer(f,spec,ap,RATE)
         pause=profile.get("pause_s",.10)
+        if "boundary_pauses" in profile:
+            ending=segment.rstrip(" \t\r\n\"'”’)]")[-1:]
+            pause=profile["boundary_pauses"].get(ending,pause)
         blocks.extend([sound,np.zeros(int(RATE*pause))])
     if not blocks:raise ValueError("Enter English words to read aloud.")
     signal=np.concatenate(blocks)
