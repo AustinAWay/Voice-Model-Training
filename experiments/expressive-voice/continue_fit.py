@@ -14,6 +14,24 @@ from pilot import OUTPUT, fingerprint, save_json
 from student import CHECKPOINT, ROOT
 
 
+def cached_examples(metadata, cache, groups):
+    used=set(metadata["training_audio_ids"])
+    x=[]; y=[]; found=set()
+    for group in groups:
+        folder=OUTPUT/group
+        manifest=json.loads((folder/"manifest.json").read_text())
+        rows=manifest["scripts"] if isinstance(manifest,dict) else manifest
+        for r in rows:
+            if r["id"] not in used: continue
+            assert r["split"]=="train"
+            digest=sha256((fingerprint(folder/(r["id"]+".wav"))+json.dumps(r,sort_keys=True)).encode()).hexdigest()
+            features,targets=joblib.load(cache/(digest+".joblib"))
+            x.extend(features);y.append(targets);found.add(r["id"])
+    if found != used or len(x) != metadata["phone_examples"]:
+        raise ValueError("Training cache does not match the parent checkpoint.")
+    return x, np.vstack(y)
+
+
 def compare(passes,expanded=False):
     source=ROOT/"expanded-300k" if expanded else ROOT
     cache=ROOT/("features-padded-v1" if expanded else "features-v1")
@@ -23,21 +41,9 @@ def compare(passes,expanded=False):
     base=out/"base.joblib"
     shutil.copyfile(source/CHECKPOINT.name,base)
     assert fingerprint(base)==metadata["sha256"]
-    used=set(metadata["training_audio_ids"])
-    x=[]; y=[]
-    for group in ("live","student-data"):
-        folder=OUTPUT/group
-        manifest=json.loads((folder/"manifest.json").read_text())
-        rows=manifest["scripts"] if group=="live" else manifest
-        for r in rows:
-            if r["id"] not in used: continue
-            assert r["split"]=="train"
-            digest=sha256((fingerprint(folder/(r["id"]+".wav"))+json.dumps(r,sort_keys=True)).encode()).hexdigest()
-            features,targets=joblib.load(cache/(digest+".joblib"))
-            x.extend(features);y.append(targets)
+    x, y = cached_examples(metadata, cache, ("live","student-data"))
     vec,scaler,model=joblib.load(base)
-    X=vec.transform(x).astype("float32");Y=scaler.transform(np.vstack(y)).astype("float32")
-    assert len(X)==metadata["phone_examples"]
+    X=vec.transform(x).astype("float32");Y=scaler.transform(y).astype("float32")
     model.early_stopping=False
     model.best_loss_=model.loss_
     model.learning_rate_init=.0002
