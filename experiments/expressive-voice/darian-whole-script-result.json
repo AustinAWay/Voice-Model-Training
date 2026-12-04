@@ -1,0 +1,54 @@
+{
+  "setting": "Join the entire multi-sentence script in one inference pass within native token and frame limits. Single-sentence or over-limit input uses the released sentence-splitting path. Checkpoints default to sentence splitting.",
+  "split": "dev",
+  "distinct_texts": 6,
+  "readings": 36,
+  "words": 630,
+  "trials": [
+    {
+      "checkpoint_sha256": "60c025b5f8f742efaede7649f386d4ead00b1462c2eb35c394a67b726ad97365",
+      "word_edits": 43,
+      "median_contour_error_semitones": 3.6198345560894465,
+      "median_duration_error_s": 0.20000000000000018,
+      "median_relative_octave_band_error_db": 1.6557980675808643,
+      "step": 600,
+      "mode": "native"
+    },
+    {
+      "checkpoint_sha256": "60c025b5f8f742efaede7649f386d4ead00b1462c2eb35c394a67b726ad97365",
+      "word_edits": 40,
+      "median_contour_error_semitones": 3.3072940918854954,
+      "median_duration_error_s": 0.25,
+      "median_relative_octave_band_error_db": 1.6557980675808643,
+      "step": 600,
+      "mode": "continuous"
+    },
+    {
+      "checkpoint_sha256": "968bc2d280f2b73c48131b0a638f6ee14b6e5119bdcbfd267fea55efd7897f3b",
+      "word_edits": 40,
+      "median_contour_error_semitones": 3.5831102469584923,
+      "median_duration_error_s": 0.21999999999999997,
+      "median_relative_octave_band_error_db": 1.9269076434370995,
+      "step": 900,
+      "mode": "native",
+      "dialogue_word_edits": 11,
+      "dialogue_words": 141,
+      "median_speaker_cosine": 0.8267590999603271,
+      "style_correct": 35
+    },
+    {
+      "checkpoint_sha256": "968bc2d280f2b73c48131b0a638f6ee14b6e5119bdcbfd267fea55efd7897f3b",
+      "word_edits": 35,
+      "median_contour_error_semitones": 3.751964328743236,
+      "median_duration_error_s": 0.31500000000000017,
+      "median_relative_octave_band_error_db": 1.8312090016921632,
+      "step": 900,
+      "mode": "continuous",
+      "dialogue_word_edits": 10,
+      "dialogue_words": 141,
+      "median_speaker_cosine": 0.8205686211585999,
+      "style_correct": 33
+    }
+  ],
+  "decision": "Offer whole-script reading as an opt-in for intelligibility. Original timing, style recognition and speaker similarity were better on the step-900 development comparison."
+}
