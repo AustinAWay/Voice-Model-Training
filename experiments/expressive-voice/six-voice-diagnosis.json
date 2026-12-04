@@ -1,0 +1,84 @@
+{
+  "checkpoint": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+  "clips": 36,
+  "texts": 6,
+  "medians": {
+    "reference": {
+      "median_pitch_hz": 161.32634834159052,
+      "pitch_span_semitones": 16.944014223945935,
+      "active_span_s": 4.99,
+      "internal_pause_s": 0.46,
+      "energy_span_db": 23.484862489098028
+    },
+    "reconstruction": {
+      "median_pitch_hz": 168.26006580263055,
+      "pitch_span_semitones": 15.853555084695458,
+      "active_span_s": 4.98,
+      "internal_pause_s": 0.46,
+      "energy_span_db": 23.52507230597442
+    },
+    "original": {
+      "median_pitch_hz": 129.1580533223177,
+      "pitch_span_semitones": 8.147524468240297,
+      "active_span_s": 3.55,
+      "internal_pause_s": 0.0,
+      "energy_span_db": 21.123807686487602
+    },
+    "conditional": {
+      "median_pitch_hz": 148.31176169084998,
+      "pitch_span_semitones": 6.48430841804495,
+      "active_span_s": 3.55,
+      "internal_pause_s": 0.0,
+      "energy_span_db": 21.259237300328795
+    },
+    "adjusted": {
+      "median_pitch_hz": 151.6257914254021,
+      "pitch_span_semitones": 13.462222686697961,
+      "active_span_s": 4.46,
+      "internal_pause_s": 0.28500000000000003,
+      "energy_span_db": 21.572489633564444
+    }
+  },
+  "median_absolute_errors": {
+    "reconstruction": {
+      "median_pitch_hz": 4.555971410084808,
+      "pitch_span_semitones": 0.8835694415744832,
+      "active_span_s": 0.009999999999999787,
+      "internal_pause_s": 0.010000000000000009,
+      "energy_span_db": 0.7169402461900596
+    },
+    "original": {
+      "median_pitch_hz": 24.891462530198723,
+      "pitch_span_semitones": 7.906453927380557,
+      "active_span_s": 1.0600000000000003,
+      "internal_pause_s": 0.365,
+      "energy_span_db": 2.491375636029945
+    },
+    "conditional": {
+      "median_pitch_hz": 21.9224130087482,
+      "pitch_span_semitones": 9.482910913166727,
+      "active_span_s": 1.055,
+      "internal_pause_s": 0.365,
+      "energy_span_db": 2.631303793684925
+    },
+    "adjusted": {
+      "median_pitch_hz": 23.196478716140845,
+      "pitch_span_semitones": 3.0817906102559824,
+      "active_span_s": 0.2200000000000002,
+      "internal_pause_s": 0.18,
+      "energy_span_db": 2.0936279328468093
+    }
+  },
+  "transcription": {
+    "original": {
+      "clips": 36,
+      "words": 630,
+      "edits": 49
+    },
+    "adjusted": {
+      "clips": 36,
+      "words": 630,
+      "edits": 41
+    }
+  }
+}
