@@ -68,12 +68,13 @@ def ownership(durations):
         [np.linspace(-1,1,n,dtype='float32') for n in durations if n])
 
 
-def batch(rows,vocabulary,rng):
+def batch(rows,vocabulary,rng,starts=None):
     ids=torch.nn.utils.rnn.pad_sequence([torch.tensor([vocabulary.get(p,0) for p in r['phones']]) for r in rows],batch_first=True)
     durations=torch.nn.utils.rnn.pad_sequence([torch.from_numpy(r['durations']) for r in rows],batch_first=True)
     owners=[];positions=[];spectra=[];pitches=[];waves=[]
-    for r in rows:
-        start=rng.randrange(len(r['pitch'])-WINDOW+1); sl=slice(start,start+WINDOW)
+    for i,r in enumerate(rows):
+        start=rng.randrange(len(r['pitch'])-WINDOW+1) if starts is None else starts[i]
+        sl=slice(start,start+WINDOW)
         o,pos=ownership(r['durations'])
         owners.append(o[sl]);positions.append(pos[sl]);spectra.append(r['bands'][sl]);pitches.append(r['pitch'][sl])
         waves.append(r['wave'][start*HOP:(start+WINDOW-1)*HOP])
@@ -154,8 +155,8 @@ def speak(model,text,cue="curious"):
     return np.asarray(samples*(29000/max(1e-6,np.abs(samples).max())),dtype='<i2')
 
 
-def restore():
-    saved=torch.load(OUT/'reader.pt',map_location='cpu',weights_only=True)
+def restore(checkpoint=OUT/'reader.pt'):
+    saved=torch.load(checkpoint,map_location='cpu',weights_only=True)
     model=Reader(saved['vocabulary']);model.load_state_dict(saved['state']);return model.eval()
 
 
