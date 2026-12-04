@@ -15,6 +15,13 @@ DIRECTORY = ROOT/'data/wordnet-affect'
 BASE = 'https://raw.githubusercontent.com/leslie-huang/r-corpus/1d09062e01c68be6d4dfbe5d62e4a09a6c5c069b/data/affect_wordnet/'
 
 
+def training_terms(exact, blocked):
+    from literary_segments import shingles
+    with (DIRECTORY/'terms.tsv').open() as f:
+        return [(t,y,1.) for t,y in csv.reader(f,delimiter='\t')
+                if t not in exact and blocked.isdisjoint(shingles(t))]
+
+
 def prepare():
     for name,digest in json.loads((DIRECTORY/'sources.json').read_text()).items():
         path = DIRECTORY/'raw'/name.split('/')[-1]

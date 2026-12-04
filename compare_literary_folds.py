@@ -15,10 +15,15 @@ from train_literary_windows import scores
 from train_literary_wordnet import OUT
 
 
-def run(synonyms=False):
+def run(synonyms=False, affect_weight=None):
     tr,dev,_,historical = partitions()
     groups=[r['author'] for r in tr]
     path=OUT/('synonym-author-folds.json' if synonyms else 'event-author-folds.json')
+    if affect_weight is not None:
+        if affect_weight <= 0:
+            raise ValueError('Use a positive development-selected weight')
+        synonyms = True
+        path = OUT/f'affect-{affect_weight:g}-author-folds.json'
     results=json.loads(path.read_text()) if path.exists() else []
     for index,(fit,valid) in enumerate(GroupKFold(5).split(tr,groups=groups)):
         if index<len(results):
@@ -39,6 +44,11 @@ def run(synonyms=False):
             augmented=[(t,y,4*w) for t,y,w in cue_paraphrases(train)
                        if t not in excluded and blocked.isdisjoint(shingles(t))]
             mixes=[('events',extra+events),('synonyms',extra+events+augmented)]
+        if affect_weight is not None:
+            from literary_affect import training_terms
+            base = extra+events+augmented
+            terms = training_terms(excluded,blocked)
+            mixes = [('synonyms',base),('affect',base+[(t,y,affect_weight*w) for t,y,w in terms])]
         for name,mix in mixes:
             model=next(fit_grid(examples(train),mix,[('logistic',4.,.7)]))
             whole,peak=scores(model,[r[0] for r in rows])
@@ -54,4 +64,5 @@ def run(synonyms=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--synonyms',action='store_true')
-    run(parser.parse_args().synonyms)
+    parser.add_argument('--affect-weight',type=float)
+    run(**vars(parser.parse_args()))
