@@ -15,6 +15,15 @@ from six_emotions import DEST
 from student import RATE, ROOT, load_voice, tokens, world_waveform
 from source_filter import synthesize
 
+def dialogue_rows():
+    rows = []
+    for i, line in enumerate((HERE / "retrain-dialogue-check.tsv").read_text().splitlines()):
+        cue, transcript = line.split("\t")
+        rows.append(dict(id=f"dialogue-{i}", scene=f"dialogue-{i}", cue=cue,
+                         transcript=transcript, text=f"[{cue}] {transcript}"))
+    return rows
+
+
 def evaluate(version, adjusted=False, waveform="world", split="dev"):
     folder = ROOT / version
     path = folder / "acoustic.joblib"
@@ -22,11 +31,7 @@ def evaluate(version, adjusted=False, waveform="world", split="dev"):
     scores = {}
     differences = {}
     if split == "dialogue":
-        lines = (HERE/"retrain-dialogue-check.tsv").read_text().splitlines()
-        rows = []
-        for i, line in enumerate(lines):
-            cue, transcript = line.split("\t")
-            rows.append(dict(id=f"dialogue-{i}", transcript=transcript, text=f"[{cue}] {transcript}"))
+        rows = dialogue_rows()
     else:
         rows = [r for r in json.loads((DEST/"manifest.json").read_text())["scripts"] if r["split"] == split]
     for row in rows:

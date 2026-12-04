@@ -17,12 +17,15 @@ from tiny_voca.infer import speak_text
 from compare_continuity import measure
 from darian_voca import ASSETS, RUN, load_checkpoint
 from evaluate_student import recognize
-from pilot import fingerprint, save_json
+from evaluate_six_voice import dialogue_rows
+from pilot import HERE, fingerprint, save_json
 from six_emotions import DEST
 from student import tokens
 
 
 def select_rows(split, training_probe, released):
+    if split == "dialogue":
+        return dialogue_rows()
     rows = [r for r in json.loads((DEST / "manifest.json").read_text())["scripts"] if r["split"] == split]
     if training_probe:
         accepted = {json.loads(line)["id"] for line in (RUN / "annotations/train.jsonl").read_text().splitlines()}
@@ -72,6 +75,9 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
     if training_probe:
         split = "train"
     rows = select_rows(split, training_probe, released)
+    has_reference = not released and split != "dialogue"
+    if speak is None and not has_reference:
+        raise ValueError("No source recordings exist for these prompts.")
     digest = fingerprint(checkpoint) if checkpoint else None
     if speak is not None:
         # Exclude dictionary/model initialization. Time complete text-to-wave calls.
@@ -81,7 +87,7 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
     for row in rows:
         text = row["transcript"]
         voice = "M2" if released else row["cue"]
-        if not released:
+        if has_reference:
             wav = DEST / (row["id"] + ".wav")
             source_hashes.update(f"{row['id']} {fingerprint(wav)}\n".encode())
             rate, pcm = wavfile.read(wav)
@@ -103,7 +109,7 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
         ctranslate2.set_random_seed(73)
         words = tokens(text)
         counts[row["scene"] if released else row["id"]] = [len(words), Levenshtein.distance(words, recognize(audio))]
-        if speak is not None and not released:
+        if speak is not None and has_reference:
             actual, contour = measure(audio)
             target, recorded = measure(reference)
             timing.append(abs(actual["active_span_s"] - target["active_span_s"]))
@@ -116,8 +122,9 @@ def evaluate_voice(speak, *, checkpoint=None, parameters=None, split="dev",
                   readings=len(counts), words=sum(n for n, _ in counts.values()),
                   word_edits=sum(e for _, e in counts.values()), per_reading=counts,
                   recognizer="base.en, beam 1, seed 73; 16 kHz ASR input",
-                  manifest_sha256=fingerprint(DEST / "manifest.json"))
-    if not released:
+                  manifest_sha256=fingerprint(HERE / "retrain-dialogue-check.tsv" if split == "dialogue"
+                                              else DEST / "manifest.json"))
+    if has_reference:
         report["reference_wavs_sha256"] = source_hashes.hexdigest()
     if speak is not None:
         report.update(inference_parameters=parameters, sample_rate_hz=sample_rate,
@@ -138,7 +145,7 @@ if __name__ == "__main__":
     source.add_argument("--teacher", action="store_true", help="Transcribe the reference recordings.")
     split_group = parser.add_mutually_exclusive_group()
     split_group.add_argument("--training-probe", action="store_true")
-    split_group.add_argument("--split", choices=("dev", "test"), default="dev")
+    split_group.add_argument("--split", choices=("dev", "test", "dialogue"), default="dev")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.checkpoint and not args.output:
