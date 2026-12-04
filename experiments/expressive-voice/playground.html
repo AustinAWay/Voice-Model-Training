@@ -3,6 +3,13 @@
 <main><h1>Voice playground</h1><p>Local model · trained on Darian recordings</p><form><label for="version">Model version</label><select id="version" style="font:inherit;padding:.5rem;margin-bottom:1rem;max-width:100%">MODEL_OPTIONS</select><label for="script">What should the model say?</label><textarea id="script" maxlength="3000" required placeholder="Type a line, or try [relieved] You made it."></textarea><div id="tags" aria-label="Insert a cue"></div><small>Click a cue to insert it at the cursor. Speech is generated on this Mac.</small><br><button id="go">Generate speech</button></form><p id="status" role="status"></p><audio hidden controls></audio><a hidden download="student.wav">Download WAV</a></main>
 <script>
 const field=document.querySelector('textarea'), audio=document.querySelector('audio'), link=document.querySelector('a'), go=document.querySelector('#go'), statusText=document.querySelector('#status');
+const pooled=document.querySelector('#version option[value="six-4m5-pooled"]');
+if(pooled){
+ pooled.textContent='Six emotions · 47 minutes of training audio · '+pooled.textContent;
+}else if(location.port==='18785'){
+ const current=document.createElement('a');current.href='http://127.0.0.1:18786/';current.textContent='Open the new six-emotion model';
+ document.querySelector('form').before(current);
+}
 function showCues(){
  const six=document.querySelector('#version').value.startsWith('six-4m5');
  field.placeholder=six?'Try [excited] You made it.':'Try [relieved] You made it.';
