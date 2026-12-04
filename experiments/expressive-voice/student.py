@@ -1,0 +1,168 @@
+"""Train and run a compact phoneme-to-WORLD acoustic model on local Darian audio."""
+import functools
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import unicodedata
+import warnings
+
+import joblib
+import numpy as np
+from pocketsphinx import Decoder
+import pyworld as world
+from scipy.io import wavfile
+from scipy.signal import resample_poly
+from sklearn.feature_extraction import DictVectorizer
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.exceptions import ConvergenceWarning
+from threadpoolctl import threadpool_limits
+
+from pilot import OUTPUT, fingerprint, save_json
+
+ROOT=OUTPUT/"student"
+RATE=16000
+BANDS=24
+STEPS=5
+CHECKPOINT=ROOT/"acoustic.joblib"
+CUES={"neutral","curious","worried","relieved","surprised","amused","disappointed","annoyed"}
+
+
+def tokens(text):
+    text=unicodedata.normalize("NFKD",text.replace("’","'")).encode("ascii","ignore").decode()
+    return re.findall(r"[a-z]+(?:'[a-z]+)?",text.lower())
+
+
+@functools.lru_cache(maxsize=1)
+def dictionary():
+    return Decoder(loglevel="FATAL")
+
+
+def pronunciation(word):
+    dec=dictionary()
+    return dec.lookup_word(word) or " ".join(dec.lookup_word(c) or "AH" for c in word)
+
+
+def features(phones,cues):
+    return [dict(phone=p,left=phones[i-1] if i else "SIL",right=phones[i+1] if i+1<len(phones) else "SIL",
+                 cue=cue, initial=i==0, final=i==len(phones)-1) for i,(p,cue) in enumerate(zip(phones,cues))]
+
+
+def examples(row,path):
+    sr,raw=wavfile.read(path)
+    audio=np.ascontiguousarray(resample_poly(raw.astype(float)/32768,RATE,sr))
+    words=tokens(row["transcript"])
+    dec=dictionary()
+    for w in set(words):
+        if not dec.lookup_word(w):
+            dec.add_word(w,pronunciation(w))
+    dec.set_align_text(" ".join(words))
+    pcm=(audio.clip(-1,.9999)*32768).astype("<i2").tobytes()
+    for pass_i in range(2):
+        dec.start_utt(); dec.process_raw(pcm,False,True); dec.end_utt()
+        if pass_i==0:
+            dec.set_alignment()
+    phones=[]; spans=[]; cues=[]
+    offset=len(tokens(row["transcript"][:row.get("offset",0)]))
+    nword=0
+    for word in dec.get_alignment():
+        if word.name.startswith("<"):
+            continue
+        for p in word:
+            if p.duration>0:
+                phones.append(p.name)
+                spans.append((p.start,p.duration))
+                cues.append("neutral" if nword<offset else row["cue"])
+        nword+=1
+    if nword!=len(words) or not phones:
+        raise ValueError("Incomplete alignment")
+    f,t=world.dio(audio,RATE,frame_period=10.)
+    f=world.stonemask(audio,f,t,RATE)
+    spec=world.code_spectral_envelope(world.cheaptrick(audio,f,t,RATE),RATE,BANDS)
+    ap=world.code_aperiodicity(world.d4c(audio,f,t,RATE),RATE)
+    tracks=np.column_stack([spec,ap, np.log(np.maximum(60,f)),(f>0).astype(float)])
+    ys=[]
+    for start,duration in spans:
+        ix=(start+(np.arange(STEPS)+.5)*duration/STEPS).astype(int).clip(0,len(t)-1)
+        ys.append(np.r_[np.log(duration),tracks[ix].ravel()])
+    return features(phones,cues),np.asarray(ys)
+
+
+def train():
+    ROOT.mkdir(exist_ok=True)
+    cache=ROOT/"features-v1"
+    cache.mkdir(exist_ok=True)
+    xs=[]; ys=[]; used=[]; skipped={}
+    from hashlib import sha256
+    for group in ("live","student-data"):
+        folder=OUTPUT/group
+        manifest=json.loads((folder/"manifest.json").read_text())
+        rows=manifest["scripts"] if group=="live" else manifest
+        for r in rows:
+            p=folder/(r["id"]+".wav")
+            if r["split"]!="train" or not p.exists():
+                continue
+            token=sha256((fingerprint(p)+json.dumps(r,sort_keys=True)).encode()).hexdigest()
+            c=cache/(token+".joblib")
+            try:
+                if not c.exists():
+                    batch=examples(r,p)
+                    joblib.dump(batch,c)
+                x,y=joblib.load(c)
+            except (RuntimeError,ValueError) as err:
+                skipped[r["id"]]=str(err)
+                continue
+            xs.extend(x); ys.append(y)
+            used.append(r["id"])
+    vec=DictVectorizer(sparse=False)
+    X=vec.fit_transform(xs).astype("float32")
+    scale=StandardScaler()
+    Y=scale.fit_transform(np.concatenate(ys)).astype("float32")
+    model=MLPRegressor(hidden_layer_sizes=(160,160),random_state=42,max_iter=85,
+                       batch_size=min(128,len(X)),early_stopping=True,validation_fraction=.08)
+    with threadpool_limits(limits=2),warnings.catch_warnings():
+        warnings.simplefilter("ignore",ConvergenceWarning)
+        model.fit(X,Y)
+    tmp=CHECKPOINT.with_suffix(".tmp")
+    joblib.dump((vec,scale,model),tmp,compress=3)
+    os.replace(tmp,CHECKPOINT)
+    report=dict(training_audio_ids=used,skipped=skipped,phone_examples=len(X),epochs=model.n_iter_,
+                acoustic_parameters=sum(x.size for x in model.coefs_+model.intercepts_),sha256=fingerprint(CHECKPOINT))
+    save_json(ROOT/"training.json",report)
+    print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
+
+
+def render(text, checkpoint):
+    vec,scale,model=checkpoint
+    blocks=[];cue="neutral"
+    for segment in re.split(r"(\[[a-zA-Z -]{1,40}\])|(?<=[.!?;,:])\s+",text):
+        if not segment:continue
+        if segment.startswith("["):
+            name=segment[1:-1].lower()
+            if name not in CUES: raise ValueError("Supported cues: "+", ".join(sorted(CUES)))
+            cue=name;continue
+        phones=[phone for w in tokens(segment) for phone in pronunciation(w).split()]
+        if not phones:continue
+        with threadpool_limits(limits=1):
+            y=scale.inverse_transform(model.predict(vec.transform(features(phones,[cue]*len(phones)))))
+        track=[]
+        for row in y:
+            duration=int(np.clip(np.exp(row[0]),3,30))
+            frame=row[1:].reshape(STEPS,-1)
+            pos=np.linspace(0,STEPS-1,duration)
+            track.append(np.column_stack([np.interp(pos,np.arange(STEPS),col) for col in frame.T]))
+        tr=np.vstack(track)
+        spec=world.decode_spectral_envelope(np.ascontiguousarray(tr[:,:BANDS]),RATE,world.get_cheaptrick_fft_size(RATE))
+        ap=world.decode_aperiodicity(np.ascontiguousarray(tr[:,BANDS:-2].clip(-60,-.001)),RATE,world.get_cheaptrick_fft_size(RATE))
+        f=np.where(tr[:,-1]>.48,np.exp(tr[:,-2]).clip(65,350),0.)
+        sound=world.synthesize(f,spec,ap,RATE,frame_period=10.)
+        blocks.extend([sound,np.zeros(int(RATE*.10))])
+    if not blocks:raise ValueError("Enter English words to read aloud.")
+    signal=np.concatenate(blocks)
+    return np.asarray(signal*(29000/max(1e-6,np.abs(signal).max())),dtype="<i2")
+
+
+if __name__=="__main__":
+    train()

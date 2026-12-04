@@ -1,23 +1,21 @@
-"""Serve an interactive Eleven v4 playground on loopback."""
-import getpass
+"""Loopback-only inference using the locally trained acoustic checkpoint."""
 import io
 import json
-import os
-import sqlite3
-import urllib.error
-import uuid
+import threading
 import wave
-from decimal import Decimal
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from pilot import CAP, HERE, OUTPUT, charge, synthesis
+import joblib
+from pilot import HERE
+from student import CHECKPOINT, RATE, render
 
-LIVE = OUTPUT / "live"
 ADDRESS = ("127.0.0.1", 18783)
 ORIGIN = "http://127.0.0.1:18783"
 
 
 class Playground(BaseHTTPRequestHandler):
+    timeout = 15
+
     def reply(self, status, content, mime):
         self.send_response(status)
         self.send_header("Content-Type", mime)
@@ -40,53 +38,29 @@ class Playground(BaseHTTPRequestHandler):
         try:
             size = int(self.headers.get("Content-Length", 0))
             if not 0 < size <= 64000:
-                raise ValueError()
-            data = json.loads(self.rfile.read(size))
-            text = data["text"].strip()
-            rid = str(uuid.UUID(data["id"]))
+                raise ValueError("Invalid request length.")
+            text = json.loads(self.rfile.read(size))["text"].strip()
             if not 1 <= len(text) <= 3000:
-                raise ValueError()
-        except (ValueError, TypeError, KeyError, AttributeError):
-            return self.reply(400,b"Enter 1 to 3,000 characters.","text/plain")
-        db = self.server.ledger
-        cost = charge(text, self.server.rate)
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            previous = db.execute("SELECT audio FROM playground WHERE id=?", (rid,)).fetchone()
-            if previous:
-                if previous[0]:
-                    return self.reply(200,previous[0],"audio/wav")
-                return self.reply(409,b"The earlier request has no saved audio. Check usage before trying again.","text/plain")
-            paid = db.execute("SELECT SUM(reserved) FROM clips").fetchone()[0]
-            extra = db.execute("SELECT COALESCE(SUM(reserved),0) FROM playground").fetchone()[0]
-            if paid + extra + cost > CAP:
-                return self.reply(402,b"The $10 estimated pilot limit has been reached.","text/plain")
-            db.execute("INSERT INTO playground(id,reserved) VALUES (?,?)",(rid,cost))
-        try:
-            pcm,request,credits = synthesis(self.server.voice,text,self.server.key)
-            if not pcm or len(pcm)%2:
-                raise ValueError()
-            buf=io.BytesIO()
-            with wave.open(buf,"wb") as wav:
-                wav.setparams((1,2,24000,0,"NONE",""))
-                wav.writeframes(pcm)
-            audio=buf.getvalue()
-            with db:
-                db.execute("UPDATE playground SET audio=?,request=?,credits=? WHERE id=?",(audio,request,credits,rid))
-        except urllib.error.HTTPError as e:
-            return self.reply(502,f"ElevenLabs returned HTTP {e.code}. No automatic retry.".encode(),"text/plain")
-        except (OSError,ValueError):
-            return self.reply(502,b"Audio could not be retrieved. No automatic retry.","text/plain")
-        self.reply(200,audio,"audio/wav")
+                raise ValueError("Enter 1 to 3,000 characters.")
+            with self.server.inference_lock:
+                # Atomic checkpoint replacement lets later fits go live between requests.
+                version = CHECKPOINT.stat().st_mtime_ns
+                if self.server.version != version:
+                    self.server.model = joblib.load(CHECKPOINT)
+                    self.server.version = version
+                audio = render(text, self.server.model)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            return self.reply(400,str(exc).encode(),"text/plain")
+        buf=io.BytesIO()
+        with wave.open(buf,"wb") as wav:
+            wav.setparams((1,2,RATE,0,"NONE",""))
+            wav.writeframes(audio.tobytes())
+        self.reply(200,buf.getvalue(),"audio/wav")
 
 
 if __name__ == "__main__":
-    cfg=json.loads((LIVE/"manifest.json").read_text())
-    with HTTPServer(ADDRESS,Playground) as server:
-        server.voice=cfg["voice"]
-        server.rate=Decimal(cfg["usd_per_1000"])
-        server.ledger=sqlite3.connect(LIVE/"ledger.sqlite")
-        server.ledger.execute("CREATE TABLE IF NOT EXISTS playground(id TEXT PRIMARY KEY,reserved INTEGER NOT NULL,audio BLOB,request TEXT,credits TEXT)")
-        server.key=os.environ.get("ELEVENLABS_API_KEY") or getpass.getpass("ElevenLabs credential: ")
+    with ThreadingHTTPServer(ADDRESS,Playground) as server:
+        server.version=None
+        server.inference_lock=threading.Lock()
         print(ORIGIN,flush=True)
         server.serve_forever()
