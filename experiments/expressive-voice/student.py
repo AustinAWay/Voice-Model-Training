@@ -230,7 +230,7 @@ def train(expanded=False, six=False, pooled=False, contextual=False):
 world_waveform = functools.partial(world.synthesize, frame_period=10.)
 
 
-def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform):
+def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform, pronounce=pronunciation):
     """Bind one acoustic checkpoint to its renderer and optional learned delivery profile."""
     profile = None
     phrase_shapes = None
@@ -241,10 +241,10 @@ def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform):
         profile = saved["profiles"]
         phrase_shapes = saved.get("phrase_shapes")
     return functools.partial(render, checkpoint=joblib.load(checkpoint), conditional_pitch=adjusted,
-                             prosody=profile, synthesizer=synthesizer, phrase_shapes=phrase_shapes)
+                             prosody=profile, synthesizer=synthesizer, phrase_shapes=phrase_shapes, pronounce=pronounce)
 
 
-def phrasing(text, cues):
+def phrasing(text, cues, pronounce=pronunciation):
     cue="neutral" if "neutral" in cues else "curious"
     phones, phone_cues, ending = [], [], ""
     for fragment in re.split(r"(\[[a-zA-Z -]{1,40}\])",text):
@@ -254,7 +254,7 @@ def phrasing(text, cues):
             if name not in cues: raise ValueError("Supported cues: "+", ".join(sorted(cues)))
             cue=name;continue
         for segment in re.split(r"(?<=[.!?;,:])\s+",fragment):
-            addition=[p for w in tokens(segment) for p in pronunciation(w).split()]
+            addition=[p for w in tokens(segment) for p in pronounce(w).split()]
             if addition and phones and ending:
                 yield phones, phone_cues, ending
                 phones, phone_cues = [], []
@@ -267,11 +267,11 @@ def phrasing(text, cues):
         yield phones, phone_cues, ending
 
 
-def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform, phrase_shapes=None):
+def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform, phrase_shapes=None, pronounce=pronunciation):
     vec,scale,model=checkpoint
     cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
     blocks=[]
-    for phones,phone_cues,ending in phrasing(text,cues):
+    for phones,phone_cues,ending in phrasing(text,cues,pronounce):
         shape=phrase_shapes.get(ending,phrase_shapes["fallback"]) if phrase_shapes else None
         inputs=features(phones,phone_cues)
         if "start_distance" in vec.vocabulary_:
