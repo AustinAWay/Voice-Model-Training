@@ -25,12 +25,7 @@ def player(signal):
     return '<audio controls src="data:audio/wav;base64,' + b64encode(out.getvalue()).decode() + '"></audio>'
 
 
-def compare():
-    rows = json.loads((DEST / "manifest.json").read_text())["scripts"]
-    row = next(r for r in rows if r["split"] == "dev" and r["cue"] == "excited")
-    sr, raw = wavfile.read(DEST / (row["id"] + ".wav"))
-    divisor = gcd(sr, RATE)
-    signal = resample_poly(raw.astype(float) / 32768, RATE // divisor, sr // divisor)
+def reconstruct(signal):
     pitch, times = world.dio(signal, RATE, frame_period=10.)
     pitch = world.stonemask(signal, pitch, times, RATE)
     fft = world.get_cheaptrick_fft_size(RATE)
@@ -38,9 +33,25 @@ def compare():
     noise = world.code_aperiodicity(world.d4c(signal, pitch, times, RATE), RATE)
     reconstructed = world.synthesize(pitch, world.decode_spectral_envelope(spectrum, RATE, fft),
                                       world.decode_aperiodicity(noise, RATE, fft), RATE, frame_period=10.)
+    return reconstructed
+
+
+def compare():
+    rows = json.loads((DEST / "manifest.json").read_text())["scripts"]
+    row = next(r for r in rows if r["split"] == "dev" and r["cue"] == "excited")
+    sr, raw = wavfile.read(DEST / (row["id"] + ".wav"))
+    divisor = gcd(sr, RATE)
+    signal = resample_poly(raw.astype(float) / 32768, RATE // divisor, sr // divisor)
+    reconstructed = reconstruct(signal)
     clips = [("ElevenLabs recording", signal), ("WORLD using measurements from the recording", reconstructed)]
     for label, version in [("18-minute fit", "six-4m5"), ("Expanded training audio", "six-4m5-pooled")]:
         clips.append((label, render(row["text"], joblib.load(ROOT / version / "acoustic.joblib")).astype(float)))
+    profile_path = ROOT / "six-4m5-pooled" / "prosody.json"
+    if profile_path.exists():
+        profile = json.loads(profile_path.read_text())["profiles"]
+        trial = render(row["text"], joblib.load(profile_path.with_name("acoustic.joblib")),
+                       conditional_pitch=True, prosody=profile)
+        clips.append(("Same model with learned pitch and timing adjustments", trial.astype(float)))
     page = "<title>Speech comparison</title><h1>Speech comparison</h1><p>" + escape(row["text"]) + "</p>"
     for label, clip in clips:
         page += "<h2>" + label + "</h2>" + player(clip)

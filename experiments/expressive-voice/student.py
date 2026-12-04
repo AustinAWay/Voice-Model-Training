@@ -189,7 +189,7 @@ def train(expanded=False, six=False, pooled=False):
     print(len(used),"training files;",len(X),"phones;",report["acoustic_parameters"],"parameters",flush=True)
 
 
-def render(text, checkpoint):
+def render(text, checkpoint, *, conditional_pitch=False, prosody=None):
     vec,scale,model=checkpoint
     cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
     blocks=[];cue="neutral" if "neutral" in cues else "curious"
@@ -204,18 +204,27 @@ def render(text, checkpoint):
         if not phones:continue
         with threadpool_limits(limits=1):
             y=scale.inverse_transform(model.predict(vec.transform(features(phones,[cue]*len(phones)))))
+        profile=prosody.get(cue,{}) if prosody else {}
         track=[]
         for row in y:
-            duration=int(np.clip(np.exp(row[0]),3,30))
+            duration=int(np.clip(np.exp(row[0])*profile.get("duration_scale",1.),3,30))
             frame=row[1:].reshape(STEPS,-1)
             pos=np.linspace(0,STEPS-1,duration)
             track.append(np.column_stack([np.interp(pos,np.arange(STEPS),col) for col in frame.T]))
         tr=np.vstack(track)
         spec=world.decode_spectral_envelope(np.ascontiguousarray(tr[:,:BANDS]),RATE,world.get_cheaptrick_fft_size(RATE))
         ap=world.decode_aperiodicity(np.ascontiguousarray(tr[:,BANDS:-2].clip(-60,-.001)),RATE,world.get_cheaptrick_fft_size(RATE))
-        f=np.where(tr[:,-1]>.48,np.exp(tr[:,-2]).clip(65,350),0.)
+        log_pitch = tr[:,-2]
+        if conditional_pitch:
+            # Training used log(60 Hz) on unvoiced frames. Undo that mixture on voiced frames.
+            voiced = np.clip(tr[:,-1], .48, 1.)
+            log_pitch = (log_pitch - (1 - voiced) * np.log(60.)) / voiced
+        if profile:
+            log_pitch=profile["target_log_center"]+profile["pitch_scale"]*(log_pitch-profile["source_log_center"])
+        f=np.where(tr[:,-1]>.48,np.exp(log_pitch).clip(65,350),0.)
         sound=world.synthesize(f,spec,ap,RATE,frame_period=10.)
-        blocks.extend([sound,np.zeros(int(RATE*.10))])
+        pause=profile.get("pause_s",.10)
+        blocks.extend([sound,np.zeros(int(RATE*pause))])
     if not blocks:raise ValueError("Enter English words to read aloud.")
     signal=np.concatenate(blocks)
     return np.asarray(signal*(29000/max(1e-6,np.abs(signal).max())),dtype="<i2")
