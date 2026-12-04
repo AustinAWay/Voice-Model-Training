@@ -19,15 +19,12 @@ UPSTREAM = "b1088725a65b55253ff225bff693a2929ed95c71"
 
 
 def load_checkpoint(path):
-    from tiny_voca.infer import load_model
-    from tiny_voca.text import set_frontend
-    os.environ["DIZIONE_DATA"] = str(ASSETS/"phonemizer")
-    set_frontend("own")
-    return load_model(path)
+    from speak_darian import load_voice
+    return load_voice(path, ASSETS / "phonemizer")
 
 
 def playground_voice(path):
-    from tiny_voca.infer import speak_text
+    from speak_darian import speak_text
     model = load_checkpoint(path)
     def speak(text):
         tags = re.findall(r"\[([^\]]+)\]", text)

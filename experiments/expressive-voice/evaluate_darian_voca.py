@@ -12,7 +12,7 @@ import torch
 from rapidfuzz.distance import Levenshtein
 from scipy.io import wavfile
 from scipy.signal import resample_poly, welch
-from tiny_voca.infer import speak_text
+from speak_darian import speak_text
 
 from compare_continuity import measure
 from darian_voca import ASSETS, RUN, load_checkpoint

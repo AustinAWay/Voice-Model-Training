@@ -14,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from tiny_voca.infer import speak_text
+from speak_darian import speak_text
 import torch
 
 from darian_voca import RUN, load_checkpoint
