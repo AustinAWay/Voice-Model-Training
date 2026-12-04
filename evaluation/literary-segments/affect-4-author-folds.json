@@ -1,0 +1,37 @@
+[
+  {
+    "fold": 0,
+    "authors": 1,
+    "cues": 128,
+    "synonyms": 85,
+    "affect": 86
+  },
+  {
+    "fold": 1,
+    "authors": 15,
+    "cues": 114,
+    "synonyms": 64,
+    "affect": 69
+  },
+  {
+    "fold": 2,
+    "authors": 15,
+    "cues": 95,
+    "synonyms": 55,
+    "affect": 57
+  },
+  {
+    "fold": 3,
+    "authors": 14,
+    "cues": 100,
+    "synonyms": 59,
+    "affect": 60
+  },
+  {
+    "fold": 4,
+    "authors": 15,
+    "cues": 105,
+    "synonyms": 54,
+    "affect": 57
+  }
+]
