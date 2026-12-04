@@ -1,0 +1,22 @@
+{
+  "dev": 118,
+  "added_nrc": 6181,
+  "trials": [
+    {
+      "weight": 0.0,
+      "hits": 74
+    },
+    {
+      "weight": 0.25,
+      "hits": 75
+    },
+    {
+      "weight": 1.0,
+      "hits": 77
+    },
+    {
+      "weight": 4.0,
+      "hits": 76
+    }
+  ]
+}

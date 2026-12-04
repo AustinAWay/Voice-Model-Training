@@ -1,0 +1,15 @@
+{
+  "dev": 118,
+  "hits": 74,
+  "coverage": {
+    "unseen_training_cue": {
+      "correct": 38,
+      "total": 80
+    },
+    "seen_training_cue": {
+      "correct": 36,
+      "total": 38
+    }
+  },
+  "sha256": "ff264848bd098c3545f41656116667686c0485e97efd26f6502f6e9836a733b5"
+}
