@@ -1,0 +1,10 @@
+{
+  "model_sha256": "b702e8b6b6ebc14ec7cd1504d3f171d76a71d9f180a8ce3a68c56624e9a1b9ae",
+  "baseline_scale": 1.0,
+  "feedback_scale": 1.25,
+  "training_word_errors": {
+    "1.0": 25,
+    "0.8": 31,
+    "1.25": 21
+  }
+}
