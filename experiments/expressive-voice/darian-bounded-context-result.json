@@ -1,0 +1,77 @@
+{
+  "training": "from-scratch perceptual Darian",
+  "split": "development",
+  "readings": 36,
+  "distinct_texts": 6,
+  "words": 630,
+  "window_frames": 192,
+  "overlap": "at least 50%, linear triangular hidden-state blending",
+  "unchanged": "text encoder, durations, full-wave generator and noise stream",
+  "trials": [
+    {
+      "checkpoint_sha256": "f63e56edc6959f069e18d70eb4a15998009938baf4e0219dc62bfa11afc2dc36",
+      "word_edits": 61,
+      "median_contour_error_semitones": 3.499367800231833,
+      "median_relative_octave_band_error_db": 1.6900020274054168,
+      "median_duration_error_s": 0.23499999999999988,
+      "step": 300,
+      "bounded_stacks": "native",
+      "median_speaker_cosine": 0.8190751671791077
+    },
+    {
+      "checkpoint_sha256": "f63e56edc6959f069e18d70eb4a15998009938baf4e0219dc62bfa11afc2dc36",
+      "word_edits": 54,
+      "median_contour_error_semitones": 3.4906262770996577,
+      "median_relative_octave_band_error_db": 1.7044354371269668,
+      "median_duration_error_s": 0.23499999999999988,
+      "step": 300,
+      "bounded_stacks": "both",
+      "median_speaker_cosine": 0.8192234337329865,
+      "style_correct": 35
+    },
+    {
+      "checkpoint_sha256": "60c025b5f8f742efaede7649f386d4ead00b1462c2eb35c394a67b726ad97365",
+      "word_edits": 43,
+      "median_contour_error_semitones": 3.6198345560894465,
+      "median_relative_octave_band_error_db": 1.6557980675808643,
+      "median_duration_error_s": 0.20000000000000018,
+      "step": 600,
+      "bounded_stacks": "native",
+      "median_speaker_cosine": 0.8226003050804138,
+      "style_correct": 33
+    },
+    {
+      "checkpoint_sha256": "60c025b5f8f742efaede7649f386d4ead00b1462c2eb35c394a67b726ad97365",
+      "word_edits": 47,
+      "median_contour_error_semitones": 3.387638142087431,
+      "median_relative_octave_band_error_db": 1.748115573979086,
+      "median_duration_error_s": 0.20000000000000018,
+      "step": 600,
+      "bounded_stacks": "both",
+      "median_speaker_cosine": 0.818345308303833,
+      "style_correct": 32
+    },
+    {
+      "checkpoint_sha256": "60c025b5f8f742efaede7649f386d4ead00b1462c2eb35c394a67b726ad97365",
+      "word_edits": 47,
+      "median_contour_error_semitones": 3.32015618433101,
+      "median_relative_octave_band_error_db": 1.6310797490130695,
+      "median_duration_error_s": 0.20000000000000018,
+      "step": 600,
+      "bounded_stacks": "prosody",
+      "median_speaker_cosine": 0.8212681710720062,
+      "style_correct": 32
+    }
+  ],
+  "paired_speed_step600": {
+    "checkpoint": "voice-00600.pt",
+    "repeats": 5,
+    "texts": 6,
+    "cpu_threads": 2,
+    "median_native_rtf": 0.021216050099291787,
+    "median_bounded_rtf": 0.029187678577838175,
+    "median_paired_ratio": 1.2778342918902006,
+    "notes": "Each pair synthesizes exactly the same text at the same audio length. Mode order alternates by prompt and repetition."
+  },
+  "decision": "Keep native frame stacks. Both bounded alternatives cost four word edits at step 600, while bounded prosody improved pitch contour error."
+}
