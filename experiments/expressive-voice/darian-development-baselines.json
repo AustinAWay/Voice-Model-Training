@@ -1,0 +1,89 @@
+{
+  "benchmark": "Matched full six-style development split; fixed local base.en ASR. CPU RTF measured with other local jobs running.",
+  "human_naturalness": "unmeasured",
+  "teacher": {
+    "checkpoint_sha256": null,
+    "split": "dev",
+    "distinct_texts": 6,
+    "readings": 36,
+    "words": 630,
+    "word_edits": 5,
+    "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+    "manifest_sha256": "5018ae3029b3bf6b51aac8adcc730e60e44d10b1a10b3ff25e96ba7f948fb393",
+    "reference_wavs_sha256": "d609b0a3f7a255c4072eb1447a4b8820f72b169fccd4b0f51e0a89194c690ba3"
+  },
+  "teacher_styles": {
+    "training_scenes": 48,
+    "training_readings": 288,
+    "evaluation_scenes": 6,
+    "readings": 36,
+    "correct": 33,
+    "accuracy": 0.9166666666666666,
+    "macro_recall": 0.9166666666666665,
+    "recall_by_cue": {
+      "angry": 1.0,
+      "excited": 1.0,
+      "sad": 1.0,
+      "curious": 0.6666666666666666,
+      "amused": 1.0,
+      "worried": 0.8333333333333334
+    },
+    "chance": 0.16666666666666666,
+    "reference_features_sha256": "2914e494e6158d00afe4f1bf270029fad78667f0d4726143ab0b2b4188ec80b6"
+  },
+  "prior_phrase_model": {
+    "checkpoint_sha256": "5975aa57b26ccf4434e1f9533a199443814f5421c4e12cc1175a97f9545f9d3a",
+    "split": "dev",
+    "distinct_texts": 6,
+    "readings": 36,
+    "words": 630,
+    "word_edits": 45,
+    "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+    "manifest_sha256": "5018ae3029b3bf6b51aac8adcc730e60e44d10b1a10b3ff25e96ba7f948fb393",
+    "reference_wavs_sha256": "d609b0a3f7a255c4072eb1447a4b8820f72b169fccd4b0f51e0a89194c690ba3",
+    "inference_parameters": 4500330,
+    "sample_rate_hz": 16000,
+    "torch_cpu_threads": 2,
+    "median_warm_rtf": 0.00680672478580894,
+    "p90_warm_rtf": 0.011147015322085528,
+    "median_duration_error_s": 0.20000000000000018,
+    "pitch_measurable": 36,
+    "median_contour_error_semitones": 3.17705390705422,
+    "median_relative_octave_band_error_db": 2.044375440695119,
+    "profile_sha256": "d713dc7427772da2cdc03a4ee6d8356700141db870e3f2a7b0b947bdcbdde527"
+  },
+  "prior_phrase_styles": {
+    "training_scenes": 48,
+    "training_readings": 288,
+    "evaluation_scenes": 6,
+    "readings": 36,
+    "correct": 34,
+    "accuracy": 0.9444444444444444,
+    "macro_recall": 0.9444444444444445,
+    "recall_by_cue": {
+      "angry": 1.0,
+      "excited": 0.8333333333333334,
+      "sad": 1.0,
+      "curious": 1.0,
+      "amused": 0.8333333333333334,
+      "worried": 1.0
+    },
+    "chance": 0.16666666666666666,
+    "reference_features_sha256": "2914e494e6158d00afe4f1bf270029fad78667f0d4726143ab0b2b4188ec80b6"
+  },
+  "public_m2_dialogue": {
+    "checkpoint_sha256": "ebb22871524c5732520fb1652e6aefcec708a7452e83bdd00adcf6181db5ef70",
+    "split": "dialogue",
+    "distinct_texts": 12,
+    "readings": 12,
+    "words": 141,
+    "word_edits": 1,
+    "recognizer": "base.en, beam 1, seed 73; 16 kHz ASR input",
+    "manifest_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+    "inference_parameters": 4537291,
+    "sample_rate_hz": 24000,
+    "torch_cpu_threads": 2,
+    "median_warm_rtf": 0.06407981200369983,
+    "p90_warm_rtf": 0.15841217135712715
+  }
+}
