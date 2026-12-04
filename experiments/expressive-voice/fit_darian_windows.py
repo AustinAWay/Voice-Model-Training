@@ -1,0 +1,283 @@
+"""Train on complete text with aligned waveform windows on Apple silicon.
+
+The text encoder sees the whole utterance. The decoder sees different excerpts
+each update, with each frame still positioned inside its original phone.
+Inference uses the ordinary Tiny-Voca checkpoint and full sentence decoder.
+"""
+import argparse
+from dataclasses import replace
+import fcntl
+import json
+import math
+import os
+from pathlib import Path
+import time
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+from tiny_voca import model as architecture
+from tiny_voca.config import Config
+from tiny_voca.data import AnnotatedDataset
+from tiny_voca.losses import masked_mean
+from tiny_voca.text import frontend_fingerprint, set_frontend
+from tiny_voca.train import TrainingSystem, atomic_save, check_leakage, export_model, masked_std
+
+from darian_voca import ASSETS, RUN
+from pilot import fingerprint
+
+
+def window_batch(dataset, indices, width, token_width, rng, device):
+    items = [dataset[int(i)] for i in indices]
+    hop = dataset.config.hop
+    rows = []
+    for item in items:
+        durations = item["durations"]
+        frames = len(item["mel"])
+        start = int(rng.integers(max(frames - width, 0) + 1))
+        count = min(width, frames)
+        t = torch.arange(start, start + count)
+        ends = durations.cumsum(0)
+        owner = torch.searchsorted(ends, t, right=True)
+        span = durations[owner]
+        relative = (t - (ends[owner] - span) + 0.5) / span
+        position = torch.stack((relative, 1 - relative, span.float().log1p() / 4), dim=-1)
+        row = dict(speaker=torch.tensor(item["speaker"]), token_length=torch.tensor(len(durations)),
+                   frame_length=torch.tensor(count), owner=F.pad(owner, (0, width - count)),
+                   position=F.pad(position, (0, 0, 0, width - count)))
+        for key in ("tokens", "stress", "durations"):
+            row[key] = F.pad(item[key], (0, token_width - len(durations)))
+        for key in ("prosody", "mel", "pitch_trusted", "wave"):
+            scale = hop if key == "wave" else 1
+            excerpt = item[key][start * scale:(start + count) * scale]
+            pad = (0, (width - count) * scale)
+            row[key] = F.pad(excerpt, (0, 0, *pad) if excerpt.ndim == 2 else pad)
+        rows.append(row)
+    return {key: torch.stack([row[key] for row in rows]).to(device) for key in rows[0]}
+
+
+def objective(system, b, teacher_probability, perceptual=None, perceptual_weight=0.):
+    m, c = system.model, system.model.config
+    hidden, token_mask = m.encode(b["tokens"], b["stress"], b["token_length"], b["speaker"])
+    duration = m.duration(hidden, token_mask)
+    present = b["durations"] > 0
+    time_loss = masked_mean((duration[..., 0] - b["durations"].float().log1p()).square(),
+                            token_mask & present)
+    pause_loss = masked_mean(F.binary_cross_entropy_with_logits(duration[..., 1], present.float(),
+                             reduction="none"), token_mask & ~m.phone_tokens[b["tokens"]])
+    mask = torch.arange(b["owner"].shape[1], device=hidden.device)[None] < b["frame_length"][:, None]
+    frames = hidden.gather(1, b["owner"][..., None].expand(-1, -1, c.channels))
+    frames = frames + m.frame_position(b["position"]) + m.frame_voices(b["speaker"])[:, None]
+    prosody_hidden, prediction = m.predict_prosody(frames * mask[..., None], mask)
+    target = b["prosody"]
+    trusted = b["pitch_trusted"]
+    pitch = masked_mean((prediction[..., 0] - target[..., 0]).abs(), mask * (0.1 + 0.9 * trusted))
+    voiced = mask * target[..., 1] * trusted
+    spread = masked_mean((masked_std(prediction[..., 0], voiced) -
+                          masked_std(target[..., 0], voiced)).abs(), voiced.sum(1) >= 10)
+    voicing = masked_mean(F.binary_cross_entropy_with_logits(prediction[..., 1], target[..., 1],
+                          reduction="none"), mask)
+    energy = masked_mean((prediction[..., 2] - target[..., 2]).abs(), mask)
+    teacher = torch.rand(len(frames), device=frames.device) < teacher_probability
+    condition = torch.where(teacher[:, None, None], target, m.hard_prosody(prediction.detach()))
+    acoustic = m.decode(prosody_hidden, condition, mask)
+    mel_head = masked_mean((system.mel_head(acoustic) - (b["mel"] - c.mel_mean) / c.mel_scale
+                            ).abs().mean(-1), mask)
+    phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
+    wave = m.vocoder(acoustic, m.frequency(target[..., 0]), b["frame_length"], phase=phase)
+    spectral, mel = system.spectral(wave, b["wave"], b["frame_length"] * c.hop)
+    loss = time_loss + pause_loss + 2*pitch + 2*spread + voicing + energy + 2*mel_head + 2*spectral + 10*mel
+    if perceptual is not None:
+        loss = loss + perceptual_weight * perceptual(wave, b["wave"], b["frame_length"] * c.hop)
+    return loss, mel
+
+
+def initialize(system, parent, source_voice=None):
+    if "model" in parent:
+        # A deployed checkpoint omits the training-only mel projection.
+        state = {k: v for k, v in system.state_dict().items() if not k.startswith("model.")}
+        state.update({"model." + key: value for key, value in parent["model"].items()})
+    else:
+        state = dict(parent["system"])
+    previous_config = parent.get("config") or parent["recipe"]["config"]
+    old = tuple(previous_config["speakers"])
+    new = tuple(system.model.config.speakers)
+    allowed = {"speakers", "feedforward"}
+    if (not source_voice and old != new[:len(old)]) or {k:v for k,v in previous_config.items() if k not in allowed} != {
+            k:v for k,v in system.model.config.to_dict().items() if k not in allowed}:
+        raise ValueError("Expected the same architecture and existing style IDs.")
+    width = system.model.config.feedforward
+    if width > previous_config["feedforward"]:
+        raise ValueError("May only reduce feed-forward width.")
+    if width < previous_config["feedforward"]:
+        # Remove the least influential hidden units in each residual block.
+        for key in list(state):
+            if key.endswith(".expand.weight"):
+                base = key.removesuffix("expand.weight")
+                strength = state[key].norm(dim=1) * state[base + "project.weight"].norm(dim=0)
+                keep = strength.topk(width).indices.sort().values
+                state[key] = state[key][keep]
+                state[base + "expand.bias"] = state[base + "expand.bias"][keep]
+                state[base + "project.weight"] = state[base + "project.weight"][:, keep]
+    for name in ("model.voices.weight", "model.frame_voices.weight"):
+        previous = state[name]
+        if source_voice:
+            state[name] = previous[old.index(source_voice)].expand(len(new), -1).clone()
+        else:
+            extra = previous.mean(0, keepdim=True).expand(len(new) - len(old), -1)
+            state[name] = torch.cat((previous, extra))
+    system.load_state_dict(state)
+
+
+def sampling_weights(rows, matched_share):
+    if matched_share is None:
+        return None
+    matched = np.array([r["id"].startswith("six-") for r in rows])
+    if not matched.any() or matched.all():
+        raise ValueError("Matched sampling requires both six-style readings and additional passages.")
+    return np.where(matched, matched_share / matched.sum(), (1 - matched_share) / (~matched).sum())
+
+
+def fit(args):
+    os.environ["DIZIONE_DATA"] = str(ASSETS / "phonemizer")
+    set_frontend("own")
+    torch.set_num_threads(2)
+    torch.manual_seed(args.seed)
+    rng = np.random.default_rng(args.seed)
+    c = Config.from_dict(json.loads((args.corpus / "config.json").read_text()))
+    if args.feedforward is not None:
+        c = replace(c, feedforward=args.feedforward)
+    data = AnnotatedDataset(args.corpus / "annotations/train.jsonl", c, voiced_vowels=True)
+    validation = AnnotatedDataset(args.corpus / "annotations/validation.jsonl", c, voiced_vowels=True)
+    check_leakage(data, validation)
+    data.preload(workers=2)
+    probabilities = sampling_weights(data.rows, args.matched_share)
+    token_width = max(len(r["tokens"]) for r in data.rows)
+    system = TrainingSystem(c)
+    n = sum(p.numel() for p in system.model.parameters())
+    with np.load(ASSETS / "phonemizer/g2p.npz") as arrays:
+        frontend_parameters = sum(array.size for array in arrays.values())
+    def numeric_entries(value):
+        if isinstance(value, dict):
+            return sum(numeric_entries(v) for v in value.values())
+        if isinstance(value, list):
+            return sum(numeric_entries(v) for v in value)
+        return int(type(value) in (float, int))
+    table_parameters = sum(numeric_entries(json.loads((ASSETS / "phonemizer" / name).read_text()))
+                           for name in ("align.json", "homographs.json"))
+    if n + frontend_parameters + table_parameters > 5_000_000:
+        raise ValueError(f"{n} speech + {frontend_parameters} G2P + {table_parameters} frontend table parameters exceeds the cap")
+    recipe = dict(corpus=data.fingerprint, validation=validation.fingerprint, annotation=data.annotation,
+                  frontend=frontend_fingerprint(), config=c.to_dict(), seed=args.seed, batch=args.batch,
+                  frames=args.frames, learning_rate=args.learning_rate, device=args.device,
+                  speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
+                  source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    last = args.output / "last.pt"
+    if last.exists():
+        state = torch.load(last, map_location="cpu", weights_only=True)
+        if state["recipe"] != recipe:
+            raise ValueError("Recipe differs from the saved run. Use another directory.")
+        system.load_state_dict(state["system"])
+        step = state["step"]
+    else:
+        if any(p.name != "fit.lock" for p in args.output.iterdir()):
+            raise ValueError("Incomplete output. Choose a new directory or restore last.pt.")
+        parent = torch.load(args.parent, map_location="cpu", weights_only=True)
+        frontend = parent.get("frontend") or parent["recipe"]["frontend"]
+        if isinstance(frontend, dict):
+            frontend = frontend["fingerprint"]
+        if frontend != recipe["frontend"]:
+            raise ValueError("Parent was trained with a different frontend.")
+        initialize(system, parent, args.source_voice)
+        step = 0
+    if args.device == "mps":
+        # Metal has no float64. Preserve the upstream oscillator's phase accuracy.
+        cpu_pulses = architecture.pulse_train
+        def pulses(f0, sample_rate, hop, limit, phase):
+            return cpu_pulses(f0.cpu(), sample_rate, hop, limit,
+                              None if phase is None else phase.cpu()).to(f0.device)
+        architecture.pulse_train = pulses
+    perceptual = None
+    if args.perceptual_weight:
+        from darian_perceptual import AcousticFeatureLoss
+        snapshot = ASSETS / "hf/hub/models--facebook--wav2vec2-lv-60-espeak-cv-ft/snapshots/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4"
+        perceptual = AcousticFeatureLoss(snapshot).to(args.device)
+    system.to(args.device).train()
+    if args.adapt:
+        # Fit style vectors rapidly while keeping the pretrained phone mapping stable.
+        groups = {0.15: [], 1.: [], 60.: []}
+        for name, parameter in system.named_parameters():
+            if name in {"model.voices.weight", "model.frame_voices.weight"}:
+                scale = 60.
+            elif name.startswith(("model.tokens.", "model.encoder.", "model.stress.")):
+                scale = 0.15
+            else:
+                scale = 1.
+            groups[scale].append(parameter)
+        parameters = [{"params": values, "scale": scale} for scale, values in groups.items()]
+    else:
+        parameters = system.parameters()
+    optimizer = torch.optim.AdamW(parameters, lr=args.learning_rate, betas=(0.8, 0.99))
+    if last.exists():
+        optimizer.load_state_dict(state["optimizer"])
+        rng.bit_generator.state = state["rng"]
+        torch.set_rng_state(state["torch_rng"])
+        if args.device == "mps":
+            torch.mps.set_rng_state(state["metal_rng"])
+    print(json.dumps(dict(start=step, readings=len(data), **recipe), default=list), flush=True)
+    if step >= args.steps:
+        return
+    start = time.monotonic()
+    total_loss = 0.
+    logged = 0
+    while step < args.steps:
+        indices = rng.choice(len(data), size=args.batch, p=probabilities)
+        b = window_batch(data, indices, args.frames, token_width, rng, args.device)
+        lr = args.learning_rate * min(1., (step + 1) / 30) * 0.5 ** (step / 2500)
+        for group in optimizer.param_groups:
+            group["lr"] = lr * group.get("scale", 1.)
+        optimizer.zero_grad(set_to_none=True)
+        loss, mel = objective(system, b, max(0.05, 0.45 - step / 1400), perceptual, args.perceptual_weight)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(system.parameters(), 10, error_if_nonfinite=True)
+        optimizer.step()
+        total_loss += float(loss.detach())
+        logged += 1
+        step += 1
+        if step % 50 == 0 or step == args.steps:
+            print(json.dumps(dict(step=step, loss=total_loss/logged, seconds=time.monotonic()-start,
+                                  mel=float(mel.detach()))), flush=True)
+            total_loss = logged = 0
+        if step % args.save_every == 0 or step == args.steps:
+            export_model(system.model, args.output / f"voice-{step:05d}.pt", step, data.annotation)
+            atomic_save(dict(step=step, recipe=recipe, system=system.state_dict(), optimizer=optimizer.state_dict(),
+                             rng=rng.bit_generator.state, torch_rng=torch.get_rng_state(),
+                             metal_rng=torch.mps.get_rng_state() if args.device == "mps" else None), last)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corpus", type=Path, default=RUN)
+    parser.add_argument("--parent", type=Path, default=RUN / "fit/last.pt")
+    parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
+    parser.add_argument("--adapt", action="store_true", help="Use separate rates for text, acoustic and style weights.")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--steps", type=int, required=True)
+    parser.add_argument("--feedforward", type=int, default=632, help="Retained units per transformer feed-forward block")
+    parser.add_argument("--frames", type=int, default=192)
+    parser.add_argument("--batch", type=int, default=6)
+    parser.add_argument("--learning-rate", type=float, default=0.00015)
+    parser.add_argument("--matched-share", type=float, help="Sampling mass for the paired six-style training scripts.")
+    parser.add_argument("--perceptual-weight", type=float, default=0.)
+    parser.add_argument("--save-every", type=int, default=400)
+    parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    parser.add_argument("--seed", type=int, default=1204)
+    args = parser.parse_args()
+    if min(args.steps, args.batch, args.frames, args.save_every, args.learning_rate) <= 0:
+        parser.error("steps, batch, frames, learning rate and save interval must be positive")
+    if args.matched_share is not None and not 0 < args.matched_share < 1:
+        parser.error("--matched-share must lie strictly between zero and one")
+    args.output.mkdir(parents=True, exist_ok=True)
+    with (args.output / "fit.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fit(args)
