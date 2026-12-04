@@ -1,7 +1,6 @@
 """Free-running text-to-speech evaluation with the playground's development texts."""
 import argparse
 import json
-import os
 
 import ctranslate2
 import numpy as np
@@ -9,22 +8,27 @@ import torch
 from rapidfuzz.distance import Levenshtein
 from scipy.signal import resample_poly
 from scipy.io import wavfile
-from tiny_voca.infer import load_model, speak_text
-from tiny_voca.text import set_frontend
+from tiny_voca.infer import speak_text
 
 from compare_continuity import measure
-from darian_voca import ASSETS, RUN
+from darian_voca import ASSETS, RUN, load_checkpoint
 from evaluate_student import recognize
 from pilot import fingerprint, save_json
 from six_emotions import DEST
 from student import tokens
 
 
-def evaluate(path, released=False):
-    os.environ["DIZIONE_DATA"] = str(ASSETS/"phonemizer")
-    set_frontend("own")
-    model = load_model(path)
-    rows = [r for r in json.loads((DEST/"manifest.json").read_text())["scripts"] if r["split"] == "dev"]
+def evaluate(path, released=False, training_probe=False):
+    model = load_checkpoint(path)
+    split = "train" if training_probe else "dev"
+    rows = [r for r in json.loads((DEST/"manifest.json").read_text())["scripts"] if r["split"] == split]
+    if training_probe:
+        accepted = {json.loads(line)["id"] for line in (RUN/"annotations/train.jsonl").read_text().splitlines()}
+        scenes = sorted({r["scene"] for r in rows})
+        scenes = [s for s in scenes if all(r["id"] in accepted for r in rows if r["scene"] == s)][:2]
+        if len(scenes) != 2:
+            raise ValueError("The training probe needs two complete six-style training scenes.")
+        rows = [r for r in rows if r["scene"] in scenes]
     if released:
         rows = list({r["scene"]: r for r in rows}.values())
     counts, timing, pitch = {}, [], []
@@ -44,7 +48,7 @@ def evaluate(path, released=False):
             timing.append(abs(actual["active_span_s"]-target["active_span_s"]))
             if contour is not None and recording is not None:
                 pitch.append(float(np.mean(abs(contour-recording))))
-    report = dict(checkpoint_sha256=fingerprint(path), distinct_texts=len({r["scene"] for r in rows}),
+    report = dict(checkpoint_sha256=fingerprint(path), split=split, distinct_texts=len({r["scene"] for r in rows}),
                   readings=len(counts), words=sum(n for n,_ in counts.values()),
                   word_edits=sum(e for _,e in counts.values()), per_reading=counts,
                   recognizer="base.en, beam 1, seed 73; 16 kHz ASR input")
@@ -56,10 +60,13 @@ def evaluate(path, released=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--released", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--released", action="store_true")
+    group.add_argument("--training-probe", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
     path = ASSETS/"upstream.pt" if args.released else RUN/"fit/inference.pt"
-    result = evaluate(path, args.released)
-    save_json(RUN/("released-dev.json" if args.released else "darian-dev.json"), result)
+    result = evaluate(path, args.released, args.training_probe)
+    filename = "released-dev" if args.released else ("darian-training-probe" if args.training_probe else "darian-dev")
+    save_json(RUN/(filename+".json"), result)
     print({k:v for k,v in result.items() if k != "per_reading"}, flush=True)
