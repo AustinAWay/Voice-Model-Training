@@ -233,13 +233,15 @@ world_waveform = functools.partial(world.synthesize, frame_period=10.)
 def load_voice(checkpoint, *, adjusted=False, synthesizer=world_waveform):
     """Bind one acoustic checkpoint to its renderer and optional learned delivery profile."""
     profile = None
+    phrase_shapes = None
     if adjusted:
         saved = json.loads(checkpoint.with_name("prosody.json").read_text())
         if saved["checkpoint"] != fingerprint(checkpoint):
             raise ValueError("The pitch and pause settings belong to a different checkpoint.")
         profile = saved["profiles"]
+        phrase_shapes = saved.get("phrase_shapes")
     return functools.partial(render, checkpoint=joblib.load(checkpoint), conditional_pitch=adjusted,
-                             prosody=profile, synthesizer=synthesizer)
+                             prosody=profile, synthesizer=synthesizer, phrase_shapes=phrase_shapes)
 
 
 def phrasing(text, cues):
@@ -265,11 +267,12 @@ def phrasing(text, cues):
         yield phones, phone_cues, ending
 
 
-def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform):
+def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesizer=world_waveform, phrase_shapes=None):
     vec,scale,model=checkpoint
     cues={key[4:] for key in vec.vocabulary_ if key.startswith("cue=")}
     blocks=[]
     for phones,phone_cues,ending in phrasing(text,cues):
+        shape=phrase_shapes.get(ending,phrase_shapes["fallback"]) if phrase_shapes else None
         inputs=features(phones,phone_cues)
         if "start_distance" in vec.vocabulary_:
             inputs=phrase_context(inputs)
@@ -283,6 +286,14 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
             pos=np.linspace(0,STEPS-1,duration)
             track.append(np.column_stack([np.interp(pos,np.arange(STEPS),col) for col in frame.T]))
         tr=np.vstack(track)
+        frame_cues=np.repeat(phone_cues,[len(frames) for frames in track]) if prosody else None
+        if shape:
+            positions=np.linspace(0,len(tr)-1,max(2,round(len(tr)*shape["duration_ratio"])))
+            left=positions.astype(int)
+            fraction=(positions-left)[:,None]
+            tr=tr[left]*(1-fraction)+tr[np.minimum(left+1,len(tr)-1)]*fraction
+            if frame_cues is not None:
+                frame_cues=frame_cues[np.rint(positions).astype(int)]
         spec=world.decode_spectral_envelope(np.ascontiguousarray(tr[:,:BANDS]),RATE,world.get_cheaptrick_fft_size(RATE))
         ap=world.decode_aperiodicity(np.ascontiguousarray(tr[:,BANDS:-2].clip(-60,-.001)),RATE,world.get_cheaptrick_fft_size(RATE))
         log_pitch = tr[:,-2]
@@ -291,13 +302,16 @@ def render(text, checkpoint, *, conditional_pitch=False, prosody=None, synthesiz
             voiced = np.clip(tr[:,-1], .48, 1.)
             log_pitch = (log_pitch - (1 - voiced) * np.log(60.)) / voiced
         if prosody:
-            frame_cues=np.repeat(phone_cues,[len(frames) for frames in track])
             log_pitch=log_pitch.copy()
             for cue in set(phone_cues):
                 if cue in prosody:
                     profile=prosody[cue]
                     use=frame_cues==cue
                     log_pitch[use]=profile["target_log_center"]+profile["pitch_scale"]*(log_pitch[use]-profile["source_log_center"])
+        if shape:
+            knots=shape["pitch_semitones"]
+            correction=np.interp((np.arange(len(tr))+.5)/len(tr),(np.arange(len(knots))+.5)/len(knots),knots)
+            log_pitch=log_pitch+np.log(2)*correction/12
         f=np.where(tr[:,-1]>.48,np.exp(log_pitch).clip(65,350),0.)
         sound=synthesizer(f,spec,ap,RATE)
         profile=prosody.get(phone_cues[-1],{}) if prosody else {}
