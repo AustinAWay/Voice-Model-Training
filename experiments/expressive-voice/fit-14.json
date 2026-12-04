@@ -1,0 +1,17 @@
+{
+  "baseline": "ccb63e6a4a4182b83d40034d4a1b81dce8ffa5d2b6c94328a38bdbb6fd415206",
+  "checkpoint": "7cdcbae94596be06963ff5af6bf253f86ad5cd11b46265e08339901bc0ec83fd",
+  "added_files": [
+    "chapter-013"
+  ],
+  "phone_examples": 4468,
+  "aligned_phone_seconds": 377.27,
+  "parameters": 68456,
+  "epochs": 31,
+  "development": {
+    "scenes": 5,
+    "words": 26,
+    "student_edits": 4,
+    "teacher_edits": 0
+  }
+}
