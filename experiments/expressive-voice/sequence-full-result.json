@@ -1,0 +1,44 @@
+{
+  "trainer": "fit_full_readings.py",
+  "parent_sha256": "a108e678655d49b3a915f2d8d9bd1e648ff60f405a29757f473575368ae7e05f",
+  "sha256": "ef05106c20aefb9cd5b7835aa7d581ed84b9406c8d2edbe611393c085121b56f",
+  "train_windows": 1414,
+  "dev_windows": 93,
+  "best_epoch": 1,
+  "optimizer_steps": 1062,
+  "loss_curve": [
+    2.3036111247154976,
+    2.2616441224211004,
+    2.280061862801993,
+    2.264269987742106,
+    2.3167329090897755,
+    2.3045380679509972,
+    2.308345889532438
+  ],
+  "wall_seconds": 82.87438037490938,
+  "development": {
+    "clips": 36,
+    "words": 630,
+    "edits": 207,
+    "measured_acoustics_edits": 7,
+    "recording_edits": 5,
+    "median_prosody": {
+      "synthesis": {
+        "median_pitch_hz": 139.8779855306907,
+        "pitch_span_semitones": 9.62177398984699,
+        "active_span_s": 4.375,
+        "internal_pause_s": 0.0,
+        "energy_span_db": 18.942899636724746,
+        "clips_with_measurable_pitch": 34
+      },
+      "recording": {
+        "median_pitch_hz": 161.32634834159052,
+        "pitch_span_semitones": 16.944014223945935,
+        "active_span_s": 4.99,
+        "internal_pause_s": 0.46,
+        "energy_span_db": 23.484862489098028,
+        "clips_with_measurable_pitch": 36
+      }
+    }
+  }
+}
