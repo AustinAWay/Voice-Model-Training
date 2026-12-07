@@ -1,0 +1,16 @@
+# Joint decoder experiments
+
+Goal: reduce the robotic sound without increasing the 743,298-parameter deployed decoder. Austin explicitly authorized more experiments after rejecting K and the L/M/N pitch-clock replacements. No inference quality or complete 5M integration is assumed.
+
+Premise under test: separately matching teacher Fourier components and freezing magnitudes is an adequate route to natural synthesis. The phase-only and deterministic replacements did not pass listening review. Joint waveform training tests a different premise: magnitude and phase may adapt together to produce plausible audio, without reproducing one specific complex spectrum.
+
+Two implementation shapes considered: a new GAN trainer, or extending the existing resumable compact trainer with two explicit objectives. Use the latter so crops, source binding, locks, recovery and guards remain shared. Inputs stay recorded 80-bin log-power [B,T,80], output mono [B,T*256]. Training critics own their weights/optimizer only in the adversarial arm; the decoder owns all exported inference weights. Old teacher/phase recipes must remain recoverable.
+
+1. Verify recording STFT through our inverse STFT, phase ambiguity and synthesized-spectrum consistency. Save O roundtrip, P ours magnitude/recording phase, Q recording magnitude/our phase as diagnostic controls. These hybrids are not deployable models or sole-cause proofs.
+2. From identical H initialization, run joint reconstruction S and joint adversarial T on the same local train split, seed, batch and crop schedule. Both drop teacher Fourier/phase targets and train both decoder heads. Reuse Tiny-Voca spectral loss and training-only critics. No Vocos invocation, new data or external spending.
+3. Bound each first arm to 1,500 updates or 900 seconds. Measure real throughput first; record actual updates if time-bound. May extend both to equal updates under an explicitly recorded local follow-up bound if necessary to make the comparison useful. Stop on nonfinite values or free disk below 5GiB. Never overwrite any earlier run or checkpoint. One coordinator holds compute.lock.
+4. Check actual GAN gradient contribution and save generator, critics, optimizers, sampler and RNG for recovery. Critics may run on CPU while the generator uses MPS; complex FFT stays on CPU. Exact recovery is tested on CPU, not claimed for MPS.
+5. Render fixed final checkpoints, retain best-mel exports separately. Compare H/S/T/I/B with identical references, source hashes and level matching. Use validation readings as development data, not fresh independent evidence. Numerical losses cannot establish naturalness. Human listening is the acceptance gate.
+6. Review code and experiment trail; commit code and results separately, push and verify remote. Keep all audio, recordings, caches and checkpoints local.
+
+Related prior work: Vocos uses adversarial and feature-matching training (https://github.com/gemelo-ai/vocos/blob/main/vocos/experiment.py). The 2026 ablation in https://arxiv.org/html/2607.24323v1 section 5.2 supports investigating joint rather than constrained components. This does not demonstrate the cause in our model or novelty of our experiment. Our reused critics differ from the official Vocos recipe.
