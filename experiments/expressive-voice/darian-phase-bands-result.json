@@ -1,0 +1,55 @@
+{
+  "status": "awaiting_human_ratings",
+  "scope": "Phase-only frequency interventions; generated pre-synthesis magnitude held fixed.",
+  "prior_user_order_best_to_worst": [
+    [
+      "1"
+    ],
+    [
+      "3"
+    ],
+    [
+      "5"
+    ],
+    [
+      "4",
+      "6"
+    ],
+    [
+      "2"
+    ]
+  ],
+  "style_scope": "User did not specify style; do not apply independently to all styles.",
+  "clips": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "8"
+  ],
+  "labels": {
+    "1": "Earlier recording control, unchanged",
+    "2": "Earlier rejected output, unchanged",
+    "3": "Earlier full recording alignment with our frequency strengths, unchanged",
+    "7": "Our frequency strengths; replace only low-frequency wave alignment",
+    "8": "Our frequency strengths; replace only high-frequency wave alignment"
+  },
+  "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+  "training": false,
+  "limitations": [
+    "Recorded features and timing supplied; not free-running TTS.",
+    "Failed hybrid alone does not establish component fault.",
+    "A successful intervention does not establish the training root cause."
+  ],
+  "verification": {
+    "15_audio_hashes_formats_levels_HTTP_RIFF": true,
+    "same_duration_per_style": true,
+    "copied_controls_unchanged": true,
+    "four_behavior_tests_passed": true,
+    "browser_page_players_and_dynamic_rating_summary": true
+  },
+  "manifest_sha256": "53fb84a87063abbc2deadd175b4b5e2cc2de5b47b048619c41b4fd0516c0d1bb",
+  "url": "http://127.0.0.1:18789/phase-bands/",
+  "root_cause_proven": false,
+  "code_commit": "5e68a87132099209fe93e02525fbe2c4acbbb209"
+}

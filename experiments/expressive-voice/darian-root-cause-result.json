@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_ratings",
+  "status": "rated_by_user",
   "scope": "Recording-oracle component interventions on rejected Y. No training or performer changes.",
   "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
   "parameters": 743298,
@@ -53,5 +53,37 @@
     "interpretation": "User rejected the training comparison as a fix; no per-arm or per-style preference supplied."
   },
   "root_cause_identified": false,
-  "code_commit": "aee07d398c26d1d48e52812a787361684198c9ae"
+  "code_commit": "aee07d398c26d1d48e52812a787361684198c9ae",
+  "human_feedback": {
+    "test": "recording-oracle-v1",
+    "style_scope": "User did not specify style; do not apply independently to all styles.",
+    "ratings": {
+      "1": "Great",
+      "2": "bit robotic",
+      "3": "better than clip2, not super robotic",
+      "4": "better than2 worse than3",
+      "5": "better than4 worse than3",
+      "6": "tied with4"
+    },
+    "reported_order_best_to_worst": [
+      [
+        "1"
+      ],
+      [
+        "3"
+      ],
+      [
+        "5"
+      ],
+      [
+        "4",
+        "6"
+      ],
+      [
+        "2"
+      ]
+    ],
+    "interpretation": "Recording phase replacement gives strongest rescue among tested interventions. Magnitude replacement also helps. Low complex-band replacement helps more than high replacement. These results nominate phase and lower frequencies; they do not establish a unique fault or training mechanism.",
+    "next_test": "Keep generated magnitude fixed before ISTFT; replace only lower vs upper frequency phase."
+  }
 }
