@@ -327,7 +327,8 @@ def main(args):
     device=torch.device(args.device)
     config=initial['config'] if joint and initial else dict(phase_channels=28 if args.phase_only else 0)
     model=CompactDecoder(**config).to(device);count=sum(p.numel() for p in model.parameters())
-    if count>800000:raise ValueError('Decoder exceeds its 800K parameter budget')
+    budget=getattr(args,'max_decoder_parameters',800000)
+    if count>budget:raise ValueError(f'Decoder exceeds its {budget} parameter budget')
     recipe=dict(kind='phase-only-decoder' if args.phase_only else 'recorded-feature-decoder-only',model=model.config,decoder_parameters=count,
                 input_units='natural log Slaney area-normalized 80-bin mel POWER',sample_rate=24000,hop=256,
                 train_annotation_sha256=sha(train_path),validation_annotation_sha256=sha(valid_path),
@@ -340,6 +341,10 @@ def main(args):
                 trainer_source_sha256=sha(__file__),performer_training=False,teacher_at_inference=False,
                 full_5m_pipeline=False,loss=('20*voiced_energy_weighted_phase + 10*phase_advance + 5*group_delay + 2*recorded_STFT + 10*recorded_log_mel' if args.phase_only else '2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel'))
     if joint:
+        if budget!=800000:recipe['max_decoder_parameters']=budget
+        if initial:
+            widening=initial['recipe'].get('widening',initial['recipe'].get('initial_widening'))
+            if widening is not None:recipe['initial_widening']=widening
         recipe.pop('teacher_sha256');recipe.pop('teacher_config_sha256')
         recipe.update(kind=objective,objective=objective,loss='2*recorded_multiresolution_STFT + 10*recorded_log_mel',
                       teacher_at_training=False,cpu_threads=getattr(args,'cpu_threads',2),
@@ -447,9 +452,11 @@ def parse_args(argv=None):
     p.add_argument('--gan-scale-max',type=float,default=100.)
     p.add_argument('--gan-balance-space',choices=['waveform','parameters'],default='waveform')
     p.add_argument('--cpu-threads',type=int,default=2)
+    p.add_argument('--max-decoder-parameters',type=int,default=800000)
     p.add_argument('--lock',type=Path,required=True);args=p.parse_args(argv)
     if args.steps<1 or args.seconds<=0:p.error('Positive step and time bounds required')
     if args.cpu_threads<1:p.error('CPU threads must be positive')
+    if args.max_decoder_parameters<1:p.error('Decoder parameter budget must be positive')
     if args.gan_ramp<0 or not math.isfinite(args.gan_ratio) or args.gan_ratio<0 or not math.isfinite(args.gan_scale_max) or args.gan_scale_max<0:
         p.error('GAN ramp, ratio and scale cap must be finite and nonnegative')
     if args.phase_only and not args.init_from:p.error('Phase-only training requires a frozen-magnitude parent')

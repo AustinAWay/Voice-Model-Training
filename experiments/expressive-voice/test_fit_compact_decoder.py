@@ -233,6 +233,49 @@ class JointTrainingTest(unittest.TestCase):
         self.assertIsNotNone(critics);self.assertIsNotNone(optimizer)
         torch.testing.assert_close(torch.get_rng_state(),before,atol=0,rtol=0)
 
+    def test_decoder_budget_requires_positive_explicit_authorization(self):
+        import fit_darian_compact_decoder as trainer
+        base=['--objective','joint-reconstruction','--corpus','unused','--out','unused','--lock','unused']
+        self.assertEqual(trainer.parse_args(base).max_decoder_parameters,800000)
+        for budget in ('0','-1'):
+            with self.subTest(budget=budget),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+                trainer.parse_args(base+['--max-decoder-parameters',budget])
+
+    def test_joint_larger_budget_and_widening_provenance(self):
+        import fit_darian_compact_decoder as trainer
+        for budget in (800000,900000):
+            with self.subTest(budget=budget),tempfile.TemporaryDirectory() as temp:
+                setup=self.setup_fit();model=setup[1]
+                model.register_parameter('budget_test_padding',torch.nn.Parameter(torch.zeros(
+                    800001-sum(p.numel() for p in model.parameters()))))
+                root=Path(temp);corpus=root/'corpus'
+                (corpus/'features').mkdir(parents=True);(corpus/'annotations').mkdir()
+                torch.save(setup[4],corpus/'features/one.pt')
+                for split in ('train','validation'):
+                    (corpus/f'annotations/{split}.jsonl').write_text(json.dumps(dict(path='one.pt',text_hash=split))+'\n')
+                widening=dict(source_checkpoint_sha256='abc123',multiplier=2,initialization='replication')
+                parent=root/'parent.pt'
+                torch.save(dict(config=model.config,model=model.state_dict(),step=0,
+                                recipe=dict(train_annotation_sha256=trainer.sha(corpus/'annotations/train.jsonl'),
+                                            widening=widening)),parent)
+                argv=['--objective','joint-reconstruction','--corpus',str(corpus),'--out',str(root/'out'),
+                      '--steps','1','--seconds','60','--lock',str(root/'lock'),'--init-from',str(parent)]
+                if budget!=800000:argv+=['--max-decoder-parameters',str(budget)]
+                args=trainer.parse_args(argv)
+                with mock.patch.object(trainer,'CompactDecoder',return_value=model), \
+                     mock.patch.object(trainer,'make_critics',return_value=(None,None)), \
+                     contextlib.redirect_stdout(io.StringIO()):
+                    if budget==800000:
+                        with self.assertRaisesRegex(ValueError,'800000 parameter budget'):trainer.main(args)
+                        self.assertFalse((root/'out/recipe.json').exists())
+                        continue
+                    trainer.main(args)
+                exported=torch.load(root/'out/decoder.pt',weights_only=True)
+                self.assertEqual(exported['step'],1)
+                self.assertEqual(exported['recipe']['decoder_parameters'],800001)
+                self.assertEqual(exported['recipe']['max_decoder_parameters'],budget)
+                self.assertEqual(exported['recipe']['initial_widening'],widening)
+
     def test_joint_cli_runs_without_teacher_assets_targets_or_imports(self):
         import fit_darian_compact_decoder as trainer
         setup=self.setup_fit();sample=setup[4]
@@ -263,6 +306,8 @@ class JointTrainingTest(unittest.TestCase):
                 state=torch.load(root/'out/last.pt',weights_only=True)
                 exported=torch.load(root/'out/decoder.pt',weights_only=True)
                 self.assertEqual(state['step'],1)
+                self.assertNotIn('max_decoder_parameters',state['recipe'])
+                self.assertNotIn('initial_widening',state['recipe'])
                 self.assertEqual(state['recipe'].get('gan_balance_space','waveform'),balance)
                 self.assertEqual('gan_balance_space' in state['recipe'],balance == 'parameters')
                 self.assertEqual('critics' in state,objective == 'joint-adversarial')
