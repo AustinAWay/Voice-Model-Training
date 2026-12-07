@@ -12,6 +12,6 @@ Review focus: log-power vs amplitude mismatch; Fourier edge lengths; finite grad
 
 - [x] Model: implement CompactDecoder(log_power[B,T,80]) -> wave[B,T*256], with learned Fourier prediction and standard inverse STFT. Verify length, gradients, feature units, and standalone round trip without Vocos.
 - [x] Trainer: use existing feature/annotation files, a frozen local teacher only for additional training targets, reconstruction losses against recordings, deterministic crops, atomic full-state resume, and immutable recipe. Verify one optimizer update and resume equivalence on a small local fixture before corpus fit.
-- [ ] Fit: run a bounded local first fit, report actual steps and held-out losses. Cache only derived teacher targets. No quality claim based on losses alone.
-- [ ] Review: render A original / B frozen Vocos / C previous converted reference / H our decoder, using identical three held-out recordings and playback-level normalization. Verify files and present to Austin.
-- [ ] Record and commit code/recipe/results separately; review the diff and preserve all original dirty work. Push the isolated branch after relevant checks. Keep weights and recordings local.
+- [x] Fit: run a bounded local first fit, report actual steps and held-out losses. Cache only derived teacher targets. No quality claim based on losses alone.
+- [x] Review: render A original / B frozen Vocos / C previous converted reference / H our decoder, using identical three held-out recordings and playback-level normalization. Verify files and present to Austin.
+- [x] Record and commit code/recipe/results separately; review the diff and preserve all original dirty work. Push the isolated branch after relevant checks. Keep weights and recordings local.

@@ -1,0 +1,90 @@
+{
+  "status": "awaiting_human_listening_review",
+  "code_commit": "18f72c6252e2afabb68f6e03d69d010123b05133",
+  "scope": "Recorded-feature decoder only. Existing performer unchanged. No integrated 5M TTS model yet.",
+  "decoder_parameters": 743298,
+  "corrected_phase_updates": 2000,
+  "preliminary_parent_updates": 1409,
+  "total_optimizer_updates_in_lineage": 3409,
+  "training_readings": 881,
+  "validation_readings": 24,
+  "validation_is_used_for_selection": true,
+  "validation_reconstruction": {
+    "readings": 24,
+    "stft": 1.298746223251025,
+    "mel": 0.38066313539942104
+  },
+  "final_training_terms": {
+    "event": "train",
+    "step": 2000,
+    "seconds": 105.75,
+    "loss": 8.818679809570312,
+    "cache_bytes": 792166293,
+    "fourier": 0.6229910254478455,
+    "phase": 0.9964050054550171,
+    "stft": 1.1801363229751587,
+    "mel": 0.32196149230003357
+  },
+  "limits": "Spectral reconstruction improved; teacher phase agreement remains poor. Do not infer naturalness or acceptable speech from these losses.",
+  "standalone_inference_check": "All three H clips rendered on the local Mac CPU with all Vocos imports blocked.",
+  "checks": {
+    "decoder_and_recovery_tests": 8,
+    "existing_detail_regressions": 2,
+    "verified_wav_files": 12,
+    "sample_rate": 24000,
+    "original_performer_checkpoint_hashes_unchanged": true,
+    "training_text_overlap_with_validation": 0
+  },
+  "review_fix": "Stopped preliminary run at 1409 updates; fixed overlap-add crop context with a failing-then-passing full-render regression; added feature-content binding. Original run preserved.",
+  "teacher_used_during_training_only": true,
+  "vocos_required_at_inference": false,
+  "external_training_spending_usd": 0,
+  "deployment_parameter_budget": {
+    "pronunciation_approx": 460000,
+    "performer_and_features_proposed_not_trained": 3700000,
+    "decoder_actual": 743298,
+    "full_pipeline_built": false
+  },
+  "recipe": {
+    "kind": "recorded-feature-decoder-only",
+    "model": {
+      "channels": 128,
+      "hidden": 256,
+      "layers": 8
+    },
+    "decoder_parameters": 743298,
+    "input_units": "natural log Slaney area-normalized 80-bin mel POWER",
+    "sample_rate": 24000,
+    "hop": 256,
+    "train_annotation_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0",
+    "validation_annotation_sha256": "fce6fee8e4432b202d5729eab1fe6ceec5ab0a2f9ef934e2f5704483c6a82e32",
+    "feature_inventory_sha256": "473ea7f4b975cfa922bbb77c4f59a71000f7e62c28a2159efcace45bae0ae253",
+    "parent_checkpoint_sha256": "1b28f6953c4e1e69b45b724befa55ff079aae1230406455c258b48ba9b2633cd",
+    "parent_updates": 1409,
+    "initialization": "parent_weights_optimizer_reset",
+    "training_readings": 881,
+    "validation_readings": 24,
+    "seed": 73,
+    "batch": 4,
+    "crop_frames": 64,
+    "learning_rate": 0.0002,
+    "device": "mps",
+    "teacher_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+    "teacher_config_sha256": "da9033922f969a47f0c160010226919e59f27761fd5066f3828d46de6650b0fc",
+    "model_source_sha256": "b1a4466ce133d9ddffb99b06338bc457914a86ba7356e28be1bb6a2386a74b95",
+    "trainer_source_sha256": "db6ae37b5aac16a3a95161508ee965c156687716b122ae03cecc7d47af456172",
+    "performer_training": false,
+    "teacher_at_inference": false,
+    "full_5m_pipeline": false,
+    "loss": "2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel"
+  },
+  "checkpoint_sha256": "1634a7caf0ff6472b4962b9ea30e6c79d55f61f7225e6363c13ad53b6f1c492a",
+  "preview_manifest_sha256": "7ed084be134776e2cbdea614853f20d13336d97918b059b37a2879faea7aa295",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.8.0",
+    "training_device": "mps",
+    "preview_device": "cpu"
+  },
+  "listening_url": "http://127.0.0.1:18789/our-decoder/"
+}
