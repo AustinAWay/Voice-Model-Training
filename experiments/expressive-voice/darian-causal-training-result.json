@@ -1,5 +1,5 @@
 {
-  "status": "controlled_fits_complete_awaiting_perceptual_judgment",
+  "status": "human_accepted_all_three_single_clip_fits",
   "scope": "Actual failingCurious clip; matched objective intervention plus boundary/capacity controls. Deliberately trained on development clip; no production fix.",
   "premise_tested": "The decoder is intrinsically too small or its synthesis is broken, so further training cannot remove the robotic sound.",
   "decoder_parameters": 743298,
@@ -106,12 +106,13 @@
     "Training crops match fullY synthesis exactly on3listening recordings, including boundaries.",
     "All3matchedfits use600updates and identicalsamplerstate/optimizer/initialYweights.",
     "Same743knetwork can closely reproduceone recording under directsupervision.",
-    "Known-goodVocos has highwaveformerror; waveformMSE cannot rank naturalness."
+    "Known-goodVocos has highwaveformerror; waveformMSE cannot rank naturalness.",
+    "User accepted all three matched single-clip fits as sounding good; no objective winner identified."
   ],
   "unresolved": [
-    "Perceptual ranking9/10/11.",
-    "Whether the observed difference generalizes to unseen speech.",
-    "Unique cause of all remaining robotic quality."
+    "Generalization to unseen sentences and recordings.",
+    "Whether extra optimization, data coverage, initialization or another training factor dominates the original generalization failure.",
+    "A production training recipe that preserves this quality on unseen speech."
   ],
   "decision_rules": {
     "11_better_than_9_and_10": "Supports training-objective effect on robotic sound at matched exposure. It does not prove waveformMSE is a suitable production objective.",
@@ -128,5 +129,16 @@
   ],
   "external_spending_usd": 0,
   "training_still_running": false,
-  "renderer_code_commit": "54f9962339b3b8e77d5739c81e2b8808cc280cf9"
+  "renderer_code_commit": "54f9962339b3b8e77d5739c81e2b8808cc280cf9",
+  "human_feedback": {
+    "quote": "all of them sound fire.... wait was this us trianing? Did we actually do it?",
+    "scope": "Interpreted as acceptance of the requested matched clips9,10,11. No preference ordering or feedback on optional clip12 supplied.",
+    "accepted_clips": [
+      "9",
+      "10",
+      "11"
+    ],
+    "ranking": null
+  },
+  "interpretation": "Same743kdecoder produced accepted audio under all3objectives after deliberate600update exposure to this one previously held-out recording. This falsifies an intrinsic inability to render this clip well and shows a special new loss is not necessary for this one-clip success. It does not establish adequate capacity or a complete fix for unseen speech."
 }
