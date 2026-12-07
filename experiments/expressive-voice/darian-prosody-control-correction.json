@@ -13,6 +13,11 @@
     {
       "directory": "isolation-corrected",
       "clip": "G"
+    },
+    {
+      "directory": "isolation-corrected",
+      "artifact": "feature-audit.json",
+      "reason": "audit_features.py also passes stored rawprosody directly into model.decode; its~12dB oracle-prosody feature errors are invalid. Correctly normalized controls are in darian-text-bridge-result.json."
     }
   ],
   "finding": "Those controls passed stored raw log RMS energy directly to a decoder conditioned on (log_RMS - energy_mean) / energy_scale. They also skipped the training dataset continuous-pitch cleanup.",

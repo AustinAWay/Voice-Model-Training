@@ -4,7 +4,7 @@ Open <http://127.0.0.1:18790/> to type English text, choose one of eleven delive
 
 This connects the existing text model to the new decoder. It predicts all durations, prosody and acoustic features from typed text. It does not read recordings, stored mel features or reference timing. The Vocos generator is absent from the inference path.
 
-Decoders 9, 10 and 11 passed human review on one sentence they deliberately trained on. This sandbox tests new text; that quality has not been established. The text model and new decoder have not been jointly trained. The saved auxiliary mel head was weak in the earlier reconstruction audit, so integrating the modules does not establish an end-to-end quality improvement.
+Decoders 9, 10 and 11 passed human review on one sentence they deliberately trained on. The user subsequently rejected the full sandbox as very robotic. The text model and new decoder have not been jointly trained. Correctly normalized recorded-timing/prosody controls still show 5.83 dB average mel-power prediction error on the Curious control; acoustic prediction and the auxiliary head have not been separately cleared. The earlier `isolation-corrected/feature-audit.json` also used raw, unnormalized recorded prosody and must not be used as a correct oracle-prosody measurement. See `darian-text-bridge-result.json` for corrected controls and limits.
 
 ## Exact active count
 

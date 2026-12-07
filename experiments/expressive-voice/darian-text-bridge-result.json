@@ -1,0 +1,87 @@
+{
+  "status": "controls_rendered_awaiting_listening",
+  "sandbox_human_feedback": {
+    "quote": "It sounds super, super, super robotic!",
+    "scope": "Full typed-text sandbox; user did not supply a per-decoder/style rating."
+  },
+  "setup": "Same fixed text model and accepted743298parameterdecoder10 throughout.",
+  "manifest_sha256": "126df20e96f31d13d8bf5fa3806e357d6f9036c36076aa1850439db6e1b3f32b",
+  "labels": {
+    "13": "Recorded features \u2192 accepted decoder 10",
+    "14": "Predicted features, with recorded timing, pitch, voicing and energy",
+    "18": "Recorded timing only; pitch, voicing, energy and sound features predicted",
+    "17": "Fully predicted from text, exactly as in the sandbox",
+    "15": "Clip 14 with only total mel power per frame corrected",
+    "16": "Clip 14 with only normalized frequency shape corrected"
+  },
+  "feature_errors_correct_oracle_prosody": {
+    "mean_abs_log_power": 1.342563509941101,
+    "mean_abs_db": 5.830679416656494,
+    "shape_only_mean_abs_log_power": 1.5155320167541504,
+    "predicted_temporal_std": 2.8363537788391113,
+    "recorded_temporal_std": 3.1261799335479736
+  },
+  "prosody_component_audit": {
+    "scope": "Recorded timings fixed; only supplied predicted/recorded prosody components change. Correct dataset pitch cleanup, vowel voicing and normalized energy used.",
+    "records": [
+      {
+        "case": "predicted",
+        "feature_MAE_log_power": 1.40937077999115,
+        "feature_MAE_dB": 6.120819568634033,
+        "predicted_log_power_min_max": [
+          -14.387627601623535,
+          3.594925880432129
+        ]
+      },
+      {
+        "case": "energy_only",
+        "feature_MAE_log_power": 1.3563544750213623,
+        "feature_MAE_dB": 5.890572547912598,
+        "predicted_log_power_min_max": [
+          -14.535238265991211,
+          3.635636329650879
+        ]
+      },
+      {
+        "case": "pitch_voicing_only",
+        "feature_MAE_log_power": 1.392890453338623,
+        "feature_MAE_dB": 6.049246311187744,
+        "predicted_log_power_min_max": [
+          -14.031730651855469,
+          3.6229209899902344
+        ]
+      },
+      {
+        "case": "all_prosody",
+        "feature_MAE_log_power": 1.342563509941101,
+        "feature_MAE_dB": 5.830679416656494,
+        "predicted_log_power_min_max": [
+          -14.457688331604004,
+          3.6849822998046875
+        ]
+      }
+    ],
+    "energy_normalized_mean_predicted": 0.26407280564308167,
+    "energy_normalized_mean_recorded": 0.2851674556732178,
+    "energy_normalized_MAE": 0.22233396768569946,
+    "voiced_pitch_MAE_semitones": 4.839739799499512
+  },
+  "verification": {
+    "unit_test_level_shape_components": true,
+    "six_finite_24k_mono_WAV_hashes_and_HTTP": true,
+    "accepted_clip10_reproduced_within_one_PCM_step": true,
+    "fully_predicted17_SHA_matches_real_sandbox": true,
+    "correct_dataset_energy_normalization_and_pitch_cleanup": true,
+    "underlying_inference_model_data_config_code_identical_between_original_b108_and_current_8ecb": true,
+    "browser_showed_six_correctly_labeled_controls": true
+  },
+  "finding": "Original source-filter renderer consumes explicitF0; the replacement uses the auxiliary80-bin mel prediction and ignores the separateF0 argument. Correct timing/prosody does not eliminate acoustic-feature prediction errors. Whether those residual errors are the dominant audible cause awaits the controlled listening comparison.",
+  "not_proven": [
+    "Every upstream module is bad.",
+    "Decoder10works well on arbitrary unseen mel features.",
+    "A deployable corrected text-to-speech system."
+  ],
+  "url": "http://127.0.0.1:18789/text-bridge-controls/",
+  "training_performed": false,
+  "code_commit": "26ebd55a0e497254071ba3a56d0cb8746ea22944"
+}

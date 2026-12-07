@@ -1,5 +1,5 @@
 {
-  "status": "running_local_sandbox",
+  "status": "running_functionally_verified_human_rejected_sound",
   "url": "http://127.0.0.1:18790/",
   "code_commit": "51aae6fecf365b394201dc3cf84aa2c4529869af",
   "setup": {
@@ -115,5 +115,10 @@
   "restart_launcher": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/sandbox/Start Sandbox.command",
   "external_spending_usd": 0,
   "training_launched": false,
-  "generated_text_audio_and_weights_committed": false
+  "generated_text_audio_and_weights_committed": false,
+  "human_feedback": {
+    "quote": "It sounds super, super, super robotic!",
+    "scope": "Full typed-text sandbox; user did not supply a per-decoder/style rating."
+  },
+  "followup_record": "darian-text-bridge-result.json"
 }
