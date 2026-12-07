@@ -45,7 +45,18 @@ def main(args):
         if states['S']['recipe'][field]!=states['T']['recipe'][field]:raise ValueError('Paired training recipe mismatch: '+field)
     if states['S']['step']!=states['T']['step']:raise ValueError('Compare equal update counts')
     if states['S']['config']!=states['T']['config']:raise ValueError('Paired model configurations differ')
+    inventories=[]
+    for key,path in [('S',args.reconstruction),('T',args.adversarial)]:
+        inventory=json.loads((path.parent/'feature-manifest.json').read_text())
+        fingerprint=hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()
+        if fingerprint!=states[key]['recipe']['feature_inventory_sha256']:
+            raise ValueError('Saved feature inventory differs from training recipe')
+        inventories.append(inventory)
+    if inventories[0]!=inventories[1]:raise ValueError('Paired feature inventories differ')
     rows=[json.loads(s) for s in (args.corpus/'annotations/validation.jsonl').read_text().splitlines()]
+    for row in rows:
+        if sha(args.corpus/'features'/row['path'])!=inventories[0][row['path']]:
+            raise ValueError('Validation feature contents changed')
     args.out.mkdir(parents=True,exist_ok=True)
     labels={'H':'Previous all-ours decoder. Rejected robotic baseline.',
             'S':'Joint training on recording reconstruction losses.',
