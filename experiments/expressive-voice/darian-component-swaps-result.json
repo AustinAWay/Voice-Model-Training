@@ -1,0 +1,52 @@
+{
+  "status": "awaiting_listening_feedback",
+  "training": false,
+  "decoder_checkpoint_sha256": "1634a7caf0ff6472b4962b9ea30e6c79d55f61f7225e6363c13ad53b6f1c492a",
+  "teacher_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+  "listening_url": "http://127.0.0.1:18789/component-swaps/",
+  "component_map": {
+    "B": [
+      "All Vocos",
+      "Vocos frequency strengths + Vocos wave alignment."
+    ],
+    "H": [
+      "All ours",
+      "Our frequency strengths + our wave alignment. This is the same decoder you heard before."
+    ],
+    "I": [
+      "Ours, borrowing Vocos wave alignment",
+      "Our frequency strengths + Vocos phase. Only the phase source changes from H."
+    ],
+    "J": [
+      "Vocos, borrowing our wave alignment",
+      "Vocos frequency strengths + our phase. Only the phase source changes from B."
+    ]
+  },
+  "readings": 3,
+  "clips": 12,
+  "numerical_controls": [
+    {
+      "style": "curious",
+      "B": 8.940696716308594e-08,
+      "H": 0.0
+    },
+    {
+      "style": "excited",
+      "B": 1.1920928955078125e-07,
+      "H": 0.0
+    },
+    {
+      "style": "sad",
+      "B": 4.470348358154297e-08,
+      "H": 0.0
+    }
+  ],
+  "prior_H_baseline_bit_identical": true,
+  "prior_B_pcm_max_difference_lsb": 1,
+  "limitations": [
+    "Recorded features only; performer is not tested.",
+    "Vocos uses native 100-bin log-magnitude inputs; ours uses its trained 80-bin log-power inputs. Output Fourier grids match.",
+    "Magnitude and phase interact; inconsistent cross-model spectra can themselves introduce artifacts. A failed hybrid is not a standalone verdict.",
+    "B and the hybrids use Vocos information. Only H is the standalone compact decoder."
+  ]
+}

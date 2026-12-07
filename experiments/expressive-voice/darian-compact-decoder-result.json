@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "human_review_robotic_not_promoted",
   "code_commit": "18f72c6252e2afabb68f6e03d69d010123b05133",
   "scope": "Recorded-feature decoder only. Existing performer unchanged. No integrated 5M TTS model yet.",
   "decoder_parameters": 743298,
@@ -86,5 +86,12 @@
     "training_device": "mps",
     "preview_device": "cpu"
   },
-  "listening_url": "http://127.0.0.1:18789/our-decoder/"
+  "listening_url": "http://127.0.0.1:18789/our-decoder/",
+  "human_feedback": {
+    "source": "User feedback in chat",
+    "scope": "No per-style distinction supplied",
+    "verbatim": "Okay, ours is still a bit robotic.",
+    "status": "not_promoted; investigate Fourier components",
+    "next_test": "../component-swaps/"
+  }
 }
