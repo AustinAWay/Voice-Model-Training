@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "human_feedback_residual_robotic",
   "code_commit": "dec226b94e57ec02430e4c302bf2d7876559e878",
   "scope": "Matched decoder-only local fine-tunes from H with recorded80-bin log-power input. Not free-running TTS, completed5M integration, architecture novelty or verified perceptual improvement.",
   "hypotheses": [
@@ -110,9 +110,14 @@
   "external_spending_usd": 0,
   "full_5m_pipeline_built": false,
   "listening_url": "http://127.0.0.1:18789/joint-training/",
-  "preview_manifest_sha256": "5032f4afdb52ab91678032707da1359329a09086f2d71e3889bbb23227f8e687",
+  "preview_manifest_sha256": "bb3d6591249f7612fa275373246a054eeecc5fb1705abe8442f446845eb34be5",
   "prior_art": [
     "https://github.com/gemelo-ai/vocos/blob/main/vocos/experiment.py",
     "https://arxiv.org/html/2607.24323v1#S5.SS2"
-  ]
+  ],
+  "human_feedback": {
+    "source": "User feedback in chat",
+    "text": "still a bit robotic :/",
+    "scope": "Feedback on current S/T comparison as a group; no per-candidate or per-style distinction supplied."
+  }
 }

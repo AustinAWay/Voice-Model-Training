@@ -1,0 +1,297 @@
+{
+  "status": "awaiting_human_listening_review",
+  "code_commit": "a4dfa502d1f8cd421f5d187265be26e8821fafac",
+  "scope": "Recorded-feature decoder capacity comparison. Not free-running text-to-speech or a complete5M model.",
+  "source_checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
+  "parameters": {
+    "U": 743298,
+    "V": 2534146,
+    "W": 5373570
+  },
+  "initialization_audit": "darian-capacity-initialization-result.json",
+  "training": {
+    "additional_updates_each": 2000,
+    "matched_sampler_states": true,
+    "recordings": 881,
+    "development_validation_readings": 24,
+    "objective": "joint-reconstruction",
+    "cpu_threads": 4,
+    "device": "mps",
+    "results": {
+      "U": {
+        "status": "awaiting_listening_review",
+        "step": 2000,
+        "parent_updates": 579,
+        "lineage_total_updates": 5988,
+        "seconds": 98.02185570800066,
+        "decoder_parameters": 743298,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.185751477877299,
+          "mel": 0.3235134929418564
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "joint-reconstruction",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "8ec6d13de94797e82ca43c769731e08256fcb3a023c1e3c092df2f38397a561f",
+        "stop_reason": "step_limit"
+      },
+      "V": {
+        "status": "awaiting_listening_review",
+        "step": 2000,
+        "parent_updates": 579,
+        "lineage_total_updates": 5988,
+        "seconds": 98.4723031249996,
+        "decoder_parameters": 2534146,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.1594361364841461,
+          "mel": 0.312177329013745
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "joint-reconstruction",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "e9734e4436973e9bdca848d5d1a585448adc9d8562cb262345c76a50feac6cd1",
+        "stop_reason": "step_limit"
+      },
+      "W": {
+        "status": "awaiting_listening_review",
+        "step": 2000,
+        "parent_updates": 579,
+        "lineage_total_updates": 5988,
+        "seconds": 97.53048800000033,
+        "decoder_parameters": 5373570,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.1455510556697845,
+          "mel": 0.31112051258484524
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "joint-reconstruction",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "24ae914db138257d5ecd7c091c63a3a932ff024abc33695b1df3047e49b05632",
+        "stop_reason": "step_limit"
+      }
+    },
+    "explicit_parameter_budgets": {
+      "U": 800000,
+      "V": 3000000,
+      "W": 6000000
+    },
+    "interpretation": "Both larger decoders have lower final development reconstruction error than the continued small control. W is slightly lower than V. This is not a naturalness result.",
+    "limitation": "Uniform widening preserves initial behavior approximately, but changes optimization dynamics and effective learning rates under Adam. One fixed-recipe trial does not isolate pure capacity or establish an optimal model size."
+  },
+  "cpu_benchmark": {
+    "host": {
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "torch_version": "2.8.0",
+      "threads": 2,
+      "hw.model": "Mac17,2",
+      "machdep.cpu.brand_string": "Apple M5",
+      "hw.memsize": "25769803776"
+    },
+    "device": "cpu",
+    "threads": 2,
+    "warmups_per_clip": 2,
+    "timed_runs_per_clip": 5,
+    "scope": "decoder forward including Fourier synthesis only",
+    "excluded": [
+      "feature loading",
+      "checkpoint loading",
+      "level matching",
+      "WAV encoding",
+      "text processing",
+      "text-to-feature model",
+      "playback"
+    ],
+    "models": {
+      "U": {
+        "clips": [
+          {
+            "annotation_id": "six-73ad788e6a2ee721-curious",
+            "style": "curious",
+            "audio_seconds": 3.445333333333333,
+            "raw_seconds": [
+              0.00910920900059864,
+              0.009172875001240755,
+              0.009121584000240546,
+              0.00927429200237384,
+              0.009442209000553703
+            ],
+            "median_seconds": 0.009172875001240755,
+            "real_time_factor": 0.00266240566986477
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-excited",
+            "style": "excited",
+            "audio_seconds": 3.84,
+            "raw_seconds": [
+              0.009597665997716831,
+              0.009280959002353484,
+              0.009352082997793332,
+              0.00949133300309768,
+              0.009650459000113187
+            ],
+            "median_seconds": 0.00949133300309768,
+            "real_time_factor": 0.002471701302890021
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-sad",
+            "style": "sad",
+            "audio_seconds": 3.7653333333333334,
+            "raw_seconds": [
+              0.00946874999863212,
+              0.009254166998289293,
+              0.009307415999501245,
+              0.009283291998144705,
+              0.009418333000212442
+            ],
+            "median_seconds": 0.009307415999501245,
+            "real_time_factor": 0.0024718703964681068
+          }
+        ],
+        "total_audio_seconds": 11.050666666666666,
+        "sum_clip_median_seconds": 0.02797162400383968,
+        "duration_weighted_real_time_factor": 0.0025312159752509363
+      },
+      "V": {
+        "clips": [
+          {
+            "annotation_id": "six-73ad788e6a2ee721-curious",
+            "style": "curious",
+            "audio_seconds": 3.445333333333333,
+            "raw_seconds": [
+              0.016644250001263572,
+              0.01660687500043423,
+              0.017139083000074606,
+              0.0169639579980867,
+              0.017241875000763685
+            ],
+            "median_seconds": 0.0169639579980867,
+            "real_time_factor": 0.004923749418949313
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-excited",
+            "style": "excited",
+            "audio_seconds": 3.84,
+            "raw_seconds": [
+              0.017598000002180925,
+              0.017410582997399615,
+              0.017506374999356922,
+              0.017304249999142485,
+              0.01723133300038171
+            ],
+            "median_seconds": 0.017410582997399615,
+            "real_time_factor": 0.00453400598890615
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-sad",
+            "style": "sad",
+            "audio_seconds": 3.7653333333333334,
+            "raw_seconds": [
+              0.017518791999464156,
+              0.017220082998392172,
+              0.017367833999742288,
+              0.017094833001465304,
+              0.017180124999867985
+            ],
+            "median_seconds": 0.017220082998392172,
+            "real_time_factor": 0.004573322326060244
+          }
+        ],
+        "total_audio_seconds": 11.050666666666666,
+        "sum_clip_median_seconds": 0.051594623993878486,
+        "duration_weighted_real_time_factor": 0.004668915057361108
+      },
+      "W": {
+        "clips": [
+          {
+            "annotation_id": "six-73ad788e6a2ee721-curious",
+            "style": "curious",
+            "audio_seconds": 3.445333333333333,
+            "raw_seconds": [
+              0.02478941699882853,
+              0.02510370800155215,
+              0.024939625000115484,
+              0.024850125002558343,
+              0.0248967920015275
+            ],
+            "median_seconds": 0.0248967920015275,
+            "real_time_factor": 0.007226236068554809
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-excited",
+            "style": "excited",
+            "audio_seconds": 3.84,
+            "raw_seconds": [
+              0.029493416997866007,
+              0.025634458997956244,
+              0.025466333001531893,
+              0.02592266699866741,
+              0.02592091699989396
+            ],
+            "median_seconds": 0.02592091699989396,
+            "real_time_factor": 0.006750238802055719
+          },
+          {
+            "annotation_id": "six-73ad788e6a2ee721-sad",
+            "style": "sad",
+            "audio_seconds": 3.7653333333333334,
+            "raw_seconds": [
+              0.025596499999664957,
+              0.025742917001480237,
+              0.025711250000313157,
+              0.025570833997335285,
+              0.025768791998416418
+            ],
+            "median_seconds": 0.025711250000313157,
+            "real_time_factor": 0.006828412712547758
+          }
+        ],
+        "total_audio_seconds": 11.050666666666666,
+        "sum_clip_median_seconds": 0.07652895900173462,
+        "duration_weighted_real_time_factor": 0.0069252798324446144
+      }
+    }
+  },
+  "runtime_interpretation": "All three decoders produced the measured3.4-3.8second recordings faster than playback on the local M5 CPU. Three clips, two warmups and five timed calls; not full-TTS latency, peak memory, streaming latency or another-Mac guarantee.",
+  "checks": {
+    "trainer_tests": 15,
+    "widening_tests": 3,
+    "decoder_tests": 6,
+    "two_initializer_waveform_comparisons_on24_readings": true,
+    "replicas_diverge_in_training_test": true,
+    "actual_source_and_initializer_hashes_verified": true,
+    "matched2000_update_sampler_states": true,
+    "strict_24_validation_feature_hash_checks": true,
+    "verified_18_finite_24kHz_WAVs": true,
+    "exact_previous_S_I_B_audio": true,
+    "Vocos_import_blocked_during_render": true,
+    "HTTP_page_and_U_V_W_delivery": true,
+    "review": "Independent read-only Codex reviews found no critical or important code issue. No cross-vendor review was performed."
+  },
+  "additional_model_sizes_diagnostic_only": true,
+  "complete_5m_pipeline_built": false,
+  "external_spending_usd": 0,
+  "listening_url": "http://127.0.0.1:18789/capacity/listen/",
+  "manifest_sha256": "ab6bfcbc691b449b4357d43b0c45a7dad042a7442d423c3c920265e682dc3d0e",
+  "prior_art": "https://arxiv.org/abs/1511.05641"
+}

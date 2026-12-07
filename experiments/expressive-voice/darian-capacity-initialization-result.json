@@ -1,0 +1,552 @@
+{
+  "status": "initializers_verified_no_training_updates",
+  "source_checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
+  "failure": {
+    "status": "first_preflight_tolerance_failed",
+    "reason": "One float32 phase bin exceeded5e-5 absolute+1e-5relative; no factor3 initializer exported.",
+    "source_code_sha256": "aea2d2cc509e8ccb55b990c3e78b06930a0a52fae5f66d175d76e9e9896c652f",
+    "readings": [
+      {
+        "annotation_id": "six-ae063e3856d30b6e-angry",
+        "phase_max_abs_error": 3.528594970703125e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 1.8030405044555664e-06,
+        "wave_relative_L2_error": 1.368268840451492e-06
+      },
+      {
+        "annotation_id": "six-ae063e3856d30b6e-excited",
+        "phase_max_abs_error": 2.193450927734375e-05,
+        "magnitude_max_abs_error": 1.1444091796875e-05,
+        "wave_max_abs_error": 9.834766387939453e-07,
+        "wave_relative_L2_error": 1.2688135484495433e-06
+      },
+      {
+        "annotation_id": "six-ae063e3856d30b6e-curious",
+        "phase_max_abs_error": 4.9591064453125e-05,
+        "magnitude_max_abs_error": 1.71661376953125e-05,
+        "wave_max_abs_error": 2.298504114151001e-06,
+        "wave_relative_L2_error": 1.805892793527164e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-angry",
+        "phase_max_abs_error": 2.9087066650390625e-05,
+        "magnitude_max_abs_error": 1.430511474609375e-05,
+        "wave_max_abs_error": 2.518296241760254e-06,
+        "wave_relative_L2_error": 1.911240133267711e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-excited",
+        "phase_max_abs_error": 4.9591064453125e-05,
+        "magnitude_max_abs_error": 1.621246337890625e-05,
+        "wave_max_abs_error": 7.748603820800781e-07,
+        "wave_relative_L2_error": 1.2152798944953247e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-sad",
+        "phase_max_abs_error": 3.24249267578125e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 8.121132850646973e-07,
+        "wave_relative_L2_error": 1.5700571793786366e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-curious",
+        "phase_max_abs_error": 1.3768672943115234e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 6.183981895446777e-07,
+        "wave_relative_L2_error": 1.2513789897639072e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-amused",
+        "phase_max_abs_error": 2.9802322387695312e-05,
+        "magnitude_max_abs_error": 1.33514404296875e-05,
+        "wave_max_abs_error": 1.3113021850585938e-06,
+        "wave_relative_L2_error": 1.4261632941270364e-06
+      },
+      {
+        "annotation_id": "six-73ad788e6a2ee721-worried",
+        "phase_max_abs_error": 2.9802322387695312e-05,
+        "magnitude_max_abs_error": 1.1920928955078125e-05,
+        "wave_max_abs_error": 1.255422830581665e-06,
+        "wave_relative_L2_error": 1.6596454770478886e-06
+      },
+      {
+        "annotation_id": "six-cb33565cbf2a1546-angry",
+        "phase_max_abs_error": 2.7179718017578125e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 1.8831342458724976e-06,
+        "wave_relative_L2_error": 1.5414793779200409e-06
+      },
+      {
+        "annotation_id": "six-cb33565cbf2a1546-excited",
+        "phase_max_abs_error": 6.29425048828125e-05,
+        "magnitude_max_abs_error": 1.52587890625e-05,
+        "wave_max_abs_error": 2.4884939193725586e-06,
+        "wave_relative_L2_error": 1.390703232573287e-06
+      },
+      {
+        "annotation_id": "six-cb33565cbf2a1546-sad",
+        "phase_max_abs_error": 5.14984130859375e-05,
+        "magnitude_max_abs_error": 1.52587890625e-05,
+        "wave_max_abs_error": 8.20036802906543e-07,
+        "wave_relative_L2_error": 1.5168709524004953e-06
+      },
+      {
+        "annotation_id": "six-cb33565cbf2a1546-curious",
+        "phase_max_abs_error": 4.076957702636719e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 3.129243850708008e-06,
+        "wave_relative_L2_error": 1.8597861526359338e-06
+      },
+      {
+        "annotation_id": "six-cb33565cbf2a1546-worried",
+        "phase_max_abs_error": 2.574920654296875e-05,
+        "magnitude_max_abs_error": 1.3828277587890625e-05,
+        "wave_max_abs_error": 1.2777745723724365e-06,
+        "wave_relative_L2_error": 1.2576949757203693e-06
+      },
+      {
+        "annotation_id": "six-9df827084d7c1264-angry",
+        "phase_max_abs_error": 3.337860107421875e-05,
+        "magnitude_max_abs_error": 1.1920928955078125e-05,
+        "wave_max_abs_error": 8.642673492431641e-07,
+        "wave_relative_L2_error": 1.1495982334963628e-06
+      },
+      {
+        "annotation_id": "six-9df827084d7c1264-excited",
+        "phase_max_abs_error": 5.817413330078125e-05,
+        "magnitude_max_abs_error": 1.621246337890625e-05,
+        "wave_max_abs_error": 1.0728836059570312e-06,
+        "wave_relative_L2_error": 1.2980549399799202e-06
+      },
+      {
+        "annotation_id": "six-9df827084d7c1264-sad",
+        "phase_max_abs_error": 4.76837158203125e-05,
+        "magnitude_max_abs_error": 1.52587890625e-05,
+        "wave_max_abs_error": 9.238719940185547e-07,
+        "wave_relative_L2_error": 1.3314980833456502e-06
+      },
+      {
+        "annotation_id": "six-9df827084d7c1264-worried",
+        "phase_max_abs_error": 3.814697265625e-05,
+        "magnitude_max_abs_error": 1.52587890625e-05,
+        "wave_max_abs_error": 1.6419216990470886e-06,
+        "wave_relative_L2_error": 1.5214883433145587e-06
+      },
+      {
+        "annotation_id": "six-eaaa0e55a6cdba7a-angry",
+        "phase_max_abs_error": 5.245208740234375e-05,
+        "magnitude_max_abs_error": 1.9073486328125e-05,
+        "wave_max_abs_error": 1.816079020500183e-06,
+        "wave_relative_L2_error": 1.4919344266672852e-06
+      },
+      {
+        "annotation_id": "six-eaaa0e55a6cdba7a-excited",
+        "phase_max_abs_error": 4.76837158203125e-05,
+        "magnitude_max_abs_error": 1.430511474609375e-05,
+        "wave_max_abs_error": 2.3264437913894653e-06,
+        "wave_relative_L2_error": 1.575078044879774e-06
+      },
+      {
+        "annotation_id": "six-eaaa0e55a6cdba7a-sad",
+        "phase_max_abs_error": 6.902217864990234e-05,
+        "magnitude_max_abs_error": 1.9073486328125e-05,
+        "wave_max_abs_error": 4.980713129043579e-06,
+        "wave_relative_L2_error": 2.5390675091330195e-06
+      },
+      {
+        "annotation_id": "six-eaaa0e55a6cdba7a-curious",
+        "phase_max_abs_error": 4.673004150390625e-05,
+        "magnitude_max_abs_error": 1.33514404296875e-05,
+        "wave_max_abs_error": 2.4847686290740967e-06,
+        "wave_relative_L2_error": 1.6627719787720707e-06
+      },
+      {
+        "annotation_id": "six-eaaa0e55a6cdba7a-worried",
+        "phase_max_abs_error": 4.38690185546875e-05,
+        "magnitude_max_abs_error": 1.2874603271484375e-05,
+        "wave_max_abs_error": 1.0728836059570312e-06,
+        "wave_relative_L2_error": 1.1697801483023795e-06
+      },
+      {
+        "annotation_id": "six-cf3761d0526df76e-sad",
+        "phase_max_abs_error": 3.147125244140625e-05,
+        "magnitude_max_abs_error": 1.239776611328125e-05,
+        "wave_max_abs_error": 8.642673492431641e-07,
+        "wave_relative_L2_error": 1.4720975514137535e-06
+      }
+    ],
+    "double_arithmetic_on_stored_float32_weights": {
+      "phase_max_abs_error": 1.506101403592197e-07,
+      "magnitude_max_abs_error": 1.2712323771424394e-07
+    }
+  },
+  "correction": "Float32 phase tolerance changed from5e-5 to1e-4 after double-arithmetic and waveform checks. Waveform2e-5 absolute tolerance retained, plus1e-5 relativeL2 bound. Original failed preflight source and results retained.",
+  "initializers": [
+    {
+      "method": "uniform integer Net2Wider-style replication with cancelling outgoing-column noise",
+      "source_checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
+      "factor": 2,
+      "noise_fraction": 0.01,
+      "seed": 73,
+      "source_parameters": 743298,
+      "target_parameters": 2534146,
+      "source_code_sha256": "32ad79ae8b8ceb667c08240d8a7ecf7126b5c15770413e5c9e96274424c304d4",
+      "checks": [
+        {
+          "annotation_id": "six-ae063e3856d30b6e-angry",
+          "wave_max_abs_delta": 1.3355165719985962e-06,
+          "wave_relative_L2_delta": 1.20898948807735e-06,
+          "magnitude_max_abs_delta": 1.0967254638671875e-05,
+          "phase_max_abs_delta": 2.3365020751953125e-05
+        },
+        {
+          "annotation_id": "six-ae063e3856d30b6e-excited",
+          "wave_max_abs_delta": 8.940696716308594e-07,
+          "wave_relative_L2_delta": 1.0904343525908189e-06,
+          "magnitude_max_abs_delta": 1.2874603271484375e-05,
+          "phase_max_abs_delta": 1.71661376953125e-05
+        },
+        {
+          "annotation_id": "six-ae063e3856d30b6e-curious",
+          "wave_max_abs_delta": 9.052455425262451e-07,
+          "wave_relative_L2_delta": 1.2073491006958648e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 4.100799560546875e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-angry",
+          "wave_max_abs_delta": 8.717179298400879e-07,
+          "wave_relative_L2_delta": 1.0943248298644903e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 2.0503997802734375e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-excited",
+          "wave_max_abs_delta": 5.861511453986168e-07,
+          "wave_relative_L2_delta": 1.0042379017249914e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 1.3828277587890625e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-sad",
+          "wave_max_abs_delta": 4.069879651069641e-07,
+          "wave_relative_L2_delta": 1.0792700777528808e-06,
+          "magnitude_max_abs_delta": 1.049041748046875e-05,
+          "phase_max_abs_delta": 1.430511474609375e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-curious",
+          "wave_max_abs_delta": 5.736947059631348e-07,
+          "wave_relative_L2_delta": 1.1851165027110255e-06,
+          "magnitude_max_abs_delta": 1.049041748046875e-05,
+          "phase_max_abs_delta": 1.8298625946044922e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-amused",
+          "wave_max_abs_delta": 9.238719940185547e-07,
+          "wave_relative_L2_delta": 1.1790737062256085e-06,
+          "magnitude_max_abs_delta": 1.2874603271484375e-05,
+          "phase_max_abs_delta": 3.528594970703125e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-worried",
+          "wave_max_abs_delta": 7.078051567077637e-07,
+          "wave_relative_L2_delta": 1.1694085060298676e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 2.0742416381835938e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-angry",
+          "wave_max_abs_delta": 1.1324882507324219e-06,
+          "wave_relative_L2_delta": 1.0512349035707302e-06,
+          "magnitude_max_abs_delta": 1.049041748046875e-05,
+          "phase_max_abs_delta": 1.4424324035644531e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-excited",
+          "wave_max_abs_delta": 1.3485550880432129e-06,
+          "wave_relative_L2_delta": 1.0009721336246002e-06,
+          "magnitude_max_abs_delta": 1.049041748046875e-05,
+          "phase_max_abs_delta": 4.1961669921875e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-sad",
+          "wave_max_abs_delta": 4.917383193969727e-07,
+          "wave_relative_L2_delta": 1.2252521628397517e-06,
+          "magnitude_max_abs_delta": 1.049041748046875e-05,
+          "phase_max_abs_delta": 2.44826078414917e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-curious",
+          "wave_max_abs_delta": 2.5480985641479492e-06,
+          "wave_relative_L2_delta": 1.67728285305202e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 3.62396240234375e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-worried",
+          "wave_max_abs_delta": 1.3764947652816772e-06,
+          "wave_relative_L2_delta": 1.2653787280214601e-06,
+          "magnitude_max_abs_delta": 1.0967254638671875e-05,
+          "phase_max_abs_delta": 1.71661376953125e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-angry",
+          "wave_max_abs_delta": 1.3932585716247559e-06,
+          "wave_relative_L2_delta": 1.2018944062219816e-06,
+          "magnitude_max_abs_delta": 1.1920928955078125e-05,
+          "phase_max_abs_delta": 3.337860107421875e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-excited",
+          "wave_max_abs_delta": 9.08970832824707e-07,
+          "wave_relative_L2_delta": 1.1308648026897572e-06,
+          "magnitude_max_abs_delta": 1.0967254638671875e-05,
+          "phase_max_abs_delta": 3.24249267578125e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-sad",
+          "wave_max_abs_delta": 1.087784767150879e-06,
+          "wave_relative_L2_delta": 1.1019712928828085e-06,
+          "magnitude_max_abs_delta": 1.4781951904296875e-05,
+          "phase_max_abs_delta": 4.482269287109375e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-worried",
+          "wave_max_abs_delta": 1.0244548320770264e-06,
+          "wave_relative_L2_delta": 1.3279626500661834e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 2.574920654296875e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-angry",
+          "wave_max_abs_delta": 2.4959444999694824e-06,
+          "wave_relative_L2_delta": 1.5325221056627925e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 3.62396240234375e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-excited",
+          "wave_max_abs_delta": 1.7583370208740234e-06,
+          "wave_relative_L2_delta": 1.3306251958056237e-06,
+          "magnitude_max_abs_delta": 1.2874603271484375e-05,
+          "phase_max_abs_delta": 4.9591064453125e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-sad",
+          "wave_max_abs_delta": 1.341104507446289e-06,
+          "wave_relative_L2_delta": 1.3492808648152277e-06,
+          "magnitude_max_abs_delta": 1.2874603271484375e-05,
+          "phase_max_abs_delta": 4.029273986816406e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-curious",
+          "wave_max_abs_delta": 1.1175870895385742e-06,
+          "wave_relative_L2_delta": 1.249165620720305e-06,
+          "magnitude_max_abs_delta": 1.811981201171875e-05,
+          "phase_max_abs_delta": 6.103515625e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-worried",
+          "wave_max_abs_delta": 1.3932585716247559e-06,
+          "wave_relative_L2_delta": 1.1835539908133796e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 2.6702880859375e-05
+        },
+        {
+          "annotation_id": "six-cf3761d0526df76e-sad",
+          "wave_max_abs_delta": 1.3746321201324463e-06,
+          "wave_relative_L2_delta": 1.6404591178798e-06,
+          "magnitude_max_abs_delta": 1.1920928955078125e-05,
+          "phase_max_abs_delta": 3.814697265625e-05
+        }
+      ],
+      "limitations": "Near-equal initial behavior does not make optimization dynamics identical; Adam and wider parameterization can change effective learning rates.",
+      "prior_art": "https://arxiv.org/abs/1511.05641",
+      "checkpoint_sha256": "4cc18a45c73c7865a03db1fda48d65ee9cfdd5fc1413964d59a2c830e6d8a1a0"
+    },
+    {
+      "method": "uniform integer Net2Wider-style replication with cancelling outgoing-column noise",
+      "source_checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
+      "factor": 3,
+      "noise_fraction": 0.01,
+      "seed": 73,
+      "source_parameters": 743298,
+      "target_parameters": 5373570,
+      "source_code_sha256": "32ad79ae8b8ceb667c08240d8a7ecf7126b5c15770413e5c9e96274424c304d4",
+      "checks": [
+        {
+          "annotation_id": "six-ae063e3856d30b6e-angry",
+          "wave_max_abs_delta": 1.8030405044555664e-06,
+          "wave_relative_L2_delta": 1.368268840451492e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 3.528594970703125e-05
+        },
+        {
+          "annotation_id": "six-ae063e3856d30b6e-excited",
+          "wave_max_abs_delta": 9.834766387939453e-07,
+          "wave_relative_L2_delta": 1.2688135484495433e-06,
+          "magnitude_max_abs_delta": 1.1444091796875e-05,
+          "phase_max_abs_delta": 2.193450927734375e-05
+        },
+        {
+          "annotation_id": "six-ae063e3856d30b6e-curious",
+          "wave_max_abs_delta": 2.298504114151001e-06,
+          "wave_relative_L2_delta": 1.805892793527164e-06,
+          "magnitude_max_abs_delta": 1.71661376953125e-05,
+          "phase_max_abs_delta": 4.9591064453125e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-angry",
+          "wave_max_abs_delta": 2.518296241760254e-06,
+          "wave_relative_L2_delta": 1.911240133267711e-06,
+          "magnitude_max_abs_delta": 1.430511474609375e-05,
+          "phase_max_abs_delta": 2.9087066650390625e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-excited",
+          "wave_max_abs_delta": 7.748603820800781e-07,
+          "wave_relative_L2_delta": 1.2152798944953247e-06,
+          "magnitude_max_abs_delta": 1.621246337890625e-05,
+          "phase_max_abs_delta": 4.9591064453125e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-sad",
+          "wave_max_abs_delta": 8.121132850646973e-07,
+          "wave_relative_L2_delta": 1.5700571793786366e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 3.24249267578125e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-curious",
+          "wave_max_abs_delta": 6.183981895446777e-07,
+          "wave_relative_L2_delta": 1.2513789897639072e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 1.3768672943115234e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-amused",
+          "wave_max_abs_delta": 1.3113021850585938e-06,
+          "wave_relative_L2_delta": 1.4261632941270364e-06,
+          "magnitude_max_abs_delta": 1.33514404296875e-05,
+          "phase_max_abs_delta": 2.9802322387695312e-05
+        },
+        {
+          "annotation_id": "six-73ad788e6a2ee721-worried",
+          "wave_max_abs_delta": 1.255422830581665e-06,
+          "wave_relative_L2_delta": 1.6596454770478886e-06,
+          "magnitude_max_abs_delta": 1.1920928955078125e-05,
+          "phase_max_abs_delta": 2.9802322387695312e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-angry",
+          "wave_max_abs_delta": 1.8831342458724976e-06,
+          "wave_relative_L2_delta": 1.5414793779200409e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 2.7179718017578125e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-excited",
+          "wave_max_abs_delta": 2.4884939193725586e-06,
+          "wave_relative_L2_delta": 1.390703232573287e-06,
+          "magnitude_max_abs_delta": 1.52587890625e-05,
+          "phase_max_abs_delta": 6.29425048828125e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-sad",
+          "wave_max_abs_delta": 8.20036802906543e-07,
+          "wave_relative_L2_delta": 1.5168709524004953e-06,
+          "magnitude_max_abs_delta": 1.52587890625e-05,
+          "phase_max_abs_delta": 5.14984130859375e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-curious",
+          "wave_max_abs_delta": 3.129243850708008e-06,
+          "wave_relative_L2_delta": 1.8597861526359338e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 4.076957702636719e-05
+        },
+        {
+          "annotation_id": "six-cb33565cbf2a1546-worried",
+          "wave_max_abs_delta": 1.2777745723724365e-06,
+          "wave_relative_L2_delta": 1.2576949757203693e-06,
+          "magnitude_max_abs_delta": 1.3828277587890625e-05,
+          "phase_max_abs_delta": 2.574920654296875e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-angry",
+          "wave_max_abs_delta": 8.642673492431641e-07,
+          "wave_relative_L2_delta": 1.1495982334963628e-06,
+          "magnitude_max_abs_delta": 1.1920928955078125e-05,
+          "phase_max_abs_delta": 3.337860107421875e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-excited",
+          "wave_max_abs_delta": 1.0728836059570312e-06,
+          "wave_relative_L2_delta": 1.2980549399799202e-06,
+          "magnitude_max_abs_delta": 1.621246337890625e-05,
+          "phase_max_abs_delta": 5.817413330078125e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-sad",
+          "wave_max_abs_delta": 9.238719940185547e-07,
+          "wave_relative_L2_delta": 1.3314980833456502e-06,
+          "magnitude_max_abs_delta": 1.52587890625e-05,
+          "phase_max_abs_delta": 4.76837158203125e-05
+        },
+        {
+          "annotation_id": "six-9df827084d7c1264-worried",
+          "wave_max_abs_delta": 1.6419216990470886e-06,
+          "wave_relative_L2_delta": 1.5214883433145587e-06,
+          "magnitude_max_abs_delta": 1.52587890625e-05,
+          "phase_max_abs_delta": 3.814697265625e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-angry",
+          "wave_max_abs_delta": 1.816079020500183e-06,
+          "wave_relative_L2_delta": 1.4919344266672852e-06,
+          "magnitude_max_abs_delta": 1.9073486328125e-05,
+          "phase_max_abs_delta": 5.245208740234375e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-excited",
+          "wave_max_abs_delta": 2.3264437913894653e-06,
+          "wave_relative_L2_delta": 1.575078044879774e-06,
+          "magnitude_max_abs_delta": 1.430511474609375e-05,
+          "phase_max_abs_delta": 4.76837158203125e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-sad",
+          "wave_max_abs_delta": 4.980713129043579e-06,
+          "wave_relative_L2_delta": 2.5390675091330195e-06,
+          "magnitude_max_abs_delta": 1.9073486328125e-05,
+          "phase_max_abs_delta": 6.902217864990234e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-curious",
+          "wave_max_abs_delta": 2.4847686290740967e-06,
+          "wave_relative_L2_delta": 1.6627719787720707e-06,
+          "magnitude_max_abs_delta": 1.33514404296875e-05,
+          "phase_max_abs_delta": 4.673004150390625e-05
+        },
+        {
+          "annotation_id": "six-eaaa0e55a6cdba7a-worried",
+          "wave_max_abs_delta": 1.0728836059570312e-06,
+          "wave_relative_L2_delta": 1.1697801483023795e-06,
+          "magnitude_max_abs_delta": 1.2874603271484375e-05,
+          "phase_max_abs_delta": 4.38690185546875e-05
+        },
+        {
+          "annotation_id": "six-cf3761d0526df76e-sad",
+          "wave_max_abs_delta": 8.642673492431641e-07,
+          "wave_relative_L2_delta": 1.4720975514137535e-06,
+          "magnitude_max_abs_delta": 1.239776611328125e-05,
+          "phase_max_abs_delta": 3.147125244140625e-05
+        }
+      ],
+      "limitations": "Near-equal initial behavior does not make optimization dynamics identical; Adam and wider parameterization can change effective learning rates.",
+      "prior_art": "https://arxiv.org/abs/1511.05641",
+      "checkpoint_sha256": "fff1290d5164aef88a2a149ba3d69b6ce5798353800c4ff702183a0879324af4"
+    }
+  ]
+}
