@@ -1,0 +1,118 @@
+{
+  "status": "awaiting_human_listening_review",
+  "code_commit": "dec226b94e57ec02430e4c302bf2d7876559e878",
+  "scope": "Matched decoder-only local fine-tunes from H with recorded80-bin log-power input. Not free-running TTS, completed5M integration, architecture novelty or verified perceptual improvement.",
+  "hypotheses": [
+    "Teacher coefficient imitation and frozen magnitudes might prevent useful joint adaptation.",
+    "Joint waveform adversarial training might reduce robotic artifacts beyond joint reconstruction alone."
+  ],
+  "decoder_parameters": 743298,
+  "additional_deployed_parameters": 0,
+  "critic_weights_at_inference": false,
+  "vocos_called_for_new_clips": false,
+  "training": {
+    "readings": 881,
+    "development_validation_readings": 24,
+    "paired_updates": 579,
+    "same_parent_sha256": "1634a7caf0ff6472b4962b9ea30e6c79d55f61f7225e6363c13ad53b6f1c492a",
+    "same_final_sampler_and_torch_rng_states": true,
+    "initial_weights": "H",
+    "cpu_threads": 4,
+    "generator_device": "mps",
+    "critic_device": "cpu",
+    "results": {
+      "S": {
+        "status": "awaiting_listening_review",
+        "step": 579,
+        "parent_updates": 2000,
+        "lineage_total_updates": 3988,
+        "seconds": 30.438790541000344,
+        "decoder_parameters": 743298,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.2269402245680492,
+          "mel": 0.3436705805361271
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "joint-reconstruction",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
+        "stop_reason": "step_limit"
+      },
+      "T": {
+        "status": "awaiting_listening_review",
+        "step": 579,
+        "parent_updates": 2000,
+        "lineage_total_updates": 3988,
+        "seconds": 901.7918086669997,
+        "decoder_parameters": 743298,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.2417016923427582,
+          "mel": 0.3438355090717475
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "joint-adversarial",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "90509c5a19d5af8de98d6aef0768fc4fae56c5aaf0e9e20e23166ae9844973cd",
+        "stop_reason": "time_limit"
+      }
+    }
+  },
+  "comparison": "T did not improve aggregate reconstruction metrics over S: their mel errors are nearly equal, and S has lower STFT error. Listening is needed to assess robotic quality.",
+  "calibration_records": "darian-joint-calibration-results.json",
+  "gan_measurements": {
+    "logged_updates": 26,
+    "balance_space": "full trainable generator parameters",
+    "target_ratio": 0.1,
+    "ramp_updates": 200,
+    "all_logged_realized_ratios_within_1e_6_of_requested": true,
+    "logged_scale_cap_hits": 0,
+    "meaning": "Gradient norm contribution before shared clipping, not Adam update ratio or naturalness."
+  },
+  "checks": {
+    "trainer_tests": 13,
+    "decoder_tests": 6,
+    "Vocos_import_blocked_during_new_render": true,
+    "paired579_update_exports": true,
+    "exact_previous_H_I_B_audio": true,
+    "all24_validation_feature_hashes_verified": true,
+    "verified_WAVs": 24,
+    "HTTP_page_and_S_T_WAVs": true,
+    "original_H_checkpoint_unchanged": true,
+    "model_and_renderer_source_bound": true,
+    "review": "Read-only Codex reviewer found no critical or important code issues. No cross-vendor review was performed."
+  },
+  "diagnosis": {
+    "readings": 24,
+    "recording_roundtrip_max_abs_error": 1.7881393432617188e-07,
+    "sign_inversion_power_max_delta": 0.0,
+    "meaning": "Roundtrip and phase non-uniqueness checks passed. Spectrum consistency is not a naturalness score."
+  },
+  "training_cost_comparison": {
+    "T_seconds": 901.7918086669997,
+    "S_seconds": 30.438790541000344,
+    "ratio": 29.626400807624307,
+    "limitation": "One local matched run including validation/checkpointing. GAN training was more expensive; small inference size does not imply cheap training."
+  },
+  "external_spending_usd": 0,
+  "full_5m_pipeline_built": false,
+  "listening_url": "http://127.0.0.1:18789/joint-training/",
+  "preview_manifest_sha256": "5032f4afdb52ab91678032707da1359329a09086f2d71e3889bbb23227f8e687",
+  "prior_art": [
+    "https://github.com/gemelo-ai/vocos/blob/main/vocos/experiment.py",
+    "https://arxiv.org/html/2607.24323v1#S5.SS2"
+  ]
+}
