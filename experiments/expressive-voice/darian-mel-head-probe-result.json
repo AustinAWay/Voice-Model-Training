@@ -1,0 +1,97 @@
+{
+  "status": "fit_complete_awaiting_human_listening",
+  "experiment": "Frozen acoustic backbone; linear frequency-shape readout probes",
+  "url": "http://127.0.0.1:18789/mel-head-probe/",
+  "training_rows": 881,
+  "training_text_overlap_with_validation": 0,
+  "validation_rows": 24,
+  "elapsed_seconds": 71.5174227499956,
+  "corpus_ridge": 0.0001,
+  "sentence_ridge": 1e-06,
+  "head_parameters": 15440,
+  "probe_only_extra_neural_parameters": 15440,
+  "sandbox_modified": false,
+  "decoder_modified": false,
+  "validation_mean_per_utterance_normalized_log_shape_MAE": {
+    "predicted_prosody": {
+      "original": 1.5567847341299057,
+      "corpus_head": 1.5535350392262142
+    },
+    "recorded_prosody": {
+      "original": 1.4992876797914505,
+      "corpus_head": 1.5055658519268036
+    }
+  },
+  "curious": {
+    "id": "six-73ad788e6a2ee721-curious",
+    "conditions": {
+      "predicted_prosody": {
+        "original": {
+          "log_power_MAE": 1.40937077999115,
+          "normalized_shape_MAE": 1.5549354553222656
+        },
+        "corpus_head": {
+          "log_power_MAE": 1.3734792470932007,
+          "normalized_shape_MAE": 1.5600227117538452
+        }
+      },
+      "recorded_prosody": {
+        "original": {
+          "log_power_MAE": 1.342563509941101,
+          "normalized_shape_MAE": 1.5155320167541504
+        },
+        "corpus_head": {
+          "log_power_MAE": 1.301061987876892,
+          "normalized_shape_MAE": 1.533158779144287
+        }
+      }
+    }
+  },
+  "sentence_memorization_probe": {
+    "log_power_MAE": 1.0244412422180176,
+    "normalized_shape_MAE": 0.3319125175476074
+  },
+  "clips": {
+    "19": {
+      "file": "clip-19.wav",
+      "sha256": "31fbbf31097174bcbd18dd8fc7c373b95ae7d64b188823d47c061876e79ab4c5",
+      "seconds": 3.445333333333333,
+      "raw_peak": 0.42372530698776245,
+      "gain": 1.5504690375681023
+    },
+    "20": {
+      "file": "clip-20.wav",
+      "sha256": "83ce3e7cfadc50f37171453d570f2ef93195ecbb7cdc267f009b6e1ac475adad",
+      "seconds": 3.445333333333333,
+      "raw_peak": 0.7224707007408142,
+      "gain": 1.0154454342001507
+    },
+    "21": {
+      "file": "clip-21.wav",
+      "sha256": "c042665764118c8421d6b65ef0f693d7f9c50bec1973d7a3f065cb037d0404aa",
+      "seconds": 3.4346666666666668,
+      "raw_peak": 0.6631224155426025,
+      "gain": 1.1132538260172549
+    }
+  },
+  "finding": "A training-corpus-only linear shape readout did not materially reduce validation shape error. A linear readout fitted to the exact diagnostic sentence reduces its oracle-prosody shape error from1.5155to0.3319; perceived quality awaits listening. This does not establish head-only repair or generalization.",
+  "limitations": [
+    "Sentence probe fits the exact rated validation sentence; it tests memorization only.",
+    "Corpus probe uses training rows only, but the base performer already used its own validation for development.",
+    "Squared log-shape regression is a diagnostic, not an optimal perceptual training objective.",
+    "Recorded timing/prosody controls do not demonstrate autonomous text synthesis.",
+    "Decoder10 was trained on the rated sentence; arbitrary-text decoder quality is unproven."
+  ],
+  "verification": {
+    "two_behavior_tests_passed": true,
+    "prior_level_shape_behavior_test_passed": true,
+    "three_audio_hashes_finite_24k_mono_HTTP_verified": true,
+    "frozen_acoustic_extraction_reproduced_prior_oracle_feature_error": true
+  },
+  "checkpoint_sha256": {
+    "sentence-only-shape-head.pt": "f572f20c79889ba77fea6215d753d55b0a33f7b0b0d30c9908444ff5652fb37e",
+    "corpus-shape-head.pt": "09c51b9006ab21933a5abadaeacc0b2125eb8aad8da04760378b4acaa6cedc36"
+  },
+  "results_sha256": "e02598ae0ee0b929bd3a9a7ae72d81fb0a35484d5e3876904d1a376cb57c6802",
+  "metadata_correction": "Original embedded added_inference_parameters=0 field corrected by preserved metadata-correction.json; probe uses original power head plus new shape head,15440additional diagnostic parameters. Runtime sandbox stays unchanged."
+}

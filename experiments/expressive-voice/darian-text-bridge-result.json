@@ -1,5 +1,5 @@
 {
-  "status": "controls_rendered_awaiting_listening",
+  "status": "human_reviewed_frequency_shape_rescue",
   "sandbox_human_feedback": {
     "quote": "It sounds super, super, super robotic!",
     "scope": "Full typed-text sandbox; user did not supply a per-decoder/style rating."
@@ -75,7 +75,7 @@
     "underlying_inference_model_data_config_code_identical_between_original_b108_and_current_8ecb": true,
     "browser_showed_six_correctly_labeled_controls": true
   },
-  "finding": "Original source-filter renderer consumes explicitF0; the replacement uses the auxiliary80-bin mel prediction and ignores the separateF0 argument. Correct timing/prosody does not eliminate acoustic-feature prediction errors. Whether those residual errors are the dominant audible cause awaits the controlled listening comparison.",
+  "finding": "Restoring recording-derived normalized frequency shape (16), while keeping predicted per-frame total mel power, nearly restores the accepted recorded-feature control (13). Restoring only total mel power (15) fails, as do correct timing/prosody (14). Frequency-shape prediction is the dominant audible defect in this controlled sentence. This does not yet isolate acoustic backbone versus mel head or establish an unseen-text fix.",
   "not_proven": [
     "Every upstream module is bad.",
     "Decoder10works well on arbitrary unseen mel features.",
@@ -83,5 +83,19 @@
   ],
   "url": "http://127.0.0.1:18789/text-bridge-controls/",
   "training_performed": false,
-  "code_commit": "26ebd55a0e497254071ba3a56d0cb8746ea22944"
+  "code_commit": "26ebd55a0e497254071ba3a56d0cb8746ea22944",
+  "human_feedback": {
+    "quote": "clip 16 is right behond clip 13. the rest are compelte ass.",
+    "ranking": [
+      "13",
+      "16"
+    ],
+    "rejected": [
+      "14",
+      "18",
+      "17",
+      "15"
+    ],
+    "scope": "One Curious development sentence, frozen accepted decoder10; no numeric rating inferred."
+  }
 }
