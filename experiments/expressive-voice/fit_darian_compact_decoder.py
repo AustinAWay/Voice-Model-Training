@@ -1,13 +1,14 @@
 """Local, resumable decoder-only fit. Existing performer weights are never loaded.
 
-New architecture needs a dedicated loop; reuse the project's Tiny-Voca spectral
-loss and atomic checkpoint helper. Vocos is frozen and used for training targets
-only. Recorded waves provide the reconstruction targets. No network calls.
+Joint objectives use recordings alone and train magnitude and phase together.
+Legacy objectives retain frozen Vocos coefficient targets. Critics are training
+only. FFT synthesis, spectral loss and critics stay on CPU. No network calls.
 """
 import argparse
 from collections import OrderedDict
 import fcntl
 import hashlib
+import inspect
 import json
 import math
 from pathlib import Path
@@ -18,7 +19,7 @@ import time
 import torch
 from torch.nn import functional as F
 from darian_compact_decoder import CompactDecoder
-from tiny_voca.losses import SpectralLoss
+from tiny_voca.losses import SpectralLoss, Discriminators, discriminator_loss, generator_gan_loss
 from tiny_voca.train import atomic_save
 
 
@@ -30,19 +31,63 @@ def feature_inventory(corpus, rows):
     return {name:sha(corpus/'features'/name) for name in sorted({r['path'] for r in rows})}
 
 
-def save_checkpoint(path, model, optimizer, rng, step, recipe):
-    atomic_save(dict(config=model.config, model=model.state_dict(), optimizer=optimizer.state_dict(),
-                     rng=rng.getstate(), torch_rng=torch.get_rng_state(), step=step, recipe=recipe), Path(path))
+def save_checkpoint(path, model, optimizer, rng, step, recipe, critics=None, critic_optimizer=None):
+    if shutil.disk_usage(Path(path).parent).free < 5*1024**3:
+        raise RuntimeError('Less than 5 GiB free; stopping without pruning data')
+    state=dict(config=model.config, model=model.state_dict(), optimizer=optimizer.state_dict(),
+               rng=rng.getstate(), torch_rng=torch.get_rng_state(), step=step, recipe=recipe)
+    if critics is not None:
+        state.update(critics=critics.state_dict(), critic_optimizer=critic_optimizer.state_dict())
+    if next(model.parameters()).device.type == 'mps':
+        state['mps_rng']=torch.mps.get_rng_state()
+    atomic_save(state, Path(path))
 
 
-def restore_checkpoint(path, model, optimizer, rng, recipe):
+def restore_checkpoint(path, model, optimizer, rng, recipe, critics=None, critic_optimizer=None):
     state=torch.load(path,map_location='cpu',weights_only=True)
     if state['recipe'] != recipe:
         raise ValueError('Checkpoint recipe differs from requested recipe')
     model.load_state_dict(state['model'],strict=True)
     optimizer.load_state_dict(state['optimizer'])
+    if critics is not None:
+        critics.load_state_dict(state['critics'],strict=True)
+        critic_optimizer.load_state_dict(state['critic_optimizer'])
     rng.setstate(state['rng']);torch.set_rng_state(state['torch_rng'])
+    if 'mps_rng' in state and next(model.parameters()).device.type == 'mps':
+        torch.mps.set_rng_state(state['mps_rng'])
     return state['step']
+
+
+JOINT_OBJECTIVES=('joint-reconstruction','joint-adversarial')
+
+
+class Recordings:
+    """Bounded feature cache for objectives using only the recorded wave."""
+    bytes=0
+
+    def __init__(self, corpus):
+        self.corpus=corpus
+        self.loaded=OrderedDict()
+
+    def get(self, row):
+        key=row['path']
+        if key not in self.loaded:
+            self.loaded[key]=torch.load(self.corpus/'features'/key,map_location='cpu',weights_only=True)
+        self.loaded.move_to_end(key)
+        while len(self.loaded)>32:
+            self.loaded.popitem(last=False)
+        return self.loaded[key]
+
+
+def make_critics(objective):
+    if objective != 'joint-adversarial':
+        return None,None
+    # Critic initialization must not change the paired generator RNG sequence.
+    # The spectrogram critics perform complex FFTs unsupported by MPS.
+    with torch.random.fork_rng(devices=[]):
+        critics=Discriminators().cpu()
+    optimizer=torch.optim.AdamW(critics.parameters(),lr=.0002,betas=(.8,.99),weight_decay=.01)
+    return critics,optimizer
 
 
 class Targets:
@@ -111,7 +156,9 @@ def phase_terms(prediction, target, weights):
     return result
 
 
-def loss_step(model, samples, rng, spectral, device, width=64, phase_only=False):
+def loss_step(model, samples, rng, spectral, device, width=64, phase_only=False,
+              objective='legacy', return_auxiliary=False):
+    joint=objective in JOINT_OBJECTIVES
     width=min(width,min(len(x['mel']) for x in samples))
     # Each crop carries the complete 27-frame receptive field on both sides.
     # Variable context avoids inventing padded frame positions at recording edges.
@@ -125,27 +172,91 @@ def loss_step(model, samples, rng, spectral, device, width=64, phase_only=False)
         context_wave=model.render(mag.cpu(),p.cpu())
         generated_waves.append(context_wave[:,j*256:(j+width)*256])
         magnitude.append(mag[:,:,j:j+width+1].cpu());phase.append(p[:,:,j:j+width+1].cpu())
-        targets.append(item['logmag'][None,:,start:start+width+1]);angles.append(item['phase'][None,:,start:start+width+1])
+        if not joint:
+            targets.append(item['logmag'][None,:,start:start+width+1]);angles.append(item['phase'][None,:,start:start+width+1])
         waves.append(item['wave'][None,start*256:(start+width)*256])
         if phase_only:
             voice=item['prosody'][None,start:min(n,start+width+1),1]
             weighted.append(phase_weights(targets[-1],voice))
-    mag,p=torch.cat(magnitude),torch.cat(phase)
-    desired,angle=torch.cat(targets),torch.cat(angles)
-    weights=torch.cat(weighted) if phase_only else desired.exp().pow(.3).clamp(.05,4)
-    phase_errors=phase_terms(p,angle,weights)
-    phase_loss=phase_errors['phase']
-    fourier=(mag-desired).abs().mean()
     generated=torch.cat(generated_waves)
     original=torch.cat(waves)
     stft,mel=spectral(generated,original,torch.full((len(samples),),width*256,dtype=torch.long))
-    loss=(20*phase_loss+10*phase_errors['phase_advance']+5*phase_errors['group_delay']+2*stft+10*mel
-          if phase_only else 2*fourier+2*phase_loss+2*stft+10*mel)
-    terms=dict(fourier=float(fourier.detach()),phase=float(phase_loss.detach()),
-               stft=float(stft.detach()),mel=float(mel.detach()))
-    if phase_only:
-        terms.update({key:float(value.detach()) for key,value in phase_errors.items()})
+    reconstruction=2*stft+10*mel
+    terms=dict(stft=float(stft.detach()),mel=float(mel.detach()))
+    if joint:
+        loss=reconstruction
+    else:
+        mag,p=torch.cat(magnitude),torch.cat(phase)
+        desired,angle=torch.cat(targets),torch.cat(angles)
+        weights=torch.cat(weighted) if phase_only else desired.exp().pow(.3).clamp(.05,4)
+        phase_errors=phase_terms(p,angle,weights)
+        phase_loss=phase_errors['phase']
+        fourier=(mag-desired).abs().mean()
+        loss=(20*phase_loss+10*phase_errors['phase_advance']+5*phase_errors['group_delay']+2*stft+10*mel
+              if phase_only else 2*fourier+2*phase_loss+2*stft+10*mel)
+        terms.update(fourier=float(fourier.detach()),phase=float(phase_loss.detach()))
+        if phase_only:
+            terms.update({key:float(value.detach()) for key,value in phase_errors.items()})
+    if return_auxiliary:
+        return loss,terms,dict(wave=generated,real=original,reconstruction=reconstruction)
     return loss,terms
+
+
+def optimize_step(model, optimizer, samples, rng, spectral, device, step=0,
+                  objective='legacy', phase_only=False, critics=None, critic_optimizer=None,
+                  gan_ramp=200, gan_ratio=.5, gan_scale_max=100., width=64):
+    optimizer.zero_grad(set_to_none=True)
+    loss,terms,auxiliary=loss_step(model,samples,rng,spectral,device,width,phase_only,
+                                 objective,return_auxiliary=True)
+    if objective == 'joint-adversarial':
+        if critics is None or critic_optimizer is None:
+            raise ValueError('Adversarial objective requires critics and their optimizer')
+        ramp=min(1.,(step+1)/max(gan_ramp,1))
+        for group in critic_optimizer.param_groups:
+            group['lr']=.0002*ramp
+        wave,real=auxiliary['wave'],auxiliary['real']
+        critic_optimizer.zero_grad(set_to_none=True)
+        d_loss=discriminator_loss(critics(real),critics(wave.detach()))
+        if not torch.isfinite(d_loss):
+            raise FloatingPointError('Non-finite discriminator loss')
+        d_loss.backward()
+        critic_grad=torch.nn.utils.clip_grad_norm_(critics.parameters(),10,error_if_nonfinite=True)
+        critic_optimizer.step()
+        critics.requires_grad_(False)
+        try:
+            with torch.no_grad():
+                real_features=critics(real)
+            adversarial,matching=generator_gan_loss(real_features,critics(wave))
+            gan=adversarial+2*matching
+            reconstruction_gradient=torch.autograd.grad(auxiliary['reconstruction'],wave,retain_graph=True)[0]
+            gan_gradient=torch.autograd.grad(gan,wave,retain_graph=True)[0]
+            rec_norm=reconstruction_gradient.norm()
+            gan_norm=gan_gradient.norm()
+            requested=gan_ratio*ramp
+            scale=(requested*rec_norm/gan_norm.clamp_min(1e-12)).clamp(max=gan_scale_max).detach()
+            loss=loss+scale*gan
+            terms.update(discriminator=float(d_loss.detach()),adversarial=float(adversarial.detach()),
+                         feature_matching=float(matching.detach()),gan_scale=float(scale),gan_ramp=ramp,
+                         reconstruction_wave_grad_norm=float(rec_norm),gan_wave_grad_norm=float(gan_norm),
+                         gan_gradient_ratio_requested=requested,
+                         gan_gradient_ratio_realized=float(scale*gan_norm/rec_norm.clamp_min(1e-12)),
+                         gan_scale_capped=bool(scale>=gan_scale_max),
+                         critic_grad_norm=float(critic_grad),critic_learning_rate=.0002*ramp)
+            if not torch.isfinite(loss):
+                raise FloatingPointError('Non-finite training loss')
+            loss.backward()
+        finally:
+            critics.requires_grad_(True)
+    else:
+        if not torch.isfinite(loss):
+            raise FloatingPointError('Non-finite training loss')
+        loss.backward()
+    grad=torch.nn.utils.clip_grad_norm_(model.parameters(),10,error_if_nonfinite=True)
+    bins=model.fft//2+1
+    terms.update(magnitude_output_grad_norm=float(model.output.weight.grad[:bins].norm()),
+                 phase_output_grad_norm=float(model.output.weight.grad[bins:].norm()))
+    optimizer.step()
+    return float(loss.detach()),dict(terms,grad_norm=float(grad))
 
 
 def evaluate(model, rows, targets, spectral, device, phase_only=False):
@@ -167,6 +278,7 @@ def evaluate(model, rows, targets, spectral, device, phase_only=False):
 
 def main(args):
     torch.set_num_threads(2);torch.manual_seed(73);rng=random.Random(73)
+    objective=getattr(args,'objective','legacy');joint=objective in JOINT_OBJECTIVES
     args.out.mkdir(parents=True,exist_ok=True)
     if shutil.disk_usage(args.out).free < 5*1024**3:
         raise RuntimeError('Less than 5 GiB free')
@@ -179,7 +291,8 @@ def main(args):
     inventory_sha=hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()
     initial=torch.load(args.init_from,map_location='cpu',weights_only=True) if args.init_from else None
     device=torch.device(args.device)
-    model=CompactDecoder(phase_channels=28 if args.phase_only else 0).to(device);count=sum(p.numel() for p in model.parameters())
+    config=initial['config'] if joint and initial else dict(phase_channels=28 if args.phase_only else 0)
+    model=CompactDecoder(**config).to(device);count=sum(p.numel() for p in model.parameters())
     if count>800000:raise ValueError('Decoder exceeds its 800K parameter budget')
     recipe=dict(kind='phase-only-decoder' if args.phase_only else 'recorded-feature-decoder-only',model=model.config,decoder_parameters=count,
                 input_units='natural log Slaney area-normalized 80-bin mel POWER',sample_rate=24000,hop=256,
@@ -188,10 +301,22 @@ def main(args):
                 parent_updates=initial['step'] if initial else 0,
                 parent_lineage_updates=(initial['step']+initial['recipe'].get('parent_lineage_updates',initial['recipe'].get('parent_updates',0))) if initial else 0,initialization='parent_weights_optimizer_reset' if initial else 'random',
                 training_readings=len(train),validation_readings=len(valid),seed=73,batch=4,crop_frames=64,
-                learning_rate=.0003 if args.phase_only else .0002,weight_decay=0. if args.phase_only else .01,phase_only=args.phase_only,device=args.device,teacher_sha256=sha(args.teacher/'pytorch_model.bin'),
-                teacher_config_sha256=sha(args.teacher/'config.yaml'),model_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
+                learning_rate=.0003 if args.phase_only else .0002,weight_decay=0. if args.phase_only else .01,phase_only=args.phase_only,device=args.device,teacher_sha256=sha(args.teacher/'pytorch_model.bin') if not joint else None,
+                teacher_config_sha256=sha(args.teacher/'config.yaml') if not joint else None,model_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
                 trainer_source_sha256=sha(__file__),performer_training=False,teacher_at_inference=False,
                 full_5m_pipeline=False,loss=('20*voiced_energy_weighted_phase + 10*phase_advance + 5*group_delay + 2*recorded_STFT + 10*recorded_log_mel' if args.phase_only else '2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel'))
+    if joint:
+        recipe.pop('teacher_sha256');recipe.pop('teacher_config_sha256')
+        recipe.update(kind=objective,objective=objective,loss='2*recorded_multiresolution_STFT + 10*recorded_log_mel',
+                      teacher_at_training=False,
+                      tiny_voca_losses_sha256=sha(inspect.getfile(SpectralLoss)),
+                      tiny_voca_train_sha256=sha(inspect.getfile(atomic_save)))
+        if objective == 'joint-adversarial':
+            recipe.update(loss=recipe['loss']+' + gradient_scaled_LSGAN_and_feature_matching',
+                          critics='tiny_voca.losses.Discriminators: 5 period + 3 magnitude spectrogram',
+                          critic_device='cpu',critic_learning_rate=.0002,critic_warmup='linear learning rate',
+                          feature_matching=2.,gan_ramp=args.gan_ramp,gan_ratio=args.gan_ratio,
+                          gan_scale_max=args.gan_scale_max)
     recipe_path=args.out/'recipe.json';last=args.out/'last.pt'
     if recipe_path.exists() and json.loads(recipe_path.read_text())!=recipe:
         raise ValueError('Saved recipe differs; preserve this run and choose another output')
@@ -199,7 +324,8 @@ def main(args):
     (args.out/'feature-manifest.json').write_text(json.dumps(inventory,indent=2)+'\n')
     if args.phase_only:model.enable_phase_training()
     optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=recipe['learning_rate'],betas=(.8,.99),weight_decay=recipe['weight_decay'])
-    step=restore_checkpoint(last,model,optimizer,rng,recipe) if last.exists() else 0
+    critics,critic_optimizer=make_critics(objective)
+    step=restore_checkpoint(last,model,optimizer,rng,recipe,critics,critic_optimizer) if last.exists() else 0
     if initial and not last.exists():
         prior={k:v for k,v in initial['config'].items() if k!='phase_channels'}
         current={k:v for k,v in model.config.items() if k!='phase_channels'}
@@ -211,7 +337,8 @@ def main(args):
         if unexpected or any(not k.startswith('phase_adapter.') for k in missing) or (missing and not args.phase_only):
             raise ValueError('Parent model state is incompatible')
     spectral=SpectralLoss(24000)
-    targets=Targets(args.corpus,args.out,args.teacher,device,args.target_cache)
+    targets=(Recordings(args.corpus) if joint else
+             Targets(args.corpus,args.out,args.teacher,device,args.target_cache))
     stopped=False
     def stop(_signum,_frame):
         nonlocal stopped
@@ -219,7 +346,7 @@ def main(args):
     signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
     start=time.monotonic();last_save=start;best=float('inf');validation=None
     if (args.out/'best-metrics.json').exists():best=json.loads((args.out/'best-metrics.json').read_text())['mel']
-    print(json.dumps(dict(event='start',step=step,parameters=count,train=len(train),validation=len(valid),device=args.device,phase_only=args.phase_only)),flush=True)
+    print(json.dumps(dict(event='start',step=step,parameters=count,train=len(train),validation=len(valid),device=args.device,phase_only=args.phase_only,objective=objective,critic_device='cpu' if critics is not None else None)),flush=True)
     frozen_signature=model.magnitude_fingerprint()
     if args.phase_only and not (args.out/'baseline.json').exists():
         baseline=evaluate(model,valid,targets,spectral,device,phase_only=True)
@@ -228,13 +355,15 @@ def main(args):
     try:
         while step<args.steps and time.monotonic()-start<args.seconds and not stopped:
             samples=[targets.get(train[rng.randrange(len(train))]) for _ in range(recipe['batch'])]
-            model.train();optimizer.zero_grad(set_to_none=True)
-            loss,terms=loss_step(model,samples,rng,spectral,device,phase_only=args.phase_only)
-            if not torch.isfinite(loss):raise FloatingPointError('Non-finite training loss')
-            loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),10,error_if_nonfinite=True)
-            optimizer.step();step+=1
+            model.train()
+            loss,terms=optimize_step(model,optimizer,samples,rng,spectral,device,step,objective,args.phase_only,
+                                     critics,critic_optimizer,getattr(args,'gan_ramp',200),
+                                     getattr(args,'gan_ratio',.5),getattr(args,'gan_scale_max',100.))
+            step+=1
+            if step%100==0 and shutil.disk_usage(args.out).free < 5*1024**3:
+                raise RuntimeError('Less than 5 GiB free; stopping without pruning data')
             if step<=3 or step%25==0:
-                metric=dict(event='train',step=step,seconds=round(time.monotonic()-start,2),loss=float(loss.detach()),cache_bytes=targets.bytes,**terms)
+                metric=dict(event='train',step=step,seconds=round(time.monotonic()-start,2),loss=loss,cache_bytes=targets.bytes,**terms)
                 print(json.dumps(metric),flush=True)
                 with (args.out/'metrics.jsonl').open('a') as f:f.write(json.dumps(metric)+'\n')
             if step%200==0 or step==args.steps:
@@ -248,18 +377,21 @@ def main(args):
             if step%100==0 or time.monotonic()-last_save>30:
                 if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
                     raise RuntimeError('Frozen magnitude weights changed')
-                save_checkpoint(last,model,optimizer,rng,step,recipe);last_save=time.monotonic()
+                save_checkpoint(last,model,optimizer,rng,step,recipe,critics,critic_optimizer);last_save=time.monotonic()
         validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only)
         if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
             raise RuntimeError('Frozen magnitude weights changed')
-        save_checkpoint(last,model,optimizer,rng,step,recipe)
+        save_checkpoint(last,model,optimizer,rng,step,recipe,critics,critic_optimizer)
         atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'decoder.pt')
         result=dict(status='awaiting_listening_review',step=step,parent_updates=recipe['parent_updates'],
                     lineage_total_updates=recipe['parent_lineage_updates']+step,seconds=time.monotonic()-start,decoder_parameters=count,
                     training_readings=len(train),validation=validation,cache_bytes=targets.bytes,phase_only=args.phase_only,
+                    **({'objective':objective} if joint else {}),
                     magnitude_fingerprint_unchanged=model.magnitude_fingerprint()==frozen_signature,
                     performer_unchanged=True,vocos_required_at_inference=False,full_5m_pipeline=False,
-                    quality='Unrated phase-only fit; listening review required' if args.phase_only else 'Unrated first decoder fit; losses are not proof of acceptable speech',
+                    quality=('Unrated joint recording fit; listening review required' if joint else
+                             'Unrated phase-only fit; listening review required' if args.phase_only else
+                             'Unrated first decoder fit; losses are not proof of acceptable speech'),
                     checkpoint_sha256=sha(args.out/'decoder.pt'),stop_reason='signal' if stopped else 'step_limit' if step>=args.steps else 'time_limit')
         (args.out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
         print(json.dumps(dict(event='finished',**result)),flush=True)
@@ -268,14 +400,26 @@ def main(args):
         raise
 
 
-if __name__=='__main__':
+def parse_args(argv=None):
     p=argparse.ArgumentParser();p.add_argument('--corpus',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--teacher',type=Path,required=True);p.add_argument('--device',choices=['cpu','mps'],default='cpu')
+    p.add_argument('--teacher',type=Path);p.add_argument('--device',choices=['cpu','mps'],default='cpu')
     p.add_argument('--steps',type=int,default=2000);p.add_argument('--seconds',type=float,default=900)
     p.add_argument('--init-from',type=Path);p.add_argument('--target-cache',type=Path);p.add_argument('--phase-only',action='store_true')
-    p.add_argument('--lock',type=Path,required=True);args=p.parse_args()
+    p.add_argument('--objective',choices=['legacy',*JOINT_OBJECTIVES],default='legacy')
+    p.add_argument('--gan-ramp',type=int,default=200);p.add_argument('--gan-ratio',type=float,default=.5)
+    p.add_argument('--gan-scale-max',type=float,default=100.)
+    p.add_argument('--lock',type=Path,required=True);args=p.parse_args(argv)
     if args.steps<1 or args.seconds<=0:p.error('Positive step and time bounds required')
+    if args.gan_ramp<0 or not math.isfinite(args.gan_ratio) or args.gan_ratio<0 or not math.isfinite(args.gan_scale_max) or args.gan_scale_max<0:
+        p.error('GAN ramp, ratio and scale cap must be finite and nonnegative')
     if args.phase_only and not args.init_from:p.error('Phase-only training requires a frozen-magnitude parent')
+    if args.phase_only and args.objective in JOINT_OBJECTIVES:p.error('Joint training requires magnitude and phase to remain trainable')
+    if args.objective == 'legacy' and args.teacher is None:p.error('Legacy training requires --teacher')
+    return args
+
+
+if __name__=='__main__':
+    args=parse_args()
     with args.lock.open('r') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         main(args)
