@@ -1,0 +1,56 @@
+{
+  "status": "awaiting_human_listening_review",
+  "training": false,
+  "additional_learned_phase_parameters": 0,
+  "decoder_checkpoint_parameters": 743298,
+  "scope": "Untrained pitch-guided phase ablation; recorded spectral input and durations; not free-running TTS or a full 5M model.",
+  "novelty": "Unestablished; pitch excitation and harmonic/noise FFT synthesis have prior art in NSF, DDSP and HiFTNet.",
+  "prior_art": [
+    "https://arxiv.org/abs/1904.12088",
+    "https://arxiv.org/abs/2001.04643",
+    "https://arxiv.org/abs/2309.09493"
+  ],
+  "phase_mechanism": "Continuous integrated F0, band-limited harmonic-plus-noise excitation, source STFT phase plus smooth minimum-phase spectral-envelope phase.",
+  "decoder_sha256": "1634a7caf0ff6472b4962b9ea30e6c79d55f61f7225e6363c13ad53b6f1c492a",
+  "performer_sha256": "b337d71c0b6a542c0ecfa8981a5b08199c37d25da32be65ccf46cee4b90e4ced",
+  "magnitude_fingerprint": "f9891ea3ad810a78a72850aa80f2f92bda5c918d6c35131e74ba97fb7195a4cd",
+  "checks": {
+    "DSP_tests": 5,
+    "review": "No critical DSP issue; corrected a causal interpretation that confused pitch/spectrum compatibility with predictor quality.",
+    "verified_WAVs": 15,
+    "exact_prior_K_I_controls": true,
+    "model_checkpoints_unchanged": true,
+    "Vocos_imports_blocked": true
+  },
+  "pitch_diagnostics": [
+    {
+      "style": "curious",
+      "trusted_recording_pitch_frames": 195,
+      "predicted_pitch_mae_semitones": 4.312952995300293
+    },
+    {
+      "style": "excited",
+      "trusted_recording_pitch_frames": 242,
+      "predicted_pitch_mae_semitones": 3.5463247299194336
+    },
+    {
+      "style": "sad",
+      "trusted_recording_pitch_frames": 144,
+      "predicted_pitch_mae_semitones": 2.298832893371582
+    }
+  ],
+  "limitations": [
+    "All spectral features and word durations come from the recording. M/N use only pitch/voicing predictions from the saved performer, not fully free-running speech.",
+    "Recording-derived F0 and voicing are estimated, with the same vowel-voicing guard used by the native performer.",
+    "Fixed magnitude harmonics reflect the recording pitch. Different predicted F0 can conflict with those harmonics, so M worsening alone does not prove a bad pitch predictor.",
+    "This scaffold is untrained; no neural phase residual or adversarial fit has been run.",
+    "Phase replacement and inverse STFT do not guarantee that the actual waveform preserves the requested magnitude or F0 exactly.",
+    "Finite/nonzero gradients were tested on examples; phase wrapping, harmonic count and voicing choices make the mapping piecewise differentiable.",
+    "No full 5M pipeline or research novelty demonstrated. Vocos is not called for L/M/N.",
+    "Pitch error is against one estimated recording contour, not a naturalness or general performance score."
+  ],
+  "external_spending_usd": 0,
+  "listening_url": "http://127.0.0.1:18789/pitch-guided/",
+  "code_commit": "13766afdc8ff1165e8513219245606c4f41a9b65",
+  "preview_manifest_sha256": "1a81c0f0e6eadd4830d98f02e6e2320e45639df99b5c2fed325a3552669f251d"
+}

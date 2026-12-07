@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "human_review_robotic_not_promoted",
   "code_commit": "3490d3afd7b9068bd01165717aa76c271ab9ab0d",
   "scope": "Phase-only compact decoder; recorded features only; no performer training or complete 5M deployment.",
   "decoder_parameters": 798971,
@@ -77,5 +77,10 @@
   "preview_manifest_sha256": "18b7f57613548a481bf8dc1e4df411375b9f28b8aa4b849fbae1ef2ecb001b33",
   "external_training_spending_usd": 0,
   "full_5m_pipeline_built": false,
-  "listening_url": "http://127.0.0.1:18789/phase-only/"
+  "listening_url": "http://127.0.0.1:18789/phase-only/",
+  "human_feedback": {
+    "source": "User feedback in chat",
+    "text": "ours is still robotic.",
+    "scope": "K was the current candidate; no per-style distinction supplied."
+  }
 }

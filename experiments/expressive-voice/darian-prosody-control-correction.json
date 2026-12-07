@@ -1,0 +1,22 @@
+{
+  "status": "historical_recorded_prosody_control_invalid",
+  "source": "Verified raw saved features and tiny_voca.data.AnnotatedDataset.__getitem__",
+  "affected": [
+    {
+      "directory": ".",
+      "clip": "F / prosody"
+    },
+    {
+      "directory": "isolation",
+      "clip": "G"
+    },
+    {
+      "directory": "isolation-corrected",
+      "clip": "G"
+    }
+  ],
+  "finding": "Those controls passed stored raw log RMS energy directly to a decoder conditioned on (log_RMS - energy_mean) / energy_scale. They also skipped the training dataset continuous-pitch cleanup.",
+  "correct_energy_formula": "(stored_prosody[:,2] - (-4.0)) / 2.0",
+  "preserved": "Original WAVs, model files and manifests retained. Do not use the affected clips to conclude that correct recorded prosody failed.",
+  "unaffected": "H/I/J component swaps, phase-only fits, and L/M/N pitch trial do not consume that raw energy as a decoder condition."
+}
