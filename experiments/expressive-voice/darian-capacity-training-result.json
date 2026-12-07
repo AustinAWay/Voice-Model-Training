@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "human_review_rejected_no_useful_quality_gain",
   "code_commit": "a4dfa502d1f8cd421f5d187265be26e8821fafac",
   "scope": "Recorded-feature decoder capacity comparison. Not free-running text-to-speech or a complete5M model.",
   "source_checkpoint_sha256": "fa5334597802e471cf455d6bd6fcfa4a09ab413a7d8cc4b012228f3b2d8feee3",
@@ -292,6 +292,12 @@
   "complete_5m_pipeline_built": false,
   "external_spending_usd": 0,
   "listening_url": "http://127.0.0.1:18789/capacity/listen/",
-  "manifest_sha256": "ab6bfcbc691b449b4357d43b0c45a7dad042a7442d423c3c920265e682dc3d0e",
-  "prior_art": "https://arxiv.org/abs/1511.05641"
+  "manifest_sha256": "937a1fd62f39b20e2fe5d51ba7aa2e19234216281bf86668c0eadbb2c7a85276",
+  "prior_art": "https://arxiv.org/abs/1511.05641",
+  "human_feedback": {
+    "source": "User feedback in chat",
+    "text": "still shit acttualy, so larger does not mean better. Train differently and see if thats the cuase",
+    "scope": "Capacity comparison rejected as a group; no per-style or individual model ranking supplied."
+  },
+  "interpretation_after_review": "More width under this fixed recipe did not clear the user listening bar. This does not prove that larger models cannot help under other recipes."
 }
