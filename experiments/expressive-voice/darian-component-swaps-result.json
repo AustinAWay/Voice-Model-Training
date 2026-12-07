@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_listening_feedback",
+  "status": "human_feedback_prioritize_phase",
   "training": false,
   "decoder_checkpoint_sha256": "1634a7caf0ff6472b4962b9ea30e6c79d55f61f7225e6363c13ad53b6f1c492a",
   "teacher_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
@@ -48,5 +48,16 @@
     "Vocos uses native 100-bin log-magnitude inputs; ours uses its trained 80-bin log-power inputs. Output Fourier grids match.",
     "Magnitude and phase interact; inconsistent cross-model spectra can themselves introduce artifacts. A failed hybrid is not a standalone verdict.",
     "B and the hybrids use Vocos information. Only H is the standalone compact decoder."
-  ]
+  ],
+  "human_feedback": {
+    "source": "User feedback in this chat",
+    "scope": "No per-style distinction supplied",
+    "ratings": {
+      "H": "Robotic",
+      "I": "Not super robotic, but just a tad.",
+      "J": "In between H and I, a tad bit, but not a lot."
+    },
+    "working_interpretation": "Phase is the leading suspect; magnitude also contributes or interacts. Hybrid results do not isolate a single exclusive cause.",
+    "authorized_followup": "Train phase only while preserving predicted magnitudes."
+  }
 }
