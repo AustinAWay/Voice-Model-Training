@@ -345,18 +345,22 @@ def optimize_step(model, optimizer, samples, rng, spectral, device, step=0,
                                     model_grad_norm_preclip=float(grad),model_grad_clipped=bool(grad>10))
 
 
-def evaluate(model, rows, targets, spectral, device, phase_only=False):
-    model.eval();scores=[];angles=[]
+def evaluate(model, rows, targets, spectral, device, phase_only=False, native_mel=None):
+    model.eval();scores=[];angles=[];native_scores=[]
     with torch.no_grad():
         for row in rows:
             item=targets.get(row);mag,phase=model.spectra(item['mel'][None].to(device));wave=model.render(mag,phase)
             stft,mel=spectral(wave,item['wave'][None],torch.tensor([len(item['wave'])]))
             scores.append((float(stft),float(mel)))
+            if native_mel is not None:
+                native_scores.append(float(native_mel(wave,item['wave'][None])))
             if phase_only:
                 weight=phase_weights(item['logmag'][None],item['prosody'][None,:,1])
                 angles.append({k:float(v) for k,v in phase_terms(phase.cpu(),item['phase'][None],weight).items()})
     model.train()
     result=dict(readings=len(scores),stft=sum(x[0] for x in scores)/len(scores),mel=sum(x[1] for x in scores)/len(scores))
+    if native_scores:
+        result['native_mel']=sum(native_scores)/len(native_scores)
     if phase_only:
         result.update({k:sum(x[k] for x in angles)/len(angles) for k in angles[0]})
     return result
@@ -478,9 +482,11 @@ def main(args):
                 print(json.dumps(metric),flush=True)
                 with (args.out/'metrics.jsonl').open('a') as f:f.write(json.dumps(metric)+'\n')
             if step%200==0 or step==args.steps:
-                validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only)
+                validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only,native_mel=native_mel)
                 print(json.dumps(dict(event='validation',step=step,**validation)),flush=True)
                 with (args.out/'validation.jsonl').open('a') as f:f.write(json.dumps(dict(step=step,**validation))+'\n')
+                if objective in NATIVE_OBJECTIVES:
+                    atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/f'step-{step:06d}.pt')
                 if objective not in NATIVE_OBJECTIVES and validation['mel']<best:
                     best=validation['mel']
                     atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'best.pt')
@@ -489,7 +495,7 @@ def main(args):
                 if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
                     raise RuntimeError('Frozen magnitude weights changed')
                 save_checkpoint(last,model,optimizer,rng,step,recipe,critics,critic_optimizer);last_save=time.monotonic()
-        validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only)
+        validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only,native_mel=native_mel)
         if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
             raise RuntimeError('Frozen magnitude weights changed')
         save_checkpoint(last,model,optimizer,rng,step,recipe,critics,critic_optimizer)

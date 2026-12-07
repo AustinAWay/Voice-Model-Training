@@ -1,0 +1,23 @@
+# Different training objective for the same decoder
+
+Austin rejected U/V/W capacity examples as still poor and explicitly asked to train differently. Preserve that feedback and all prior candidates. Keep the 743,298-parameter generator, recorded 80-bin Slaney log-power inputs, renderer and data fixed. No new data, service, spending, performer change or complete5M claim.
+
+Earlier T used Tiny-Voca least-squares critics with magnitude spectral inputs, a dynamic parameter-gradient ratio0.1 and only579 new updates. This experiment changes to the actual Vocos periodic and complex-spectral critic families and fixed-weight loss arithmetic. It is an adapted training test, not an exact reproduction of Vocos's model, dataset or published training duration.
+
+Two shapes considered: continue increasing reconstruction-only training time, or compare a native mel-only control with a full Vocos-style adversarial objective. Choose the matched pair to test the training bundle directly. Both begin from U, SHA8ec6d13de94797e82ca43c769731e08256fcb3a023c1e3c092df2f38397a561f. Both train magnitude and phase; no coefficient, raw-angle or multi-resolution-STFT penalty in the new training objective.
+
+X control uses45 times 100-bin HTK log-mel amplitude L1, recomputed from generated/recorded waveforms with1024FFT/256hop, center/reflection padding and log floor1e-7. This differs from the unchanged80-bin power conditioning. Y adds original5-period MPD and3-resolution complex MRD critics. Complex MRD removes DC, normalizes each waveform peak to0.8, computes complex STFT at2048/1024/512 and exposes real/imaginary channels in five frequency bands per resolution.
+
+Follow original Vocos loss arithmetic: group-average hinge generator/discriminator terms, feature matching summed over selected layers then divided by critic count, and fixed MRD group coefficient0.1. Generator objective45mel + Gmp + FMmp +0.1(Gmrd+FMmrd). Discriminator Dmp+0.1Dmrd. No dynamic GAN gradient balancing. Log the actual separate model-gradient strengths and cosine rather than forcing a desired influence. Both arms use AdamW lr0.0005, betas(0.8,0.9), weight decay0.01, and a common200-update linear learning-rate warmup followed by constant LR.
+
+These are explicit departures from shipped Vocos config: warmup200 rather than0, batch4 rather than16, cached full-reading80-bin conditioning rather than features extracted from crops, no random gain augmentation, a narrower pretrained generator, local corpus and a short fine-tune rather than1M generator updates/cosine schedule. Vocos source https://github.com/gemelo-ai/vocos/tree/eb39abfc42c1dee4854d9b10d44dd7d4fd3b0e53. Bind upstream/config/helper hashes and package versions into recipes.
+
+Use MPS for generator/critic convolutions, CPU for complex FFT and native mel. Convert complex STFT to real channels before moving bands to MPS, preserving gradients. Verify actual-device finite reconstruction/GAN gradients to both generator output heads, critic updates and recovery. Benchmark the full fixed critic family before a long fit; do not quietly shrink critics. CPU fixtures may use a reduced number of branches for behavior/recovery tests, distinctly recorded.
+
+Reuse the existing trainer's context crops, sampling, data binding, source guard, nonblocking compute lock,5GiB free floor, optimizer/RNG checkpoints and inference-only exports. Keep the generator800K ceiling. Run Y first for at most3000 generator updates or1200seconds, then X for the identical actual final update count under the same time bound. Select count by compute limit, never by validation/listening quality. All originals remain intact; fresh output directories only. A short unsuccessful fit does not establish an architecture limit or convergence.
+
+Render U old, X mel-only, Y new adversarial, I prior hybrid and B Vocos references on identical Curious/Excited/Sad readings with matched level/duration. Rendering new candidates must run with Vocos imports blocked. These remain decoder reconstruction from recorded features, not free-running text-to-speech. Human listening decides naturalness; numerical losses and autocorrelation diagnostics cannot substitute.
+
+Exploratory autocorrelation showed larger W often reduced lag256 correlation toward the reference while remaining rejected. This fails to support treating that one statistic as the quality target; do not add an automatic hop-periodicity penalty. Save diagnostics without promoting them to a causal explanation.
+
+Commit code/results separately, review, push and verify remote. Keep audio, data, pretrained assets and all learned checkpoints local. Record all calibration failures and actual timings/counts honestly.
