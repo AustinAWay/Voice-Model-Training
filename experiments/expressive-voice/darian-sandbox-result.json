@@ -1,0 +1,119 @@
+{
+  "status": "running_local_sandbox",
+  "url": "http://127.0.0.1:18790/",
+  "code_commit": "51aae6fecf365b394201dc3cf84aa2c4529869af",
+  "setup": {
+    "sample_rate": 24000,
+    "audio": "mono PCM16 WAV",
+    "device": "Mac CPU \u00b7 2 threads",
+    "parts": [
+      {
+        "name": "Pronunciation neural model",
+        "parameters": 458682
+      },
+      {
+        "name": "Text, timing, prosody and acoustics",
+        "parameters": 4481005
+      },
+      {
+        "name": "Acoustic-to-mel prediction head",
+        "parameters": 15440
+      },
+      {
+        "name": "Selected sound decoder",
+        "parameters": 743298
+      }
+    ],
+    "neural_parameters": 5698425,
+    "learned_table_values": 3044,
+    "total_learned_values": 5701469,
+    "old_renderer_parameters_replaced": 25862,
+    "old_complete_learned_values": 4968593,
+    "float32_neural_weight_MB": 22.7937,
+    "pipeline": [
+      "English text",
+      "Dizione pronunciation",
+      "Predicted timing and prosody",
+      "Predicted80-bin mel power",
+      "Our sound decoder",
+      "24kHz audio"
+    ],
+    "styles": [
+      "angry",
+      "excited",
+      "sad",
+      "curious",
+      "amused",
+      "worried",
+      "annoyed",
+      "disappointed",
+      "neutral",
+      "relieved",
+      "surprised"
+    ],
+    "decoders": {
+      "10": "10 \u00b7 accepted sentence fit \u00b7 mel + critics",
+      "9": "9 \u00b7 accepted sentence fit \u00b7 mel",
+      "11": "11 \u00b7 accepted sentence fit \u00b7 waveform",
+      "Y": "Y \u00b7 broader training baseline"
+    },
+    "text_limit": 1000,
+    "default_decoder": "10",
+    "default_style": "curious",
+    "recorded_features_used": false,
+    "vocos_generator_used": false,
+    "performer_checkpoint_sha256": "b337d71c0b6a542c0ecfa8981a5b08199c37d25da32be65ccf46cee4b90e4ced",
+    "decoder_checkpoint_sha256": {
+      "10": "7333af0e01a8a066a656aea37bc2e7803a3e9e4ab8b896ba42c6a1aa92637512",
+      "9": "d0aae3c2d159b32cf3639071e0c3d0f3cbb159fba13e1727ccac0f3239e721e1",
+      "11": "f207bd6d3ed7f567c3eeb233c50ce10438e0701ec431c371aed04276d5029def",
+      "Y": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8"
+    },
+    "pronunciation_build": "f41b6f9dac16c0b3ac492e255fcbebf6b73f737b20a62dfba7576ceb208f9190",
+    "caveat": "9, 10 and 11 sounded good on one sentence they trained on. This earlier text model and the new decoder have not been jointly trained. Your new text tests that connection."
+  },
+  "runtime_provenance": {
+    "python_runtime": "Copied existing local environment into a durable venv; no packages or model weights downloaded.",
+    "vendor": {
+      "tiny-voca": "8ecb8f250ef9a7fea00a885662b80053e9de81ed",
+      "dizione": "8cd889e4de7be6bd1dd2e6891344a0729fa14dd4"
+    },
+    "source_restore": "Dizione Python source restored from its official repository. Existing pronunciation weights and dictionaries reused.",
+    "app_sources": {
+      "darian_sandbox.html": "847d63a3fb19bf5d9fd70904f54718cebff4e6a153ceb5cb29043dd98c5851db",
+      "render_compact_decoder.py": "5801636e3635063d36919849ef05b9815986eaef3b790132bc2793e464daf56d",
+      "darian_sandbox.py": "d34a6ddb6ab48c4d43719b705ad06a35aa8e1e60fd619f0b55e24754cc559bf0",
+      "darian_compact_decoder.py": "1575035c9dbb6b7dde951342923fd8c66e3733df775e8ec8c5d88a39e71ee42e"
+    }
+  },
+  "validation": {
+    "integration_tests_passed": 4,
+    "actual_checkpoint_inference_with_Vocos_imports_blocked": true,
+    "all_four_decoders_generated_finite_audio": true,
+    "switching_back_is_deterministic": true,
+    "different_text_changes_WAV": true,
+    "returned_PCM16_24k_mono": true,
+    "complete_count_matches_actual_active_modules": true,
+    "restored_frontend_matches_existing_validation_tokenization": {
+      "matching": 24,
+      "total": 24
+    },
+    "cross_origin_invalid_and_busy_requests_rejected": true,
+    "browser_new_text_generation": true,
+    "browser_decoder10_and11_and_style_switching": true,
+    "browser_playback_and_download": true,
+    "download_SHA_matches_generated_file": true,
+    "small_viewport_layout_inspected": true,
+    "restart_launcher_detects_existing_server": true
+  },
+  "limitations": [
+    "This is an experimental connection between the earlier text model and the new decoder; they have not been jointly trained.",
+    "Human-approved decoder fits used one known sentence. No naturalness or generalization result is claimed for new text.",
+    "Complete integrated setup exceeds5M by701469learnedvalues; compression not performed.",
+    "Float32weight size is not runtime installation size or process memory."
+  ],
+  "restart_launcher": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/sandbox/Start Sandbox.command",
+  "external_spending_usd": 0,
+  "training_launched": false,
+  "generated_text_audio_and_weights_committed": false
+}
