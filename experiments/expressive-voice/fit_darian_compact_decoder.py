@@ -204,7 +204,7 @@ def loss_step(model, samples, rng, spectral, device, width=64, phase_only=False,
 
 def optimize_step(model, optimizer, samples, rng, spectral, device, step=0,
                   objective='legacy', phase_only=False, critics=None, critic_optimizer=None,
-                  gan_ramp=200, gan_ratio=.5, gan_scale_max=100., width=64):
+                  gan_ramp=200, gan_ratio=.5, gan_scale_max=100., width=64, gan_balance_space='waveform'):
     optimizer.zero_grad(set_to_none=True)
     loss,terms,auxiliary=loss_step(model,samples,rng,spectral,device,width,phase_only,
                                  objective,return_auxiliary=True)
@@ -233,12 +233,45 @@ def optimize_step(model, optimizer, samples, rng, spectral, device, step=0,
             rec_norm=reconstruction_gradient.norm()
             gan_norm=gan_gradient.norm()
             requested=gan_ratio*ramp
-            scale=(requested*rec_norm/gan_norm.clamp_min(1e-12)).clamp(max=gan_scale_max).detach()
+            balance_rec,balance_gan=rec_norm,gan_norm
+            if gan_balance_space == 'parameters':
+                parameters=tuple(p for p in model.parameters() if p.requires_grad)
+                rec_grads=torch.autograd.grad(auxiliary['reconstruction'],parameters,retain_graph=True,allow_unused=True)
+                gan_grads=torch.autograd.grad(gan,parameters,retain_graph=True,allow_unused=True)
+                def norm(gradients):
+                    return sum((g.detach().square().sum() for g in gradients if g is not None),
+                               parameters[0].new_zeros(())).sqrt()
+                balance_rec,balance_gan=norm(rec_grads),norm(gan_grads)
+                dot=sum((r.detach().mul(g.detach()).sum() for r,g in zip(rec_grads,gan_grads)
+                         if r is not None and g is not None),parameters[0].new_zeros(()))
+                terms.update(reconstruction_parameter_grad_norm=float(balance_rec),
+                             gan_parameter_grad_norm=float(balance_gan),
+                             gan_parameter_gradient_cosine=float(dot/(balance_rec*balance_gan).clamp_min(1e-12)),
+                             gan_parameter_gradient_ratio_requested=requested)
+            elif gan_balance_space != 'waveform':
+                raise ValueError('Unknown GAN balance space')
+            if not all(bool(torch.isfinite(n)) for n in (rec_norm,gan_norm,balance_rec,balance_gan)):
+                raise FloatingPointError('Non-finite GAN balancing gradient norm')
+            unbounded_scale=(requested*balance_rec/balance_gan.clamp_min(1e-12)).detach().cpu()
+            scale=unbounded_scale.clamp(max=gan_scale_max)
+            if gan_balance_space == 'parameters':
+                terms['gan_parameter_gradient_ratio_realized']=float(scale*balance_gan.cpu()/balance_rec.cpu().clamp_min(1e-12))
+                bins=model.fft//2+1
+                for name,rows in (('magnitude',slice(None,bins)),('phase',slice(bins,None))):
+                    rec_head=[r[rows] for p,r in zip(parameters,rec_grads)
+                              if (p is model.output.weight or p is model.output.bias) and r is not None]
+                    gan_head=[g[rows] for p,g in zip(parameters,gan_grads)
+                              if (p is model.output.weight or p is model.output.bias) and g is not None]
+                    r,g=norm(rec_head),norm(gan_head)
+                    terms.update({f'reconstruction_{name}_head_grad_norm':float(r),
+                                  f'gan_{name}_head_grad_norm':float(g),
+                                  f'gan_{name}_head_gradient_ratio_realized':float(scale*g.cpu()/r.cpu().clamp_min(1e-12))})
             loss=loss+scale*gan
             terms.update(discriminator=float(d_loss.detach()),adversarial=float(adversarial.detach()),
                          feature_matching=float(matching.detach()),gan_scale=float(scale),gan_ramp=ramp,
                          reconstruction_wave_grad_norm=float(rec_norm),gan_wave_grad_norm=float(gan_norm),
-                         gan_gradient_ratio_requested=requested,
+                         gan_gradient_ratio_requested=(requested if gan_balance_space == 'waveform' else
+                                                       float(unbounded_scale*gan_norm/rec_norm.clamp_min(1e-12))),
                          gan_gradient_ratio_realized=float(scale*gan_norm/rec_norm.clamp_min(1e-12)),
                          gan_scale_capped=bool(scale>=gan_scale_max),
                          critic_grad_norm=float(critic_grad),critic_learning_rate=.0002*ramp)
@@ -256,7 +289,8 @@ def optimize_step(model, optimizer, samples, rng, spectral, device, step=0,
     terms.update(magnitude_output_grad_norm=float(model.output.weight.grad[:bins].norm()),
                  phase_output_grad_norm=float(model.output.weight.grad[bins:].norm()))
     optimizer.step()
-    return float(loss.detach()),dict(terms,grad_norm=float(grad))
+    return float(loss.detach()),dict(terms,grad_norm=float(grad),
+                                    model_grad_norm_preclip=float(grad),model_grad_clipped=bool(grad>10))
 
 
 def evaluate(model, rows, targets, spectral, device, phase_only=False):
@@ -277,7 +311,7 @@ def evaluate(model, rows, targets, spectral, device, phase_only=False):
 
 
 def main(args):
-    torch.set_num_threads(2);torch.manual_seed(73);rng=random.Random(73)
+    torch.set_num_threads(getattr(args,'cpu_threads',2));torch.manual_seed(73);rng=random.Random(73)
     objective=getattr(args,'objective','legacy');joint=objective in JOINT_OBJECTIVES
     args.out.mkdir(parents=True,exist_ok=True)
     if shutil.disk_usage(args.out).free < 5*1024**3:
@@ -308,7 +342,7 @@ def main(args):
     if joint:
         recipe.pop('teacher_sha256');recipe.pop('teacher_config_sha256')
         recipe.update(kind=objective,objective=objective,loss='2*recorded_multiresolution_STFT + 10*recorded_log_mel',
-                      teacher_at_training=False,
+                      teacher_at_training=False,cpu_threads=getattr(args,'cpu_threads',2),
                       tiny_voca_losses_sha256=sha(inspect.getfile(SpectralLoss)),
                       tiny_voca_train_sha256=sha(inspect.getfile(atomic_save)))
         if objective == 'joint-adversarial':
@@ -317,6 +351,8 @@ def main(args):
                           critic_device='cpu',critic_learning_rate=.0002,critic_warmup='linear learning rate',
                           feature_matching=2.,gan_ramp=args.gan_ramp,gan_ratio=args.gan_ratio,
                           gan_scale_max=args.gan_scale_max)
+            if args.gan_balance_space == 'parameters':
+                recipe['gan_balance_space']='parameters'
     recipe_path=args.out/'recipe.json';last=args.out/'last.pt'
     if recipe_path.exists() and json.loads(recipe_path.read_text())!=recipe:
         raise ValueError('Saved recipe differs; preserve this run and choose another output')
@@ -358,7 +394,8 @@ def main(args):
             model.train()
             loss,terms=optimize_step(model,optimizer,samples,rng,spectral,device,step,objective,args.phase_only,
                                      critics,critic_optimizer,getattr(args,'gan_ramp',200),
-                                     getattr(args,'gan_ratio',.5),getattr(args,'gan_scale_max',100.))
+                                     getattr(args,'gan_ratio',.5),getattr(args,'gan_scale_max',100.),
+                                     gan_balance_space=getattr(args,'gan_balance_space','waveform'))
             step+=1
             if step%100==0 and shutil.disk_usage(args.out).free < 5*1024**3:
                 raise RuntimeError('Less than 5 GiB free; stopping without pruning data')
@@ -408,8 +445,11 @@ def parse_args(argv=None):
     p.add_argument('--objective',choices=['legacy',*JOINT_OBJECTIVES],default='legacy')
     p.add_argument('--gan-ramp',type=int,default=200);p.add_argument('--gan-ratio',type=float,default=.5)
     p.add_argument('--gan-scale-max',type=float,default=100.)
+    p.add_argument('--gan-balance-space',choices=['waveform','parameters'],default='waveform')
+    p.add_argument('--cpu-threads',type=int,default=2)
     p.add_argument('--lock',type=Path,required=True);args=p.parse_args(argv)
     if args.steps<1 or args.seconds<=0:p.error('Positive step and time bounds required')
+    if args.cpu_threads<1:p.error('CPU threads must be positive')
     if args.gan_ramp<0 or not math.isfinite(args.gan_ratio) or args.gan_ratio<0 or not math.isfinite(args.gan_scale_max) or args.gan_scale_max<0:
         p.error('GAN ramp, ratio and scale cap must be finite and nonnegative')
     if args.phase_only and not args.init_from:p.error('Phase-only training requires a frozen-magnitude parent')

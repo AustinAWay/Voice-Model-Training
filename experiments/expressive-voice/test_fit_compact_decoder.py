@@ -167,6 +167,64 @@ class JointTrainingTest(unittest.TestCase):
                     for key,value in values.items():
                         torch.testing.assert_close(value,right.state_dict()['state'][index][key],atol=0,rtol=0)
 
+    def test_balance_option_preserves_reconstruction_and_waveform_defaults(self):
+        for objective,options in (('joint-reconstruction',{'gan_balance_space':'parameters'}),
+                                  ('joint-adversarial',{'gan_balance_space':'waveform'})):
+            first=self.setup_fit();second=self.setup_fit()
+            expected=self.update(first,random.Random(73),objective=objective)
+            actual=self.update(second,random.Random(73),objective=objective,**options)
+            self.assertEqual(actual,expected)
+            for left,right in ((first[1],second[1]),(first[5],second[5])):
+                for key,value in left.state_dict().items():
+                    torch.testing.assert_close(value,right.state_dict()[key],atol=0,rtol=0)
+
+    def test_parameter_balance_controls_all_parameter_gradients_not_waveform_ratio(self):
+        from tiny_voca.losses import generator_gan_loss
+        setup=self.setup_fit();trainer,model,_,spectral,sample,critics,_=setup
+        initial={key:value.clone() for key,value in model.state_dict().items()}
+        _,metrics=self.update(setup,random.Random(73),gan_balance_space='parameters',
+                              gan_ratio=.1,gan_ramp=1,gan_scale_max=100000.)
+        observed=torch.cat([p.grad.flatten() for p in model.parameters()])
+        self.assertAlmostEqual(metrics['gan_parameter_gradient_ratio_realized'],.1,places=5)
+        self.assertGreater(abs(metrics['gan_gradient_ratio_realized']-.1),1e-4)
+        self.assertTrue(-1.00001<=metrics['gan_parameter_gradient_cosine']<=1.00001)
+        self.assertEqual(metrics['model_grad_clipped'],metrics['model_grad_norm_preclip']>10)
+        model.load_state_dict(initial)
+        _,_,auxiliary=trainer.loss_step(model,[sample],random.Random(73),spectral,torch.device('cpu'),
+                                        width=16,objective='joint-adversarial',return_auxiliary=True)
+        with torch.no_grad():
+            real=critics(auxiliary['real'])
+        adversarial,matching=generator_gan_loss(real,critics(auxiliary['wave']))
+        parameters=tuple(model.parameters())
+        rec=torch.cat([g.flatten() for g in torch.autograd.grad(auxiliary['reconstruction'],parameters,retain_graph=True)])
+        gan=torch.cat([g.flatten() for g in torch.autograd.grad(adversarial+2*matching,parameters)])
+        scaled=metrics['gan_scale']*gan
+        self.assertAlmostEqual(float(scaled.norm()/rec.norm()),.1,places=5)
+        expected=rec+scaled
+        torch.testing.assert_close(observed/observed.norm(),expected/expected.norm(),atol=1e-6,rtol=1e-5)
+        self.assertTrue(torch.isfinite(observed).all())
+        self.assertGreater(metrics['gan_magnitude_head_gradient_ratio_realized'],0)
+        self.assertGreater(metrics['gan_phase_head_gradient_ratio_realized'],0)
+        self.assertEqual(sum(p.numel() for p in CompactDecoder().parameters()),743298)
+
+    def test_parameter_balanced_resume_reproduces_next_update(self):
+        setup=self.setup_fit();trainer,model,optimizer,_,_,critics,critic_optimizer=setup
+        rng=random.Random(73)
+        options=dict(gan_balance_space='parameters',gan_ratio=.1,gan_scale_max=100000.)
+        self.update(setup,rng,**options)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'last.pt';recipe={'gan_balance_space':'parameters'}
+            trainer.save_checkpoint(path,model,optimizer,rng,1,recipe,critics,critic_optimizer)
+            expected=self.update(setup,rng,step=1,**options)
+            restored=self.setup_fit();_,other,other_optimizer,_,_,other_critics,other_critic_optimizer=restored
+            sampler=random.Random()
+            self.assertEqual(trainer.restore_checkpoint(path,other,other_optimizer,sampler,recipe,
+                                                        other_critics,other_critic_optimizer),1)
+            self.assertEqual(self.update(restored,sampler,step=1,**options),expected)
+            for left,right in ((model,other),(critics,other_critics)):
+                for key,value in left.state_dict().items():
+                    torch.testing.assert_close(value,right.state_dict()[key],atol=0,rtol=0)
+
     def test_critic_initialization_does_not_change_paired_random_sequence(self):
         import fit_darian_compact_decoder as trainer
         before=torch.get_rng_state().clone()
@@ -183,8 +241,9 @@ class JointTrainingTest(unittest.TestCase):
             if name == 'vocos' or name.startswith('vocos.'):
                 raise AssertionError('Joint training imported the teacher')
             return original_import(name,*args,**kwargs)
-        for objective in trainer.JOINT_OBJECTIVES:
-            with self.subTest(objective=objective),tempfile.TemporaryDirectory() as temp:
+        for objective,balance in (('joint-reconstruction','waveform'),('joint-adversarial','waveform'),
+                                  ('joint-adversarial','parameters')):
+            with self.subTest(objective=objective,balance=balance),tempfile.TemporaryDirectory() as temp:
                 setup=self.setup_fit();sample=setup[4]
                 root=Path(temp);corpus=root/'corpus'
                 (corpus/'features').mkdir(parents=True);(corpus/'annotations').mkdir()
@@ -192,7 +251,8 @@ class JointTrainingTest(unittest.TestCase):
                 for split in ('train','validation'):
                     (corpus/f'annotations/{split}.jsonl').write_text(json.dumps(dict(path='one.pt',text_hash=split))+'\n')
                 args=trainer.parse_args(['--objective',objective,'--corpus',str(corpus),
-                                         '--out',str(root/'out'),'--steps','1','--seconds','60','--lock',str(root/'lock')])
+                                         '--out',str(root/'out'),'--steps','1','--seconds','60','--lock',str(root/'lock'),
+                                         '--gan-balance-space',balance])
                 critic_pair=(setup[5],setup[6]) if objective == 'joint-adversarial' else (None,None)
                 with mock.patch.object(trainer,'Targets',side_effect=AssertionError('Teacher targets constructed')), \
                      mock.patch('builtins.__import__',side_effect=teacher_forbidden), \
@@ -203,6 +263,8 @@ class JointTrainingTest(unittest.TestCase):
                 state=torch.load(root/'out/last.pt',weights_only=True)
                 exported=torch.load(root/'out/decoder.pt',weights_only=True)
                 self.assertEqual(state['step'],1)
+                self.assertEqual(state['recipe'].get('gan_balance_space','waveform'),balance)
+                self.assertEqual('gan_balance_space' in state['recipe'],balance == 'parameters')
                 self.assertEqual('critics' in state,objective == 'joint-adversarial')
                 self.assertEqual('critic_optimizer' in state,objective == 'joint-adversarial')
                 self.assertFalse(any('teacher_sha' in key for key in state['recipe']))
