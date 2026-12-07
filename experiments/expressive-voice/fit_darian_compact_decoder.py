@@ -92,14 +92,34 @@ class Targets:
         return value
 
 
-def loss_step(model, samples, rng, spectral, device, width=64):
+def phase_weights(log_magnitude, voicing):
+    if voicing.shape[-1] == log_magnitude.shape[-1]-1:
+        voicing=F.pad(voicing,(0,1),mode='replicate')
+    if voicing.shape[-1] != log_magnitude.shape[-1]:
+        raise ValueError('Phase weights and voiced frame count differ')
+    return log_magnitude.exp().clamp(max=20) * (.1+.9*voicing[:,None])
+
+
+def phase_terms(prediction, target, weights):
+    def circular(a,b,w):
+        return ((1-torch.cos(a-b))*w).sum()/w.sum().clamp_min(1e-8)
+    result={'phase':circular(prediction,target,weights)}
+    for name,dimension in [('phase_advance',2),('group_delay',1)]:
+        first=weights.narrow(dimension,0,weights.shape[dimension]-1)
+        second=weights.narrow(dimension,1,weights.shape[dimension]-1)
+        result[name]=circular(torch.diff(prediction,dim=dimension),torch.diff(target,dim=dimension),(first*second).sqrt())
+    return result
+
+
+def loss_step(model, samples, rng, spectral, device, width=64, phase_only=False):
     width=min(width,min(len(x['mel']) for x in samples))
     # Each crop carries the complete 27-frame receptive field on both sides.
     # Variable context avoids inventing padded frame positions at recording edges.
-    magnitude,phase,targets,angles,waves,generated_waves=[],[],[],[],[],[]
+    magnitude,phase,targets,angles,waves,generated_waves,weighted=[],[],[],[],[],[],[]
     for item in samples:
         n=len(item['mel']);start=rng.randrange(n-width+1)
-        lo,hi=max(0,start-28),min(n,start+width+29)
+        radius=model.receptive_radius+1
+        lo,hi=max(0,start-radius),min(n,start+width+radius+1)
         mag,p=model.spectra(item['mel'][None,lo:hi].to(device))
         j=start-lo
         context_wave=model.render(mag.cpu(),p.cpu())
@@ -107,28 +127,42 @@ def loss_step(model, samples, rng, spectral, device, width=64):
         magnitude.append(mag[:,:,j:j+width+1].cpu());phase.append(p[:,:,j:j+width+1].cpu())
         targets.append(item['logmag'][None,:,start:start+width+1]);angles.append(item['phase'][None,:,start:start+width+1])
         waves.append(item['wave'][None,start*256:(start+width)*256])
+        if phase_only:
+            voice=item['prosody'][None,start:min(n,start+width+1),1]
+            weighted.append(phase_weights(targets[-1],voice))
     mag,p=torch.cat(magnitude),torch.cat(phase)
     desired,angle=torch.cat(targets),torch.cat(angles)
-    weights=desired.exp().pow(.3).clamp(.05,4)
-    phase_loss=((1-torch.cos(p-angle))*weights).sum()/weights.sum()
+    weights=torch.cat(weighted) if phase_only else desired.exp().pow(.3).clamp(.05,4)
+    phase_errors=phase_terms(p,angle,weights)
+    phase_loss=phase_errors['phase']
     fourier=(mag-desired).abs().mean()
     generated=torch.cat(generated_waves)
     original=torch.cat(waves)
     stft,mel=spectral(generated,original,torch.full((len(samples),),width*256,dtype=torch.long))
-    loss=2*fourier+2*phase_loss+2*stft+10*mel
-    return loss,dict(fourier=float(fourier.detach()),phase=float(phase_loss.detach()),
-                     stft=float(stft.detach()),mel=float(mel.detach()))
+    loss=(20*phase_loss+10*phase_errors['phase_advance']+5*phase_errors['group_delay']+2*stft+10*mel
+          if phase_only else 2*fourier+2*phase_loss+2*stft+10*mel)
+    terms=dict(fourier=float(fourier.detach()),phase=float(phase_loss.detach()),
+               stft=float(stft.detach()),mel=float(mel.detach()))
+    if phase_only:
+        terms.update({key:float(value.detach()) for key,value in phase_errors.items()})
+    return loss,terms
 
 
-def evaluate(model, rows, targets, spectral, device):
-    model.eval();scores=[]
+def evaluate(model, rows, targets, spectral, device, phase_only=False):
+    model.eval();scores=[];angles=[]
     with torch.no_grad():
         for row in rows:
-            item=targets.get(row);wave=model(item['mel'][None].to(device))
+            item=targets.get(row);mag,phase=model.spectra(item['mel'][None].to(device));wave=model.render(mag,phase)
             stft,mel=spectral(wave,item['wave'][None],torch.tensor([len(item['wave'])]))
             scores.append((float(stft),float(mel)))
+            if phase_only:
+                weight=phase_weights(item['logmag'][None],item['prosody'][None,:,1])
+                angles.append({k:float(v) for k,v in phase_terms(phase.cpu(),item['phase'][None],weight).items()})
     model.train()
-    return dict(readings=len(scores),stft=sum(x[0] for x in scores)/len(scores),mel=sum(x[1] for x in scores)/len(scores))
+    result=dict(readings=len(scores),stft=sum(x[0] for x in scores)/len(scores),mel=sum(x[1] for x in scores)/len(scores))
+    if phase_only:
+        result.update({k:sum(x[k] for x in angles)/len(angles) for k in angles[0]})
+    return result
 
 
 def main(args):
@@ -145,29 +179,37 @@ def main(args):
     inventory_sha=hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()
     initial=torch.load(args.init_from,map_location='cpu',weights_only=True) if args.init_from else None
     device=torch.device(args.device)
-    model=CompactDecoder().to(device);count=sum(p.numel() for p in model.parameters())
+    model=CompactDecoder(phase_channels=28 if args.phase_only else 0).to(device);count=sum(p.numel() for p in model.parameters())
     if count>800000:raise ValueError('Decoder exceeds its 800K parameter budget')
-    recipe=dict(kind='recorded-feature-decoder-only',model=model.config,decoder_parameters=count,
+    recipe=dict(kind='phase-only-decoder' if args.phase_only else 'recorded-feature-decoder-only',model=model.config,decoder_parameters=count,
                 input_units='natural log Slaney area-normalized 80-bin mel POWER',sample_rate=24000,hop=256,
                 train_annotation_sha256=sha(train_path),validation_annotation_sha256=sha(valid_path),
                 feature_inventory_sha256=inventory_sha,parent_checkpoint_sha256=sha(args.init_from) if args.init_from else None,
-                parent_updates=initial['step'] if initial else 0,initialization='parent_weights_optimizer_reset' if initial else 'random',
+                parent_updates=initial['step'] if initial else 0,
+                parent_lineage_updates=(initial['step']+initial['recipe'].get('parent_lineage_updates',initial['recipe'].get('parent_updates',0))) if initial else 0,initialization='parent_weights_optimizer_reset' if initial else 'random',
                 training_readings=len(train),validation_readings=len(valid),seed=73,batch=4,crop_frames=64,
-                learning_rate=.0002,device=args.device,teacher_sha256=sha(args.teacher/'pytorch_model.bin'),
+                learning_rate=.0003 if args.phase_only else .0002,weight_decay=0. if args.phase_only else .01,phase_only=args.phase_only,device=args.device,teacher_sha256=sha(args.teacher/'pytorch_model.bin'),
                 teacher_config_sha256=sha(args.teacher/'config.yaml'),model_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
                 trainer_source_sha256=sha(__file__),performer_training=False,teacher_at_inference=False,
-                full_5m_pipeline=False,loss='2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel')
+                full_5m_pipeline=False,loss=('20*voiced_energy_weighted_phase + 10*phase_advance + 5*group_delay + 2*recorded_STFT + 10*recorded_log_mel' if args.phase_only else '2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel'))
     recipe_path=args.out/'recipe.json';last=args.out/'last.pt'
     if recipe_path.exists() and json.loads(recipe_path.read_text())!=recipe:
         raise ValueError('Saved recipe differs; preserve this run and choose another output')
     recipe_path.write_text(json.dumps(recipe,indent=2)+'\n')
     (args.out/'feature-manifest.json').write_text(json.dumps(inventory,indent=2)+'\n')
-    optimizer=torch.optim.AdamW(model.parameters(),lr=recipe['learning_rate'],betas=(.8,.99))
+    if args.phase_only:model.enable_phase_training()
+    optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=recipe['learning_rate'],betas=(.8,.99),weight_decay=recipe['weight_decay'])
     step=restore_checkpoint(last,model,optimizer,rng,recipe) if last.exists() else 0
     if initial and not last.exists():
-        if initial['config']!=model.config or initial['recipe']['train_annotation_sha256']!=recipe['train_annotation_sha256']:
+        prior={k:v for k,v in initial['config'].items() if k!='phase_channels'}
+        current={k:v for k,v in model.config.items() if k!='phase_channels'}
+        if prior!=current or initial['recipe']['train_annotation_sha256']!=recipe['train_annotation_sha256']:
             raise ValueError('Parent architecture or training annotation differs')
-        model.load_state_dict(initial['model'],strict=True)
+        if initial['recipe'].get('feature_inventory_sha256',inventory_sha)!=inventory_sha:
+            raise ValueError('Parent was trained on different feature contents')
+        missing,unexpected=model.load_state_dict(initial['model'],strict=False)
+        if unexpected or any(not k.startswith('phase_adapter.') for k in missing) or (missing and not args.phase_only):
+            raise ValueError('Parent model state is incompatible')
     spectral=SpectralLoss(24000)
     targets=Targets(args.corpus,args.out,args.teacher,device,args.target_cache)
     stopped=False
@@ -177,12 +219,17 @@ def main(args):
     signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
     start=time.monotonic();last_save=start;best=float('inf');validation=None
     if (args.out/'best-metrics.json').exists():best=json.loads((args.out/'best-metrics.json').read_text())['mel']
-    print(json.dumps(dict(event='start',step=step,parameters=count,train=len(train),validation=len(valid),device=args.device)),flush=True)
+    print(json.dumps(dict(event='start',step=step,parameters=count,train=len(train),validation=len(valid),device=args.device,phase_only=args.phase_only)),flush=True)
+    frozen_signature=model.magnitude_fingerprint()
+    if args.phase_only and not (args.out/'baseline.json').exists():
+        baseline=evaluate(model,valid,targets,spectral,device,phase_only=True)
+        (args.out/'baseline.json').write_text(json.dumps(dict(magnitude_fingerprint=frozen_signature,**baseline),indent=2)+'\n')
+        print(json.dumps(dict(event='baseline',**baseline)),flush=True)
     try:
         while step<args.steps and time.monotonic()-start<args.seconds and not stopped:
             samples=[targets.get(train[rng.randrange(len(train))]) for _ in range(recipe['batch'])]
             model.train();optimizer.zero_grad(set_to_none=True)
-            loss,terms=loss_step(model,samples,rng,spectral,device)
+            loss,terms=loss_step(model,samples,rng,spectral,device,phase_only=args.phase_only)
             if not torch.isfinite(loss):raise FloatingPointError('Non-finite training loss')
             loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),10,error_if_nonfinite=True)
             optimizer.step();step+=1
@@ -191,7 +238,7 @@ def main(args):
                 print(json.dumps(metric),flush=True)
                 with (args.out/'metrics.jsonl').open('a') as f:f.write(json.dumps(metric)+'\n')
             if step%200==0 or step==args.steps:
-                validation=evaluate(model,valid,targets,spectral,device)
+                validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only)
                 print(json.dumps(dict(event='validation',step=step,**validation)),flush=True)
                 with (args.out/'validation.jsonl').open('a') as f:f.write(json.dumps(dict(step=step,**validation))+'\n')
                 if validation['mel']<best:
@@ -199,14 +246,20 @@ def main(args):
                     atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'best.pt')
                     (args.out/'best-metrics.json').write_text(json.dumps(dict(step=step,**validation),indent=2)+'\n')
             if step%100==0 or time.monotonic()-last_save>30:
+                if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
+                    raise RuntimeError('Frozen magnitude weights changed')
                 save_checkpoint(last,model,optimizer,rng,step,recipe);last_save=time.monotonic()
-        validation=evaluate(model,valid,targets,spectral,device)
+        validation=evaluate(model,valid,targets,spectral,device,phase_only=args.phase_only)
+        if args.phase_only and model.magnitude_fingerprint()!=frozen_signature:
+            raise RuntimeError('Frozen magnitude weights changed')
         save_checkpoint(last,model,optimizer,rng,step,recipe)
         atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'decoder.pt')
-        result=dict(status='awaiting_listening_review',step=step,parent_updates=recipe['parent_updates'],seconds=time.monotonic()-start,decoder_parameters=count,
-                    training_readings=len(train),validation=validation,cache_bytes=targets.bytes,
+        result=dict(status='awaiting_listening_review',step=step,parent_updates=recipe['parent_updates'],
+                    lineage_total_updates=recipe['parent_lineage_updates']+step,seconds=time.monotonic()-start,decoder_parameters=count,
+                    training_readings=len(train),validation=validation,cache_bytes=targets.bytes,phase_only=args.phase_only,
+                    magnitude_fingerprint_unchanged=model.magnitude_fingerprint()==frozen_signature,
                     performer_unchanged=True,vocos_required_at_inference=False,full_5m_pipeline=False,
-                    quality='Unrated first decoder fit; losses are not proof of acceptable speech',
+                    quality='Unrated phase-only fit; listening review required' if args.phase_only else 'Unrated first decoder fit; losses are not proof of acceptable speech',
                     checkpoint_sha256=sha(args.out/'decoder.pt'),stop_reason='signal' if stopped else 'step_limit' if step>=args.steps else 'time_limit')
         (args.out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
         print(json.dumps(dict(event='finished',**result)),flush=True)
@@ -219,9 +272,10 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--corpus',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--teacher',type=Path,required=True);p.add_argument('--device',choices=['cpu','mps'],default='cpu')
     p.add_argument('--steps',type=int,default=2000);p.add_argument('--seconds',type=float,default=900)
-    p.add_argument('--init-from',type=Path);p.add_argument('--target-cache',type=Path)
+    p.add_argument('--init-from',type=Path);p.add_argument('--target-cache',type=Path);p.add_argument('--phase-only',action='store_true')
     p.add_argument('--lock',type=Path,required=True);args=p.parse_args()
     if args.steps<1 or args.seconds<=0:p.error('Positive step and time bounds required')
+    if args.phase_only and not args.init_from:p.error('Phase-only training requires a frozen-magnitude parent')
     with args.lock.open('r') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         main(args)

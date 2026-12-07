@@ -32,3 +32,13 @@ The checks cover sample lengths, parameter budget, finite gradients, standalone 
 `render_compact_decoder.py` loads our decoder checkpoint and recorded validation features. It does not load or import Vocos. It copies A/B/C reference WAVs by their recorded hashes and renders H using only the compact decoder. Playback levels follow the previous test. The comparison explicitly labels recorded-feature reconstruction and leaves the performer out.
 
 Keep recordings, feature caches, target caches, and all weights local under ignored `outputs/`. Commit only code, recipe summaries, hashes and aggregate results.
+
+## Phase-only follow-up
+
+Austin rated H robotic, I almost acceptable with Vocos phase, and J intermediate. This motivates a phase-only experiment. It does not establish that phase is the sole cause.
+
+`--phase-only --init-from PARENT` reuses the same trainer and corpus. An optional 28-channel phase residual branch reads frozen hidden features plus normalized recorded input features. Its output starts at zero, so the initial result exactly matches the parent. The shared network and magnitude head rows stay fixed. Gradient masks protect magnitude rows of the original combined output layer, and AdamW weight decay is zero. The total decoder has 798,971 parameters. The added branch and original phase output rows are trained.
+
+Phase training weights circular errors by teacher spectral energy and recording voicing, emphasizes temporal phase advance and spectral group delay, and retains recording reconstruction losses. The recorded voicing is a training weight only; inference still takes only the same 80-band features. Magnitude fingerprints are checked during training. A final comparison verifies bit-identical magnitude predictions on all 24 validation readings.
+
+`render_phase_candidate.py` copies the exact H/I/B controls and generates K with the new phase candidate. It does not import or invoke Vocos. The test still uses recorded features, not predicted performer output. Phase-only losses and listening comparisons are retained independently; lower loss does not establish acceptable voice quality.

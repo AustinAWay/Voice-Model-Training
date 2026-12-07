@@ -56,6 +56,45 @@ torch.testing.assert_close(m(s['input']),s['expected'],atol=1e-6,rtol=1e-5)
             self.assertEqual(result.returncode, 0, result.stderr)
 
 
+
+
+class PhaseOnlyTest(unittest.TestCase):
+    def make_model(self):
+        from darian_compact_decoder import CompactDecoder
+        self.assertIn('phase_channels', __import__('inspect').signature(CompactDecoder).parameters,
+                      'Phase-only branch is not implemented')
+        return CompactDecoder(phase_channels=28)
+
+    def test_phase_training_changes_only_phase_predictions(self):
+        torch.manual_seed(73);m=self.make_model()
+        x=torch.randn(1,24,80)-5
+        with torch.no_grad():before_mag,before_phase=m.spectra(x)
+        m.enable_phase_training()
+        optimizer=torch.optim.AdamW([p for p in m.parameters() if p.requires_grad],lr=.001,weight_decay=0)
+        before=m.magnitude_fingerprint()
+        for _ in range(3):
+            optimizer.zero_grad();mag,phase=m.spectra(x)
+            # Include a magnitude term to prove the freeze survives pressure to change it.
+            loss=(phase-1).square().mean()+mag.square().mean()
+            loss.backward();optimizer.step()
+        after_mag,after_phase=m.spectra(x)
+        torch.testing.assert_close(before_mag,after_mag,atol=0,rtol=0)
+        self.assertEqual(before,m.magnitude_fingerprint())
+        self.assertGreater(float((after_phase-before_phase).detach().abs().mean()),1e-4)
+        self.assertLessEqual(sum(p.numel() for p in m.parameters()),800000)
+
+    def test_zero_residual_starts_at_the_exact_parent_output(self):
+        from darian_compact_decoder import CompactDecoder
+        base=CompactDecoder().eval();child=self.make_model().eval()
+        missing,unexpected=child.load_state_dict(base.state_dict(),strict=False)
+        self.assertFalse(unexpected)
+        self.assertTrue(all(k.startswith('phase_adapter.') for k in missing))
+        x=torch.randn(1,30,80)-5
+        with torch.no_grad():
+            for a,b in zip(base.spectra(x),child.spectra(x)):
+                torch.testing.assert_close(a,b,atol=0,rtol=0)
+
+
 if __name__ == '__main__':
     torch.set_num_threads(2)
     unittest.main()

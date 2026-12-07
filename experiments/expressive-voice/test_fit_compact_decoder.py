@@ -34,7 +34,9 @@ class RecoveryTest(unittest.TestCase):
 
     def test_training_crop_matches_full_clip_synthesis_at_its_edges(self):
         trainer=self.module();torch.manual_seed(12)
-        m=CompactDecoder(channels=16,hidden=32,layers=1).eval()
+        m=CompactDecoder(channels=16,hidden=32,layers=1,phase_channels=28).eval()
+        with torch.no_grad():
+            m.phase_adapter[-1].weight.normal_(std=.03)
         features=torch.randn(1,150,80)-5
         with torch.no_grad():
             mag,phase=m.spectra(features);full=m(features)
@@ -49,6 +51,16 @@ class RecoveryTest(unittest.TestCase):
         capture=Capture()
         trainer.loss_step(m,[item],FixedStart(),capture,torch.device('cpu'),width=64)
         torch.testing.assert_close(capture.predicted,full[:,40*256:104*256],atol=1e-7,rtol=1e-5)
+
+    def test_phase_losses_are_circular_and_detect_frame_jumps(self):
+        trainer=self.module()
+        self.assertTrue(hasattr(trainer,'phase_terms'),'Phase-coherence objective is missing')
+        target=torch.randn(1,8,12);weights=torch.ones_like(target)
+        same=trainer.phase_terms(target+2*torch.pi,target,weights)
+        self.assertLess(max(float(v) for v in same.values()),1e-6)
+        shifted=target+torch.arange(12)[None,None,:]*.7
+        changed=trainer.phase_terms(shifted,target,weights)
+        self.assertGreater(float(changed['phase_advance']),.1)
 
     def test_feature_identity_detects_replaced_contents(self):
         trainer=self.module()
