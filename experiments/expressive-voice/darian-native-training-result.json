@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "rejected_by_user",
   "code_commit": "07b65db98e6cf5334a70f7b5b11018d20263840b",
   "scope": "Matched training-objective test with unchanged743298-parameter decoder and recorded80-bin log-power conditioning. Not free-running TTS, convergence, published-recipe reproduction or perceptual improvement proof.",
   "source_checkpoint_sha256": "8ec6d13de94797e82ca43c769731e08256fcb3a023c1e3c092df2f38397a561f",
@@ -130,5 +130,9 @@
   "latency_rebenchmarked": false,
   "listening_url": "http://127.0.0.1:18789/native-training/listen/",
   "manifest_sha256": "a9fbdf545f07aac98ccc84787ca3eb2563f5bcaa6c2e887bb37f26bf5a4f416c",
-  "upstream": "https://github.com/gemelo-ai/vocos/tree/eb39abfc42c1dee4854d9b10d44dd7d4fd3b0e53"
+  "upstream": "https://github.com/gemelo-ai/vocos/tree/eb39abfc42c1dee4854d9b10d44dd7d4fd3b0e53",
+  "human_feedback": {
+    "quote": "these didn't fix the core issue.",
+    "interpretation": "User rejected the training comparison as a fix; no per-arm or per-style preference supplied."
+  }
 }

@@ -1,0 +1,57 @@
+{
+  "status": "awaiting_human_ratings",
+  "scope": "Recording-oracle component interventions on rejected Y. No training or performer changes.",
+  "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+  "parameters": 743298,
+  "clips_per_style": 6,
+  "styles": [
+    "curious",
+    "excited",
+    "sad"
+  ],
+  "recipes": {
+    "1": "Recording through the same Fourier analysis and synthesis",
+    "2": "Our latest rejected Y decoder, unchanged",
+    "3": "Our frequency strengths with recording wave alignment",
+    "4": "Recording frequency strengths with our wave alignment",
+    "5": "Our output with the low frequencies replaced by the recording",
+    "6": "Our output with the high frequencies replaced by the recording"
+  },
+  "frequency_crossover_Hz": [
+    1250,
+    1750
+  ],
+  "spectrum_source": "STFT of actual rendered waveforms, not inconsistent raw model heads",
+  "limitations": [
+    "Not free-running TTS. Recorded conditioning and duration supplied.",
+    "Crossed spectra can be inconsistent; failed hybrids do not establish component fault.",
+    "This is a diagnostic intervention, not a model improvement or proof of training root cause."
+  ],
+  "verification": {
+    "audio_files": 18,
+    "finite_24k_mono": true,
+    "all_http_riff": true,
+    "matched_durations": true,
+    "rejected_Y_endpoints_byte_identical": true,
+    "roundtrip_max_absolute_error": 1.1920928955078125e-07,
+    "browser_rating_summary_and_reload_persistence": true,
+    "test_rating_cleared_before_delivery": true
+  },
+  "behavior_tests": {
+    "passed": 2,
+    "checks": [
+      "Endpoint waveforms survive analysis/synthesis",
+      "Swapped component identity and complementary bands",
+      "Identical sources cannot introduce audible waveform changes"
+    ]
+  },
+  "ratings": "0none to4severe robotic; ?unsure. Notes optional. Stored locally, copied or downloaded by user.",
+  "listening_url": "http://127.0.0.1:18789/root-cause/",
+  "manifest_sha256": "160be4eb44dd6182fac0371d57079bcf7839665b014e0304480afcd0254c17a6",
+  "prior_native_training_feedback": {
+    "quote": "these didn't fix the core issue.",
+    "interpretation": "User rejected the training comparison as a fix; no per-arm or per-style preference supplied."
+  },
+  "root_cause_identified": false,
+  "code_commit": "aee07d398c26d1d48e52812a787361684198c9ae"
+}
