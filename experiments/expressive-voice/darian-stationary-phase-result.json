@@ -1,0 +1,27 @@
+{
+  "kind": "stationary_conditioning_negative_control",
+  "training": false,
+  "purpose": "Test whether repeated Fourier frames under constant conditioning uniquely implicate our decoder design.",
+  "input": "One repeated center mel frame for384own/385Vocos frames; not a real speech evaluation. Native input representations retained.",
+  "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+  "Vocos_checkpoint_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+  "ours": {
+    "interior_relative_complex_frame_variation_max": 0.0,
+    "waveform_256sample_repeat_RMSE_over_RMS": 0.0,
+    "samples_per_repeat": 256,
+    "repeat_rate_Hz": 93.75
+  },
+  "Vocos_control": {
+    "interior_relative_complex_frame_variation_max": 0.0,
+    "waveform_256sample_repeat_RMSE_over_RMS": 0.0,
+    "samples_per_repeat": 256,
+    "repeat_rate_Hz": 93.75
+  },
+  "conclusion": "Both decoders repeat the hop under constant conditioning. This behavior is not unique evidence of our fault; do not call93.75Hz repetition the proven root cause.",
+  "limitations": [
+    "Synthetic stationary input, not a naturalness measurement.",
+    "Does not compare either recording to clip7or8.",
+    "Does not rule out abnormal hop-related artifacts on real speech."
+  ],
+  "probe_source_sha256": "23224db1cb0a62393bd1fad9fd8d95f7ca3877fe7e851b07ac1589c8c1807eb8"
+}

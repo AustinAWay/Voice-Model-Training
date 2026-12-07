@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_ratings",
+  "status": "rated_by_user",
   "scope": "Phase-only frequency interventions; generated pre-synthesis magnitude held fixed.",
   "prior_user_order_best_to_worst": [
     [
@@ -51,5 +51,24 @@
   "manifest_sha256": "53fb84a87063abbc2deadd175b4b5e2cc2de5b47b048619c41b4fd0516c0d1bb",
   "url": "http://127.0.0.1:18789/phase-bands/",
   "root_cause_proven": false,
-  "code_commit": "5e68a87132099209fe93e02525fbe2c4acbbb209"
+  "code_commit": "5e68a87132099209fe93e02525fbe2c4acbbb209",
+  "human_feedback": {
+    "test": "phase-bands-v1",
+    "style_scope": "User did not specify style; do not generalize independently to all three styles.",
+    "ratings": {
+      "7": "still a bit robotic",
+      "8": "a bit more robotic than7; neither is crazy robotic"
+    },
+    "relative_order": [
+      [
+        "7"
+      ],
+      [
+        "8"
+      ]
+    ],
+    "comparison_with_2_or_3": "Not specified. No improvement over clip2 or clip3 is inferred.",
+    "interpretation": "No single frequency region isolated. Slight preference for low-band phase replacement, with mild remaining artifacts in both. Prior full-phase rescue remains the stronger component lead; unique fault and training cause remain unproven."
+  },
+  "mechanism_check": "darian-stationary-phase-result.json"
 }
