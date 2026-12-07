@@ -182,10 +182,12 @@ def main(args):
                   renderer_source_sha256=sha(__file__), sample_rate=24000,
                   decoder_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
                   performer_involved=False, vocos_called_for_new_clips=False, full_5m_pipeline=False,
+                  gradient_clip_norm=dict(generator=10,critic=10),
                   timing_benchmark_performed=False, items=[], limitations=[
                       'Recorded spectral features and timing remain supplied; this is reconstruction, not free-running TTS.',
                       'This adapted Vocos-style recipe uses our compact 80-bin power-input generator, 881 local training readings, batch 4, short fine-tuning, warmup 200 and no augmentation.',
                       'It is not a published-recipe replication: upstream uses 1M updates, cosine decay, batch 16 and warmup 0.',
+                      'Both arms retain generator gradient-norm clipping at 10; Y also clips critic gradients at 10. This is another adaptation from the pinned configuration.',
                       'Y adds the full five period and three complex band critics with official hinge and feature-matching group means and fixed 0.1 MRD weight. There is no dynamic balancing, angular target or old STFT term in either training loss.',
                       'Critics are training-only and absent from the exported inference weights.',
                       'Equal updates do not imply equal compute. Neither numerical reconstruction loss nor phase diagnostics establish listening quality.',
