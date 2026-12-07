@@ -1,0 +1,227 @@
+"""Local, resumable decoder-only fit. Existing performer weights are never loaded.
+
+New architecture needs a dedicated loop; reuse the project's Tiny-Voca spectral
+loss and atomic checkpoint helper. Vocos is frozen and used for training targets
+only. Recorded waves provide the reconstruction targets. No network calls.
+"""
+import argparse
+from collections import OrderedDict
+import fcntl
+import hashlib
+import json
+import math
+from pathlib import Path
+import random
+import shutil
+import signal
+import time
+import torch
+from torch.nn import functional as F
+from darian_compact_decoder import CompactDecoder
+from tiny_voca.losses import SpectralLoss
+from tiny_voca.train import atomic_save
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def feature_inventory(corpus, rows):
+    return {name:sha(corpus/'features'/name) for name in sorted({r['path'] for r in rows})}
+
+
+def save_checkpoint(path, model, optimizer, rng, step, recipe):
+    atomic_save(dict(config=model.config, model=model.state_dict(), optimizer=optimizer.state_dict(),
+                     rng=rng.getstate(), torch_rng=torch.get_rng_state(), step=step, recipe=recipe), Path(path))
+
+
+def restore_checkpoint(path, model, optimizer, rng, recipe):
+    state=torch.load(path,map_location='cpu',weights_only=True)
+    if state['recipe'] != recipe:
+        raise ValueError('Checkpoint recipe differs from requested recipe')
+    model.load_state_dict(state['model'],strict=True)
+    optimizer.load_state_dict(state['optimizer'])
+    rng.setstate(state['rng']);torch.set_rng_state(state['torch_rng'])
+    return state['step']
+
+
+class Targets:
+    def __init__(self, corpus, out, teacher_assets, device, cache=None):
+        from vocos import Vocos
+        self.corpus,self.out,self.device=corpus,out,device
+        self.teacher=Vocos.from_hparams(teacher_assets/'config.yaml').eval().requires_grad_(False)
+        self.teacher.load_state_dict(torch.load(teacher_assets/'pytorch_model.bin',map_location='cpu',weights_only=True),strict=True)
+        # FFT feature extraction stays on CPU. Only the frozen neural network uses MPS.
+        self.teacher.backbone.to(device);self.teacher.head.out.to(device)
+        self.teacher_sha=sha(teacher_assets/'pytorch_model.bin')
+        self.cache=cache or out/'teacher-targets';self.cache.mkdir(parents=True,exist_ok=True)
+        self.bytes=sum(p.stat().st_size for p in self.cache.glob('*.pt'))
+        self.loaded=OrderedDict()
+
+    def get(self, row):
+        key=row['path']
+        if key in self.loaded:
+            self.loaded.move_to_end(key);return self.loaded[key]
+        path=self.corpus/'features'/key;feature_sha=sha(path)
+        value=torch.load(path,map_location='cpu',weights_only=True)
+        cached=self.cache/(feature_sha+'-'+self.teacher_sha[:12]+'.pt')
+        if cached.exists():
+            target=torch.load(cached,map_location='cpu',weights_only=True)
+            if target['feature_sha256']!=feature_sha or target['teacher_sha256']!=self.teacher_sha:
+                raise ValueError('Derived target identity mismatch')
+        else:
+            if shutil.disk_usage(self.out).free < 5*1024**3:
+                raise RuntimeError('Less than 5 GiB free; stopping without pruning data')
+            with torch.no_grad():
+                features=self.teacher.feature_extractor(value['wave'][None])
+                raw=self.teacher.head.out(self.teacher.backbone(features.to(self.device))).transpose(1,2).cpu()
+                logmag,phase=raw.chunk(2,dim=1)
+                logmag=logmag[0].clamp(-12,math.log(100))
+                phase=torch.remainder(phase[0]+math.pi,2*math.pi)-math.pi
+            target=dict(feature_sha256=feature_sha,teacher_sha256=self.teacher_sha,
+                        logmag=logmag.half(),phase=phase.half())
+            if self.bytes + logmag.numel()*4 + 8192 > 2*1024**3:
+                raise RuntimeError('Derived target cache reached 2 GiB cap')
+            atomic_save(target,cached);self.bytes+=cached.stat().st_size
+        value.update(logmag=target['logmag'].float(),phase=target['phase'].float())
+        if value['logmag'].shape[-1] != len(value['mel'])+1:
+            raise ValueError('Teacher and recorded feature frame counts differ')
+        self.loaded[key]=value
+        while len(self.loaded)>32:
+            self.loaded.popitem(last=False)
+        return value
+
+
+def loss_step(model, samples, rng, spectral, device, width=64):
+    width=min(width,min(len(x['mel']) for x in samples))
+    # Each crop carries the complete 27-frame receptive field on both sides.
+    # Variable context avoids inventing padded frame positions at recording edges.
+    magnitude,phase,targets,angles,waves,generated_waves=[],[],[],[],[],[]
+    for item in samples:
+        n=len(item['mel']);start=rng.randrange(n-width+1)
+        lo,hi=max(0,start-28),min(n,start+width+29)
+        mag,p=model.spectra(item['mel'][None,lo:hi].to(device))
+        j=start-lo
+        context_wave=model.render(mag.cpu(),p.cpu())
+        generated_waves.append(context_wave[:,j*256:(j+width)*256])
+        magnitude.append(mag[:,:,j:j+width+1].cpu());phase.append(p[:,:,j:j+width+1].cpu())
+        targets.append(item['logmag'][None,:,start:start+width+1]);angles.append(item['phase'][None,:,start:start+width+1])
+        waves.append(item['wave'][None,start*256:(start+width)*256])
+    mag,p=torch.cat(magnitude),torch.cat(phase)
+    desired,angle=torch.cat(targets),torch.cat(angles)
+    weights=desired.exp().pow(.3).clamp(.05,4)
+    phase_loss=((1-torch.cos(p-angle))*weights).sum()/weights.sum()
+    fourier=(mag-desired).abs().mean()
+    generated=torch.cat(generated_waves)
+    original=torch.cat(waves)
+    stft,mel=spectral(generated,original,torch.full((len(samples),),width*256,dtype=torch.long))
+    loss=2*fourier+2*phase_loss+2*stft+10*mel
+    return loss,dict(fourier=float(fourier.detach()),phase=float(phase_loss.detach()),
+                     stft=float(stft.detach()),mel=float(mel.detach()))
+
+
+def evaluate(model, rows, targets, spectral, device):
+    model.eval();scores=[]
+    with torch.no_grad():
+        for row in rows:
+            item=targets.get(row);wave=model(item['mel'][None].to(device))
+            stft,mel=spectral(wave,item['wave'][None],torch.tensor([len(item['wave'])]))
+            scores.append((float(stft),float(mel)))
+    model.train()
+    return dict(readings=len(scores),stft=sum(x[0] for x in scores)/len(scores),mel=sum(x[1] for x in scores)/len(scores))
+
+
+def main(args):
+    torch.set_num_threads(2);torch.manual_seed(73);rng=random.Random(73)
+    args.out.mkdir(parents=True,exist_ok=True)
+    if shutil.disk_usage(args.out).free < 5*1024**3:
+        raise RuntimeError('Less than 5 GiB free')
+    train_path=args.corpus/'annotations/train.jsonl';valid_path=args.corpus/'annotations/validation.jsonl'
+    train=[json.loads(x) for x in train_path.read_text().splitlines()]
+    valid=[json.loads(x) for x in valid_path.read_text().splitlines()]
+    if {x['text_hash'] for x in train}&{x['text_hash'] for x in valid}:
+        raise ValueError('Train/validation texts overlap')
+    inventory=feature_inventory(args.corpus,train+valid)
+    inventory_sha=hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()
+    initial=torch.load(args.init_from,map_location='cpu',weights_only=True) if args.init_from else None
+    device=torch.device(args.device)
+    model=CompactDecoder().to(device);count=sum(p.numel() for p in model.parameters())
+    if count>800000:raise ValueError('Decoder exceeds its 800K parameter budget')
+    recipe=dict(kind='recorded-feature-decoder-only',model=model.config,decoder_parameters=count,
+                input_units='natural log Slaney area-normalized 80-bin mel POWER',sample_rate=24000,hop=256,
+                train_annotation_sha256=sha(train_path),validation_annotation_sha256=sha(valid_path),
+                feature_inventory_sha256=inventory_sha,parent_checkpoint_sha256=sha(args.init_from) if args.init_from else None,
+                parent_updates=initial['step'] if initial else 0,initialization='parent_weights_optimizer_reset' if initial else 'random',
+                training_readings=len(train),validation_readings=len(valid),seed=73,batch=4,crop_frames=64,
+                learning_rate=.0002,device=args.device,teacher_sha256=sha(args.teacher/'pytorch_model.bin'),
+                teacher_config_sha256=sha(args.teacher/'config.yaml'),model_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
+                trainer_source_sha256=sha(__file__),performer_training=False,teacher_at_inference=False,
+                full_5m_pipeline=False,loss='2*teacher_log_magnitude_L1 + 2*teacher_weighted_phase + 2*recorded_multiresolution_STFT + 10*recorded_log_mel')
+    recipe_path=args.out/'recipe.json';last=args.out/'last.pt'
+    if recipe_path.exists() and json.loads(recipe_path.read_text())!=recipe:
+        raise ValueError('Saved recipe differs; preserve this run and choose another output')
+    recipe_path.write_text(json.dumps(recipe,indent=2)+'\n')
+    (args.out/'feature-manifest.json').write_text(json.dumps(inventory,indent=2)+'\n')
+    optimizer=torch.optim.AdamW(model.parameters(),lr=recipe['learning_rate'],betas=(.8,.99))
+    step=restore_checkpoint(last,model,optimizer,rng,recipe) if last.exists() else 0
+    if initial and not last.exists():
+        if initial['config']!=model.config or initial['recipe']['train_annotation_sha256']!=recipe['train_annotation_sha256']:
+            raise ValueError('Parent architecture or training annotation differs')
+        model.load_state_dict(initial['model'],strict=True)
+    spectral=SpectralLoss(24000)
+    targets=Targets(args.corpus,args.out,args.teacher,device,args.target_cache)
+    stopped=False
+    def stop(_signum,_frame):
+        nonlocal stopped
+        stopped=True
+    signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+    start=time.monotonic();last_save=start;best=float('inf');validation=None
+    if (args.out/'best-metrics.json').exists():best=json.loads((args.out/'best-metrics.json').read_text())['mel']
+    print(json.dumps(dict(event='start',step=step,parameters=count,train=len(train),validation=len(valid),device=args.device)),flush=True)
+    try:
+        while step<args.steps and time.monotonic()-start<args.seconds and not stopped:
+            samples=[targets.get(train[rng.randrange(len(train))]) for _ in range(recipe['batch'])]
+            model.train();optimizer.zero_grad(set_to_none=True)
+            loss,terms=loss_step(model,samples,rng,spectral,device)
+            if not torch.isfinite(loss):raise FloatingPointError('Non-finite training loss')
+            loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),10,error_if_nonfinite=True)
+            optimizer.step();step+=1
+            if step<=3 or step%25==0:
+                metric=dict(event='train',step=step,seconds=round(time.monotonic()-start,2),loss=float(loss.detach()),cache_bytes=targets.bytes,**terms)
+                print(json.dumps(metric),flush=True)
+                with (args.out/'metrics.jsonl').open('a') as f:f.write(json.dumps(metric)+'\n')
+            if step%200==0 or step==args.steps:
+                validation=evaluate(model,valid,targets,spectral,device)
+                print(json.dumps(dict(event='validation',step=step,**validation)),flush=True)
+                with (args.out/'validation.jsonl').open('a') as f:f.write(json.dumps(dict(step=step,**validation))+'\n')
+                if validation['mel']<best:
+                    best=validation['mel']
+                    atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'best.pt')
+                    (args.out/'best-metrics.json').write_text(json.dumps(dict(step=step,**validation),indent=2)+'\n')
+            if step%100==0 or time.monotonic()-last_save>30:
+                save_checkpoint(last,model,optimizer,rng,step,recipe);last_save=time.monotonic()
+        validation=evaluate(model,valid,targets,spectral,device)
+        save_checkpoint(last,model,optimizer,rng,step,recipe)
+        atomic_save(dict(config=model.config,model=model.state_dict(),step=step,recipe=recipe),args.out/'decoder.pt')
+        result=dict(status='awaiting_listening_review',step=step,parent_updates=recipe['parent_updates'],seconds=time.monotonic()-start,decoder_parameters=count,
+                    training_readings=len(train),validation=validation,cache_bytes=targets.bytes,
+                    performer_unchanged=True,vocos_required_at_inference=False,full_5m_pipeline=False,
+                    quality='Unrated first decoder fit; losses are not proof of acceptable speech',
+                    checkpoint_sha256=sha(args.out/'decoder.pt'),stop_reason='signal' if stopped else 'step_limit' if step>=args.steps else 'time_limit')
+        (args.out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(dict(event='finished',**result)),flush=True)
+    except BaseException as exc:
+        (args.out/'failure.json').write_text(json.dumps(dict(step=step,error=repr(exc),last_checkpoint=str(last)),indent=2)+'\n')
+        raise
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--corpus',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--teacher',type=Path,required=True);p.add_argument('--device',choices=['cpu','mps'],default='cpu')
+    p.add_argument('--steps',type=int,default=2000);p.add_argument('--seconds',type=float,default=900)
+    p.add_argument('--init-from',type=Path);p.add_argument('--target-cache',type=Path)
+    p.add_argument('--lock',type=Path,required=True);args=p.parse_args()
+    if args.steps<1 or args.seconds<=0:p.error('Positive step and time bounds required')
+    with args.lock.open('r') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        main(args)
