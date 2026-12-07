@@ -1,0 +1,258 @@
+{
+  "kind": "exact_rated_audio_objective_audit",
+  "checkpoint_step": 1350,
+  "items": [
+    {
+      "style": "curious",
+      "controls": {
+        "1": {
+          "native_mel_whole_raw": 0.010983658954501152,
+          "native_mel_whole_levelmatched": 0.017871372401714325,
+          "crop_objective_mean": {
+            "reconstruction": 0.7415805260340372,
+            "GAN_FM": 1.1870206197102864,
+            "total": 1.9286011060078938,
+            "adversarial_mp": 1.1652799050013225,
+            "feature_matching_mp": 0.0008285941051629683,
+            "adversarial_mr": 0.1879049688577652,
+            "feature_matching_mr": 0.021215982424716156
+          }
+        },
+        "2": {
+          "native_mel_whole_raw": 0.4086579978466034,
+          "native_mel_whole_levelmatched": 0.41162556409835815,
+          "crop_objective_mean": {
+            "reconstruction": 20.887466430664062,
+            "GAN_FM": 3.8379832108815513,
+            "total": 24.725449244181316,
+            "adversarial_mp": 1.7375449736913045,
+            "feature_matching_mp": 1.070658802986145,
+            "adversarial_mr": 2.9237475792566934,
+            "feature_matching_mr": 7.374046961466472
+          }
+        },
+        "3": {
+          "native_mel_whole_raw": 0.3532558083534241,
+          "native_mel_whole_levelmatched": 0.3450639545917511,
+          "crop_objective_mean": {
+            "reconstruction": 17.976593653361004,
+            "GAN_FM": 2.0646634101867676,
+            "total": 20.04125722249349,
+            "adversarial_mp": 1.37591552734375,
+            "feature_matching_mp": 0.49882644414901733,
+            "adversarial_mr": 0.30364270011583966,
+            "feature_matching_mr": 1.5955719947814941
+          }
+        },
+        "4": {
+          "native_mel_whole_raw": 0.23797078430652618,
+          "native_mel_whole_levelmatched": 0.23002836108207703,
+          "crop_objective_mean": {
+            "reconstruction": 11.486369768778482,
+            "GAN_FM": 3.700210173924764,
+            "total": 15.186579704284668,
+            "adversarial_mp": 1.8078909317652385,
+            "feature_matching_mp": 1.0848520994186401,
+            "adversarial_mr": 2.026818633079529,
+            "feature_matching_mr": 6.047852357228597
+          }
+        },
+        "5": {
+          "native_mel_whole_raw": 0.23255886137485504,
+          "native_mel_whole_levelmatched": 0.23267659544944763,
+          "crop_objective_mean": {
+            "reconstruction": 12.339163780212402,
+            "GAN_FM": 1.9479265213012695,
+            "total": 14.287090619405111,
+            "adversarial_mp": 1.1637722253799438,
+            "feature_matching_mp": 0.12109874064723651,
+            "adversarial_mr": 2.110827644666036,
+            "feature_matching_mr": 4.5197281042734785
+          }
+        },
+        "6": {
+          "native_mel_whole_raw": 0.2039560079574585,
+          "native_mel_whole_levelmatched": 0.22337263822555542,
+          "crop_objective_mean": {
+            "reconstruction": 10.133851369222006,
+            "GAN_FM": 3.1747361024220786,
+            "total": 13.308587710062662,
+            "adversarial_mp": 1.7395232915878296,
+            "feature_matching_mp": 1.057557721932729,
+            "adversarial_mr": 0.8222960631052653,
+            "feature_matching_mr": 2.9542548656463623
+          }
+        }
+      }
+    },
+    {
+      "style": "excited",
+      "controls": {
+        "1": {
+          "native_mel_whole_raw": 0.027600059285759926,
+          "native_mel_whole_levelmatched": 0.27786412835121155,
+          "crop_objective_mean": {
+            "reconstruction": 2.1502562761306763,
+            "GAN_FM": 1.314675251642863,
+            "total": 3.4649314880371094,
+            "adversarial_mp": 1.2856384913126628,
+            "feature_matching_mp": 0.0009809318968715768,
+            "adversarial_mr": 0.25302576025327045,
+            "feature_matching_mr": 0.02753161530320843
+          }
+        },
+        "2": {
+          "native_mel_whole_raw": 0.39983460307121277,
+          "native_mel_whole_levelmatched": 0.40669727325439453,
+          "crop_objective_mean": {
+            "reconstruction": 19.28696568806966,
+            "GAN_FM": 3.615054130554199,
+            "total": 22.9020201365153,
+            "adversarial_mp": 1.7466507752736409,
+            "feature_matching_mp": 0.8952320218086243,
+            "adversarial_mr": 2.8917013804117837,
+            "feature_matching_mr": 6.840011437733968
+          }
+        },
+        "3": {
+          "native_mel_whole_raw": 0.3381016254425049,
+          "native_mel_whole_levelmatched": 0.35754144191741943,
+          "crop_objective_mean": {
+            "reconstruction": 16.22408135732015,
+            "GAN_FM": 2.2154083251953125,
+            "total": 18.439489364624023,
+            "adversarial_mp": 1.5435880422592163,
+            "feature_matching_mp": 0.49318816264470416,
+            "adversarial_mr": 0.34328041474024457,
+            "feature_matching_mr": 1.44304092725118
+          }
+        },
+        "4": {
+          "native_mel_whole_raw": 0.2564428746700287,
+          "native_mel_whole_levelmatched": 0.343166321516037,
+          "crop_objective_mean": {
+            "reconstruction": 12.818885803222656,
+            "GAN_FM": 3.351477781931559,
+            "total": 16.170364061991375,
+            "adversarial_mp": 1.7748583555221558,
+            "feature_matching_mp": 0.8582002917925516,
+            "adversarial_mr": 1.8559828996658325,
+            "feature_matching_mr": 5.328208764394124
+          }
+        },
+        "5": {
+          "native_mel_whole_raw": 0.22683954238891602,
+          "native_mel_whole_levelmatched": 0.35289764404296875,
+          "crop_objective_mean": {
+            "reconstruction": 11.551596641540527,
+            "GAN_FM": 2.039715131123861,
+            "total": 13.591311772664389,
+            "adversarial_mp": 1.2647013664245605,
+            "feature_matching_mp": 0.14361205448706946,
+            "adversarial_mr": 2.0586769183476767,
+            "feature_matching_mr": 4.255339543024699
+          }
+        },
+        "6": {
+          "native_mel_whole_raw": 0.2231013923883438,
+          "native_mel_whole_levelmatched": 0.30748581886291504,
+          "crop_objective_mean": {
+            "reconstruction": 11.531530062357584,
+            "GAN_FM": 2.9962803522745767,
+            "total": 14.5278107325236,
+            "adversarial_mp": 1.7431399822235107,
+            "feature_matching_mp": 0.8854116598765055,
+            "adversarial_mr": 0.9258092443148295,
+            "feature_matching_mr": 2.7514772415161133
+          }
+        }
+      }
+    },
+    {
+      "style": "sad",
+      "controls": {
+        "1": {
+          "native_mel_whole_raw": 0.0200903732329607,
+          "native_mel_whole_levelmatched": 0.2952144742012024,
+          "crop_objective_mean": {
+            "reconstruction": 1.466971516609192,
+            "GAN_FM": 1.4924333095550537,
+            "total": 2.9594048659006753,
+            "adversarial_mp": 1.4660809834798176,
+            "feature_matching_mp": 0.0006127279872695605,
+            "adversarial_mr": 0.23270759483178458,
+            "feature_matching_mr": 0.024688282671074074
+          }
+        },
+        "2": {
+          "native_mel_whole_raw": 0.39746755361557007,
+          "native_mel_whole_levelmatched": 0.6268906593322754,
+          "crop_objective_mean": {
+            "reconstruction": 19.145973205566406,
+            "GAN_FM": 3.58452574412028,
+            "total": 22.730499267578125,
+            "adversarial_mp": 1.8236161073048909,
+            "feature_matching_mp": 0.7612544695536295,
+            "adversarial_mr": 2.8897647062937417,
+            "feature_matching_mr": 7.106787045796712
+          }
+        },
+        "3": {
+          "native_mel_whole_raw": 0.3414402902126312,
+          "native_mel_whole_levelmatched": 0.5782352685928345,
+          "crop_objective_mean": {
+            "reconstruction": 16.33703390757243,
+            "GAN_FM": 2.109860340754191,
+            "total": 18.4468936920166,
+            "adversarial_mp": 1.5630327860514324,
+            "feature_matching_mp": 0.3559369047482808,
+            "adversarial_mr": 0.33023377259572345,
+            "feature_matching_mr": 1.5786730845769246
+          }
+        },
+        "4": {
+          "native_mel_whole_raw": 0.23093120753765106,
+          "native_mel_whole_levelmatched": 0.3783918619155884,
+          "crop_objective_mean": {
+            "reconstruction": 10.9410982131958,
+            "GAN_FM": 3.4205018679300943,
+            "total": 14.361599922180176,
+            "adversarial_mp": 1.8780326048533122,
+            "feature_matching_mp": 0.7697457472483317,
+            "adversarial_mr": 1.9682439963022869,
+            "feature_matching_mr": 5.758991559346517
+          }
+        },
+        "5": {
+          "native_mel_whole_raw": 0.23216110467910767,
+          "native_mel_whole_levelmatched": 0.4220762252807617,
+          "crop_objective_mean": {
+            "reconstruction": 11.288383483886719,
+            "GAN_FM": 2.1754387617111206,
+            "total": 13.463822364807129,
+            "adversarial_mp": 1.4703183968861897,
+            "feature_matching_mp": 0.09228931367397308,
+            "adversarial_mr": 1.9450185696283977,
+            "feature_matching_mr": 4.183291832605998
+          }
+        },
+        "6": {
+          "native_mel_whole_raw": 0.197351336479187,
+          "native_mel_whole_levelmatched": 0.5292854905128479,
+          "crop_objective_mean": {
+            "reconstruction": 9.766812960306803,
+            "GAN_FM": 2.9546902179718018,
+            "total": 12.721503257751465,
+            "adversarial_mp": 1.8263463973999023,
+            "feature_matching_mp": 0.7410967747370402,
+            "adversarial_mr": 0.9254915217558543,
+            "feature_matching_mr": 2.94697904586792
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Final frozen critics; same training objective on three deterministic64-frame crops. No training or checkpoint changes.",
+  "source_sha256": "4fceadcadd76736913f2f87fdb172d3dd49015d3a1f718cc3df1f5adab51f838",
+  "interpretation": "Objective prefers rated3over2, but4/5/6over3 on all three samples. GAN/FM favors3over4 while mel reconstruction favors4. Exact ranking alone does not identify the unique cause; user feedback style unspecified."
+}

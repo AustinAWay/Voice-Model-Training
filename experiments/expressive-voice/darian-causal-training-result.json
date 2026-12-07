@@ -1,0 +1,132 @@
+{
+  "status": "controlled_fits_complete_awaiting_perceptual_judgment",
+  "scope": "Actual failingCurious clip; matched objective intervention plus boundary/capacity controls. Deliberately trained on development clip; no production fix.",
+  "premise_tested": "The decoder is intrinsically too small or its synthesis is broken, so further training cannot remove the robotic sound.",
+  "decoder_parameters": 743298,
+  "matched_protocol": {
+    "purpose": "Matched single-clip diagnostic. The training clip is a development example; no generalization or deployable improvement claim.",
+    "source_checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+    "annotation_id": "six-73ad788e6a2ee721-curious",
+    "feature_sha256": "17a9dbb57b7e8b88bfa2631b533cc6a048cd02afa613d769647e97ee45a6e93d",
+    "updates_each": 600,
+    "batch": 4,
+    "crop_frames": 64,
+    "sampler_seed": 73,
+    "optimizer": "AdamW .0005 betas(.8,.9) decay.01; shared200step warmup; gradient clip10",
+    "arms": {
+      "M": "Original45mel reconstruction",
+      "G": "Original45mel plus full newlyinitialized co-trained Vocos critics",
+      "W": "Phase-aligned normalized waveform MSE, replacing reconstruction criterion"
+    },
+    "shared": "Same Y initialization, same sample, same crop sequence, same optimizer and step count. MvsW differs only supplied reconstruction objective. MvsG adds critics exactly as production trainer.",
+    "limits": "5GiB free floor;1800second per-arm wall limit; localMPS; no downloads/spending",
+    "trainer_sha256": "82c4f75a9d731e3f109b274c6db66dcc1a6d21842823ac37321bca75434d4c63",
+    "source_sha256": "d154d8a160014f8b8f52d67769652111ebe08c1f013f034dbc44c05094aeede2"
+  },
+  "matched_results": {
+    "M": {
+      "arm": "M",
+      "updates": 600,
+      "seconds": 27.976697000005515,
+      "relative_wave_MSE": 1.5971381664276123,
+      "native_mel": 0.15410500764846802,
+      "clip": {
+        "file": "M.wav",
+        "sha256": "ce609241002c6701ef5f9e2f391c5b45f83b7b7d369ba48d8b1766c355bd03b1",
+        "seconds": 3.445333333333333,
+        "raw_peak": 0.32994386553764343,
+        "gain": 1.0707710603871194
+      },
+      "sampler_state_sha256": "7b16518ed1bcdff0d6ee8edb5ea213181996865ae1b724e78f69084443ed21fd",
+      "checkpoint_sha256": "d0aae3c2d159b32cf3639071e0c3d0f3cbb159fba13e1727ccac0f3239e721e1",
+      "checkpoint": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/vocos-audition-20261207/causal-investigation/matched-overfit/M-diagnostic-only.pt"
+    },
+    "W": {
+      "arm": "W",
+      "updates": 600,
+      "seconds": 25.390587041998515,
+      "relative_wave_MSE": 0.039235103875398636,
+      "native_mel": 0.6524762511253357,
+      "clip": {
+        "file": "W.wav",
+        "sha256": "cfbbdbcc7d6668d01f58a61129d93fc92003d94890097bd8c15560eb26d4d28f",
+        "seconds": 3.445333333333333,
+        "raw_peak": 0.4154415428638458,
+        "gain": 0.9911178509324919
+      },
+      "sampler_state_sha256": "7b16518ed1bcdff0d6ee8edb5ea213181996865ae1b724e78f69084443ed21fd",
+      "checkpoint_sha256": "f207bd6d3ed7f567c3eeb233c50ce10438e0701ec431c371aed04276d5029def",
+      "checkpoint": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/vocos-audition-20261207/causal-investigation/matched-overfit/W-diagnostic-only.pt"
+    },
+    "G": {
+      "arm": "G",
+      "updates": 600,
+      "seconds": 486.068819291002,
+      "relative_wave_MSE": 1.2812637090682983,
+      "native_mel": 0.15458175539970398,
+      "clip": {
+        "file": "G.wav",
+        "sha256": "214463d7ac94d4a7f8eb398b2c66e4b7059b0123769cb861463c7bd823f60679",
+        "seconds": 3.445333333333333,
+        "raw_peak": 0.9252216219902039,
+        "gain": 1.0092616383756037
+      },
+      "sampler_state_sha256": "7b16518ed1bcdff0d6ee8edb5ea213181996865ae1b724e78f69084443ed21fd",
+      "checkpoint_sha256": "7333af0e01a8a066a656aea37bc2e7803a3e9e4ab8b896ba42c6a1aa92637512",
+      "checkpoint": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/vocos-audition-20261207/causal-investigation/matched-overfit/G-diagnostic-only.pt"
+    }
+  },
+  "verification": {
+    "matched_checkpoints": [
+      {
+        "arm": "M",
+        "inference_reproduces_saved_audio_SHA256": true,
+        "parameters": 743298
+      },
+      {
+        "arm": "G",
+        "inference_reproduces_saved_audio_SHA256": true,
+        "parameters": 743298
+      },
+      {
+        "arm": "W",
+        "inference_reproduces_saved_audio_SHA256": true,
+        "parameters": 743298
+      }
+    ],
+    "no_Vocos_inference": true,
+    "known_good_Vocos_relative_wave_MSE": 1.9572265148162842,
+    "warning": "Waveform MSE is an exact-reproduction metric, not naturalness: the previously accepted Vocos control also has high waveform error. Do not use it to rank9/10/11.",
+    "source_Y_unchanged": true,
+    "six_audio_files_HTTP_hashes_levels_finite_24k_mono": true,
+    "browser_showed_three_matched_audio_controls": true
+  },
+  "confirmed": [
+    "Recorded feature contents match source waveforms to mean absolute log-feature error below1e-6.",
+    "Training crops match fullY synthesis exactly on3listening recordings, including boundaries.",
+    "All3matchedfits use600updates and identicalsamplerstate/optimizer/initialYweights.",
+    "Same743knetwork can closely reproduceone recording under directsupervision.",
+    "Known-goodVocos has highwaveformerror; waveformMSE cannot rank naturalness."
+  ],
+  "unresolved": [
+    "Perceptual ranking9/10/11.",
+    "Whether the observed difference generalizes to unseen speech.",
+    "Unique cause of all remaining robotic quality."
+  ],
+  "decision_rules": {
+    "11_better_than_9_and_10": "Supports training-objective effect on robotic sound at matched exposure. It does not prove waveformMSE is a suitable production objective.",
+    "9_or_10_improves_over_2": "Extra exposure to this sentence also matters. Does not establish adequacy for unseen speech.",
+    "all_matched_still_robotic_but_12_good": "Longer/directcoefficient supervision can fit this clip;600update comparison is insufficient for a perceptual resolution."
+  },
+  "url": "http://127.0.0.1:18789/causal-investigation/listen/",
+  "manifest_sha256": "2511e98ac2a11a068e1ec419c0d2a175f1883f9bffbdf6423c0a171eda60e956",
+  "related_records": [
+    "darian-decoder-triage-result.json",
+    "darian-rated-objective-audit-result.json",
+    "darian-conditioning-audit-result.json",
+    "darian-one-clip-capacity-result.json"
+  ],
+  "external_spending_usd": 0,
+  "training_still_running": false,
+  "renderer_code_commit": "54f9962339b3b8e77d5739c81e2b8808cc280cf9"
+}

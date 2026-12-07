@@ -1,0 +1,218 @@
+{
+  "recipe": {
+    "purpose": "Deliberate single-development-clip memorization to test representation/optimization ceiling. Not a new voice candidate, generalization result or production training.",
+    "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+    "feature_sha256": "17a9dbb57b7e8b88bfa2631b533cc6a048cd02afa613d769647e97ee45a6e93d",
+    "annotation_id": "six-73ad788e6a2ee721-curious",
+    "optimizer": "AdamW .001 betas(.8,.9) decay0",
+    "objective": "normalized waveform MSE + .5 normalized complex coefficient MSE",
+    "max_updates": 2500,
+    "seconds_bound": 120,
+    "device": "MPS neural network and CPU Fourier",
+    "parameters": 743298
+  },
+  "updates": 2500,
+  "metrics": [
+    {
+      "step": 0,
+      "seconds": 0.0796676669997396,
+      "loss": 3.6132795810699463,
+      "wave_relative_MSE": 1.7748103141784668,
+      "complex_relative_MSE": 3.676938533782959
+    },
+    {
+      "step": 100,
+      "seconds": 1.6584918749940698,
+      "loss": 0.4301398992538452,
+      "wave_relative_MSE": 0.24050408601760864,
+      "complex_relative_MSE": 0.37927162647247314
+    },
+    {
+      "step": 200,
+      "seconds": 3.104264333000174,
+      "loss": 0.18961986899375916,
+      "wave_relative_MSE": 0.0782727301120758,
+      "complex_relative_MSE": 0.2226942926645279
+    },
+    {
+      "step": 300,
+      "seconds": 4.5484003749952535,
+      "loss": 0.12969394028186798,
+      "wave_relative_MSE": 0.0482303686439991,
+      "complex_relative_MSE": 0.16292715072631836
+    },
+    {
+      "step": 400,
+      "seconds": 5.999263249999785,
+      "loss": 0.13391001522541046,
+      "wave_relative_MSE": 0.062075383961200714,
+      "complex_relative_MSE": 0.1436692625284195
+    },
+    {
+      "step": 500,
+      "seconds": 7.450294374997611,
+      "loss": 0.09135560691356659,
+      "wave_relative_MSE": 0.037723250687122345,
+      "complex_relative_MSE": 0.10726470500230789
+    },
+    {
+      "step": 600,
+      "seconds": 9.028543332999106,
+      "loss": 0.06243275851011276,
+      "wave_relative_MSE": 0.022206850349903107,
+      "complex_relative_MSE": 0.08045181632041931
+    },
+    {
+      "step": 700,
+      "seconds": 10.51649470799748,
+      "loss": 0.0633079782128334,
+      "wave_relative_MSE": 0.023910807445645332,
+      "complex_relative_MSE": 0.07879434525966644
+    },
+    {
+      "step": 800,
+      "seconds": 11.96674366699881,
+      "loss": 0.05018685758113861,
+      "wave_relative_MSE": 0.018065936863422394,
+      "complex_relative_MSE": 0.06424184143543243
+    },
+    {
+      "step": 900,
+      "seconds": 13.433541332997265,
+      "loss": 0.04658281058073044,
+      "wave_relative_MSE": 0.017540862783789635,
+      "complex_relative_MSE": 0.05808389186859131
+    },
+    {
+      "step": 1000,
+      "seconds": 14.879761791999044,
+      "loss": 0.039321575313806534,
+      "wave_relative_MSE": 0.013879834674298763,
+      "complex_relative_MSE": 0.05088347941637039
+    },
+    {
+      "step": 1100,
+      "seconds": 16.33653824999783,
+      "loss": 0.034958913922309875,
+      "wave_relative_MSE": 0.012439094483852386,
+      "complex_relative_MSE": 0.04503963887691498
+    },
+    {
+      "step": 1200,
+      "seconds": 17.78578383299464,
+      "loss": 0.03701375052332878,
+      "wave_relative_MSE": 0.01469944603741169,
+      "complex_relative_MSE": 0.04462860897183418
+    },
+    {
+      "step": 1300,
+      "seconds": 19.432613457996922,
+      "loss": 0.02898821048438549,
+      "wave_relative_MSE": 0.010339906439185143,
+      "complex_relative_MSE": 0.037296608090400696
+    },
+    {
+      "step": 1400,
+      "seconds": 20.915805374999763,
+      "loss": 0.04058939591050148,
+      "wave_relative_MSE": 0.01849905028939247,
+      "complex_relative_MSE": 0.04418069124221802
+    },
+    {
+      "step": 1500,
+      "seconds": 22.379398666998895,
+      "loss": 0.02822476252913475,
+      "wave_relative_MSE": 0.01054695900529623,
+      "complex_relative_MSE": 0.03535560518503189
+    },
+    {
+      "step": 1600,
+      "seconds": 23.84910958299588,
+      "loss": 0.02462419494986534,
+      "wave_relative_MSE": 0.008366360329091549,
+      "complex_relative_MSE": 0.032515671104192734
+    },
+    {
+      "step": 1700,
+      "seconds": 25.33710733299813,
+      "loss": 0.0210343599319458,
+      "wave_relative_MSE": 0.006935401353985071,
+      "complex_relative_MSE": 0.028197916224598885
+    },
+    {
+      "step": 1800,
+      "seconds": 26.800046416996338,
+      "loss": 0.026069276034832,
+      "wave_relative_MSE": 0.009959914721548557,
+      "complex_relative_MSE": 0.032218724489212036
+    },
+    {
+      "step": 1900,
+      "seconds": 28.35256549999758,
+      "loss": 0.020749807357788086,
+      "wave_relative_MSE": 0.007282317150384188,
+      "complex_relative_MSE": 0.026934979483485222
+    },
+    {
+      "step": 2000,
+      "seconds": 29.915388541994616,
+      "loss": 0.020336998626589775,
+      "wave_relative_MSE": 0.007383345626294613,
+      "complex_relative_MSE": 0.025907306000590324
+    },
+    {
+      "step": 2100,
+      "seconds": 31.592650332997437,
+      "loss": 0.018523864448070526,
+      "wave_relative_MSE": 0.006334323901683092,
+      "complex_relative_MSE": 0.024379082024097443
+    },
+    {
+      "step": 2200,
+      "seconds": 33.11432720799348,
+      "loss": 0.019607575610280037,
+      "wave_relative_MSE": 0.007480628788471222,
+      "complex_relative_MSE": 0.02425389364361763
+    },
+    {
+      "step": 2300,
+      "seconds": 34.65806666699791,
+      "loss": 0.02166806161403656,
+      "wave_relative_MSE": 0.008812403306365013,
+      "complex_relative_MSE": 0.025711318477988243
+    },
+    {
+      "step": 2400,
+      "seconds": 36.188732082999195,
+      "loss": 0.018330905586481094,
+      "wave_relative_MSE": 0.006891550030559301,
+      "complex_relative_MSE": 0.02287871018052101
+    },
+    {
+      "step": 2500,
+      "seconds": 37.74000983299629,
+      "loss": 0.015269475057721138,
+      "wave_relative_MSE": 0.005328409839421511,
+      "complex_relative_MSE": 0.01988212950527668
+    }
+  ],
+  "best_step": 2485,
+  "final_clip": {
+    "file": "final.wav",
+    "sha256": "76d93d364becc6015511a5f043384ff613e7232d94f5f1ae8c88ad2de5e7d159",
+    "seconds": 3.445333333333333,
+    "raw_peak": 0.39216917753219604,
+    "gain": 0.977737076031605
+  },
+  "best_clip": {
+    "file": "best.wav",
+    "sha256": "51a19161b5d103b16786405279abf233d692fafb2bc085a946a9674b44a336fc",
+    "seconds": 3.445333333333333,
+    "raw_peak": 0.40408626198768616,
+    "gain": 0.9847948315715248
+  },
+  "capacity_success_threshold_relative_wave_MSE": 0.01,
+  "threshold_met": true,
+  "source_sha256": "90c9491ca9c28a66e3caeeb998c38e0d488b43be729eba273c17495bccccc29e",
+  "interpretation": "Falsifies a hard representation/synthesis inability to reproduce this one recording. Does not rule out capacity limits for generalization. Waveform MSE is not naturalness; known-good Vocos relative waveform MSE is1.957."
+}

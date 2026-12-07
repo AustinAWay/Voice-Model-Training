@@ -1,0 +1,422 @@
+{
+  "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+  "kind": "actual_recording_fault_triage",
+  "hypotheses": {
+    "input": "Stored80-bin log-power features mismatch their source waveform",
+    "crop": "Context-cropped training synthesis differs from complete-utterance inference",
+    "saturation": "Magnitude output clamp discards substantial signal",
+    "objective": "Final training objective ranks audibly worse controls ahead of better ones",
+    "synthesis": "Raw complex spectra lose energy when projected into a waveform"
+  },
+  "records": [
+    {
+      "id": "six-ae063e3856d30b6e-angry",
+      "feature_max_abs_delta": 2.288818359375e-05,
+      "feature_mean_abs_delta": 3.273082995747245e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8471247553825378,
+        "spectrum_energy_retained": 0.28241029381752014
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00011405582336010411
+    },
+    {
+      "id": "six-ae063e3856d30b6e-excited",
+      "feature_max_abs_delta": 4.863739013671875e-05,
+      "feature_mean_abs_delta": 4.515204921062832e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8262960314750671,
+        "spectrum_energy_retained": 0.3171653747558594
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 8.980596612673253e-05
+    },
+    {
+      "id": "six-ae063e3856d30b6e-curious",
+      "feature_max_abs_delta": 2.384185791015625e-05,
+      "feature_mean_abs_delta": 3.448667484917678e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8464404940605164,
+        "spectrum_energy_retained": 0.283578485250473
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 4.147484651184641e-05
+    },
+    {
+      "id": "six-73ad788e6a2ee721-angry",
+      "feature_max_abs_delta": 2.765655517578125e-05,
+      "feature_mean_abs_delta": 3.849519032428361e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8491563200950623,
+        "spectrum_energy_retained": 0.2789449691772461
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00014804945385549217
+    },
+    {
+      "id": "six-73ad788e6a2ee721-excited",
+      "feature_max_abs_delta": 4.291534423828125e-05,
+      "feature_mean_abs_delta": 4.920412948195008e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8410325050354004,
+        "spectrum_energy_retained": 0.292706698179245
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 8.639635052531958e-05,
+      "style": "excited",
+      "crop_max_delta": {
+        "0": 0.0,
+        "40": 0.0,
+        "296": 0.0
+      },
+      "Vocos_coefficient_stats": {
+        "relative_projection_error": 0.502877414226532,
+        "spectrum_energy_retained": 0.7471135854721069
+      },
+      "control_losses": {
+        "1": {
+          "native_mel": 0.0,
+          "spectral": [
+            4.602518899332608e-08,
+            0.0
+          ]
+        },
+        "2": {
+          "native_mel": 0.39385440945625305,
+          "spectral": [
+            1.2696186304092407,
+            0.3474961221218109
+          ]
+        },
+        "3": {
+          "native_mel": 0.5474596619606018,
+          "spectral": [
+            1.29898202419281,
+            0.5193302035331726
+          ]
+        },
+        "4": {
+          "native_mel": 0.6202391386032104,
+          "spectral": [
+            1.393697738647461,
+            0.5438848733901978
+          ]
+        },
+        "B": {
+          "native_mel": 0.1470068246126175,
+          "spectral": [
+            0.8666808009147644,
+            0.13179081678390503
+          ]
+        }
+      }
+    },
+    {
+      "id": "six-73ad788e6a2ee721-sad",
+      "feature_max_abs_delta": 1.811981201171875e-05,
+      "feature_mean_abs_delta": 3.5553165389501373e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8502954840660095,
+        "spectrum_energy_retained": 0.27705514430999756
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.0,
+      "style": "sad",
+      "crop_max_delta": {
+        "0": 0.0,
+        "40": 0.0,
+        "289": 0.0
+      },
+      "Vocos_coefficient_stats": {
+        "relative_projection_error": 0.6419192552566528,
+        "spectrum_energy_retained": 0.5879464149475098
+      },
+      "control_losses": {
+        "1": {
+          "native_mel": 0.0,
+          "spectral": [
+            8.259920036834956e-08,
+            0.0
+          ]
+        },
+        "2": {
+          "native_mel": 0.3962855637073517,
+          "spectral": [
+            1.2979106903076172,
+            0.3511429727077484
+          ]
+        },
+        "3": {
+          "native_mel": 0.5524832010269165,
+          "spectral": [
+            1.3296388387680054,
+            0.528432309627533
+          ]
+        },
+        "4": {
+          "native_mel": 0.6382721662521362,
+          "spectral": [
+            1.4138612747192383,
+            0.5729373097419739
+          ]
+        },
+        "B": {
+          "native_mel": 0.1443639099597931,
+          "spectral": [
+            0.9753425121307373,
+            0.13008897006511688
+          ]
+        }
+      }
+    },
+    {
+      "id": "six-73ad788e6a2ee721-curious",
+      "feature_max_abs_delta": 1.811981201171875e-05,
+      "feature_mean_abs_delta": 4.445161323474167e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8267760276794434,
+        "spectrum_energy_retained": 0.31648221611976624
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 1.8049238860839978e-05,
+      "style": "curious",
+      "crop_max_delta": {
+        "0": 0.0,
+        "40": 0.0,
+        "259": 0.0
+      },
+      "Vocos_coefficient_stats": {
+        "relative_projection_error": 0.545414924621582,
+        "spectrum_energy_retained": 0.7025246620178223
+      },
+      "control_losses": {
+        "1": {
+          "native_mel": 0.0,
+          "spectral": [
+            6.224120596698413e-08,
+            0.0
+          ]
+        },
+        "2": {
+          "native_mel": 0.40742143988609314,
+          "spectral": [
+            1.3113460540771484,
+            0.355523020029068
+          ]
+        },
+        "3": {
+          "native_mel": 0.5358622670173645,
+          "spectral": [
+            1.3464879989624023,
+            0.51044762134552
+          ]
+        },
+        "4": {
+          "native_mel": 0.6320902109146118,
+          "spectral": [
+            1.4010180234909058,
+            0.58893883228302
+          ]
+        },
+        "B": {
+          "native_mel": 0.1483040302991867,
+          "spectral": [
+            0.8961296677589417,
+            0.1348758339881897
+          ]
+        }
+      }
+    },
+    {
+      "id": "six-73ad788e6a2ee721-amused",
+      "feature_max_abs_delta": 3.528594970703125e-05,
+      "feature_mean_abs_delta": 3.826443162324722e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8314070105552673,
+        "spectrum_energy_retained": 0.30878472328186035
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00010565407865215093
+    },
+    {
+      "id": "six-73ad788e6a2ee721-worried",
+      "feature_max_abs_delta": 1.9073486328125e-05,
+      "feature_mean_abs_delta": 3.55404949914373e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8438102602958679,
+        "spectrum_energy_retained": 0.288021445274353
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 5.889177373319399e-06
+    },
+    {
+      "id": "six-cb33565cbf2a1546-angry",
+      "feature_max_abs_delta": 1.52587890625e-05,
+      "feature_mean_abs_delta": 3.257774778830935e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8210771679878235,
+        "spectrum_energy_retained": 0.32586774230003357
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00012690870789811015
+    },
+    {
+      "id": "six-cb33565cbf2a1546-excited",
+      "feature_max_abs_delta": 4.1961669921875e-05,
+      "feature_mean_abs_delta": 3.831048900337919e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.795096218585968,
+        "spectrum_energy_retained": 0.3678593933582306
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00026440212968736887
+    },
+    {
+      "id": "six-cb33565cbf2a1546-sad",
+      "feature_max_abs_delta": 2.86102294921875e-05,
+      "feature_mean_abs_delta": 3.166367719131813e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8332831263542175,
+        "spectrum_energy_retained": 0.305677592754364
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 4.470912244869396e-06
+    },
+    {
+      "id": "six-cb33565cbf2a1546-curious",
+      "feature_max_abs_delta": 4.1961669921875e-05,
+      "feature_mean_abs_delta": 3.454808279457211e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8401451110839844,
+        "spectrum_energy_retained": 0.2941897213459015
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 3.553443821147084e-05
+    },
+    {
+      "id": "six-cb33565cbf2a1546-worried",
+      "feature_max_abs_delta": 3.337860107421875e-05,
+      "feature_mean_abs_delta": 3.3410640298825456e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.7979390621185303,
+        "spectrum_energy_retained": 0.3633333146572113
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 4.3211475713178515e-05
+    },
+    {
+      "id": "six-9df827084d7c1264-angry",
+      "feature_max_abs_delta": 2.765655517578125e-05,
+      "feature_mean_abs_delta": 3.61136585524946e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8139268159866333,
+        "spectrum_energy_retained": 0.3375498354434967
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 8.311044803122059e-05
+    },
+    {
+      "id": "six-9df827084d7c1264-excited",
+      "feature_max_abs_delta": 3.719329833984375e-05,
+      "feature_mean_abs_delta": 3.8585028505622176e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.807738184928894,
+        "spectrum_energy_retained": 0.3475949466228485
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 5.740628330386244e-05
+    },
+    {
+      "id": "six-9df827084d7c1264-sad",
+      "feature_max_abs_delta": 2.6702880859375e-05,
+      "feature_mean_abs_delta": 3.620503719048429e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8285653591156006,
+        "spectrum_energy_retained": 0.3135267496109009
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 1.854530637501739e-05
+    },
+    {
+      "id": "six-9df827084d7c1264-worried",
+      "feature_max_abs_delta": 3.24249267578125e-05,
+      "feature_mean_abs_delta": 3.6214007081980526e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8170431852340698,
+        "spectrum_energy_retained": 0.332465261220932
+      },
+      "clamped_low_fraction": 2.403597818556591e-06,
+      "clamped_high_fraction": 2.163237877539359e-05
+    },
+    {
+      "id": "six-eaaa0e55a6cdba7a-angry",
+      "feature_max_abs_delta": 1.811981201171875e-05,
+      "feature_mean_abs_delta": 3.0186734534254356e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8512527346611023,
+        "spectrum_energy_retained": 0.2754002809524536
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00017839013889897615
+    },
+    {
+      "id": "six-eaaa0e55a6cdba7a-excited",
+      "feature_max_abs_delta": 3.0517578125e-05,
+      "feature_mean_abs_delta": 3.505753909394116e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8288741111755371,
+        "spectrum_energy_retained": 0.31296858191490173
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00014476798241958022
+    },
+    {
+      "id": "six-eaaa0e55a6cdba7a-sad",
+      "feature_max_abs_delta": 3.62396240234375e-05,
+      "feature_mean_abs_delta": 3.275376911915373e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8325139880180359,
+        "spectrum_energy_retained": 0.3069272041320801
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00012649482232518494
+    },
+    {
+      "id": "six-eaaa0e55a6cdba7a-curious",
+      "feature_max_abs_delta": 2.384185791015625e-05,
+      "feature_mean_abs_delta": 3.100240633102658e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8179602026939392,
+        "spectrum_energy_retained": 0.3309747576713562
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 5.696058360626921e-05
+    },
+    {
+      "id": "six-eaaa0e55a6cdba7a-worried",
+      "feature_max_abs_delta": 3.147125244140625e-05,
+      "feature_mean_abs_delta": 3.28782761016555e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.7974870800971985,
+        "spectrum_energy_retained": 0.3640349209308624
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.00015426255413331091
+    },
+    {
+      "id": "six-cf3761d0526df76e-sad",
+      "feature_max_abs_delta": 2.288818359375e-05,
+      "feature_mean_abs_delta": 3.1584139037477144e-07,
+      "coefficient_stats": {
+        "relative_projection_error": 0.8261719942092896,
+        "spectrum_energy_retained": 0.31749117374420166
+      },
+      "clamped_low_fraction": 0.0,
+      "clamped_high_fraction": 0.0
+    }
+  ],
+  "feature_max_abs_delta": 4.863739013671875e-05,
+  "source_sha256": "a17b2d51ef009d66b28b6a1dc1c5c8d6f9aeb0f3208fe6a2afb32e55dd179589",
+  "controls_warning": "Raw-head swaps3/4 in this probe are NOT the rated waveform-reanalyzed3/4. Use rated-objective-audit for user-ranking claims.",
+  "conclusion": "Input/crop mismatch and magnitude saturation not supported. Raw-spectrum inconsistency larger than Vocos on listening clips; not proof of naturalness cause."
+}

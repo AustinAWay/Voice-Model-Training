@@ -1,0 +1,26 @@
+{
+  "kind": "distillation_conditioning_audit",
+  "scope": "Compare native teacher conditioning with teacher conditioning deterministically available from student80mel, using the same conversion as the earlier acceptable C control. This quantifies target sensitivity, not a unique cause.",
+  "source_sha256": "d70d338c92a084a4fb11b24bc1950c8953266ba196d3a3792590055fa1f94df8",
+  "items": [
+    {
+      "style": "curious",
+      "input_native_vs_available_mean_abs_delta": 0.7783892750740051,
+      "teacher_target_circular_phase_disagreement": 1.0059726238250732,
+      "teacher_logmag_mean_abs_delta": 1.2640116214752197
+    },
+    {
+      "style": "excited",
+      "input_native_vs_available_mean_abs_delta": 1.0364172458648682,
+      "teacher_target_circular_phase_disagreement": 1.0005803108215332,
+      "teacher_logmag_mean_abs_delta": 1.3605005741119385
+    },
+    {
+      "style": "sad",
+      "input_native_vs_available_mean_abs_delta": 0.9572753310203552,
+      "teacher_target_circular_phase_disagreement": 1.0045146942138672,
+      "teacher_logmag_mean_abs_delta": 1.5469897985458374
+    }
+  ],
+  "interpretation": "Legacy teacher had native100-bin conditioning; student80-bin conditioning. Circular target sensitivity is demonstrated. It is not proof of irreducibility on the empirical dataset or a unique cause of currentY."
+}
