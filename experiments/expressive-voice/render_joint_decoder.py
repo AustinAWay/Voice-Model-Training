@@ -39,6 +39,8 @@ def main(args):
             raise ValueError('Joint checkpoint does not descend from the control H')
         if saved['recipe']['validation_annotation_sha256']!=sha(args.corpus/'annotations/validation.jsonl'):
             raise ValueError('Validation annotations changed')
+        if saved['recipe']['model_source_sha256']!=sha(Path(__file__).with_name('darian_compact_decoder.py')):
+            raise ValueError('Decoder implementation differs from training')
     for field in ['train_annotation_sha256','validation_annotation_sha256','feature_inventory_sha256','seed','batch','crop_frames']:
         if states['S']['recipe'][field]!=states['T']['recipe'][field]:raise ValueError('Paired training recipe mismatch: '+field)
     if states['S']['step']!=states['T']['step']:raise ValueError('Compare equal update counts')
@@ -52,6 +54,8 @@ def main(args):
             'B':'Earlier all-Vocos reference.'}
     report=dict(kind='matched_joint_decoder_training',quality='Awaiting human listening review',
                 labels=labels,models=identities,performer_involved=False,
+                renderer_source_sha256=sha(__file__),
+                decoder_source_sha256=sha(Path(__file__).with_name('darian_compact_decoder.py')),
                 vocos_called_for_new_clips=False,full_5m_pipeline=False,items=[],
                 limitations=['Recorded features and timings remain supplied; this is decoder reconstruction, not free-running TTS.',
                   'The two arms change the objective bundle; this does not isolate each critic or loss term.',
