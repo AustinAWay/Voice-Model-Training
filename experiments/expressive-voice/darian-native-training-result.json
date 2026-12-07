@@ -1,0 +1,134 @@
+{
+  "status": "awaiting_human_listening_review",
+  "code_commit": "07b65db98e6cf5334a70f7b5b11018d20263840b",
+  "scope": "Matched training-objective test with unchanged743298-parameter decoder and recorded80-bin log-power conditioning. Not free-running TTS, convergence, published-recipe reproduction or perceptual improvement proof.",
+  "source_checkpoint_sha256": "8ec6d13de94797e82ca43c769731e08256fcb3a023c1e3c092df2f38397a561f",
+  "decoder_parameters": 743298,
+  "training": {
+    "additional_updates_each": 1350,
+    "shared_final_sampler_and_torch_rng_states": true,
+    "training_readings": 881,
+    "development_validation_readings": 24,
+    "init": "Latest rejected small U checkpoint; generator optimizer reset for both arms",
+    "optimizer": {
+      "name": "AdamW",
+      "learning_rate": 0.0005,
+      "betas": [
+        0.8,
+        0.9
+      ],
+      "weight_decay": 0.01,
+      "warmup_updates": 200
+    },
+    "gradient_clipping": {
+      "generator_norm": 10,
+      "critic_norm": 10
+    },
+    "generator_device": "mps",
+    "critic_convolution_device": "mps",
+    "complex_fft_and_mel_device": "cpu",
+    "cpu_threads": 4,
+    "X_objective": "45 times100-bin HTK log-amplitude mel L1",
+    "Y_addition": "Full official Vocos5period MPD and3complex-band MRD, hinge and feature matching per-group means, fixedMRD coefficient0.1. No dynamic GAN balancing.",
+    "results": {
+      "X": {
+        "status": "awaiting_listening_review",
+        "step": 1350,
+        "parent_updates": 2000,
+        "lineage_total_updates": 7338,
+        "seconds": 64.68175691700162,
+        "decoder_parameters": 743298,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.3104254702727,
+          "mel": 0.3137886623541514,
+          "native_mel": 0.3537724241614342
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "vocos-mel",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "82d783f43710012186a56cc201e36374dddd4d5d3fa4f26a03897d92d8aaf95b",
+        "stop_reason": "step_limit"
+      },
+      "Y": {
+        "status": "awaiting_listening_review",
+        "step": 1350,
+        "parent_updates": 2000,
+        "lineage_total_updates": 7338,
+        "seconds": 1201.8432260000009,
+        "decoder_parameters": 743298,
+        "training_readings": 881,
+        "validation": {
+          "readings": 24,
+          "stft": 1.2843177368243535,
+          "mel": 0.33536241327722865,
+          "native_mel": 0.37708063547809917
+        },
+        "cache_bytes": 0,
+        "phase_only": false,
+        "objective": "vocos-adversarial",
+        "magnitude_fingerprint_unchanged": false,
+        "performer_unchanged": true,
+        "vocos_required_at_inference": false,
+        "full_5m_pipeline": false,
+        "quality": "Unrated joint recording fit; listening review required",
+        "checkpoint_sha256": "54d6cad5980985444d0473b7ec9a59b8b625f08d2005c2a70f3f3ab4ada22ef8",
+        "stop_reason": "time_limit"
+      }
+    }
+  },
+  "comparison": "X has lower native-mel and Slaney-mel reconstruction errors; Y has lower multi-resolution STFT error. These mixed numerical results establish no perceptual winner or cure.",
+  "actual_GAN_diagnostics": {
+    "logged_updates_with_diagnostics": 57,
+    "full_parameter_GAN_to_reconstruction_gradient_ratio_min": 0.010126445771250955,
+    "full_parameter_GAN_to_reconstruction_gradient_ratio_max": 0.4492738517764579,
+    "independent_nonzero_gradient_paths_to_both_heads": true,
+    "interpretation": "Observed raw model-gradient norms before shared clipping; not forced target ratios, Adam update ratios or naturalness scores."
+  },
+  "checks": {
+    "trainer_tests": 15,
+    "native_objective_tests": 6,
+    "decoder_tests": 6,
+    "full_native_critic_preflight_passed": true,
+    "CPU_exact_resume_fixture_passed": true,
+    "MPS_gradient_routing_passed": true,
+    "shared1350_update_sampler_and_rng_states": true,
+    "actual_optimizer_settings_verified": true,
+    "unchanged_U_source_hash": true,
+    "strict24_validation_feature_hashes": true,
+    "Vocos_import_blocked_for_new_render": true,
+    "critics_absent_in_inference_exports": true,
+    "verified_finite_24kHz_WAVs": 15,
+    "exact_previous_U_I_B_audio": true,
+    "matched_audio_durations": true,
+    "HTTP_page_and_X_Y_audio": true,
+    "code_review": "Read-only Codex reviewer found no critical or important implementation issue; no cross-vendor review performed."
+  },
+  "adaptations_from_published_recipe": [
+    "Compact fixed80-bin power-input generator instead of the full native100-bin model.",
+    "881 local recordings, batch4 and short fine-tuning instead of the published dataset/batch16/1Mupdates.",
+    "Warmup200 and fixed learning rate after warmup instead of zero warmup/cosine decay.",
+    "Recorded full-reading conditioning with context-aware synthesis before cropping; no random gain augmentation.",
+    "Generator and critic gradient-norm clipping10 retained."
+  ],
+  "training_time": {
+    "X_seconds": 64.68175691700162,
+    "Y_seconds": 1201.8432260000009,
+    "ratio_Y_over_X": 18.580868598578466,
+    "limitation": "One local run including evaluation/checkpointing. Training critics cost more, while inference architecture remains unchanged."
+  },
+  "preflight_record": "darian-native-preflight-result.json",
+  "prior_physics_diagnostic": "hop-diagnostic.json",
+  "complete_5m_system_built": false,
+  "external_spending_usd": 0,
+  "latency_rebenchmarked": false,
+  "listening_url": "http://127.0.0.1:18789/native-training/listen/",
+  "manifest_sha256": "a9fbdf545f07aac98ccc84787ca3eb2563f5bcaa6c2e887bb37f26bf5a4f416c",
+  "upstream": "https://github.com/gemelo-ai/vocos/tree/eb39abfc42c1dee4854d9b10d44dd7d4fd3b0e53"
+}
