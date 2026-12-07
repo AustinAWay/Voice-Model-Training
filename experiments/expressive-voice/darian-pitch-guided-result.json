@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_human_listening_review",
+  "status": "human_review_robotic_not_promoted",
   "training": false,
   "additional_learned_phase_parameters": 0,
   "decoder_checkpoint_parameters": 743298,
@@ -52,5 +52,22 @@
   "external_spending_usd": 0,
   "listening_url": "http://127.0.0.1:18789/pitch-guided/",
   "code_commit": "13766afdc8ff1165e8513219245606c4f41a9b65",
-  "preview_manifest_sha256": "1a81c0f0e6eadd4830d98f02e6e2320e45639df99b5c2fed325a3552669f251d"
+  "preview_manifest_sha256": "4a19099b97dd3f9d87556013eb9733c03524ffc6706df0080b8c37f194080c1a",
+  "human_feedback": {
+    "source": "User feedback in chat",
+    "text": "All of the ones you just made are still robot counting.",
+    "scope": "New L/M/N trial rejected as a group; no per-style distinction or new rating of copied K/I controls supplied."
+  },
+  "interpretation": {
+    "failed_premise": "Replacing learned phase with this deterministic pitch-clock scaffold would be sufficient to remove the robotic sound.",
+    "evidence": "All new L/M/N clips rejected, including L with recording-derived pitch and voicing.",
+    "supported": "This untrained pitch-clock replacement is insufficient under the existing fixed-magnitude synthesis setup.",
+    "not_established": [
+      "The exact acoustic cause of the robotic sound.",
+      "That performer pitch error is the sole cause.",
+      "That a sub-1M decoder or the total 5M goal is impossible.",
+      "That pitch-conditioned learned synthesis cannot work."
+    ],
+    "next_decision": "Reassess learned synthesis and its training objective before another phase workaround. Current trainer uses teacher Fourier/circular-phase and recorded spectral reconstruction losses, without adversarial critics or feature matching. Their absence is a recipe difference, not a proven cause. No further fit started."
+  }
 }
