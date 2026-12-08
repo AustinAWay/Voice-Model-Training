@@ -1,0 +1,64 @@
+{
+  "status": "training_complete_controls_ready_awaiting_listening",
+  "url": "http://127.0.0.1:18789/decoder-cause-20261208/",
+  "decoder_parameters": 743298,
+  "training_updates": 6000,
+  "training_seconds": 300.4089645000058,
+  "stop_reason": "step_limit",
+  "training_readings": 881,
+  "heldout_readings": 24,
+  "heldout_text_overlap": 0,
+  "emotion_labels_consumed_by_decoder": false,
+  "recording_roundtrip_max_abs_error": 1.7881393432617188e-07,
+  "matched_CPU_validation": {
+    "T": {
+      "readings": 24,
+      "stft": 1.2843178013960521,
+      "mel": 0.3353624182442824,
+      "native_mel": 0.37708064541220665
+    },
+    "N": {
+      "readings": 24,
+      "stft": 1.3100389341513317,
+      "mel": 0.26122844591736794,
+      "native_mel": 0.2977031245827675
+    }
+  },
+  "labels": {
+    "A": "Human recording \u00b7 reference",
+    "B": "The same decoder B you rated \u00b7 unchanged WAV",
+    "P": "Our magnitude + recording phase \u00b7 phase repair only",
+    "Q": "Recording magnitude + our phase \u00b7 magnitude repair only",
+    "N": "New shared decoder \u00b7 recorded features \u00b7 test text excluded from training",
+    "T": "Earlier shared decoder \u00b7 parent of N \u00b7 recorded features"
+  },
+  "candidate_sha256": "df566e9fc0a34f6bc659d608fd75670bd16d837aec83889c4d9ce52338859f58",
+  "manifest_sha256": "69e795fd424d52ba425294424028188440597adb1c082a7fc67699578f36a2e3",
+  "confirmed": [
+    "User reports B remains slightly robotic with recorded input features, so upstream text prediction does not explain the full defect.",
+    "The fixed decoder consumes no emotion label.",
+    "All three test texts are excluded from the shared candidate training split.",
+    "The basic recording STFT round-trip reproduces the waveform to float precision."
+  ],
+  "unresolved": [
+    "Which component intervention actually improves perceived sound.",
+    "Whether N improves naturalness on the held-out recordings.",
+    "Free-text quality remains poor; N is not deployed as a full-TTS fix."
+  ],
+  "limitations": [
+    "P and Q borrow recording components; they are not deployable fixes.",
+    "Oracle components can conflict; failure of a hybrid does not rule out its repaired branch.",
+    "N is continued training with a mel-only objective; exposure and objective both differ from T.",
+    "B was fitted to the earlier Curious sentence; N starts from the earlier corpus-trained Y.",
+    "N uses recorded sound features; the sandbox still has upstream prediction errors."
+  ],
+  "verification": {
+    "all_18_WAV_HTTP_hashes_finite_level_matched_24k_mono": true,
+    "all_six_controls_per_line_have_identical_lengths": true,
+    "original_B_WAVs_byte_identical": true,
+    "existing_trainer_reused_without_source_changes": true,
+    "frozen_parent_checkpoint_matches_recipe": true
+  },
+  "external_spending_usd": 0,
+  "sandbox_changed": false
+}

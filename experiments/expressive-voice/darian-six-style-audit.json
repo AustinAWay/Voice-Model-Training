@@ -45,5 +45,7 @@
   "percentage_of_baseline_neural_parameters_saved": 0.03369352057805446,
   "interpretation": "Six styles is a testable way to simplify conditioning and address sparse categories. Removing five style rows saves 1,920 parameters and does not repair the acoustic prediction defect. Filtering to these six would discard 276 of 881 readings; preserving useful recordings requires reviewed relabeling rather than automatic merging.",
   "quality_effect_proven": false,
-  "source_manifest_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0"
+  "source_manifest_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0",
+  "architecture_clarification": "The encoder/prosody/acoustic weights are shared across all styles. Each style has two192-value embeddings; no separate full network is reserved per emotion. Fewer styles can reduce the learning task complexity, but changing labels alone does not reallocate large parameter banks.",
+  "decoder_causal_scope": "CompactDecoder.forward receives only log_power features. B uses recorded features and bypasses emotion embeddings, the text model and its prediction heads. Renaming emotion labels alone cannot alter this fixed decoder output; filtering recordings or retraining can change the training distribution."
 }

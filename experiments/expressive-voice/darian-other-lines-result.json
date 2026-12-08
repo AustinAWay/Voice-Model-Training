@@ -1,5 +1,5 @@
 {
-  "status": "rendered_awaiting_user_listening",
+  "status": "human_reviewed_B_best_generated_still_robotic",
   "url": "http://127.0.0.1:18789/other-lines-heads-20261208/",
   "training_performed": false,
   "new_lines": 3,
@@ -137,5 +137,10 @@
     "all_12_audio_HTTP_hashes_finite_24k_mono": true,
     "all_six_text_outputs_match_live_sandbox_bytes": true
   },
-  "manifest_sha256": "7d07fce79156b0f833a6c34716412412a7707283659d0316af382f903edd217b"
+  "manifest_sha256": "7d07fce79156b0f833a6c34716412412a7707283659d0316af382f903edd217b",
+  "human_feedback": {
+    "quote": "B is still best, but still a bit robotic, we need to figure out the cuase",
+    "scope": "B interpreted as preferred generated path across the latest comparison; no per-line ranking or preference over human A inferred."
+  },
+  "finding": "Residual robotics is audible with recorded features through decoder10, so text timing, predicted prosody and mel-head errors cannot explain that residual by themselves. Decoder10 was fitted to the earlier sentence; performance on other recordings was not established by that fit."
 }
