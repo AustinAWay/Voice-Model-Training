@@ -1,0 +1,218 @@
+{
+  "status": "controls_ready_awaiting_listening",
+  "url": "http://127.0.0.1:18789/phase-refinement-controls-20261208/",
+  "training_performed": false,
+  "decoder_parameters": 743298,
+  "added_learned_parameters": 0,
+  "iterations": 128,
+  "labels": {
+    "B": "Unchanged decoder B",
+    "P": "Recording phase \u00b7 accepted diagnostic reference on line 1",
+    "R": "128 phase-reconstruction iterations \u00b7 starts from our phase",
+    "S": "128 phase-reconstruction iterations \u00b7 starts from seeded random phase",
+    "U": "Recording phase, then the same 128 iterations \u00b7 diagnostic control"
+  },
+  "items": [
+    {
+      "annotation_id": "six-ae063e3856d30b6e-excited",
+      "clips": {
+        "B": {
+          "file": "1-B.wav",
+          "sha256": "2afb7e2e38af966b97b22e96d39493481e61043409d4ffd7dff57f66b685c605",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.5333392024040222,
+          "gain": 0.9720011330997197
+        },
+        "P": {
+          "file": "1-P.wav",
+          "sha256": "6a872166d3d79cd147dc7a13a22df93966fc602b10a94b423aaeef20ee297cd5",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9567059874534607,
+          "gain": 0.5608827339054906
+        },
+        "R": {
+          "file": "1-R.wav",
+          "sha256": "29529567a5d61a9227850dfd520ab9ec1463c57268667c049b1aa846dc11e031",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.0014947652816772,
+          "gain": 0.5241762453841211
+        },
+        "S": {
+          "file": "1-S.wav",
+          "sha256": "7093100f7d10d82cb4fd7dbf1311dc0c84967ef04fc483b74d7a4dcf564b79f9",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9721639156341553,
+          "gain": 0.5241142558736953
+        },
+        "U": {
+          "file": "1-U.wav",
+          "sha256": "521c7bfe8626254d38e73c3274fad35d380bbad38fc250e7853990456f4753e2",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9861674904823303,
+          "gain": 0.5251333890373536
+        }
+      },
+      "refinement": {
+        "R": {
+          "seconds": 0.3225787080009468,
+          "real_time_factor": 0.08217867900839337,
+          "magnitude_relative_error_initial": 0.6983171105384827,
+          "magnitude_relative_error_final": 0.37834447622299194
+        },
+        "S": {
+          "seconds": 0.28668975000618957,
+          "real_time_factor": 0.07303577191054422,
+          "magnitude_relative_error_initial": 0.6614848375320435,
+          "magnitude_relative_error_final": 0.3780738413333893
+        },
+        "U": {
+          "seconds": 0.3602576669945847,
+          "real_time_factor": 0.09177759858897369,
+          "magnitude_relative_error_initial": 0.4696486294269562,
+          "magnitude_relative_error_final": 0.3790521025657654
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cb33565cbf2a1546-curious",
+      "clips": {
+        "B": {
+          "file": "2-B.wav",
+          "sha256": "9e723592895a305a775847e60f827247b0ac3cc75538d5be6fb869493a0c529d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.49296820163726807,
+          "gain": 1.0416286380803734
+        },
+        "P": {
+          "file": "2-P.wav",
+          "sha256": "c4318cbef566117cb107f71e418913d65f377d3a23158575128fb199cc4bb847",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.8928009271621704,
+          "gain": 0.6047026896937756
+        },
+        "R": {
+          "file": "2-R.wav",
+          "sha256": "ead35d24cd0233f0be138cd4148ca908caa8edbc206badeeafa569f587a92f58",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.9222951531410217,
+          "gain": 0.5665908324804867
+        },
+        "S": {
+          "file": "2-S.wav",
+          "sha256": "6cc00f36fe247ff51fccc36e5b4f408199fb85c035441a32000dd3672758bc57",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.8492658138275146,
+          "gain": 0.5667517304993634
+        },
+        "U": {
+          "file": "2-U.wav",
+          "sha256": "c880d7d6179ba778ba76851c822989a5506b5486b058d0af39dfa66dbb8a1512",
+          "seconds": 4.085333333333334,
+          "raw_peak": 1.1043707132339478,
+          "gain": 0.5664714262229709
+        }
+      },
+      "refinement": {
+        "R": {
+          "seconds": 0.31781733299430925,
+          "real_time_factor": 0.07779471271074802,
+          "magnitude_relative_error_initial": 0.6968255043029785,
+          "magnitude_relative_error_final": 0.40280720591545105
+        },
+        "S": {
+          "seconds": 0.3053952080081217,
+          "real_time_factor": 0.07475404895760158,
+          "magnitude_relative_error_initial": 0.6832173466682434,
+          "magnitude_relative_error_final": 0.4033854603767395
+        },
+        "U": {
+          "seconds": 0.29744116599613335,
+          "real_time_factor": 0.07280707392203002,
+          "magnitude_relative_error_initial": 0.4880606234073639,
+          "magnitude_relative_error_final": 0.4023700952529907
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cf3761d0526df76e-sad",
+      "clips": {
+        "B": {
+          "file": "3-B.wav",
+          "sha256": "3296f22933d53ec0edc7b68c283cd4c398d71d54faf3b609d09567fe2130f954",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.4129553735256195,
+          "gain": 1.190698690105867
+        },
+        "P": {
+          "file": "3-P.wav",
+          "sha256": "de9a3896fb030782e564b986ba66c50ec5fe624fb26976f06c75a4644be2bfa3",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7431865930557251,
+          "gain": 0.7634162206032015
+        },
+        "R": {
+          "file": "3-R.wav",
+          "sha256": "f4e771324216181950acdcc25e4f93d095ba164e3eed3145eb9b350d62fe6d3c",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.9691116213798523,
+          "gain": 0.6995825406162605
+        },
+        "S": {
+          "file": "3-S.wav",
+          "sha256": "bacba71e6013357b5c0cbbc96d8b32bd6af2ed8f041b133f60004c75c5ff4610",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.9465253353118896,
+          "gain": 0.699743176979288
+        },
+        "U": {
+          "file": "3-U.wav",
+          "sha256": "fed3aa2b4a50abdb36a4e2870354c1f95dd2658b70caa54254cca0575ffcba46",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.845159649848938,
+          "gain": 0.6998351201280023
+        }
+      },
+      "refinement": {
+        "R": {
+          "seconds": 0.46368995899683796,
+          "real_time_factor": 0.0697767795440667,
+          "magnitude_relative_error_initial": 0.6627640128135681,
+          "magnitude_relative_error_final": 0.34066829085350037
+        },
+        "S": {
+          "seconds": 0.4926240409986349,
+          "real_time_factor": 0.07413082478912042,
+          "magnitude_relative_error_initial": 0.6649242043495178,
+          "magnitude_relative_error_final": 0.341257780790329
+        },
+        "U": {
+          "seconds": 0.4788379999954486,
+          "real_time_factor": 0.07205628009562329,
+          "magnitude_relative_error_initial": 0.47872474789619446,
+          "magnitude_relative_error_final": 0.341605007648468
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "The decoder still receives recorded mel features; this is not free-text TTS.",
+    "R and S never consume recording phase or recording waveform.",
+    "P uses recording phase and remains a non-deployable diagnostic.",
+    "U also starts from recording phase; it tests whether refinement damages the good starting point.",
+    "Requested magnitudes are fixed before final inverse STFT; actual waveform magnitudes can differ.",
+    "A smaller magnitude reconstruction error does not establish natural speech.",
+    "R versus S changes only the initial phase at the same iteration budget."
+  ],
+  "verification": {
+    "two_behavior_tests_passed": true,
+    "all_15_audio_HTTP_hashes_finite_level_matched_24k_mono": true,
+    "all_five_conditions_have_identical_lengths": true,
+    "B_and_P_reproduce_prior_WAVs_byte_for_byte": true,
+    "U_initial_phase_reproduces_P_before_refinement": true,
+    "pilot_R_and_S_outputs_preserved_and_byte_identical": true
+  },
+  "manifest_sha256": "c2eb8c3cfb7179b0331d4833f0657f03b49946959d832eea74094a748296bf2b",
+  "checkpoint_sha256": "7333af0e01a8a066a656aea37bc2e7803a3e9e4ab8b896ba42c6a1aa92637512",
+  "sandbox_changed": false,
+  "external_spending_usd": 0
+}
