@@ -1,0 +1,141 @@
+{
+  "status": "rendered_awaiting_user_listening",
+  "url": "http://127.0.0.1:18789/other-lines-heads-20261208/",
+  "training_performed": false,
+  "new_lines": 3,
+  "clips": 12,
+  "labels": {
+    "A": "Human recording",
+    "B": "Recorded sound features through our decoder 10",
+    "C": "Original sentence-fit head weights \u00b7 new text \u00b7 fully predicted",
+    "D": "Corpus head \u00b7 fully predicted \u00b7 same path as sandbox"
+  },
+  "items": [
+    {
+      "annotation_id": "six-ae063e3856d30b6e-excited",
+      "text": "I put the key in this pocket myself. Now there's nothing here.",
+      "style": "excited",
+      "feature_sha256": "c4fd744f2025524595c52d170002cab3f28678b3bfc300b83d50ab296176bce9",
+      "clips": {
+        "A": {
+          "file": "1-A.wav",
+          "sha256": "1dd57a0b56f928b9bec170be631925bfcd80c6363c76ade376efe370b8833ccf",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.57818603515625,
+          "gain": 0.7370425899404431
+        },
+        "B": {
+          "file": "1-B.wav",
+          "sha256": "2afb7e2e38af966b97b22e96d39493481e61043409d4ffd7dff57f66b685c605",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.5333392024040222,
+          "gain": 0.9720011330997197
+        },
+        "C": {
+          "file": "1-C.wav",
+          "sha256": "a3473a25cce2f4ca5c9375c28d910ce36ccf7d23d8b1da9b0e696ea09a69a194",
+          "seconds": 4.16,
+          "raw_peak": 0.06505917757749557,
+          "gain": 7.759498805506629,
+          "live_sandbox_byte_parity_verified": true
+        },
+        "D": {
+          "file": "1-D.wav",
+          "sha256": "8036d16bdeb85ada8b33d85a3da0f140dcbbdc1dde1a2ae607816f31aaf968b7",
+          "seconds": 4.16,
+          "raw_peak": 0.5161213278770447,
+          "gain": 0.9319456319431912,
+          "live_sandbox_byte_parity_verified": true
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cb33565cbf2a1546-curious",
+      "text": "The gate was still open when I got there. Someone must have come back.",
+      "style": "curious",
+      "feature_sha256": "e9fee29623bc8f735edccfc723c09a45d5dd2f6eb17b06276edf898a04508006",
+      "clips": {
+        "A": {
+          "file": "2-A.wav",
+          "sha256": "cfd798c8f172b7a2c4007ed68714bb65c1ea874addcf752d452063ef73f13ca6",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.364593505859375,
+          "gain": 1.0292025852247877
+        },
+        "B": {
+          "file": "2-B.wav",
+          "sha256": "9e723592895a305a775847e60f827247b0ac3cc75538d5be6fb869493a0c529d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.49296820163726807,
+          "gain": 1.0416286380803734
+        },
+        "C": {
+          "file": "2-C.wav",
+          "sha256": "0e4cef7516c2f1be176427cbf3095363cb8f335eb6199aff5b5c260f5012c3bc",
+          "seconds": 3.8293333333333335,
+          "raw_peak": 0.09995824843645096,
+          "gain": 6.70969668236749,
+          "live_sandbox_byte_parity_verified": true
+        },
+        "D": {
+          "file": "2-D.wav",
+          "sha256": "3bdaf0ab7fc1df4a93a2918d2665e93b6080d3f205b44f00e77d93a6518c15fa",
+          "seconds": 3.8293333333333335,
+          "raw_peak": 0.6176343560218811,
+          "gain": 0.9860200247578519,
+          "live_sandbox_byte_parity_verified": true
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cf3761d0526df76e-sad",
+      "text": "\u201cWhat are you doing?\u201d he said. \u201cI never heard you talk like that before. How funny it sounds.\u201d",
+      "style": "sad",
+      "feature_sha256": "a328991fb04408907200ef330db59815aa793702fc273618927f37af8856dc49",
+      "clips": {
+        "A": {
+          "file": "3-A.wav",
+          "sha256": "482ada538011824833c91ae7e62704e53d633977725519deb7b7fde76c191eaf",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.428802490234375,
+          "gain": 1.204165187608318
+        },
+        "B": {
+          "file": "3-B.wav",
+          "sha256": "3296f22933d53ec0edc7b68c283cd4c398d71d54faf3b609d09567fe2130f954",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.4129553735256195,
+          "gain": 1.190698690105867
+        },
+        "C": {
+          "file": "3-C.wav",
+          "sha256": "66cbde12edde3eaf022de3ffcb2b47b37890730b026076f4f05c5ba74e609adf",
+          "seconds": 7.029333333333334,
+          "raw_peak": 0.07366036623716354,
+          "gain": 7.095237799294081,
+          "live_sandbox_byte_parity_verified": true
+        },
+        "D": {
+          "file": "3-D.wav",
+          "sha256": "301e0a9da9528fe8762bb7b23bc4b0d557eab7cde2d83a4be94e721fef0cac4a",
+          "seconds": 7.029333333333334,
+          "raw_peak": 0.5809375643730164,
+          "gain": 0.8971718990878036,
+          "live_sandbox_byte_parity_verified": true
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "C uses the exact clip19 head weights; no head is refitted to these new lines.",
+    "C and D predict timing/prosody; clip19 used recorded timing/prosody.",
+    "B borrows recorded sound features and is not text-to-speech.",
+    "Decoder10 was fitted on the original Curious sentence; B tests other recordings.",
+    "No naturalness result is claimed before listening."
+  ],
+  "verification": {
+    "all_12_audio_HTTP_hashes_finite_24k_mono": true,
+    "all_six_text_outputs_match_live_sandbox_bytes": true
+  },
+  "manifest_sha256": "7d07fce79156b0f833a6c34716412412a7707283659d0316af382f903edd217b"
+}

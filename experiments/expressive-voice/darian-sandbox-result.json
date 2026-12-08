@@ -120,5 +120,35 @@
     "quote": "It sounds super, super, super robotic!",
     "scope": "Full typed-text sandbox; user did not supply a per-decoder/style rating."
   },
-  "followup_record": "darian-text-bridge-result.json"
+  "followup_record": "darian-text-bridge-result.json",
+  "feature_head_update_20261208": {
+    "paths": [
+      "original",
+      "corpus",
+      "sentence"
+    ],
+    "default": "original",
+    "parity": {
+      "original": {
+        "sha256": "d580f7c256f70fd080ce14b8421567bf6994665dee9b45a4b9429ba47d5c9420",
+        "matches": "text-bridge-controls/clip-17.wav",
+        "neural_parameters": 5698425
+      },
+      "corpus": {
+        "sha256": "c042665764118c8421d6b65ef0f693d7f9c50bec1973d7a3f065cb037d0404aa",
+        "matches": "mel-head-probe/clip-21.wav",
+        "neural_parameters": 5713865
+      }
+    },
+    "integration_tests_passed": 5,
+    "all_six_other_line_text_outputs_byte_match": true,
+    "extra_parameters_when_shape_head_selected": 15440,
+    "known_quality": "User rejects earlier sandbox free-text sound; no naturalness improvement claimed.",
+    "explanation": "Original sandbox used original auxiliary mel head.21used corpus shape head;19and20also borrowed recorded timing/prosody. New explicit selectors distinguish these paths.",
+    "deployed_app_sha256": {
+      "darian_sandbox.py": "3b32923b86f2545b39c8e178816d8638851f23e6ae72cec0885a78d53d236bf7",
+      "darian_sandbox.html": "b254a15868ca275562fbbcda40cc155e08134260527027e0c31aa8a09ad30269"
+    },
+    "previous_deployment_preserved": "runtime/sandbox/before-feature-head-selector-20261208"
+  }
 }

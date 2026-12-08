@@ -1,5 +1,5 @@
 {
-  "status": "fit_complete_awaiting_human_listening",
+  "status": "human_reviewed_19_best_still_robotic",
   "experiment": "Frozen acoustic backbone; linear frequency-shape readout probes",
   "url": "http://127.0.0.1:18789/mel-head-probe/",
   "training_rows": 881,
@@ -74,7 +74,7 @@
       "gain": 1.1132538260172549
     }
   },
-  "finding": "A training-corpus-only linear shape readout did not materially reduce validation shape error. A linear readout fitted to the exact diagnostic sentence reduces its oracle-prosody shape error from1.5155to0.3319; perceived quality awaits listening. This does not establish head-only repair or generalization.",
+  "finding": "User prefers clip 19 but still hears robotics. Clip 19 fits the exact sentence and borrows recorded timing/prosody. This supports recovery of some frequency detail by a small sentence-specific readout; it does not establish a deployable head-only repair. Corpus-only readout did not improve validation shape accuracy.",
   "limitations": [
     "Sentence probe fits the exact rated validation sentence; it tests memorization only.",
     "Corpus probe uses training rows only, but the base performer already used its own validation for development.",
@@ -93,5 +93,9 @@
     "corpus-shape-head.pt": "09c51b9006ab21933a5abadaeacc0b2125eb8aad8da04760378b4acaa6cedc36"
   },
   "results_sha256": "e02598ae0ee0b929bd3a9a7ae72d81fb0a35484d5e3876904d1a376cb57c6802",
-  "metadata_correction": "Original embedded added_inference_parameters=0 field corrected by preserved metadata-correction.json; probe uses original power head plus new shape head,15440additional diagnostic parameters. Runtime sandbox stays unchanged."
+  "metadata_correction": "Original embedded added_inference_parameters=0 field corrected by preserved metadata-correction.json; probe uses original power head plus new shape head,15440additional diagnostic parameters. The sandbox was unchanged when this original probe was created; the December 8 selector update is recorded in darian-sandbox-result.json.",
+  "human_feedback": {
+    "quote": "19 is best, but still robotic a bit.",
+    "scope": "Latest head comparisons; no numeric score or preference over human recording inferred."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "status": "local_data_and_parameter_audit_no_retraining",
+  "training_performed": false,
+  "existing_styles": 11,
+  "proposed_style_count": 6,
+  "possible_six": [
+    "neutral",
+    "excited",
+    "sad",
+    "angry",
+    "curious",
+    "worried"
+  ],
+  "training_readings": {
+    "excited": 47,
+    "curious": 87,
+    "amused": 104,
+    "worried": 158,
+    "angry": 43,
+    "sad": 36,
+    "relieved": 61,
+    "surprised": 5,
+    "annoyed": 8,
+    "neutral": 234,
+    "disappointed": 98
+  },
+  "training_minutes": {
+    "excited": 4.406933333333333,
+    "curious": 7.017244444444445,
+    "amused": 8.497244444444444,
+    "worried": 11.684266666666668,
+    "angry": 4.071288888888889,
+    "sad": 4.060088888888889,
+    "relieved": 3.7567999999999997,
+    "surprised": 0.1320888888888889,
+    "annoyed": 0.2336,
+    "neutral": 15.988977777777778,
+    "disappointed": 6.2385777777777776
+  },
+  "total_training_readings": 881,
+  "readings_lost_if_merely_filtered": 276,
+  "old_style_embedding_parameters": 4224,
+  "six_style_embedding_parameters": 2304,
+  "parameters_saved": 1920,
+  "percentage_of_baseline_neural_parameters_saved": 0.03369352057805446,
+  "interpretation": "Six styles is a testable way to simplify conditioning and address sparse categories. Removing five style rows saves 1,920 parameters and does not repair the acoustic prediction defect. Filtering to these six would discard 276 of 881 readings; preserving useful recordings requires reviewed relabeling rather than automatic merging.",
+  "quality_effect_proven": false,
+  "source_manifest_sha256": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0"
+}
