@@ -2,6 +2,10 @@
 
 Open <http://127.0.0.1:18790/> to type English text, choose one of eleven delivery styles, and compare decoders 9, 10, 11 and Y. Playback and WAV downloads use local inference on the Mac CPU. Input is limited to 1,000 characters per request.
 
+The Feature prediction selector now exposes three distinct paths: the original auxiliary mel head, the corpus shape head used for clip 21, and the sentence-specific shape head used for clip 19. The “Reproduce clip 21” button selects its exact text, Curious delivery, decoder 10 and corpus head. Live HTTP output matches the saved clip 21 WAV byte for byte. Clip19 also borrowed recorded timing/prosody, so selecting its head in free-text mode does not reproduce that recording-assisted clip. The user preferred 19 among the head comparisons but still heard robotics; none of these paths is a finished quality fix.
+
+Different sentences are available at <http://127.0.0.1:18789/other-lines-heads-20261208/>. Each has a human recording, recorded features through decoder 10, and both shape heads running from text. The same checkpoints are reused without any new fitting. All six text-generated WAVs match live sandbox generation byte for byte.
+
 This connects the existing text model to the new decoder. It predicts all durations, prosody and acoustic features from typed text. It does not read recordings, stored mel features or reference timing. The Vocos generator is absent from the inference path.
 
 Decoders 9, 10 and 11 passed human review on one sentence they deliberately trained on. The user subsequently rejected the full sandbox as very robotic. The text model and new decoder have not been jointly trained. Correctly normalized recorded-timing/prosody controls still show 5.83 dB average mel-power prediction error on the Curious control; acoustic prediction and the auxiliary head have not been separately cleared. The earlier `isolation-corrected/feature-audit.json` also used raw, unnormalized recorded prosody and must not be used as a correct oracle-prosody measurement. See `darian-text-bridge-result.json` for corrected controls and limits.
@@ -17,6 +21,8 @@ Decoders 9, 10 and 11 passed human review on one sentence they deliberately trai
 | **Neural total** | **5,698,425** |
 
 There are also **3,044 learned numeric pronunciation table values**, using the project's existing counting convention for `align.json` and `homographs.json`. Total learned values are **5,701,469**, about 14% above the 5M target. Dictionary entries, software and training critics are not neural parameters. Float32 neural weights occupy about 22.79 MB; this is not the total software installation or working memory.
+
+These are the original-path counts. Either shape probe retains the original head to provide total feature power and adds a 15,440-parameter shape head: 5,713,865 neural parameters and 5,716,909 total learned values. The UI and generation receipts show counts for the selected path. Only one shape head is active at a time.
 
 The old complete model counted 4,968,593 learned values. Its 25,862-parameter source-filter renderer is removed from the active model and replaced by the 15,440-parameter mel head plus the 743,298-parameter decoder. Only the selected decoder runs; the counts do not add all saved variants together.
 

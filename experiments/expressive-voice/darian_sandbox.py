@@ -46,10 +46,14 @@ class MelDecoder(nn.Module):
         self.head = nn.Linear(config.channels, config.n_mels)
         self.head.load_state_dict(dict(weight=weight, bias=bias))
         self.decoder = decoder
+        self.shape_head = None
         self.scale, self.mean = config.mel_scale, config.mel_mean
 
     def forward(self, acoustic, f0, lengths, **unused):
         log_power = self.head(acoustic) * self.scale + self.mean
+        if self.shape_head is not None:
+            shape = self.shape_head(acoustic)
+            log_power = shape - torch.logsumexp(shape, -1, keepdim=True) + torch.logsumexp(log_power, -1, keepdim=True)
         if not torch.isfinite(log_power).all():
             raise ValueError('The text model produced invalid sound features.')
         waves = [self.decoder(row[None, :int(n)])[0] for row, n in zip(log_power, lengths)]
@@ -89,6 +93,11 @@ class SandboxVoice:
                                  saved['system']['mel_head.bias'], decoder).eval().requires_grad_(False)
         self.model.vocoder = replacement
         self.selected = '10'
+        heads = self.root/'outputs/expressive-voice/vocos-audition-20261207/mel-head-probe'
+        self.shape_paths = {'corpus': heads/'corpus-shape-head.pt',
+                            'sentence': heads/'sentence-only-shape-head.pt'}
+        self.shape_hashes = {k: sha(p) for k,p in self.shape_paths.items()}
+        self.acoustic = 'original'
         with np.load(self.frontend/'g2p.npz') as arrays:
             g2p = sum(a.size for a in arrays.values())
         tables = sum(table_values(json.loads((self.frontend/name).read_text()))
@@ -116,9 +125,17 @@ class SandboxVoice:
                           performer_checkpoint_sha256=sha(self.performer_path),
                           decoder_checkpoint_sha256=self.decoder_hashes,
                           pronunciation_build=dizione.identity()['fingerprint'],
-                          caveat='9, 10 and 11 sounded good on one sentence they trained on. This earlier text model and the new decoder have not been jointly trained. Your new text tests that connection.')
+                          acoustic_paths={'original': 'Original text features · earlier sandbox',
+                                          'corpus': 'Corpus shape head · clip 21 text path',
+                                          'sentence': 'Sentence-fit shape head · diagnostic overfit'},
+                          acoustic_notes={'original': 'Earlier sandbox path; clip 17 on the reference sentence.',
+                                          'corpus': 'Matches clip 21 with its reference text, Curious delivery and decoder 10. Its validation feature accuracy did not improve.',
+                                          'sentence': 'Uses the head fitted to the clip 19 sentence. Clip 19 also had recorded timing/prosody; free text here predicts both. Unseen-text quality is unproven.'},
+                          default_acoustic='original', feature_head_parameters=head,
+                          shape_checkpoint_sha256=self.shape_hashes,
+                          caveat='Clips 19 and 20 use recorded timing/prosody. This sandbox predicts them from text. Decoder 10 was fitted to one sentence; these are diagnostic models, and free-text quality is still poor.')
 
-    def generate(self, text, style, decoder):
+    def generate(self, text, style, decoder, acoustic='original'):
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 1000:
             raise ValueError('Enter between 1 and 1,000 characters of English text.')
         text = text.strip()
@@ -130,6 +147,20 @@ class SandboxVoice:
             raise ValueError('Choose one of the available delivery styles.')
         if not isinstance(decoder, str) or decoder not in self.paths:
             raise ValueError('Choose one of the available decoders.')
+        if not isinstance(acoustic, str) or acoustic not in self.setup['acoustic_paths']:
+            raise ValueError('Choose one of the available feature prediction paths.')
+        if acoustic != self.acoustic:
+            if acoustic == 'original':
+                self.model.vocoder.shape_head = None
+            else:
+                path = self.shape_paths[acoustic]
+                if sha(path) != self.shape_hashes[acoustic]:
+                    raise RuntimeError('A feature head checkpoint changed. Restart the sandbox.')
+                state = torch.load(path, map_location='cpu', weights_only=True)['head']
+                head = nn.Linear(self.model.config.channels, self.model.config.n_mels).eval().requires_grad_(False)
+                head.load_state_dict(state, strict=True)
+                self.model.vocoder.shape_head = head
+            self.acoustic = acoustic
         if self.selected != decoder:
             path = self.paths[decoder]
             if sha(path) != self.decoder_hashes[decoder]:
@@ -206,19 +237,21 @@ class SandboxHandler(BaseHTTPRequestHandler):
                 if shutil.disk_usage(self.server.out).free < 5*1024**3:
                     return self.json(507, dict(error='Less than 5 GiB of disk space is free. Free space before generating more.'))
                 started = time.monotonic()
-                wave, utterances = self.server.voice.generate(payload.get('text'), payload.get('style'), payload.get('decoder'))
+                acoustic = payload.get('acoustic', 'original')
+                wave, utterances = self.server.voice.generate(payload.get('text'), payload.get('style'), payload.get('decoder'), acoustic)
                 name = uuid.uuid4().hex
                 clip = write_wave(wave, self.server.out/(name+'.wav'))
                 seconds = time.monotonic() - started
                 info = dict(id=name, audio='/audio/'+name+'.wav', seconds=clip['seconds'],
                             generation_seconds=seconds, real_time_factor=seconds/clip['seconds'], utterances=utterances,
-                            decoder=payload['decoder'], style=payload['style'],
-                            total_learned_values=self.server.voice.setup['total_learned_values'],
-                            neural_parameters=self.server.voice.setup['neural_parameters'],
+                            decoder=payload['decoder'], style=payload['style'], acoustic=acoustic,
+                            total_learned_values=self.server.voice.setup['total_learned_values'] + (15440 if acoustic != 'original' else 0),
+                            neural_parameters=self.server.voice.setup['neural_parameters'] + (15440 if acoustic != 'original' else 0),
                             recorded_features_used=False, vocos_generator_used=False)
                 record = dict(info, text=payload['text'], clip=clip,
                               performer_sha256=self.server.voice.setup['performer_checkpoint_sha256'],
-                              decoder_sha256=self.server.voice.decoder_hashes[payload['decoder']])
+                              decoder_sha256=self.server.voice.decoder_hashes[payload['decoder']],
+                              shape_head_sha256=self.server.voice.shape_hashes.get(acoustic))
                 (self.server.out/(name+'.json')).write_text(json.dumps(record, indent=2)+'\n')
                 return self.json(200, info)
         except ValueError as exc:
