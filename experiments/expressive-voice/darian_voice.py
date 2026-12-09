@@ -55,13 +55,20 @@ class Dictionary(Phonemizer):
 
 
 class Voice:
-    def __init__(self,bundle, vowel_weights=None, cycle_balance=None):
+    def __init__(self,bundle, vowel_weights=None, cycle_balance=None, renderer_weights=None):
         torch.set_num_threads(2)
         saved=torch.load(bundle/'voice.pt',weights_only=True,map_location='cpu')
         config = Config.from_dict(saved['config'])
         if cycle_balance is None and (bundle/'balance.pt').is_file():
             cycle_balance = bundle/'balance.pt'
-        if cycle_balance is not None:
+        if renderer_weights is None and (bundle/'renderer.pt').is_file():
+            renderer_weights = bundle/'renderer.pt'
+        if renderer_weights is not None:
+            if saved.get('renderer') != 'direct' or vowel_weights is not None or cycle_balance is not None:
+                raise ValueError('Vowel resynthesis requires the direct voice.')
+            from darian_vowel_resynthesis import ResynthesisPerformer, VowelRenderer
+            self.model = ResynthesisPerformer(config)
+        elif cycle_balance is not None:
             if saved.get('renderer') != 'direct' or vowel_weights is not None:
                 raise ValueError('Cycle balance requires the direct voice.')
             from darian_cycle_balance import CycleBalance, CycleBalancePerformer
@@ -78,6 +85,18 @@ class Voice:
         if cycle_balance is not None:
             self.model.balance = CycleBalance(config.vocab_size,len(config.speakers))
             self.model.balance.load_state_dict(torch.load(cycle_balance,weights_only=True,map_location='cpu'))
+        if renderer_weights is not None:
+            checkpoint = torch.load(renderer_weights, weights_only=True, map_location='cpu')
+            self.model.renderer = VowelRenderer(config.channels)
+            self.model.renderer.head.load_state_dict(checkpoint['head'])
+            if 'context' in checkpoint:
+                from darian_vowel_context import VowelContext
+                self.model.renderer.context = VowelContext(config.channels,config.vocab_size)
+                self.model.renderer.context.load_state_dict(checkpoint['context'])
+            if 'pulse' in checkpoint:
+                from darian_vowel_pulse_shape import VowelPulseShape
+                self.model.renderer.pulse = VowelPulseShape(config.channels)
+                self.model.renderer.pulse.load_state_dict(checkpoint['pulse'])
         self.has_vowel_filter = vowel_weights is not None
         if self.has_vowel_filter:
             self.model.vowel_filter = VowelFilter(config.vocab_size, len(config.speakers))
