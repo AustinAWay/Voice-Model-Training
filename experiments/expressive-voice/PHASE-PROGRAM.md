@@ -57,3 +57,25 @@ matched exposure; it is not an optimal-size or naturalness claim.
 The [expanded comparison](http://127.0.0.1:18789/phase-expanded-20261209/) keeps
 the rated P and small W WAVs unchanged. L supplies its own phase, with recorded
 mel features still supplied to isolate the decoder. The text sandbox is unchanged.
+
+## Training-signal audit and unaccepted follow-up
+
+The user heard no improvement between 1L and 1W. Both came from different trained
+checkpoints; that did not make either successful. The continuity objective's
+dominant phase-advance term is invariant to time-constant phase offsets per
+frequency band. Its gradient to the initial-phase head was about 8e-10 in the
+line1 probe. The weak group-delay term stayed near its original score. These
+findings identify a concrete loss blind spot, not a unique physical cause.
+
+The `perceptual` mode starts from L and keeps the magnitude network and parameter
+count unchanged. It constructs P-style waveform targets from training recordings,
+then trains with waveform spectral losses and fixed locally trained waveform
+critics. Those critics use the existing Vocos discriminator implementation and
+our prior local training checkpoint; no Vocos generator is used. They are fixed
+training losses and are absent from exported inference. Validation uses a
+deterministic center crop, while the listening comparison renders full utterances.
+
+F completed 1,200 additional updates, with frozen magnitudes and evaluators
+verified unchanged. The follow-up's held-out objective became worse, so it is
+not an accepted fix. The [comparison](http://127.0.0.1:18789/phase-training-repair-20261209/)
+preserves L and P unchanged; its perceptual quality is not inferred from scores.
