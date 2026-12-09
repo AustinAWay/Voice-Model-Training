@@ -1,0 +1,478 @@
+{
+  "training_readings": 881,
+  "training_unique_scripts": 648,
+  "envelope": {
+    "train_readings": 881,
+    "train_frames": 175542,
+    "validation_frames": 5817,
+    "curves": [
+      [
+        0,
+        1.160909652709961
+      ],
+      [
+        100,
+        0.8727615475654602
+      ],
+      [
+        200,
+        0.8545717000961304
+      ],
+      [
+        300,
+        0.8510113954544067
+      ],
+      [
+        400,
+        0.8447777032852173
+      ],
+      [
+        500,
+        0.8416657447814941
+      ],
+      [
+        600,
+        0.8395413756370544
+      ],
+      [
+        700,
+        0.8339837789535522
+      ],
+      [
+        800,
+        0.8303451538085938
+      ],
+      [
+        900,
+        0.8331751823425293
+      ],
+      [
+        1000,
+        0.833640456199646
+      ],
+      [
+        1100,
+        0.8254674673080444
+      ],
+      [
+        1200,
+        0.824371337890625
+      ],
+      [
+        1300,
+        0.81950843334198
+      ],
+      [
+        1400,
+        0.8177549839019775
+      ],
+      [
+        1500,
+        0.818956196308136
+      ],
+      [
+        1600,
+        0.81960529088974
+      ],
+      [
+        1700,
+        0.8228789567947388
+      ],
+      [
+        1800,
+        0.8228598833084106
+      ],
+      [
+        1900,
+        0.8193114995956421
+      ],
+      [
+        2000,
+        0.8176589012145996
+      ],
+      [
+        2100,
+        0.818751335144043
+      ],
+      [
+        2200,
+        0.8201380968093872
+      ],
+      [
+        2300,
+        0.816662073135376
+      ],
+      [
+        2400,
+        0.8206449747085571
+      ]
+    ],
+    "renderer_parameters": 198048,
+    "total_parameters": 4782899
+  },
+  "context": {
+    "frames": 175542,
+    "loss": [
+      [
+        0,
+        0.434231162071228
+      ],
+      [
+        150,
+        0.43255797028541565
+      ],
+      [
+        300,
+        0.43102046847343445
+      ],
+      [
+        450,
+        0.43081530928611755
+      ],
+      [
+        600,
+        0.43191462755203247
+      ],
+      [
+        750,
+        0.42530548572540283
+      ],
+      [
+        900,
+        0.4271407425403595
+      ],
+      [
+        1050,
+        0.42528507113456726
+      ],
+      [
+        1200,
+        0.4301355183124542
+      ],
+      [
+        1350,
+        0.42562639713287354
+      ],
+      [
+        1500,
+        0.4332273602485657
+      ],
+      [
+        1650,
+        0.4311922788619995
+      ],
+      [
+        1800,
+        0.4292721450328827
+      ],
+      [
+        1950,
+        0.4293450117111206
+      ],
+      [
+        2100,
+        0.43131762742996216
+      ],
+      [
+        2250,
+        0.4303677976131439
+      ],
+      [
+        2400,
+        0.4280422329902649
+      ],
+      [
+        2550,
+        0.42870861291885376
+      ],
+      [
+        2700,
+        0.4296934902667999
+      ],
+      [
+        2850,
+        0.4293912649154663
+      ],
+      [
+        3000,
+        0.4317893981933594
+      ]
+    ],
+    "total_parameters": 4961171
+  },
+  "pulse_trial": {
+    "train_readings": 881,
+    "train_frames": 136043,
+    "validation_frames": 3688,
+    "curves": [
+      [
+        0,
+        1.01425302028656
+      ],
+      [
+        100,
+        0.8180667757987976
+      ],
+      [
+        200,
+        0.8178049921989441
+      ],
+      [
+        300,
+        0.8179044127464294
+      ],
+      [
+        400,
+        0.8181161284446716
+      ],
+      [
+        500,
+        0.8176462054252625
+      ],
+      [
+        600,
+        0.8172468543052673
+      ],
+      [
+        700,
+        0.8173516392707825
+      ],
+      [
+        800,
+        0.8164394497871399
+      ],
+      [
+        900,
+        0.8170815706253052
+      ],
+      [
+        1000,
+        0.8172175884246826
+      ],
+      [
+        1100,
+        0.817337691783905
+      ],
+      [
+        1200,
+        0.817755937576294
+      ],
+      [
+        1300,
+        0.8174352645874023
+      ],
+      [
+        1400,
+        0.8178611397743225
+      ],
+      [
+        1500,
+        0.8178719282150269
+      ],
+      [
+        1600,
+        0.8174260854721069
+      ]
+    ],
+    "renderer_parameters": 75488,
+    "total_parameters": 4660339
+  },
+  "comparison": "Previous live cycle-balance sandbox and the context-conditioned project renderer. Reference waveforms are used only for training and matched controls.",
+  "selection": "Context predictor reduced validation vowel spectrum error while the pulse-shape model contributed little. Independent excitation reduced automatic naturalness.",
+  "dev_trials": {
+    "independent": {
+      "vowel log-band-power MAE": 1.7258781492710114,
+      "vowel flatness MAE": 0.7353823607166609,
+      "vowel periodicity MAE": 0.17407771727691093,
+      "free-text predicted naturalness": 1.775386482477188,
+      "free-text speaker similarity": 0.4167144261300564,
+      "pitch-normalized harmonic MAE": 1.7371643433968227,
+      "cycle variation MAE": 0.2661027026673158,
+      "mean cycle variation": 0.6557670533657074,
+      "mean reference cycle variation": 0.5250448075433573,
+      "max-autocorrelation periodicity": 0.6552999640504519,
+      "recording max-autocorrelation periodicity": 0.6900575359662374
+    },
+    "split-source": {
+      "vowel log-band-power MAE": 1.687721033891042,
+      "vowel flatness MAE": 0.6358623417715231,
+      "vowel periodicity MAE": 0.16393554210662842,
+      "free-text predicted naturalness": 2.2635754197835922,
+      "free-text speaker similarity": 0.4990567974746227,
+      "pitch-normalized harmonic MAE": 1.7179935624202092,
+      "cycle variation MAE": 0.24964510401089987,
+      "mean cycle variation": 0.6025849108894666,
+      "mean reference cycle variation": 0.5250448075433573,
+      "max-autocorrelation periodicity": 0.6958822285135587,
+      "recording max-autocorrelation periodicity": 0.6900575359662374
+    },
+    "envelope": {
+      "vowel log-band-power MAE": 1.685334508617719,
+      "vowel flatness MAE": 0.6378017589449883,
+      "vowel periodicity MAE": 0.16468346553544203,
+      "free-text predicted naturalness": 2.5743398517370224,
+      "free-text speaker similarity": 0.4818360395729542,
+      "pitch-normalized harmonic MAE": 1.7153737843036652,
+      "cycle variation MAE": 0.21569343097507954,
+      "mean cycle variation": 0.45753824214140576,
+      "mean reference cycle variation": 0.5250448075433573,
+      "max-autocorrelation periodicity": 0.7818995639681816,
+      "recording max-autocorrelation periodicity": 0.6900575359662374
+    },
+    "shaped": {
+      "vowel log-band-power MAE": 1.6852640360593796,
+      "vowel flatness MAE": 0.637772319217523,
+      "vowel periodicity MAE": 0.16473412358512482,
+      "free-text predicted naturalness": 2.5764648020267487,
+      "free-text speaker similarity": 0.4818330593407154,
+      "pitch-normalized harmonic MAE": 1.7154097110033035,
+      "cycle variation MAE": 0.2157017501691977,
+      "mean cycle variation": 0.4578838609158993,
+      "mean reference cycle variation": 0.5250448075433573,
+      "max-autocorrelation periodicity": 0.7817391132315,
+      "recording max-autocorrelation periodicity": 0.6900575359662374
+    },
+    "context": {
+      "vowel log-band-power MAE": 1.6622990667819977,
+      "vowel flatness MAE": 0.6355760184427103,
+      "vowel periodicity MAE": 0.1623742679754893,
+      "free-text predicted naturalness": 2.5663270205259323,
+      "free-text speaker similarity": 0.49744515990217525,
+      "pitch-normalized harmonic MAE": 1.7340107262134552,
+      "cycle variation MAE": 0.21720985199014345,
+      "mean cycle variation": 0.4770531927545865,
+      "mean reference cycle variation": 0.5250448075433573,
+      "max-autocorrelation periodicity": 0.772325356801351,
+      "recording max-autocorrelation periodicity": 0.6900575359662374
+    }
+  },
+  "dev_gain_sweep": {
+    "(0.65, 0, 'minimum')": [
+      2.646201511224111,
+      1.691497266292572,
+      0.65065997838974,
+      0.17241474986076355
+    ],
+    "(0.65, 0.5, 'minimum')": [
+      2.545105665922165,
+      1.6899059861898422,
+      0.6331616441408793,
+      0.16201467253267765
+    ],
+    "(0.85, 0.35, 'zero')": [
+      2.5743398716052375,
+      1.6853345384200413,
+      0.6378017589449883,
+      0.16468346336235604
+    ],
+    "(0.5, 0.4, 'zero')": [
+      2.5732440501451492,
+      1.6945587992668152,
+      0.6360582622388998,
+      0.16436921122173467
+    ],
+    "(0.85, 0, 'minimum')": [
+      2.641888459523519,
+      1.6850746522347133,
+      0.6504816909631094,
+      0.17202154795328775
+    ],
+    "(1.0, 0.5, 'local')": [
+      2.527874747912089,
+      1.6910328765710194,
+      0.6347948734958967,
+      0.1615545308838288
+    ]
+  },
+  "dev_gain_sweep_metrics": [
+    "automatic naturalness",
+    "vowel log band power error",
+    "spectral flatness error",
+    "periodicity error"
+  ],
+  "test_unique_scripts": 6,
+  "test_readings": 34,
+  "previous": {
+    "vowel log-band-power MAE": 1.7314802197849049,
+    "vowel flatness MAE": 0.6663991800125908,
+    "vowel periodicity MAE": 0.15110958104624467,
+    "free-text predicted naturalness": 2.6150031159905827,
+    "free-text speaker similarity": 0.46259162794141206,
+    "pitch-normalized harmonic MAE": 1.8183324091574724,
+    "cycle variation MAE": 0.22880519532105503,
+    "mean cycle variation": 0.5295354048995411,
+    "mean reference cycle variation": 0.5968562881736195,
+    "max-autocorrelation periodicity": 0.7850931199157939,
+    "recording max-autocorrelation periodicity": 0.7078643809346592
+  },
+  "new": {
+    "vowel log-band-power MAE": 1.7031999020015491,
+    "vowel flatness MAE": 0.6739932018167832,
+    "vowel periodicity MAE": 0.1625451099346666,
+    "free-text predicted naturalness": 2.814945971264559,
+    "free-text speaker similarity": 0.4660427377504461,
+    "pitch-normalized harmonic MAE": 1.8101269006729126,
+    "cycle variation MAE": 0.2502157780177453,
+    "mean cycle variation": 0.474623647682807,
+    "mean reference cycle variation": 0.5968562881736195,
+    "max-autocorrelation periodicity": 0.8124699732836556,
+    "recording max-autocorrelation periodicity": 0.7078643809346592
+  },
+  "centered_vowel_log_band_shape_error": {
+    "previous": 1.2876596205374773,
+    "new": 1.2410221871207743,
+    "recording_conditioned": 0.6855263324344859
+  },
+  "improved_readings": 34,
+  "asr_edits_and_words": {
+    "previous": [
+      18,
+      530
+    ],
+    "new": [
+      16,
+      530
+    ]
+  },
+  "parameters": 4961171,
+  "sandbox_outputs": [
+    {
+      "text": "Leave the blue canoe by the willow tree. I\u2019ll meet you there at noon.",
+      "style": "neutral",
+      "mode": "resynthesis",
+      "duration": 3.52,
+      "generation_seconds": 0.06272195800556801,
+      "sha256": "c6b4871b188c0f2e60fe6e69e8e551149a320845a603374ea621501ac23cb534"
+    },
+    {
+      "text": "Leave the blue canoe by the willow tree. I\u2019ll meet you there at noon.",
+      "style": "neutral",
+      "mode": "balance",
+      "duration": 3.52,
+      "generation_seconds": 0.05577995901694521,
+      "sha256": "70012e98cc4930fe35cc17d95813607638560d3cee96e2b78dc832bdab0199b8"
+    },
+    {
+      "text": "Did Maya really weave that yellow scarf for Louisa?",
+      "style": "curious",
+      "mode": "resynthesis",
+      "duration": 2.7413333333333334,
+      "generation_seconds": 0.038889832998393103,
+      "sha256": "9e81307aa8fa8fb1c03687f80bda0cafcce7a057167274f37f7cc20b4f314e64"
+    },
+    {
+      "text": "Did Maya really weave that yellow scarf for Louisa?",
+      "style": "curious",
+      "mode": "balance",
+      "duration": 2.7413333333333334,
+      "generation_seconds": 0.036102374986512586,
+      "sha256": "f40ca42f14735288474d48dbff6a948f8990d9f6f7e0aed8d5f0ca778b02ed3a"
+    }
+  ],
+  "ui_smoke": "Submitted unseen text in headless Chromium and loaded both 2.496-second audio players.",
+  "model_sha256": {
+    "voice.pt": "79155d7dea62f8ef5ca250a6fb7dd5bf20d35d227bd70d40fa97841004843863",
+    "renderer.pt": "6af76247b7c26befeb329869c70e9f5ab3e2d8ee99bf29dc32ca71d645f5f8bc"
+  },
+  "project_dependencies": "TinyVoca and Dizione code, CMUdict-derived pronunciation resources. All neural inference weights trained by the project. Corpus includes synthetic speech."
+}
