@@ -1,0 +1,45 @@
+{
+  "fit": {
+    "readings": 881,
+    "units": 6493,
+    "grains": 120960,
+    "phones": 33,
+    "styles": 11,
+    "train_pulse_reconstruction_snr_db": 13.261828422546387,
+    "bytes": 5677401,
+    "provenance": "Project training recordings (includes synthetic speech). Inventory contains encoded vowel fragments.",
+    "manifest": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0"
+  },
+  "development": {
+    "split": "validation",
+    "readings": 24,
+    "metrics": [
+      "vowel log-band-power MAE",
+      "vowel flatness MAE",
+      "vowel periodicity MAE",
+      "free-text predicted naturalness",
+      "free-text speaker similarity"
+    ],
+    "modes": [
+      "direct",
+      "units"
+    ],
+    "means": [
+      [
+        1.7370698402325313,
+        0.6528642500440279,
+        0.1731951218098402,
+        2.6371873567501702,
+        0.4782114972670873
+      ],
+      [
+        2.8277952571709952,
+        0.8824350213011106,
+        0.2390271903326114,
+        1.3473565578460693,
+        0.4043007728954156
+      ]
+    ]
+  },
+  "status": "Rejected in development"
+}
