@@ -1,0 +1,391 @@
+{
+  "training_steps": 26000,
+  "additional_updates": 20000,
+  "parent_sha256": "f96fb06c874e18709011cda2b2dd85a94c69199f9339621237fceaa637fa7039",
+  "selected_step": 23000,
+  "parameters": 1141890,
+  "training_lines": 879,
+  "seed": 812,
+  "teacher_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+  "checkpoint_sha256": "d0060323d82f2e20d1cf5cae36b5ca427fe95e4cd62d5cd30eb3d2e1f28da085",
+  "history": [
+    {
+      "step": 6000,
+      "validation": 1.397996574640274,
+      "seconds": 0
+    },
+    {
+      "step": 7000,
+      "validation": 1.455168977379799,
+      "seconds": 6.27904020799906
+    },
+    {
+      "step": 8000,
+      "validation": 1.4051072150468826,
+      "seconds": 12.078766582999378
+    },
+    {
+      "step": 9000,
+      "validation": 1.3911440819501877,
+      "seconds": 17.869674500019755
+    },
+    {
+      "step": 10000,
+      "validation": 1.4026955018440883,
+      "seconds": 23.88640979200136
+    },
+    {
+      "step": 11000,
+      "validation": 1.3862387140591939,
+      "seconds": 29.627313583012437
+    },
+    {
+      "step": 12000,
+      "validation": 1.3631295710802078,
+      "seconds": 35.448180042003514
+    },
+    {
+      "step": 13000,
+      "validation": 1.3451993266741435,
+      "seconds": 41.58727991700289
+    },
+    {
+      "step": 14000,
+      "validation": 1.345995659629504,
+      "seconds": 47.29031895802473
+    },
+    {
+      "step": 15000,
+      "validation": 1.3297693381706874,
+      "seconds": 54.307357667014
+    },
+    {
+      "step": 16000,
+      "validation": 1.3211860756079357,
+      "seconds": 61.41155441701994
+    },
+    {
+      "step": 17000,
+      "validation": 1.3149306525786717,
+      "seconds": 68.02872766699875
+    },
+    {
+      "step": 18000,
+      "validation": 1.3160133957862854,
+      "seconds": 73.94286000001011
+    },
+    {
+      "step": 19000,
+      "validation": 1.303834582368533,
+      "seconds": 79.69028620800236
+    },
+    {
+      "step": 20000,
+      "validation": 1.3036186794439952,
+      "seconds": 85.36647687500226
+    },
+    {
+      "step": 21000,
+      "validation": 1.30174553891023,
+      "seconds": 91.15330716699827
+    },
+    {
+      "step": 22000,
+      "validation": 1.292790909608205,
+      "seconds": 97.20950941700721
+    },
+    {
+      "step": 23000,
+      "validation": 1.2872584760189056,
+      "seconds": 105.46970358301769
+    },
+    {
+      "step": 24000,
+      "validation": 1.2881541550159454,
+      "seconds": 112.26669708301779
+    },
+    {
+      "step": 25000,
+      "validation": 1.291860540707906,
+      "seconds": 118.27409233301296
+    },
+    {
+      "step": 26000,
+      "validation": 1.2883231788873672,
+      "seconds": 123.98939229201642
+    }
+  ],
+  "manifest_hashes": {
+    "train": "f8d11b6055efc906e1bf453605f59a7280d109ded6471b9d1fafb5567e2b57f0",
+    "validation": "fce6fee8e4432b202d5729eab1fe6ceec5ab0a2f9ef934e2f5704483c6a82e32",
+    "test": "8e6e243e23f3151aa604bc3523318f648f972474d9123fb28f41246d4c6b009e"
+  },
+  "conditioning": "Recorded 80-band mel; fixed conversion shared by teacher and student",
+  "selection": "Lowest measured validation objective; test split evaluated after selection",
+  "test": [
+    {
+      "id": "six-6fcc7a2407825d8c-angry",
+      "H": 0.5371287018060684,
+      "G": 1.7206358313560486
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-excited",
+      "H": 0.5442581921815872,
+      "G": 1.9729226231575012
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-sad",
+      "H": 0.4788830131292343,
+      "G": 1.9843160510063171
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-curious",
+      "H": 0.5412286669015884,
+      "G": 2.3339056968688965
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-amused",
+      "H": 0.540399357676506,
+      "G": 2.0505590438842773
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-worried",
+      "H": 0.48303014785051346,
+      "G": 1.9770567715168
+    },
+    {
+      "id": "six-75400f1f26d229eb-angry",
+      "H": 0.5596828460693359,
+      "G": 2.21178275346756
+    },
+    {
+      "id": "six-75400f1f26d229eb-excited",
+      "H": 0.5926936566829681,
+      "G": 2.298464357852936
+    },
+    {
+      "id": "six-75400f1f26d229eb-curious",
+      "H": 0.5752170979976654,
+      "G": 1.8920998573303223
+    },
+    {
+      "id": "six-75400f1f26d229eb-amused",
+      "H": 0.5813994109630585,
+      "G": 2.048453152179718
+    },
+    {
+      "id": "six-75400f1f26d229eb-worried",
+      "H": 0.5348818749189377,
+      "G": 1.1814749240875244
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-angry",
+      "H": 0.5378329306840897,
+      "G": 2.033061444759369
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-excited",
+      "H": 0.5468238592147827,
+      "G": 2.4086679816246033
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-curious",
+      "H": 0.6044090986251831,
+      "G": 1.8579969108104706
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-amused",
+      "H": 0.5566984266042709,
+      "G": 2.1788548827171326
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-worried",
+      "H": 0.5221652537584305,
+      "G": 1.7257618308067322
+    },
+    {
+      "id": "six-b9631df22ad2593e-angry",
+      "H": 0.523673951625824,
+      "G": 1.9070035815238953
+    },
+    {
+      "id": "six-b9631df22ad2593e-excited",
+      "H": 0.5383254736661911,
+      "G": 1.991914063692093
+    },
+    {
+      "id": "six-b9631df22ad2593e-sad",
+      "H": 0.5238521695137024,
+      "G": 1.630999118089676
+    },
+    {
+      "id": "six-b9631df22ad2593e-curious",
+      "H": 0.5570393651723862,
+      "G": 1.9479118585586548
+    },
+    {
+      "id": "six-b9631df22ad2593e-amused",
+      "H": 0.5546530336141586,
+      "G": 2.068785011768341
+    },
+    {
+      "id": "six-b9631df22ad2593e-worried",
+      "H": 0.5466719567775726,
+      "G": 2.0423799753189087
+    },
+    {
+      "id": "six-35e186df61acf863-angry",
+      "H": 0.5458136796951294,
+      "G": 1.6900040209293365
+    },
+    {
+      "id": "six-35e186df61acf863-excited",
+      "H": 0.5907785594463348,
+      "G": 2.174534261226654
+    },
+    {
+      "id": "six-35e186df61acf863-sad",
+      "H": 0.5154486075043678,
+      "G": 1.9418330192565918
+    },
+    {
+      "id": "six-35e186df61acf863-curious",
+      "H": 0.5274375081062317,
+      "G": 1.652805656194687
+    },
+    {
+      "id": "six-35e186df61acf863-amused",
+      "H": 0.5188461989164352,
+      "G": 1.8101815581321716
+    },
+    {
+      "id": "six-35e186df61acf863-worried",
+      "H": 0.5025635734200478,
+      "G": 1.8934993147850037
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-angry",
+      "H": 0.5430441349744797,
+      "G": 1.8283087015151978
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-excited",
+      "H": 0.5407579690217972,
+      "G": 1.821483165025711
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-sad",
+      "H": 0.5663533955812454,
+      "G": 1.7896235883235931
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-curious",
+      "H": 0.522897943854332,
+      "G": 1.9214620292186737
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-amused",
+      "H": 0.5276252627372742,
+      "G": 1.730258733034134
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-worried",
+      "H": 0.5539523810148239,
+      "G": 1.6603532433509827
+    }
+  ],
+  "clips": {
+    "4": {
+      "id": "six-6fcc7a2407825d8c-angry",
+      "hashes": {
+        "H": "31dcac737db64db66d30770694b762c78174024eb6080c5bf8bfede61e9d5416",
+        "T": "cfdcaba853b8a3bde750647a98f238c02525fa6bfa695944cc52810702eb4ada",
+        "G": "6673d07cdddeed21a1ad8c1198dbe1963eb5f7d836b48672e83f468c026ecdce",
+        "K": "7a040837233aa417dd10ad5ec894c137d0b9490e45a98a8816e2b8317253a6c2"
+      }
+    },
+    "1": {
+      "id": "six-ae063e3856d30b6e-excited",
+      "hashes": {
+        "H": "1c583dfbc332131b0f07e60adffe71efe356953c5199799e5ed190ec85432702",
+        "T": "fb40d391a41baf69f424cd956dba5b9f3fe3bc01fec97158606ec28d5507bee0",
+        "G": "71c82da6561a59d5d4292302b0aaa8bfddc65386293b46cb52eb7a4d47cf40e5",
+        "K": "089b3465312fb53560daed7bff05bf563b64359c7ebd5d5be836d92e1120afa9"
+      }
+    },
+    "2": {
+      "id": "six-cb33565cbf2a1546-curious",
+      "hashes": {
+        "H": "4da02c9d425cf3ae8a8ae6e39b1b3681e814809f6c593a43e99588158314ef6e",
+        "T": "c572c0ff1980c12375bd6c1f8906b7534c94351e0932fd6d8c2fbc280f3766d1",
+        "G": "1b6498c9a658e44d7d292928c965871cd906e31561b90a11f4a01fbc066b7ff7",
+        "K": "c0a67e2733833b979c1a4151ed80481631e0fddbcd270a09ec3a2fa9b69d789a"
+      }
+    },
+    "3": {
+      "id": "six-cf3761d0526df76e-sad",
+      "hashes": {
+        "H": "b7ccf75ff957166375c0457f49604deb56db76f83c0efdb3c3857e3f1d457819",
+        "T": "70340c9a34fda813f7af0c6e0d0fc1fb317332114da46b858300da21a4985dd9",
+        "G": "78994c89bbdd2a1d5c74cc23a84d30f30f94d2db5484ba85bf5da52062563713",
+        "K": "2a40467505e71335bcfa591d60e62c893360872727c7d9726f2647f0fd4e41f6"
+      }
+    }
+  },
+  "mean_test_teacher_error": {
+    "H": 0.5422490499913692,
+    "G": 1.9229222062756033
+  },
+  "test_energy_matched_spectral_error_vs_recording": {
+    "H": 0.6621372932020355,
+    "G": 0.5843680691631401,
+    "K": 0.5770228910533821
+  },
+  "test_periodicity_MAE_vs_recording": {
+    "H": 0.1343527458169881,
+    "G": 0.13459866493940353,
+    "K": 0.12965160761685932
+  },
+  "K": {
+    "parameters": 1819011,
+    "method": "Phase measured on H output with the earlier frozen magnitude predictor"
+  },
+  "text_only": {
+    "text": "There's a blue envelope under the coffee cup. Did you leave it there?",
+    "style": "curious",
+    "seed": 73,
+    "H": {
+      "file": "text-H.wav",
+      "sha256": "96302bd8727d04fb214ac5c882f0f5a23f09671bd70f23d24a1610e0f1518caa",
+      "seconds": 3.4026666666666667,
+      "raw_peak": 0.22267933189868927,
+      "gain": 1.8452577988353276
+    },
+    "G": {
+      "file": "text-G.wav",
+      "sha256": "c18972d3dbff939161e017a08ed9a406f2ee188473049187f7a3f5a6271a6842",
+      "seconds": 3.4026666666666667,
+      "raw_peak": 1.6358462572097778,
+      "gain": 0.4998007754694795
+    },
+    "K": {
+      "file": "text-K.wav",
+      "sha256": "4e960017bffeb814d290e95773e56fc77e474699fa1f005f65bb2f11b48c7306",
+      "seconds": 3.4026666666666667,
+      "raw_peak": 1.164715051651001,
+      "gain": 0.5192687761288786
+    },
+    "T": {
+      "file": "text-T.wav",
+      "sha256": "036071612bdae24cad9be2ca2e345538940e5251d272f2d9c4bf1299c8ef3ae8",
+      "seconds": 3.4026666666666667,
+      "raw_peak": 0.2783285677433014,
+      "gain": 1.744911947237309
+    },
+    "performer_sha256": "b337d71c0b6a542c0ecfa8981a5b08199c37d25da32be65ccf46cee4b90e4ced"
+  },
+  "status": "trained_awaiting_listening",
+  "test_readings": 34,
+  "metrics_note": "Teacher error uses raw waveform scale. Recording spectral error matches energy first. Periodicity error compares active-frame normalized autocorrelation with the recording.",
+  "url": "http://127.0.0.1:18789/matched-voice-long-20261209/"
+}

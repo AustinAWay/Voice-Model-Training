@@ -427,7 +427,7 @@
     "untrained": 0.47003175411373377,
     "recorded_aligned_phase": 0.24940541293472052
   },
-  "status": "awaiting_listening",
+  "status": "human_rejected",
   "served_files": {
     "index.html": "ae3295ddcb639f439f27c2f6f593966a3ac9c0e05ad7e091d92343ee0fe90d94",
     "1-F.wav": "8920c97e35228e4cc99522ffda4ab594137e40237ba3cbe40dbfcb575c8beecc",
@@ -441,5 +441,6 @@
     "3-P.wav": "de9a3896fb030782e564b986ba66c50ec5fe624fb26976f06c75a4644be2bfa3"
   },
   "scoring": "Mean of per-utterance relative linear magnitude errors at 256/512/1024/2048 FFT against frozen magnitude plus recording phase. Lower is closer.",
-  "G_better_than_F_count": 24
+  "G_better_than_F_count": 24,
+  "human_feedback": "still shit train better"
 }
