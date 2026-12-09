@@ -89,11 +89,11 @@ def main(args):
     if shutil.disk_usage(args.out).free<5*1024**3:
         raise RuntimeError('Less than5GiB free')
     parent=torch.load(args.parent,map_location='cpu',weights_only=True)
-    model=PhaseClockDecoder(parent['config'])
+    model=PhaseClockDecoder(parent['config'],phase_hidden=args.phase_hidden)
     model.magnitude.load_compact(parent['model'])
     count=sum(p.numel() for p in model.parameters())
-    if count>743298:
-        raise ValueError('Phase program exceeds the original decoder budget')
+    if count>args.max_decoder_parameters:
+        raise ValueError('Phase program exceeds the configured decoder budget')
     original=frozen_hash(model)
     train_path=args.corpus/'annotations/train.jsonl'
     valid_path=args.corpus/'annotations/validation.jsonl'
@@ -103,6 +103,7 @@ def main(args):
         raise ValueError('Training texts overlap validation')
     recipe=dict(kind='recurrent_phase_advance_program',config=model.config,decoder_parameters=count,
                 trainable_phase_parameters=sum(p.numel() for p in model.phase.parameters()),
+                max_decoder_parameters=args.max_decoder_parameters,
                 parent_sha256=sha(args.parent),frozen_magnitude_sha256=original,
                 train_sha256=sha(train_path),validation_sha256=sha(valid_path),
                 features=feature_inventory(args.corpus,train+valid),training_readings=len(train),
@@ -182,6 +183,8 @@ if __name__=='__main__':
     parser.add_argument('--steps',type=int,default=2000)
     parser.add_argument('--seconds',type=float,default=420)
     parser.add_argument('--loss-mode',choices=['joint','continuity'],default='joint')
+    parser.add_argument('--phase-hidden',type=int,default=32)
+    parser.add_argument('--max-decoder-parameters',type=int,default=743298)
     args=parser.parse_args()
     with args.lock.open('r') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

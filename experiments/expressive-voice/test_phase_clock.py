@@ -33,6 +33,17 @@ class PhaseClockTest(unittest.TestCase):
         torch.testing.assert_close(full.sin(),joined.sin(),atol=1e-5,rtol=1e-5)
         torch.testing.assert_close(full.cos(),joined.cos(),atol=1e-5,rtol=1e-5)
 
+    def test_expanded_generator_preserves_initial_output_and_frozen_magnitude(self):
+        expanded=PhaseClockDecoder(self.parent.config,phase_hidden=256).eval()
+        expanded.magnitude.load_compact(self.parent.state_dict())
+        with torch.no_grad():
+            small_mag,small_phase=self.model.spectra(self.mel)
+            large_mag,large_phase=expanded.spectra(self.mel)
+        torch.testing.assert_close(small_mag,large_mag,atol=0,rtol=0)
+        torch.testing.assert_close(small_phase,large_phase,atol=0,rtol=0)
+        self.assertEqual(sum(p.numel() for p in expanded.phase.parameters()),810498)
+        self.assertEqual(sum(p.numel() for p in expanded.parameters()),1487619)
+
     def test_update_trains_phase_without_changing_magnitude(self):
         before = {k:v.clone() for k,v in self.model.magnitude.state_dict().items()}
         optimizer = torch.optim.AdamW(self.model.phase.parameters(),lr=.001)

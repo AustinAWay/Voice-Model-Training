@@ -39,3 +39,21 @@ Each training directory under the primary checkout's ignored
 initial/final states, intermediate checkpoints, optimizer/RNG states and logs.
 The listening artifact's sources describe rendering and the current trainer;
 use each training run's own source archive for its exact historical version.
+
+## Expanded phase generator
+
+At the user's request, the recurrent width increases from 32 to 256. The phase
+generator grows from 59,202 to **810,498 parameters**; the complete decoder grows
+to **1,487,619**. The hypothetical complete voice would contain **6,442,746 neural
+parameters**, excluding the learned pronunciation tables.
+
+The existing trainer accepts `--phase-hidden 256` and the explicitly configured
+`--max-decoder-parameters 1500000`. Its default budget remains unchanged. L uses
+W's continuity-first objective, optimizer, data split and 4,000-update sampling.
+Their initial output behavior is identical despite different internal widths.
+The magnitude weights remain fixed. This tests increased phase capacity at
+matched exposure; it is not an optimal-size or naturalness claim.
+
+The [expanded comparison](http://127.0.0.1:18789/phase-expanded-20261209/) keeps
+the rated P and small W WAVs unchanged. L supplies its own phase, with recorded
+mel features still supplied to isolate the decoder. The text sandbox is unchanged.
