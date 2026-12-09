@@ -1,0 +1,46 @@
+<h1>Compare Darian vowels</h1>
+<form>
+  <label>Your text<textarea required maxlength="500" rows="3">We waited by the blue door until the rain eased.</textarea></label>
+  <label>Delivery <select id="style">STYLE_OPTIONS</select></label>
+  <div><button>Generate both voices</button></div>
+</form>
+<output aria-live="polite"></output>
+<section id="clips" hidden>
+  <h2>Pulse suppression</h2><audio id="original" controls></audio>
+  <h2>Trained vowels</h2><audio id="trained" controls></audio>
+</section>
+<script>
+const form = document.querySelector('form');
+const players = ['original', 'trained'].map(id => document.getElementById(id));
+let urls = [];
+form.onsubmit = async event => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  const output = document.querySelector('output');
+  const clips = document.getElementById('clips');
+  const input = {text: form.querySelector('textarea').value, style: form.querySelector('select').value};
+  button.disabled = true;
+  clips.hidden = true;
+  players.forEach(player => player.pause());
+  output.textContent = 'Generating both readings…';
+  try {
+    const audio = [];
+    for (const mode of ['gated', 'vowels']) {
+      const response = await fetch('/audio', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({...input, mode})});
+      if (!response.ok) throw new Error(await response.text());
+      audio.push(await response.blob());
+    }
+    urls.forEach(url => URL.revokeObjectURL(url));
+    urls = audio.map(blob => URL.createObjectURL(blob));
+    players.forEach((player, i) => { player.src = urls[i]; });
+    clips.hidden = false;
+    output.textContent = '';
+  } catch (error) {
+    output.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+players.forEach((player, i) => player.addEventListener('play', () => players[1-i].pause()));
+</script>

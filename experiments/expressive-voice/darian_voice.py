@@ -55,12 +55,21 @@ class Dictionary(Phonemizer):
 
 
 class Voice:
-    def __init__(self,bundle):
+    def __init__(self,bundle, vowel_weights=None):
         torch.set_num_threads(2)
         saved=torch.load(bundle/'voice.pt',weights_only=True,map_location='cpu')
-        self.model=TinyVoca(Config.from_dict(saved['config']))
+        config = Config.from_dict(saved['config'])
+        if vowel_weights is None:
+            self.model = TinyVoca(config)
+        else:
+            from darian_vowel_filter import VowelFilter, VowelPerformer
+            self.model = VowelPerformer(config)
         self.model.vocoder=SpeechOutput(saved['head_inputs'])
         self.model.load_state_dict(saved['speech'],strict=True)
+        self.has_vowel_filter = vowel_weights is not None
+        if self.has_vowel_filter:
+            self.model.vowel_filter = VowelFilter(config.vocab_size, len(config.speakers))
+            self.model.vowel_filter.load_state_dict(torch.load(vowel_weights, weights_only=True)['model'])
         self.model.eval()
         self.pronunciation=LetterPhones(saved['phones']).eval()
         self.pronunciation.load_state_dict(saved['pronunciation'])
@@ -72,13 +81,15 @@ class Voice:
 
     @torch.inference_mode()
     def say(self,text,style,mode='darian'):
-        if mode not in ('darian','gated'):
+        if mode not in ('darian','gated') and not (mode == 'vowels' and self.has_vowel_filter):
             raise ValueError('Reload the page to use the Darian voice.')
         if style not in self.model.config.speakers or not isinstance(text,str) or not 1<=len(text.strip())<=500:
             raise ValueError('Choose a listed delivery and enter 1–500 characters of English text.')
         if not any(c.isalpha() and c.isascii() for c in text):
             raise ValueError('Enter English words.')
-        self.model.vocoder.decoder.gate_pulses = mode == 'gated'
+        if self.has_vowel_filter:
+            self.model.use_vowel_filter = mode == 'vowels'
+        self.model.vocoder.decoder.gate_pulses = mode in ('gated','vowels')
         wave,_=speak_text(self.model,text.strip(),style,seed=73,peak=None)
         if wave.numel()<1024 or not torch.isfinite(wave).all() or wave.abs().max()<1e-8:
             raise ValueError('Unable to synthesize this text')
@@ -163,10 +174,12 @@ if __name__=='__main__':
     p.add_argument('base',type=Path)
     p.add_argument('name')
     p.add_argument('--port',type=int,default=18791)
+    p.add_argument('--vowel-weights', type=Path)
     args=p.parse_args()
     if args.action=='prepare':
         pack(args.base,args.name)
         compare(args.base,args.name)
     else:
-        voice=Voice(args.base/'student'/args.name/'bundle')
-        serve(voice,args.port,styles_list=STYLES,choices=VOICE_PATHS,title='Darian voice')
+        voice=Voice(args.base/'student'/args.name/'bundle', args.vowel_weights)
+        serve(voice,args.port,styles_list=STYLES,choices=VOICE_PATHS,title='Darian voice',
+              comparison_template=Path(__file__).with_name('darian_vowel_sandbox.html') if args.vowel_weights else None)

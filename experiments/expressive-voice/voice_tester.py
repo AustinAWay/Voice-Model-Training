@@ -13,7 +13,7 @@ def document(title,body):
             f'<main>{body}</main></html>')
 
 
-def serve(listener,port,*,styles_list,choices,title):
+def serve(listener,port,*,styles_list,choices,title,comparison_template=None):
     styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
     modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
     selector = (f'<p><label>Voice path <select id="mode">{modes}</select></label></p>' if len(choices)>1
@@ -27,6 +27,8 @@ def serve(listener,port,*,styles_list,choices,title):
         'body:JSON.stringify({text:q("textarea").value,style:q("#style").value,mode:q("#mode").value})});if(!r.ok)throw Error(await r.text());'
         'if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(await r.blob());q("audio").src=url;q("output").textContent="Ready";'
         '}catch(err){q("output").textContent=err.message}finally{q("button").disabled=false}}</script>')
+    if comparison_template is not None:
+        form = document(title, comparison_template.read_text().replace('STYLE_OPTIONS', styles))
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,content,kind):
             self.send_response(code)
