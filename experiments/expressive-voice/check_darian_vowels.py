@@ -5,7 +5,7 @@ from pathlib import Path
 
 import soundfile as sf
 import torch
-from tiny_voca.data import VOWEL_IDS
+from darian_vowel_mask import vowel_mask
 
 from darian_voice import Voice
 from native_acoustics import NativeHead, add_last_frame, predict_padded
@@ -13,17 +13,6 @@ from render_compact_decoder import sha, write_wave
 from voice_tester import document
 
 RATE = 24000
-
-
-def vowel_mask(row):
-    # Ramp inside each annotated vowel so other phones remain bit-identical.
-    chunks = []
-    for token, frames in zip(row['tokens'], row['durations'], strict=True):
-        n = frames * 256
-        t = torch.arange(n)
-        distance = torch.minimum(t, n - 1 - t).clamp(0, 144) / 144
-        chunks.append((0.5 - 0.5 * (torch.pi * distance).cos()) if token in VOWEL_IDS else torch.zeros(n))
-    return torch.cat(chunks)
 
 
 def disperse(wave):

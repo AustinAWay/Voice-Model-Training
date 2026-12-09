@@ -66,6 +66,7 @@ class VowelFilter(nn.Module):
 class VowelPerformer(TinyVoca):
     use_vowel_filter = False
 
+    @torch.inference_mode()
     def synthesize(self, tokens, stress, lengths, speakers, *args, **kwargs):
         wave, samples, details = super().synthesize(tokens, stress, lengths, speakers, *args, **kwargs)
         if self.use_vowel_filter:

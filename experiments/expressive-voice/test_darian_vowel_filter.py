@@ -24,3 +24,29 @@ class VowelBoundaryTest(unittest.TestCase):
         net = VowelFilter(76, 6)
         wave = torch.randn(256)
         self.assertTrue(torch.equal(wave, net.render(wave, torch.tensor([1]), torch.tensor([1]), torch.tensor(0))))
+
+
+class VowelInputTest(unittest.TestCase):
+    def test_zero_initialized_input_correction_preserves_existing_audio(self):
+        from types import SimpleNamespace
+        from darian_excitation import ExcitationDecoder
+        from darian_vowel_input import InputCorrection
+        torch.manual_seed(120)
+        decoder = ExcitationDecoder(gate_pulses=True).eval()
+        net = InputCorrection(76,6).eval()
+        post = VowelFilter(76,6).eval()
+        performer = SimpleNamespace(vocoder=SimpleNamespace(decoder=decoder),vowel_filter=post)
+        features = torch.randn(1,15,100)-4
+        tokens = torch.tensor([1,min(VOWEL_IDS),1,1])
+        durations = torch.tensor([3,7,0,4])
+        speaker = torch.tensor(0)
+        with torch.inference_mode():
+            wave,pitch,_ = decoder(features)
+            original = post.render(wave[0],tokens,durations,speaker)
+            changed = net.render(performer,original,features,pitch,tokens,durations,speaker)
+            self.assertTrue(torch.equal(original,changed))
+            net.regression[-1].bias.fill_(.5)
+            changed = net.render(performer,original,features,pitch,tokens,durations,speaker)
+            mask = post.vowels[tokens].repeat_interleave(durations*256)
+            self.assertTrue(torch.equal(original[~mask],changed[~mask]))
+            self.assertFalse(torch.equal(original[mask],changed[mask]))
