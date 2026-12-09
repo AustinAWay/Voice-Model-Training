@@ -1,0 +1,316 @@
+{
+  "summary": "Restored the matching full-context performer waveform head. No new training, no external decoder or source audio at synthesis.",
+  "development": {
+    "baseline": 1.6475993444522221,
+    "jitter": 1.613403821984927,
+    "project": 1.6443904687960942,
+    "jitter-project": 1.644091526667277,
+    "performer-pitch": 1.6043179680903752,
+    "direct": 2.6371873567501702
+  },
+  "test": {
+    "baseline": 1.6480547119589413,
+    "direct": 2.808485472903532
+  },
+  "test_readings": 34,
+  "test_texts": 6,
+  "paired_wins": 34,
+  "per_reading": [
+    {
+      "id": "six-6fcc7a2407825d8c-angry",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 1.2951849699020386,
+        "direct": 2.401675224304199
+      }
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-excited",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 1.272155523300171,
+        "direct": 2.338341236114502
+      }
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-sad",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 2.5051321983337402,
+        "direct": 3.263312816619873
+      }
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-curious",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 2.0171990394592285,
+        "direct": 2.9205081462860107
+      }
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-amused",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 1.4553378820419312,
+        "direct": 2.6983237266540527
+      }
+    },
+    {
+      "id": "six-6fcc7a2407825d8c-worried",
+      "text": "6fcc7a2407825d8c3e62969dc801371f6707976f2cda389ece2ffb57d3940909",
+      "scores": {
+        "baseline": 2.1957149505615234,
+        "direct": 3.0660669803619385
+      }
+    },
+    {
+      "id": "six-75400f1f26d229eb-angry",
+      "text": "75400f1f26d229eb09d4702a4dbdccde6f2a4d0f945724d0dc456dff45f84e86",
+      "scores": {
+        "baseline": 1.2696056365966797,
+        "direct": 2.1594393253326416
+      }
+    },
+    {
+      "id": "six-75400f1f26d229eb-excited",
+      "text": "75400f1f26d229eb09d4702a4dbdccde6f2a4d0f945724d0dc456dff45f84e86",
+      "scores": {
+        "baseline": 1.304371953010559,
+        "direct": 2.63486385345459
+      }
+    },
+    {
+      "id": "six-75400f1f26d229eb-curious",
+      "text": "75400f1f26d229eb09d4702a4dbdccde6f2a4d0f945724d0dc456dff45f84e86",
+      "scores": {
+        "baseline": 1.9991710186004639,
+        "direct": 3.241098403930664
+      }
+    },
+    {
+      "id": "six-75400f1f26d229eb-amused",
+      "text": "75400f1f26d229eb09d4702a4dbdccde6f2a4d0f945724d0dc456dff45f84e86",
+      "scores": {
+        "baseline": 1.4098647832870483,
+        "direct": 3.016853094100952
+      }
+    },
+    {
+      "id": "six-75400f1f26d229eb-worried",
+      "text": "75400f1f26d229eb09d4702a4dbdccde6f2a4d0f945724d0dc456dff45f84e86",
+      "scores": {
+        "baseline": 2.235712766647339,
+        "direct": 3.1409566402435303
+      }
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-angry",
+      "text": "66f4da5c8febd0d0a4e9282db38d8de463443bfbfceca85825674eee0750a2a7",
+      "scores": {
+        "baseline": 1.2515504360198975,
+        "direct": 1.7820364236831665
+      }
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-excited",
+      "text": "66f4da5c8febd0d0a4e9282db38d8de463443bfbfceca85825674eee0750a2a7",
+      "scores": {
+        "baseline": 1.2617716789245605,
+        "direct": 1.8971925973892212
+      }
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-curious",
+      "text": "66f4da5c8febd0d0a4e9282db38d8de463443bfbfceca85825674eee0750a2a7",
+      "scores": {
+        "baseline": 1.9578330516815186,
+        "direct": 2.939924478530884
+      }
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-amused",
+      "text": "66f4da5c8febd0d0a4e9282db38d8de463443bfbfceca85825674eee0750a2a7",
+      "scores": {
+        "baseline": 1.5947571992874146,
+        "direct": 2.588381290435791
+      }
+    },
+    {
+      "id": "six-66f4da5c8febd0d0-worried",
+      "text": "66f4da5c8febd0d0a4e9282db38d8de463443bfbfceca85825674eee0750a2a7",
+      "scores": {
+        "baseline": 2.0164785385131836,
+        "direct": 3.1081504821777344
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-angry",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 1.3278332948684692,
+        "direct": 2.6756248474121094
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-excited",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 1.368492603302002,
+        "direct": 2.621483325958252
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-sad",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 2.028636932373047,
+        "direct": 3.1824893951416016
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-curious",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 1.463207721710205,
+        "direct": 3.213921546936035
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-amused",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 1.4360941648483276,
+        "direct": 3.00158429145813
+      }
+    },
+    {
+      "id": "six-b9631df22ad2593e-worried",
+      "text": "b9631df22ad2593ef132393ee99306dc6256ba481e3441a66e9a16269a04aadd",
+      "scores": {
+        "baseline": 1.6961438655853271,
+        "direct": 3.1191492080688477
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-angry",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 1.2634611129760742,
+        "direct": 2.304314136505127
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-excited",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 1.266205906867981,
+        "direct": 2.118597984313965
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-sad",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 2.14933705329895,
+        "direct": 3.2654213905334473
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-curious",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 1.4413621425628662,
+        "direct": 3.2285099029541016
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-amused",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 1.3887261152267456,
+        "direct": 3.2143640518188477
+      }
+    },
+    {
+      "id": "six-35e186df61acf863-worried",
+      "text": "35e186df61acf8633a52f6e4140fa72793ded3029ec0f10cc151628b4cc25391",
+      "scores": {
+        "baseline": 1.5799140930175781,
+        "direct": 3.0808284282684326
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-angry",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 1.3560901880264282,
+        "direct": 2.5668981075286865
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-excited",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 1.427290916442871,
+        "direct": 2.657998561859131
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-sad",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 2.147834539413452,
+        "direct": 3.1615207195281982
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-curious",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 1.9710019826889038,
+        "direct": 3.056365489959717
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-amused",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 1.4758325815200806,
+        "direct": 2.8087055683135986
+      }
+    },
+    {
+      "id": "six-c0bb4b8102bdf3be-worried",
+      "text": "c0bb4b8102bdf3befd5726b39884519cec9d79fb04bc08e16b289f3f4f688eee",
+      "scores": {
+        "baseline": 2.2045533657073975,
+        "direct": 3.0136044025421143
+      }
+    }
+  ],
+  "speaker_similarity": [
+    0.325416624546051,
+    0.44950276613235474
+  ],
+  "word_edits": {
+    "vowels": {
+      "edits": 22,
+      "reference_words": 530
+    },
+    "direct": {
+      "edits": 22,
+      "reference_words": 530
+    }
+  },
+  "same_renderer_inputs": true,
+  "parameters": [
+    5031527,
+    4584851
+  ],
+  "parent": "b337d71c0b6a542c0ecfa8981a5b08199c37d25da32be65ccf46cee4b90e4ced",
+  "prior": "fc396a5feb61ee58f4640cf4d1fd8bcca5adc78e96a4614176bb0e40a407cf0b",
+  "direct": "79155d7dea62f8ef5ca250a6fb7dd5bf20d35d227bd70d40fa97841004843863",
+  "judge": "UTMOS22 strong, evaluation only, playback-level matching. Speaker similarity uses ECAPA, word edits use greedy faster-whisper-base.en.",
+  "listening": "Awaiting user feedback on the direct renderer."
+}
