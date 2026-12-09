@@ -1,5 +1,5 @@
 {
-  "status": "completed_no_heldout_objective_gain_unaccepted",
+  "status": "human_rejected",
   "url": "http://127.0.0.1:18789/phase-training-repair-20261209/",
   "decoder_parameters": 1487619,
   "phase_parameters": 810498,
@@ -183,12 +183,13 @@
   },
   "checkpoint_sha256": "6623dfd9bfe7d12c5d7ebed9bce74572c3a4e9e6be85bc238a3bda292981cfd0",
   "manifest_sha256": "8d01bfdae402495ed0f57fc08728c60ad223a10700ddf53440d26f281176d609",
-  "quality": "No P-level or repaired-quality claim; held-out metrics worsened and human verdict is pending.",
+  "quality": "User heard similar defects after waveform-supervised training.",
   "sandbox_changed": false,
   "external_spending_usd": 0,
   "metadata_correction": {
     "field": "recipe.context",
     "original": "Complete utterance phase state; only waveform reconstruction loss crops128frames",
     "correct": "For perceptual mode the implemented training/validation waveform crop is up to64frames; phase recurrence still runs across the full utterance. The original source/archive and embedded recipe remain preserved. Model weights and WAVs are unchanged."
-  }
+  },
+  "human_feedback": "sounds similarly bad. ovi you did not train correctly do better."
 }
