@@ -1,0 +1,87 @@
+{
+  "validation": {
+    "readings": 1,
+    "unvoiced": {
+      "frames": 110,
+      "windows": 93,
+      "mixer_mean": [
+        0.7862188165838068,
+        0.18781169544566761
+      ],
+      "periodicity_mean": [
+        0.45900709911059306,
+        0.5175127419092322,
+        0.422861078734039
+      ],
+      "periodicity_mae": [
+        0.13066177983437816,
+        0.09502568808935022
+      ]
+    },
+    "voiced": {
+      "frames": 186,
+      "windows": 164,
+      "mixer_mean": [
+        0.7596597979145665,
+        0.7111355361118111
+      ],
+      "periodicity_mean": [
+        0.8455990116770674,
+        0.8647721453410823,
+        0.8561728872903963
+      ],
+      "periodicity_mae": [
+        0.0620573788154416,
+        0.06906109321408155
+      ]
+    }
+  },
+  "test": {
+    "readings": 34,
+    "unvoiced": {
+      "frames": 4807,
+      "windows": 4141,
+      "mixer_mean": [
+        0.7989371577295217,
+        0.20829050323187945
+      ],
+      "periodicity_mean": [
+        0.37543229335922174,
+        0.501203725373103,
+        0.3726360744337217
+      ],
+      "periodicity_mae": [
+        0.1585180959215604,
+        0.09208875300083377
+      ]
+    },
+    "voiced": {
+      "frames": 9347,
+      "windows": 8345,
+      "mixer_mean": [
+        0.9035042080889925,
+        0.8590603468570401
+      ],
+      "periodicity_mean": [
+        0.8274109133565547,
+        0.8857343606280309,
+        0.879728963862214
+      ],
+      "periodicity_mae": [
+        0.07495272980970562,
+        0.07329423337585558
+      ]
+    }
+  },
+  "status": "awaiting listening",
+  "intervals": "Active 40 ms windows, stable tracker label. Periodicity columns: recording, baseline, gated; errors: baseline, gated.",
+  "source_control": "Identical decoder features, controls, sample pitch, noise seed, and weights. Only periodic versus noise mixing changes.",
+  "training_steps": 0,
+  "parameters": 5024827,
+  "files": {
+    "recording-gated.wav": "78145be58091e414b471196f4381417d0a5b80a28fccdc8f2fef8c20e2caa41c",
+    "text-gated.wav": "e33c46cc1e0415f476731f96795d54eb9d14a5d46717a171e43095179e844e5d",
+    "recording-baseline.wav": "0e9617bbc9214f94ae759684271904326424c3aac54f815f14bf00eb979d0977",
+    "text-baseline.wav": "944c8ae9fe26fe7e42b5fc84f1f90318e28ea9c0d0f285e6abf08bcc6645f8e5"
+  }
+}
