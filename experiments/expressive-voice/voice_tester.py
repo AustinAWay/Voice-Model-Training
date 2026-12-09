@@ -14,7 +14,7 @@ def document(title,body):
             f'<main>{body}</main></html>')
 
 
-def create_server(listener,port,*,styles_list,choices,title,comparison_template=None):
+def create_server(listener,port,*,styles_list,choices,title,comparison_template=None,comparison_paths=None):
     synthesis_lock = Lock()
     styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
     modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
@@ -30,7 +30,10 @@ def create_server(listener,port,*,styles_list,choices,title,comparison_template=
         'if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(await r.blob());q("audio").src=url;q("output").textContent="Ready";'
         '}catch(err){q("output").textContent=err.message}finally{q("button").disabled=false}}</script>')
     if comparison_template is not None:
-        form = document(title, comparison_template.read_text().replace('STYLE_OPTIONS', styles))
+        first, second = comparison_paths or [('gated','Pulse suppression'),('vowels','Trained vowels')]
+        body = comparison_template.read_text().replace('STYLE_OPTIONS', styles)
+        body = body.replace('FIRST_LABEL', html.escape(first[1])).replace('SECOND_LABEL', html.escape(second[1]))
+        form = document(title, body.replace('COMPARISON_MODES', json.dumps([first[0],second[0]])))
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,content,kind):
             self.send_response(code)

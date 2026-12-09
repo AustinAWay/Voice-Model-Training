@@ -38,6 +38,9 @@ class ExcitationDecoder(nn.Module):
         self.register_buffer('band_sum',weights.sum(0).clamp_min(.1).log())
         self.register_buffer('window',torch.hann_window(FFT))
 
+    def cycle_phase(self,hz):
+        return (hz.double()/RATE).cumsum(-1).remainder(1).float()
+
     def forward(self,features,noise=None):
         h = self.embed((features+4)*.25)
         for conv,norm in zip(self.context,self.norms):
@@ -48,7 +51,7 @@ class ExcitationDecoder(nn.Module):
         frame_hz = 200*pitch.detach().exp()
         ramp = torch.arange(HOP,device=h.device)/HOP
         hz = torch.lerp(frame_hz[:,:-1,None],frame_hz[:,1:,None],ramp).reshape(-1,n)
-        cycles = (hz.double()/RATE).cumsum(-1).remainder(1).float()
+        cycles = self.cycle_phase(hz)
         # Band-limited pulse train (finite sum of equal-amplitude harmonics).
         harmonics = (RATE*.46/hz).floor()
         theta = cycles*math.pi

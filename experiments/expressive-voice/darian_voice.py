@@ -64,7 +64,9 @@ class Voice:
         else:
             from darian_vowel_filter import VowelFilter, VowelPerformer
             self.model = VowelPerformer(config)
-        self.model.vocoder=SpeechOutput(saved['head_inputs'])
+        self.direct = saved.get('renderer') == 'direct'
+        if not self.direct:
+            self.model.vocoder=SpeechOutput(saved['head_inputs'])
         self.model.load_state_dict(saved['speech'],strict=True)
         self.has_vowel_filter = vowel_weights is not None
         if self.has_vowel_filter:
@@ -81,7 +83,9 @@ class Voice:
 
     @torch.inference_mode()
     def say(self,text,style,mode='darian'):
-        if mode not in ('darian','gated') and not (mode == 'vowels' and self.has_vowel_filter):
+        if self.direct and mode not in ('direct','darian'):
+            raise ValueError('Choose the direct renderer.')
+        if not self.direct and mode not in ('darian','gated') and not (mode == 'vowels' and self.has_vowel_filter):
             raise ValueError('Reload the page to use the Darian voice.')
         if style not in self.model.config.speakers or not isinstance(text,str) or not 1<=len(text.strip())<=500:
             raise ValueError('Choose a listed delivery and enter 1–500 characters of English text.')
@@ -89,7 +93,8 @@ class Voice:
             raise ValueError('Enter English words.')
         if self.has_vowel_filter:
             self.model.use_vowel_filter = mode == 'vowels'
-        self.model.vocoder.decoder.gate_pulses = mode in ('gated','vowels')
+        if not self.direct:
+            self.model.vocoder.decoder.gate_pulses = mode in ('gated','vowels')
         wave,_=speak_text(self.model,text.strip(),style,seed=73,peak=None)
         if wave.numel()<1024 or not torch.isfinite(wave).all() or wave.abs().max()<1e-8:
             raise ValueError('Unable to synthesize this text')
@@ -181,5 +186,5 @@ if __name__=='__main__':
         compare(args.base,args.name)
     else:
         voice=Voice(args.base/'student'/args.name/'bundle', args.vowel_weights)
-        serve(voice,args.port,styles_list=STYLES,choices=VOICE_PATHS,title='Darian voice',
+        serve(voice,args.port,styles_list=STYLES,choices=[('direct','Direct waveform')] if voice.direct else VOICE_PATHS,title='Darian voice',
               comparison_template=Path(__file__).with_name('darian_vowel_sandbox.html') if args.vowel_weights else None)

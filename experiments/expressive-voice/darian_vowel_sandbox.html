@@ -6,8 +6,8 @@
 </form>
 <output aria-live="polite"></output>
 <section id="clips" hidden>
-  <h2>Pulse suppression</h2><audio id="original" controls></audio>
-  <h2>Trained vowels</h2><audio id="trained" controls></audio>
+  <h2>FIRST_LABEL</h2><audio id="original" controls></audio>
+  <h2>SECOND_LABEL</h2><audio id="trained" controls></audio>
 </section>
 <script>
 const form = document.querySelector('form');
@@ -25,7 +25,7 @@ form.onsubmit = async event => {
   output.textContent = 'Generating both readings…';
   try {
     const audio = [];
-    for (const mode of ['gated', 'vowels']) {
+    for (const mode of COMPARISON_MODES) {
       const response = await fetch('/audio', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({...input, mode})});
       if (!response.ok) throw new Error(await response.text());

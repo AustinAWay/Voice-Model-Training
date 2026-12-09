@@ -20,8 +20,9 @@ sys.path.insert(0,str(root/'app'))
 from darian_voice import Voice, STYLES, VOICE_PATHS
 from voice_tester import serve
 weights = root/'vowels.pt'
-serve(Voice(root, weights if weights.exists() else None),int(sys.argv[1]) if len(sys.argv)>1 else 18791,
-      styles_list=STYLES, choices=VOICE_PATHS,title='Darian voice',
+voice = Voice(root, weights if weights.exists() else None)
+serve(voice,int(sys.argv[1]) if len(sys.argv)>1 else 18791,
+      styles_list=STYLES, choices=[('direct','Direct waveform')] if voice.direct else VOICE_PATHS,title='Darian voice',
       comparison_template=root/'app/darian_vowel_sandbox.html' if weights.exists() else None)
 """)
     (bundle/'README.md').write_text("""# Darian voice
