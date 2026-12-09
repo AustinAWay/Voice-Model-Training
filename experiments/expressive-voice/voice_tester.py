@@ -1,7 +1,8 @@
 import html
 import io
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Lock
 
 import soundfile as sf
 
@@ -13,7 +14,8 @@ def document(title,body):
             f'<main>{body}</main></html>')
 
 
-def serve(listener,port,*,styles_list,choices,title,comparison_template=None):
+def create_server(listener,port,*,styles_list,choices,title,comparison_template=None):
+    synthesis_lock = Lock()
     styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
     modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
     selector = (f'<p><label>Voice path <select id="mode">{modes}</select></label></p>' if len(choices)>1
@@ -48,7 +50,9 @@ def serve(listener,port,*,styles_list,choices,title,comparison_template=None):
                 if not 0<size<=4096:
                     raise ValueError('Request is too large.')
                 request = json.loads(self.rfile.read(size))
-                wave = listener.say(request['text'],request['style'],request['mode'])
+                # Voice modes share one mutable model.
+                with synthesis_lock:
+                    wave = listener.say(request['text'],request['style'],request['mode'])
                 buffer = io.BytesIO()
                 energy = wave.unfold(0,480,240).square().mean(-1)
                 active = energy[energy > 10**(-4.5)]
@@ -58,4 +62,9 @@ def serve(listener,port,*,styles_list,choices,title,comparison_template=None):
                 self.reply(200,buffer.getvalue(),'audio/wav')
             except (KeyError,ValueError,TypeError) as exc:
                 self.reply(400,str(exc).encode(),'text/plain')
-    HTTPServer(('127.0.0.1',port),Handler).serve_forever()
+    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
+
+
+def serve(listener,port,**options):
+    with create_server(listener,port,**options) as server:
+        server.serve_forever()
