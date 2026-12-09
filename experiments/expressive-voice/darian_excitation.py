@@ -22,8 +22,9 @@ def analyze(wave):
 
 
 class ExcitationDecoder(nn.Module):
-    def __init__(self,width=96):
+    def __init__(self,width=96, *, gate_pulses=False):
         super().__init__()
+        self.gate_pulses = gate_pulses
         self.embed = nn.Linear(100,width)
         self.context = nn.ModuleList(nn.Conv1d(width,width,5,padding=2*d,dilation=d) for d in (1,2,4))
         self.norms = nn.ModuleList(nn.LayerNorm(width) for _ in self.context)
@@ -61,6 +62,11 @@ class ExcitationDecoder(nn.Module):
         def stft(wave):
             return torch.stft(wave,FFT,HOP,window=self.window,pad_mode='constant',return_complex=True)
         mix = (mixture+voiced+1.5).sigmoid() @ self.interpolation
+        if self.gate_pulses:
+            # Suppress the oscillator on confident unvoiced frames. A smooth
+            # transition preserves mixed excitation around consonant boundaries.
+            t = ((voiced.sigmoid() - .25) * 2).clamp(0,1)
+            mix = mix * (t.square() * (3 - 2*t))
         envelope = ((features-self.band_sum+correction.clamp(-6,6)) @ self.interpolation).clamp(-14,6)
         # A causal filter with this magnitude supplies a consistent spectral phase.
         cepstrum = torch.fft.irfft(envelope,dim=-1)

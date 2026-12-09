@@ -24,6 +24,9 @@ from voice_tester import document, serve
 STYLES = ('neutral','curious','excited','sad','angry','amused')
 
 
+VOICE_PATHS = [('gated','Darian · pulse suppression trial'),('darian','Darian · original')]
+
+
 class SpeechOutput(nn.Module):
     def __init__(self, inputs):
         super().__init__()
@@ -69,12 +72,13 @@ class Voice:
 
     @torch.inference_mode()
     def say(self,text,style,mode='darian'):
-        if mode!='darian':
+        if mode not in ('darian','gated'):
             raise ValueError('Reload the page to use the Darian voice.')
         if style not in self.model.config.speakers or not isinstance(text,str) or not 1<=len(text.strip())<=500:
             raise ValueError('Choose a listed delivery and enter 1–500 characters of English text.')
         if not any(c.isalpha() and c.isascii() for c in text):
             raise ValueError('Enter English words.')
+        self.model.vocoder.decoder.gate_pulses = mode == 'gated'
         wave,_=speak_text(self.model,text.strip(),style,seed=73,peak=None)
         if wave.numel()<1024 or not torch.isfinite(wave).all() or wave.abs().max()<1e-8:
             raise ValueError('Unable to synthesize this text')
@@ -165,4 +169,4 @@ if __name__=='__main__':
         compare(args.base,args.name)
     else:
         voice=Voice(args.base/'student'/args.name/'bundle')
-        serve(voice,args.port,styles_list=STYLES,choices=[('darian','Darian')],title='Darian voice')
+        serve(voice,args.port,styles_list=STYLES,choices=VOICE_PATHS,title='Darian voice')

@@ -17,10 +17,10 @@ def package(bundle,vendor):
 import sys
 root = Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'app'))
-from darian_voice import Voice, STYLES
+from darian_voice import Voice, STYLES, VOICE_PATHS
 from voice_tester import serve
 serve(Voice(root),int(sys.argv[1]) if len(sys.argv)>1 else 18791,styles_list=STYLES,
-      choices=[('darian','Darian')],title='Darian voice')
+      choices=VOICE_PATHS,title='Darian voice')
 """)
     (bundle/'README.md').write_text("""# Darian voice
 
