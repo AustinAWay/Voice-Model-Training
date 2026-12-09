@@ -1,0 +1,216 @@
+{
+  "status": "expanded_trained_awaiting_human_listening",
+  "url": "http://127.0.0.1:18789/phase-expanded-20261209/",
+  "small_phase_parameters": 59202,
+  "expanded_phase_parameters": 810498,
+  "phase_parameter_multiplier": 13.69038208168643,
+  "small_decoder_parameters": 736323,
+  "expanded_decoder_parameters": 1487619,
+  "hypothetical_complete_voice_neural_parameters": 6442746,
+  "hidden_width_before": 32,
+  "hidden_width_after": 256,
+  "configured_decoder_ceiling": 1500000,
+  "loss_mode": "continuity",
+  "training_updates": 4000,
+  "training_readings": 881,
+  "validation_readings": 24,
+  "training": {
+    "status": "awaiting_listening",
+    "step": 4000,
+    "seconds": 292.7037187919923,
+    "stop_reason": "step_limit",
+    "baseline": {
+      "loss": 7.243447681268056,
+      "phase_advance": 0.7086469829082489,
+      "group_delay": 1.5697781890630722,
+      "stft": 1.7800001502037048,
+      "mel": 0.6462280799945196
+    },
+    "validation": {
+      "loss": 5.521249969800313,
+      "phase_advance": 0.53644181539615,
+      "group_delay": 1.5683179299036663,
+      "stft": 1.6487081547578175,
+      "mel": 0.5984485745429993
+    },
+    "decoder_parameters": 1487619,
+    "trainable_phase_parameters": 810498,
+    "magnitude_unchanged": true,
+    "checkpoint_sha256": "1411233194fb5bcb56fa733056fe93f2460f661799a65ee5c8cbe5337b66d50f"
+  },
+  "small_control_validation": {
+    "loss": 6.157338500022888,
+    "phase_advance": 0.6000176866849264,
+    "group_delay": 1.571616530418396,
+    "stft": 1.681528737147649,
+    "mel": 0.609233262638251
+  },
+  "matched_sampler_state": true,
+  "initial_output_behavior_matched_on_24_validation_readings": true,
+  "magnitude_outputs_identical_on_24_validation_readings": true,
+  "checkpoint_sha256": "1411233194fb5bcb56fa733056fe93f2460f661799a65ee5c8cbe5337b66d50f",
+  "manifest_sha256": "8f6dbdb522d344b9679360ecc29e67fe2d74c8eb6bc62b56f726a83c6990e94b",
+  "labels": {
+    "P": "Recording-phase reference \u00b7 diagnostic",
+    "W": "Small phase generator \u00b7 59,202 phase parameters \u00b7 unchanged audio",
+    "L": "Expanded phase generator \u00b7 810,498 phase parameters",
+    "V": "Small phase generator \u00b7 joint-loss variant \u00b7 unchanged audio",
+    "B": "Earlier decoder baseline \u00b7 unchanged audio"
+  },
+  "items": [
+    {
+      "annotation_id": "six-ae063e3856d30b6e-excited",
+      "text": "I put the key in this pocket myself. Now there's nothing here.",
+      "style": "excited",
+      "feature_sha256": "c4fd744f2025524595c52d170002cab3f28678b3bfc300b83d50ab296176bce9",
+      "clips": {
+        "P": {
+          "file": "1-P.wav",
+          "sha256": "6a872166d3d79cd147dc7a13a22df93966fc602b10a94b423aaeef20ee297cd5",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9567059874534607,
+          "gain": 0.5608827339054906
+        },
+        "W": {
+          "file": "1-W.wav",
+          "sha256": "f7e37220dee5ab0a4e1bf8069451ef0891316ed977ad19bba0338533ac563967",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.3941508531570435,
+          "gain": 0.6744619553184381,
+          "inference_seconds": 0.014578583010006696
+        },
+        "V": {
+          "file": "1-V.wav",
+          "sha256": "ffd385e98362315a6fa5ff83106e827495f275ec66d6da47515b6e9c22e92c43",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.7815768718719482,
+          "gain": 0.7047977604583219,
+          "inference_seconds": 0.016235999995842576
+        },
+        "B": {
+          "file": "1-B.wav",
+          "sha256": "2afb7e2e38af966b97b22e96d39493481e61043409d4ffd7dff57f66b685c605",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.5333392024040222,
+          "gain": 0.9720011330997197
+        },
+        "L": {
+          "file": "1-L.wav",
+          "sha256": "4776a36a6e8700fe92ed7f43c6b093927b4468346f086cc5c4f2995c7c815934",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.26435124874115,
+          "gain": 0.6983752383813767,
+          "inference_seconds": 0.01889162500447128
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cb33565cbf2a1546-curious",
+      "text": "The gate was still open when I got there. Someone must have come back.",
+      "style": "curious",
+      "feature_sha256": "e9fee29623bc8f735edccfc723c09a45d5dd2f6eb17b06276edf898a04508006",
+      "clips": {
+        "P": {
+          "file": "2-P.wav",
+          "sha256": "c4318cbef566117cb107f71e418913d65f377d3a23158575128fb199cc4bb847",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.8928009271621704,
+          "gain": 0.6047026896937756
+        },
+        "W": {
+          "file": "2-W.wav",
+          "sha256": "cec7bf75c8aefb6a7085f1d98ad035bf3a9710f96ac358de8f3769fb804021c6",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7462112307548523,
+          "gain": 0.7458303393059353,
+          "inference_seconds": 0.01434999999764841
+        },
+        "V": {
+          "file": "2-V.wav",
+          "sha256": "844cb76d2589afddc0c9b098a9c6f6a8f6462bcd03b5a50119d6c91b228cdceb",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7217878103256226,
+          "gain": 0.7650942411057496,
+          "inference_seconds": 0.014483958002529107
+        },
+        "B": {
+          "file": "2-B.wav",
+          "sha256": "9e723592895a305a775847e60f827247b0ac3cc75538d5be6fb869493a0c529d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.49296820163726807,
+          "gain": 1.0416286380803734
+        },
+        "L": {
+          "file": "2-L.wav",
+          "sha256": "b193b62704a15cf765744f6b3c4f8f407dbcd623924754a0af868c49b3302a16",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7833757400512695,
+          "gain": 0.7498863139882436,
+          "inference_seconds": 0.027215958005399443
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cf3761d0526df76e-sad",
+      "text": "\u201cWhat are you doing?\u201d he said. \u201cI never heard you talk like that before. How funny it sounds.\u201d",
+      "style": "sad",
+      "feature_sha256": "a328991fb04408907200ef330db59815aa793702fc273618927f37af8856dc49",
+      "clips": {
+        "P": {
+          "file": "3-P.wav",
+          "sha256": "de9a3896fb030782e564b986ba66c50ec5fe624fb26976f06c75a4644be2bfa3",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7431865930557251,
+          "gain": 0.7634162206032015
+        },
+        "W": {
+          "file": "3-W.wav",
+          "sha256": "f61aa73739d3b7259fb25a279f9b8571758200a2db709a07424d8511fe1aa345",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7506201863288879,
+          "gain": 0.9233363712569125,
+          "inference_seconds": 0.018867042002966627
+        },
+        "V": {
+          "file": "3-V.wav",
+          "sha256": "5070ab5f2967ea6eeca607956fc7997d1ce61c8b586eb3499585cafa8511592c",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.6088966131210327,
+          "gain": 0.9605826356226603,
+          "inference_seconds": 0.019454915993264876
+        },
+        "B": {
+          "file": "3-B.wav",
+          "sha256": "3296f22933d53ec0edc7b68c283cd4c398d71d54faf3b609d09567fe2130f954",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.4129553735256195,
+          "gain": 1.190698690105867
+        },
+        "L": {
+          "file": "3-L.wav",
+          "sha256": "ecacfba34579fa033839023f28a516094902a30b69f79a6d597a31bfede476f1",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.5835732817649841,
+          "gain": 0.9216237562463192,
+          "inference_seconds": 0.02409829200769309
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Recorded mel features isolate the decoder; this is not free-text generation.",
+    "P borrows recording phase. W and L generate phase from features.",
+    "Width changes initialization geometry and optimizer dynamics; one matched run is not an optimal-size study.",
+    "These test texts are excluded from phase training.",
+    "Magnitude parent previously fitted the old Curious development sentence."
+  ],
+  "verification": {
+    "five_behavior_tests_passed": true,
+    "all_15_HTTP_WAV_hashes_finite_level_matched_24k_mono": true,
+    "all_12_P_W_V_B_references_byte_identical": true,
+    "standalone_deterministic_large_inference_with_Vocos_TinyVoca_Dizione_imports_blocked": true
+  },
+  "quality": "Awaiting listening; no P-level quality or larger-is-better claim.",
+  "sandbox_changed": false,
+  "external_spending_usd": 0
+}

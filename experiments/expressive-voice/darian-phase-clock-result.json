@@ -1,5 +1,5 @@
 {
-  "status": "built_trained_awaiting_human_listening",
+  "status": "human_reviewed_below_P_not_promoted",
   "url": "http://127.0.0.1:18789/phase-program-20261209/",
   "decoder_parameters": 736323,
   "phase_generator_parameters": 59202,
@@ -228,11 +228,15 @@
     "V": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/student/phase-clock-20261209/sources",
     "W": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/student/phase-clock-continuity-20261209/sources"
   },
-  "quality": "Not yet rated; do not claim P-level sound or a solved complete voice system.",
+  "quality": "User still prefers recording-phase P; small trained phase generators are not a solved quality result.",
   "sandbox_changed": false,
   "external_spending_usd": 0,
   "prior_art": [
     "https://arxiv.org/abs/2403.17378",
     "https://arxiv.org/abs/2311.11545"
-  ]
+  ],
+  "human_feedback": {
+    "quote": "hmm... stil not as good as P.",
+    "scope": "Latest small phase-generator V/W comparisons; no ranking between V and W or per-line ratings inferred."
+  }
 }
