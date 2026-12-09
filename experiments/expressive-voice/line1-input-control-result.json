@@ -35,5 +35,14 @@
     }
   },
   "train_steps": 0,
-  "verdict": "awaiting matched native vs converted listening"
+  "verdict": "listener_preferred_native_and_rejected_converted_on_line1",
+  "listener_feedback": "1t bad, native is good.",
+  "input_audit": {
+    "active_frames": 281,
+    "active_frame_definition": "Non-overlapping waveform blocks of 256 samples, mean square above 0.0001. The final duplicated mel frame is excluded.",
+    "mean_abs_log_band_error": 0.504854679107666,
+    "mean_abs_log_band_error_after_subtracting_frame_mean_difference": 0.5009205937385559,
+    "native_feature_error_with_recorded_linear_fft_magnitude": 0.0,
+    "interpretation": "Input pathway isolated on this line. Specific perceptual contribution of each conversion step remains unmeasured."
+  }
 }
