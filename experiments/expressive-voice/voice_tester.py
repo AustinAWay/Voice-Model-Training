@@ -42,7 +42,7 @@ def create_server(listener,port,*,styles_list,choices,title,comparison_template=
             self.end_headers()
             self.wfile.write(content)
         def do_GET(self):
-            if self.path!='/':
+            if self.path.partition('?')[0]!='/':
                 return self.send_error(404)
             self.reply(200,form.encode(),'text/html; charset=utf-8')
         def do_POST(self):

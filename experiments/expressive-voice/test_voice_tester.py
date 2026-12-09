@@ -16,7 +16,7 @@ class BrowserConnections(unittest.TestCase):
                     idle.sendall(b'GET / HTTP/1.1\r\n')
                     tab = HTTPConnection(*server.server_address, timeout=2)
                     try:
-                        tab.request('GET', '/')
+                        tab.request('GET', '/?direct=1')
                         response = tab.getresponse()
                         self.assertEqual(response.status, 200)
                         self.assertIn(b'Vowels', response.read())
