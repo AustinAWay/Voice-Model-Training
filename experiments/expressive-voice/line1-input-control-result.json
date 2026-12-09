@@ -1,0 +1,39 @@
+{
+  "recording_id": "six-ae063e3856d30b6e-excited",
+  "text": "I put the key in this pocket myself. Now there's nothing here.",
+  "teacher_sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+  "same_teacher": true,
+  "same_recording": true,
+  "reproduced_rated_T": true,
+  "input_shape": [
+    1,
+    100,
+    369
+  ],
+  "mean_absolute_log_feature_difference": 0.7978477478027344,
+  "clips": {
+    "Recording": {
+      "file": "Recording.wav",
+      "sha256": "1dd57a0b56f928b9bec170be631925bfcd80c6363c76ade376efe370b8833ccf",
+      "seconds": 3.925333333333333,
+      "raw_peak": 0.57818603515625,
+      "gain": 0.7370425899404431
+    },
+    "Native": {
+      "file": "Native.wav",
+      "sha256": "f6a2c8a4b493d957dac7897ad2762f63be1abc1d41f346f6a955aada3e968890",
+      "seconds": 3.925333333333333,
+      "raw_peak": 0.475629061460495,
+      "gain": 0.7506857513165351
+    },
+    "T": {
+      "file": "T.wav",
+      "sha256": "fb40d391a41baf69f424cd956dba5b9f3fe3bc01fec97158606ec28d5507bee0",
+      "seconds": 3.925333333333333,
+      "raw_peak": 0.44758787751197815,
+      "gain": 1.443190480954268
+    }
+  },
+  "train_steps": 0,
+  "verdict": "awaiting matched native vs converted listening"
+}
