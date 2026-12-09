@@ -1,0 +1,59 @@
+import html
+import io
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+import soundfile as sf
+
+
+def document(title,body):
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+            f'<title>{title}</title><style>body{{max-width:43rem;margin:2rem auto;padding:0 1rem;font:18px/1.5 system-ui;color:#18251f;background:#f8f7f1}}'
+            'audio,textarea{width:100%;display:block;margin:.4rem 0 1rem}select,button,textarea{font:inherit}button{margin:1rem 0}</style>'
+            f'<main>{body}</main></html>')
+
+
+def serve(listener,port,*,styles_list,choices,title):
+    styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
+    modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
+    selector = (f'<p><label>Voice path <select id="mode">{modes}</select></label></p>' if len(choices)>1
+                else f'<input type="hidden" id="mode" value="{html.escape(choices[0][0])}">')
+    form = document(title,f'<h1>{html.escape(title)}</h1><form><label>Text<textarea maxlength="500" required>'
+        'The last train leaves in ten minutes. Can we still make it?</textarea></label><label>Delivery <select id="style">'+styles+
+        '</select></label>'+selector+
+        '<button>Generate speech</button></form><output></output><audio controls></audio><script>'
+        'const q=s=>document.querySelector(s);let url;q("form").onsubmit=async e=>{e.preventDefault();q("button").disabled=true;'
+        'q("output").textContent="Generating…";try{let r=await fetch("/audio",{method:"POST",headers:{"Content-Type":"application/json"},'
+        'body:JSON.stringify({text:q("textarea").value,style:q("#style").value,mode:q("#mode").value})});if(!r.ok)throw Error(await r.text());'
+        'if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(await r.blob());q("audio").src=url;q("output").textContent="Ready";'
+        '}catch(err){q("output").textContent=err.message}finally{q("button").disabled=false}}</script>')
+    class Handler(BaseHTTPRequestHandler):
+        def reply(self,code,content,kind):
+            self.send_response(code)
+            self.send_header('Content-Type',kind)
+            self.send_header('Content-Length',str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+        def do_GET(self):
+            if self.path!='/':
+                return self.send_error(404)
+            self.reply(200,form.encode(),'text/html; charset=utf-8')
+        def do_POST(self):
+            if self.path!='/audio' or self.headers.get_content_type()!='application/json':
+                return self.send_error(400)
+            try:
+                size = int(self.headers.get('Content-Length','0'))
+                if not 0<size<=4096:
+                    raise ValueError('Request is too large.')
+                request = json.loads(self.rfile.read(size))
+                wave = listener.say(request['text'],request['style'],request['mode'])
+                buffer = io.BytesIO()
+                energy = wave.unfold(0,480,240).square().mean(-1)
+                active = energy[energy > 10**(-4.5)]
+                rms = float((active.mean() if len(active) else wave.square().mean()).sqrt())
+                gain = min(10**(-23/20)/max(rms,1e-8),.95/float(wave.abs().max()))
+                sf.write(buffer,(wave*gain).numpy(),24000,format='WAV',subtype='PCM_16')
+                self.reply(200,buffer.getvalue(),'audio/wav')
+            except (KeyError,ValueError,TypeError) as exc:
+                self.reply(400,str(exc).encode(),'text/plain')
+    HTTPServer(('127.0.0.1',port),Handler).serve_forever()
