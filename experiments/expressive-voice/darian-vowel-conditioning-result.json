@@ -1,0 +1,42 @@
+{
+  "clips": {
+    "1-1.wav": "2f435f860e49086b42b22b8d5766f6045e592fa2f8a0b7ce379d2e6a8145919d",
+    "1-2.wav": "3c67029552c5ead2b7a8faa24c202d97f65d88fce28b932671a3b54d9b098f64",
+    "1-3.wav": "cf2f9640b04b46505297ba6e00a5cae3fbef07142c0c41f9bea94a2cfd7d7c34",
+    "1-4.wav": "d657a8e26ee26b26e4570356165745206e20dede6ba7c2273ce527e375664f7b",
+    "2-1.wav": "fe475e4eba12b031b4feb136d2b7387837c2691c19a2c5c2928a37bd797e65ae",
+    "2-2.wav": "8b46063f5f8c8a78a2bd63a11be9c80d72b3b5ed2a4d8a09b2ee9a35e38fb98c",
+    "2-3.wav": "d64d8d5a59c45fc944da1e7e3aa86ee9db3179c6cd0c63da19de16833fe4d9f4",
+    "2-4.wav": "4312cc0a3aa7669c9f1ef1bb5491381ef93c974af78a0d5385e9e135316f8966"
+  },
+  "lines": [
+    "six-ae063e3856d30b6e-excited",
+    "six-73ad788e6a2ee721-angry"
+  ],
+  "conditions": [
+    "Text prediction",
+    "Measured vowel features, original pitch",
+    "Measured vowel features, newly inferred pitch",
+    "Source vowels"
+  ],
+  "scored_readings": 34,
+  "metrics": [
+    "24-band log-power MAE",
+    "24-band log-flatness MAE"
+  ],
+  "scores": [
+    [
+      1.7117472887039185,
+      0.6413155794143677
+    ],
+    [
+      0.6562705039978027,
+      0.5130922794342041
+    ],
+    [
+      0.6829313039779663,
+      0.4159523546695709
+    ]
+  ],
+  "notes": "Held-out vowel interiors. Recorded durations. Metrics before listening gain. No training or Vocos."
+}
