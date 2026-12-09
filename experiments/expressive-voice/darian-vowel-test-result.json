@@ -1,0 +1,34 @@
+{
+  "parameters": 5024827,
+  "training_steps": 0,
+  "lines": [
+    {
+      "recording": "six-ae063e3856d30b6e-excited",
+      "text": "I put the key in this pocket myself. Now there's nothing here.",
+      "vowel_seconds": 1.7694166666666666,
+      "clips": {
+        "A": "78145be58091e414b471196f4381417d0a5b80a28fccdc8f2fef8c20e2caa41c",
+        "B": "17a3d408689d8de6db357a76565c1a9f743c938c9b925fb28d407dfb34fe61f1",
+        "C": "d2a38cebeca68dc20c0853097790a2fed18e15f689de7e0580b6fd33e8612714",
+        "D": "ddfdbeec651503e33e8cbe8f1774aedf0405db6671c392bfbfb9f58173fa62c9"
+      }
+    },
+    {
+      "recording": "six-73ad788e6a2ee721-angry",
+      "text": "That was the first time she had ever called me by my name.",
+      "vowel_seconds": 1.7481666666666666,
+      "clips": {
+        "A": "ba4f7084ede3c128ba88e80148b6ad862af0b30d4f44958de92848585adfa1c7",
+        "B": "927d6c8e76b0c0c158708d6d492ed5f931d8f466309ed04cad3f2d6af49ff161",
+        "C": "b879ce1f2c21a8f93934f20a3a5853da7d4b62dec6422aca859c7cac6f133603",
+        "D": "f25ac550005adcbde3c2e2ebf57fecaf2fb7600035870a76a1b8b0a73e5fe4c2"
+      }
+    }
+  ],
+  "conditions": [
+    "pulse-gated bridge reconstruction",
+    "same with vowel-only all-pass phase dispersion",
+    "same with level-matched source vowels",
+    "level-matched source"
+  ]
+}
