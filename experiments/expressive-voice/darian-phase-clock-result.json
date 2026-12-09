@@ -1,0 +1,238 @@
+{
+  "status": "built_trained_awaiting_human_listening",
+  "url": "http://127.0.0.1:18789/phase-program-20261209/",
+  "decoder_parameters": 736323,
+  "phase_generator_parameters": 59202,
+  "parent_decoder_parameters": 743298,
+  "parameter_reduction": 6975,
+  "updates_per_variant": 4000,
+  "training_readings": 881,
+  "validation_readings": 24,
+  "reference_phase_at_V_W_inference": false,
+  "matched_initial_weights_and_sampler": true,
+  "variants": {
+    "V": {
+      "status": "awaiting_listening",
+      "step": 4000,
+      "seconds": 169.86163233299158,
+      "stop_reason": "step_limit",
+      "baseline": {
+        "loss": 14.426647305488586,
+        "phase_advance": 0.7086469829082489,
+        "group_delay": 1.5697781890630722,
+        "stft": 1.7800001502037048,
+        "mel": 0.6462280799945196
+      },
+      "validation": {
+        "loss": 13.416300932566324,
+        "phase_advance": 0.8803215076526006,
+        "group_delay": 1.5698241343100865,
+        "stft": 1.597399190068245,
+        "mel": 0.5130392350256443
+      },
+      "decoder_parameters": 736323,
+      "trainable_phase_parameters": 59202,
+      "magnitude_unchanged": true,
+      "checkpoint_sha256": "6c9cd2a2ac41a31820072bb423bdd62a9a61dd3855a8b7835ba81e4321397f4d"
+    },
+    "W": {
+      "status": "awaiting_listening",
+      "step": 4000,
+      "seconds": 155.50306025000464,
+      "stop_reason": "step_limit",
+      "baseline": {
+        "loss": 7.243447681268056,
+        "phase_advance": 0.7086469829082489,
+        "group_delay": 1.5697781890630722,
+        "stft": 1.7800001502037048,
+        "mel": 0.6462280799945196
+      },
+      "validation": {
+        "loss": 6.157338500022888,
+        "phase_advance": 0.6000176866849264,
+        "group_delay": 1.571616530418396,
+        "stft": 1.681528737147649,
+        "mel": 0.609233262638251
+      },
+      "decoder_parameters": 736323,
+      "trainable_phase_parameters": 59202,
+      "magnitude_unchanged": true,
+      "checkpoint_sha256": "a6b4e1663dcb0fb352e12ce46304a30679b7789124efb6b3500f85482ca12992"
+    }
+  },
+  "checkpoint_sha256": {
+    "V": "6c9cd2a2ac41a31820072bb423bdd62a9a61dd3855a8b7835ba81e4321397f4d",
+    "W": "a6b4e1663dcb0fb352e12ce46304a30679b7789124efb6b3500f85482ca12992"
+  },
+  "labels": {
+    "B": "Previous decoder B \u00b7 unchanged",
+    "P": "Recording-phase reference \u00b7 unchanged diagnostic",
+    "V": "Our trained phase program \u00b7 joint phase and waveform losses",
+    "W": "Our trained phase program \u00b7 continuity-first loss",
+    "0": "Phase program before training \u00b7 diagnostic"
+  },
+  "items": [
+    {
+      "annotation_id": "six-ae063e3856d30b6e-excited",
+      "text": "I put the key in this pocket myself. Now there's nothing here.",
+      "style": "excited",
+      "clips": {
+        "B": {
+          "file": "1-B.wav",
+          "sha256": "2afb7e2e38af966b97b22e96d39493481e61043409d4ffd7dff57f66b685c605",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.5333392024040222,
+          "gain": 0.9720011330997197
+        },
+        "P": {
+          "file": "1-P.wav",
+          "sha256": "6a872166d3d79cd147dc7a13a22df93966fc602b10a94b423aaeef20ee297cd5",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9567059874534607,
+          "gain": 0.5608827339054906
+        },
+        "V": {
+          "file": "1-V.wav",
+          "sha256": "ffd385e98362315a6fa5ff83106e827495f275ec66d6da47515b6e9c22e92c43",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.7815768718719482,
+          "gain": 0.7047977604583219,
+          "inference_seconds": 0.016235999995842576
+        },
+        "W": {
+          "file": "1-W.wav",
+          "sha256": "f7e37220dee5ab0a4e1bf8069451ef0891316ed977ad19bba0338533ac563967",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.3941508531570435,
+          "gain": 0.6744619553184381,
+          "inference_seconds": 0.014578583010006696
+        },
+        "0": {
+          "file": "1-0.wav",
+          "sha256": "14fd47b81b4f5903c4725cfef5f39e2cd4efe63947f8e4bab6e4d616c7cc5959",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.6413639783859253,
+          "gain": 0.5787869189953866,
+          "inference_seconds": 0.013134499997249804
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cb33565cbf2a1546-curious",
+      "text": "The gate was still open when I got there. Someone must have come back.",
+      "style": "curious",
+      "clips": {
+        "B": {
+          "file": "2-B.wav",
+          "sha256": "9e723592895a305a775847e60f827247b0ac3cc75538d5be6fb869493a0c529d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.49296820163726807,
+          "gain": 1.0416286380803734
+        },
+        "P": {
+          "file": "2-P.wav",
+          "sha256": "c4318cbef566117cb107f71e418913d65f377d3a23158575128fb199cc4bb847",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.8928009271621704,
+          "gain": 0.6047026896937756
+        },
+        "V": {
+          "file": "2-V.wav",
+          "sha256": "844cb76d2589afddc0c9b098a9c6f6a8f6462bcd03b5a50119d6c91b228cdceb",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7217878103256226,
+          "gain": 0.7650942411057496,
+          "inference_seconds": 0.014483958002529107
+        },
+        "W": {
+          "file": "2-W.wav",
+          "sha256": "cec7bf75c8aefb6a7085f1d98ad035bf3a9710f96ac358de8f3769fb804021c6",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7462112307548523,
+          "gain": 0.7458303393059353,
+          "inference_seconds": 0.01434999999764841
+        },
+        "0": {
+          "file": "2-0.wav",
+          "sha256": "2bd81d84aae51d16228bd6d31853e5f6796d11490c693c12ce3953d7114d668d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 1.4169470071792603,
+          "gain": 0.6704555605725726,
+          "inference_seconds": 0.013252542004920542
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cf3761d0526df76e-sad",
+      "text": "\u201cWhat are you doing?\u201d he said. \u201cI never heard you talk like that before. How funny it sounds.\u201d",
+      "style": "sad",
+      "clips": {
+        "B": {
+          "file": "3-B.wav",
+          "sha256": "3296f22933d53ec0edc7b68c283cd4c398d71d54faf3b609d09567fe2130f954",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.4129553735256195,
+          "gain": 1.190698690105867
+        },
+        "P": {
+          "file": "3-P.wav",
+          "sha256": "de9a3896fb030782e564b986ba66c50ec5fe624fb26976f06c75a4644be2bfa3",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7431865930557251,
+          "gain": 0.7634162206032015
+        },
+        "V": {
+          "file": "3-V.wav",
+          "sha256": "5070ab5f2967ea6eeca607956fc7997d1ce61c8b586eb3499585cafa8511592c",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.6088966131210327,
+          "gain": 0.9605826356226603,
+          "inference_seconds": 0.019454915993264876
+        },
+        "W": {
+          "file": "3-W.wav",
+          "sha256": "f61aa73739d3b7259fb25a279f9b8571758200a2db709a07424d8511fe1aa345",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7506201863288879,
+          "gain": 0.9233363712569125,
+          "inference_seconds": 0.018867042002966627
+        },
+        "0": {
+          "file": "3-0.wav",
+          "sha256": "9a9f6672f5ba598580fa9e301683ca3b5ed68dcdaa8f45ef5473ae2b4c928541",
+          "seconds": 6.645333333333333,
+          "raw_peak": 1.3430993556976318,
+          "gain": 0.7073192284472146,
+          "inference_seconds": 0.01670749999175314
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "V and W still receive recorded mel features; this is not full text-to-speech.",
+    "P borrows recording phase; V and W do not.",
+    "Phase program test texts are excluded from training.",
+    "Magnitude parent previously fitted the older Curious development sentence.",
+    "Validation improvements do not establish naturalness; awaiting listening.",
+    "Only the internal phase state is causal; the magnitude network still needs future context."
+  ],
+  "verification": {
+    "four_behavior_tests_passed": true,
+    "all_15_HTTP_WAV_hashes_finite_level_matched_24k_mono": true,
+    "B_and_P_byte_identical_to_rated_controls": true,
+    "magnitude_outputs_bit_identical_to_parent_on_all_24_validation_readings": true,
+    "standalone_both_exports_deterministic_with_Vocos_TinyVoca_Dizione_imports_blocked": true
+  },
+  "manifest_sha256": "2dc985299522a02947396343fa9ab942f99094f623c15f9d7ab9e688a34f6510",
+  "exact_training_source_archives": {
+    "V": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/student/phase-clock-20261209/sources",
+    "W": "/Users/austinway/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/student/phase-clock-continuity-20261209/sources"
+  },
+  "quality": "Not yet rated; do not claim P-level sound or a solved complete voice system.",
+  "sandbox_changed": false,
+  "external_spending_usd": 0,
+  "prior_art": [
+    "https://arxiv.org/abs/2403.17378",
+    "https://arxiv.org/abs/2311.11545"
+  ]
+}
