@@ -35,6 +35,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     paths = [('balance','Previous vowel balance'),('direct','Previous direct voice')] if args.balance else PATHS
     if args.renderer:
+        from darian_promotion import require_qualified
+        require_qualified(args.renderer,args.direct)
         paths = [('resynthesis','New vowel renderer'), paths[0]]
     serve(Comparison(args.direct,args.previous,args.balance,args.renderer),args.port,styles_list=STYLES,choices=paths,
           title='Darian voice',comparison_paths=paths,

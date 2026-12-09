@@ -17,6 +17,8 @@ from voice_tester import document
 def generate(base, weights):
     student = base/'student'
     corpus = student/'darian-tiny-voca-wide'
+    from darian_promotion import require_qualified
+    require_qualified(weights, student/'darian-pulse-repair/bundle')
     audition = base/'vocos-audition-20261207'
     page = audition/'darian-vowel-resynthesis'
     page.mkdir(exist_ok=True)
