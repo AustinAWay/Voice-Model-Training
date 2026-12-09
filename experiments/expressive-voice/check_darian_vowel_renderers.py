@@ -22,7 +22,9 @@ def run(base,judges,out,split,mode):
     student=base/'student'
     direct=student/'darian-pulse-repair/bundle'
     previous = Voice(direct)
-    if mode=='balance':
+    if mode=='resynthesis':
+        candidate = Voice(direct, renderer_weights=out/'renderer.pt')
+    elif mode=='balance':
         candidate = Voice(direct,cycle_balance=out/'balance.pt')
     else:
         from darian_pulse_units import PulseUnitPerformer, PulseUnits
@@ -103,6 +105,6 @@ if __name__=='__main__':
     for key in ('base','judges','out'):
         p.add_argument(key,type=Path)
     p.add_argument('split',choices=['validation','test'])
-    p.add_argument('mode',choices=['units','wave','balance'])
+    p.add_argument('mode',choices=['units','wave','balance','resynthesis'])
     a=p.parse_args()
     run(a.base,a.judges,a.out,a.split,a.mode)
