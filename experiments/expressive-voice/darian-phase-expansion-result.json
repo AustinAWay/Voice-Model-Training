@@ -1,5 +1,5 @@
 {
-  "status": "expanded_trained_awaiting_human_listening",
+  "status": "human_reviewed_no_audible_gain_on_line1",
   "url": "http://127.0.0.1:18789/phase-expanded-20261209/",
   "small_phase_parameters": 59202,
   "expanded_phase_parameters": 810498,
@@ -210,7 +210,11 @@
     "all_12_P_W_V_B_references_byte_identical": true,
     "standalone_deterministic_large_inference_with_Vocos_TinyVoca_Dizione_imports_blocked": true
   },
-  "quality": "Awaiting listening; no P-level quality or larger-is-better claim.",
+  "quality": "Expansion did not meet the user sound-quality goal on line1; not promoted.",
   "sandbox_changed": false,
-  "external_spending_usd": 0
+  "external_spending_usd": 0,
+  "human_feedback": {
+    "quote": "1L and 1W sound the exact same? Clearly you didn't train well.",
+    "scope": "User hears no improvement between line1L and1W. This is not a claim that their WAV bytes are identical."
+  }
 }

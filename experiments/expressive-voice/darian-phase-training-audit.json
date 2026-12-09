@@ -1,0 +1,37 @@
+{
+  "status": "confirmed_objective_blindspot",
+  "user_feedback": {
+    "quote": "1L and 1W sound the exact same? Clearly you didn't train well.",
+    "scope": "User hears no improvement between line1L and1W. This is not a claim that their WAV bytes are identical."
+  },
+  "audio_routing_verified": true,
+  "WAV_sha256": {
+    "1W": "f7e37220dee5ab0a4e1bf8069451ef0891316ed977ad19bba0338533ac563967",
+    "1L": "4776a36a6e8700fe92ed7f43c6b093927b4468346f086cc5c4f2995c7c815934"
+  },
+  "training_steps_each": 4000,
+  "changed_phase_values": {
+    "W": 59202,
+    "L": 810498
+  },
+  "old_objective": "10*wrapped_phase_advance_L1 +.1*wrapped_group_delay_L1; waveform losses had no gradient",
+  "group_delay_baseline": 1.5697781890630722,
+  "group_delay_after": {
+    "W": 1.571616530418396,
+    "L": 1.5683179299036663
+  },
+  "symmetry_probe": {
+    "method": "Add a time-constant independent phase offset to every frequency bin of the line1 recording STFT. Seed1209. Compare against unmodified recording phase with the original weighted loss.",
+    "phase_advance_error": 6.397274177061263e-08,
+    "group_delay_error": 1.5216543674468994,
+    "total_old_objective": 0.15216608345508575
+  },
+  "dominant_advance_gradient_to_initial_phase_head_norm": 8.033435028309555e-10,
+  "interpretation": "The runs executed and produced different waveforms, but the dominant objective is invariant to per-frequency constant offsets. The weak alignment term stayed near its baseline. More phase parameters did not solve the audible failure. This identifies a training-signal defect; it does not prove a sole physical cause of all robotics.",
+  "regression_checks": {
+    "offset_invariance_proved": true,
+    "waveform_supervision_reaches_alignment_head_while_frozen_parts_stay_fixed": true,
+    "tests_passed": 2
+  },
+  "repair": "Fine-tune the same-sized model using P-style training targets and fixed locally trained waveform critics; no recording phase or critic is an inference dependency."
+}

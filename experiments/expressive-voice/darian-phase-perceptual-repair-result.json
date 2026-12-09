@@ -1,0 +1,194 @@
+{
+  "status": "completed_no_heldout_objective_gain_unaccepted",
+  "url": "http://127.0.0.1:18789/phase-training-repair-20261209/",
+  "decoder_parameters": 1487619,
+  "phase_parameters": 810498,
+  "additional_updates": 1200,
+  "initial_state_exactly_matches_L": true,
+  "training": {
+    "status": "awaiting_listening",
+    "step": 1200,
+    "seconds": 204.03020300000207,
+    "stop_reason": "step_limit",
+    "baseline": {
+      "loss": 7.557798206806183,
+      "phase_advance": 0.53644181539615,
+      "group_delay": 1.5683179299036663,
+      "stft": 1.0085888132452965,
+      "mel": 0.29202578713496524,
+      "perceptual": 2.5667185485363007,
+      "adversarial_mp": 1.2449544742703438,
+      "feature_matching_mp": 0.9411285755534967,
+      "adversarial_mr": 0.5972659302254518,
+      "feature_matching_mr": 3.209089388449987
+    },
+    "validation": {
+      "loss": 8.05351330836614,
+      "phase_advance": 0.7114473829666773,
+      "group_delay": 1.570393477876981,
+      "stft": 1.080630749464035,
+      "mel": 0.3190230578184128,
+      "perceptual": 2.6308766305446625,
+      "adversarial_mp": 1.300708865125974,
+      "feature_matching_mp": 0.9790308152635893,
+      "adversarial_mr": 0.4461602171262105,
+      "feature_matching_mr": 3.0652094980080924
+    },
+    "decoder_parameters": 1487619,
+    "trainable_phase_parameters": 810498,
+    "magnitude_unchanged": true,
+    "checkpoint_sha256": "6623dfd9bfe7d12c5d7ebed9bce74572c3a4e9e6be85bc238a3bda292981cfd0",
+    "phase_parent_step": 4000,
+    "total_phase_updates": 5200,
+    "evaluator_unchanged": true
+  },
+  "heldout_objective_improved": false,
+  "fixed_training_evaluator_parameters": 42519760,
+  "training_targets": "P-style oracle waveforms built from training recordings",
+  "critic_and_reference_phase_required_at_inference": false,
+  "labels": {
+    "P": "Recording-phase reference \u00b7 unchanged",
+    "L": "Previous large program \u00b7 unchanged",
+    "F": "Same-size program \u00b7 waveform-supervised follow-up \u00b7 unaccepted",
+    "W": "Previous small program \u00b7 unchanged"
+  },
+  "items": [
+    {
+      "annotation_id": "six-ae063e3856d30b6e-excited",
+      "text": "I put the key in this pocket myself. Now there's nothing here.",
+      "style": "excited",
+      "clips": {
+        "P": {
+          "file": "1-P.wav",
+          "sha256": "6a872166d3d79cd147dc7a13a22df93966fc602b10a94b423aaeef20ee297cd5",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.9567059874534607,
+          "gain": 0.5608827339054906
+        },
+        "L": {
+          "file": "1-L.wav",
+          "sha256": "4776a36a6e8700fe92ed7f43c6b093927b4468346f086cc5c4f2995c7c815934",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.26435124874115,
+          "gain": 0.6983752383813767,
+          "inference_seconds": 0.01889162500447128
+        },
+        "W": {
+          "file": "1-W.wav",
+          "sha256": "f7e37220dee5ab0a4e1bf8069451ef0891316ed977ad19bba0338533ac563967",
+          "seconds": 3.925333333333333,
+          "raw_peak": 1.3941508531570435,
+          "gain": 0.6744619553184381,
+          "inference_seconds": 0.014578583010006696
+        },
+        "F": {
+          "file": "1-F.wav",
+          "sha256": "8920c97e35228e4cc99522ffda4ab594137e40237ba3cbe40dbfcb575c8beecc",
+          "seconds": 3.925333333333333,
+          "raw_peak": 0.6232112646102905,
+          "gain": 0.7125753087647942
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cb33565cbf2a1546-curious",
+      "text": "The gate was still open when I got there. Someone must have come back.",
+      "style": "curious",
+      "clips": {
+        "P": {
+          "file": "2-P.wav",
+          "sha256": "c4318cbef566117cb107f71e418913d65f377d3a23158575128fb199cc4bb847",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.8928009271621704,
+          "gain": 0.6047026896937756
+        },
+        "L": {
+          "file": "2-L.wav",
+          "sha256": "b193b62704a15cf765744f6b3c4f8f407dbcd623924754a0af868c49b3302a16",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7833757400512695,
+          "gain": 0.7498863139882436,
+          "inference_seconds": 0.027215958005399443
+        },
+        "W": {
+          "file": "2-W.wav",
+          "sha256": "cec7bf75c8aefb6a7085f1d98ad035bf3a9710f96ac358de8f3769fb804021c6",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7462112307548523,
+          "gain": 0.7458303393059353,
+          "inference_seconds": 0.01434999999764841
+        },
+        "F": {
+          "file": "2-F.wav",
+          "sha256": "e20edb996ac673d0242735e26abc495c9d7653a8babdfce55d7ca300db8a045d",
+          "seconds": 4.085333333333334,
+          "raw_peak": 0.7584651708602905,
+          "gain": 0.7696516392244529
+        }
+      }
+    },
+    {
+      "annotation_id": "six-cf3761d0526df76e-sad",
+      "text": "\u201cWhat are you doing?\u201d he said. \u201cI never heard you talk like that before. How funny it sounds.\u201d",
+      "style": "sad",
+      "clips": {
+        "P": {
+          "file": "3-P.wav",
+          "sha256": "de9a3896fb030782e564b986ba66c50ec5fe624fb26976f06c75a4644be2bfa3",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7431865930557251,
+          "gain": 0.7634162206032015
+        },
+        "L": {
+          "file": "3-L.wav",
+          "sha256": "ecacfba34579fa033839023f28a516094902a30b69f79a6d597a31bfede476f1",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.5835732817649841,
+          "gain": 0.9216237562463192,
+          "inference_seconds": 0.02409829200769309
+        },
+        "W": {
+          "file": "3-W.wav",
+          "sha256": "f61aa73739d3b7259fb25a279f9b8571758200a2db709a07424d8511fe1aa345",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.7506201863288879,
+          "gain": 0.9233363712569125,
+          "inference_seconds": 0.018867042002966627
+        },
+        "F": {
+          "file": "3-F.wav",
+          "sha256": "ad9e68ab0247c39bf5e8a8f6baabfc1cb09c78dc21ae1d0bda23160836e0fb14",
+          "seconds": 6.645333333333333,
+          "raw_peak": 0.5565072894096375,
+          "gain": 1.001427380027715
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Recorded mel features isolate the decoder; this is not free-text TTS.",
+    "P uses recording phase. F generates phase from features.",
+    "P-style targets use recording phase during TRAINING only, on training recordings.",
+    "Fixed waveform evaluators reuse locally trained critics; they are absent from exported inference.",
+    "Training objective and exposure both differ from L; this is a repair attempt, not a pure loss ablation.",
+    "The audit proves an objective blind spot, not the sole physical cause of robotics."
+  ],
+  "verification": {
+    "seven_relevant_tests_passed": true,
+    "all_12_HTTP_WAV_hashes_finite_level_matched_24k_mono": true,
+    "P_L_W_references_byte_identical": true,
+    "all_24_magnitude_outputs_bit_identical_to_L": true,
+    "standalone_deterministic_inference_with_external_model_imports_blocked": true,
+    "frozen_evaluator_weights_unchanged": true
+  },
+  "checkpoint_sha256": "6623dfd9bfe7d12c5d7ebed9bce74572c3a4e9e6be85bc238a3bda292981cfd0",
+  "manifest_sha256": "8d01bfdae402495ed0f57fc08728c60ad223a10700ddf53440d26f281176d609",
+  "quality": "No P-level or repaired-quality claim; held-out metrics worsened and human verdict is pending.",
+  "sandbox_changed": false,
+  "external_spending_usd": 0,
+  "metadata_correction": {
+    "field": "recipe.context",
+    "original": "Complete utterance phase state; only waveform reconstruction loss crops128frames",
+    "correct": "For perceptual mode the implemented training/validation waveform crop is up to64frames; phase recurrence still runs across the full utterance. The original source/archive and embedded recipe remain preserved. Model weights and WAVs are unchanged."
+  }
+}
