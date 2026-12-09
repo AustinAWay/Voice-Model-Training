@@ -55,11 +55,18 @@ class Dictionary(Phonemizer):
 
 
 class Voice:
-    def __init__(self,bundle, vowel_weights=None):
+    def __init__(self,bundle, vowel_weights=None, cycle_balance=None):
         torch.set_num_threads(2)
         saved=torch.load(bundle/'voice.pt',weights_only=True,map_location='cpu')
         config = Config.from_dict(saved['config'])
-        if vowel_weights is None:
+        if cycle_balance is None and (bundle/'balance.pt').is_file():
+            cycle_balance = bundle/'balance.pt'
+        if cycle_balance is not None:
+            if saved.get('renderer') != 'direct' or vowel_weights is not None:
+                raise ValueError('Cycle balance requires the direct voice.')
+            from darian_cycle_balance import CycleBalance, CycleBalancePerformer
+            self.model = CycleBalancePerformer(config)
+        elif vowel_weights is None:
             self.model = TinyVoca(config)
         else:
             from darian_vowel_filter import VowelFilter, VowelPerformer
@@ -68,6 +75,9 @@ class Voice:
         if not self.direct:
             self.model.vocoder=SpeechOutput(saved['head_inputs'])
         self.model.load_state_dict(saved['speech'],strict=True)
+        if cycle_balance is not None:
+            self.model.balance = CycleBalance(config.vocab_size,len(config.speakers))
+            self.model.balance.load_state_dict(torch.load(cycle_balance,weights_only=True,map_location='cpu'))
         self.has_vowel_filter = vowel_weights is not None
         if self.has_vowel_filter:
             self.model.vowel_filter = VowelFilter(config.vocab_size, len(config.speakers))

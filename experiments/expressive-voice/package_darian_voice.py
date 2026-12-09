@@ -7,7 +7,7 @@ import shutil
 def package(bundle,vendor):
     app=bundle/'app'
     app.mkdir(exist_ok=True)
-    for source in ('darian_voice.py','darian_excitation.py','darian_pronunciation.py','native_acoustics.py','voice_tester.py','darian_vowel_filter.py','darian_vowel_sandbox.html'):
+    for source in ('darian_voice.py','darian_excitation.py','darian_pronunciation.py','native_acoustics.py','voice_tester.py','darian_vowel_filter.py','darian_vowel_mask.py','darian_cycle_balance.py','darian_vowel_sandbox.html'):
         shutil.copyfile(Path(__file__).with_name(source),app/source)
     for directory,package_name in [('tiny-voca','tiny_voca'),('dizione','dizione')]:
         shutil.copytree(vendor/directory/'src'/package_name,app/package_name,dirs_exist_ok=True,
