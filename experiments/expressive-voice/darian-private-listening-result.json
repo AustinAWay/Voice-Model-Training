@@ -1,0 +1,447 @@
+{
+  "rule": "darian-listening-v1",
+  "scope": "Private evaluation. Release requires passing the development and confirmation panels plus unchanged or improved transcription edit counts. No candidate qualified for confirmation.",
+  "cutoff": 0.7171321619859445,
+  "calibration": {
+    "script_count": 2,
+    "labels": "Clear judgments only. Score development was retrospective. Each numeric fold fits its scales and cutoff on the other script.",
+    "liked_accepted": 8,
+    "liked_count": 9,
+    "disliked_rejected": 15,
+    "disliked_count": 15,
+    "missed_liked": [
+      "1-P.wav"
+    ],
+    "reference_free_probe": "Diagnostic only. Failed to generalize across renderer families. Close preference rankings remain unvalidated."
+  },
+  "matched_panel": "24 readings of 6 wordings on development, including the two wordings used for calibration.",
+  "fresh_panel": "12 distinct fresh development texts. Compare a generated reading against take one, relative to take two versus take one, with up to 10% extra acoustic distance. Take three is an independent positive control from the same target voice.",
+  "independent_repetitions": {
+    "within_10pct": 11,
+    "total": 12,
+    "median_ratio": 1.028058948613229
+  },
+  "variants": [
+    {
+      "name": "rejected-live",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.4582087261967756,
+      "eligible": false
+    },
+    {
+      "name": "pulse-mixture",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.4613389891013138,
+      "eligible": false
+    },
+    {
+      "name": "pulse-modal",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.4706105370229006,
+      "eligible": false
+    },
+    {
+      "name": "speaker-conditioned",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.457817591547073,
+      "eligible": false
+    },
+    {
+      "name": "soft-voicing",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.4581953403500298,
+      "eligible": false
+    },
+    {
+      "name": "harmonic-magnitude-0",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.454765849468859,
+      "eligible": false
+    },
+    {
+      "name": "harmonic-magnitude-4",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.4687202615997874,
+      "eligible": false
+    },
+    {
+      "name": "cycle-sequence-0.35",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.7158381674791663,
+      "eligible": false
+    },
+    {
+      "name": "cycle-sequence-0.85",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.8305288253639143,
+      "eligible": false
+    },
+    {
+      "name": "cycle-sequence-rollout-0.0",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.5835891480928481,
+      "eligible": false
+    },
+    {
+      "name": "cycle-sequence-rollout-0.35",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.6296195438211383,
+      "eligible": false
+    },
+    {
+      "name": "whole-vowel-trajectories",
+      "matched_passes": 0,
+      "matched_readings": 24,
+      "fresh_passes": 0,
+      "fresh_texts": 12,
+      "median_distance_relative_to_independent_take": 1.6371592307479412,
+      "eligible": false
+    }
+  ],
+  "checkpoints": {
+    "magnitude.pt": "b4047147145f85851e790793b335ca1aeb50fff81fb2e68615532a6dcf56219d",
+    "probe.pt": "dfe4d503ac0286f07920c4e23e3fe2e785456974baa1cc7ca98ea7a07b73336b",
+    "pulses.pt": "434eb263b3d4a460f221065d58f77c1d6e67cbf7ce8be868bcf8ce8937714469",
+    "sequence-rollout.pt": "a96dce9da1f3e129212d88d2474af8f824b3d0ef31e244d397c1b2f8e9825ee4",
+    "sequence.pt": "d1b779f3f23e59f22fa5fb689eec7c75ad40516c1cbab4c7ee4a1546a3de689c",
+    "trajectories.pt": "93e52a9b98c6a8ba6c6ae86657390f5bbe15576e975b62aece75410d56a31818"
+  },
+  "training": {
+    "sequence": {
+      "vowels": 12775,
+      "cycles": 211808,
+      "history": [
+        [
+          0,
+          0.6487118601799011
+        ],
+        [
+          150,
+          1.0082217454910278
+        ],
+        [
+          300,
+          1.0025954246520996
+        ],
+        [
+          450,
+          0.9881600737571716
+        ],
+        [
+          600,
+          0.773195743560791
+        ],
+        [
+          750,
+          0.7079224586486816
+        ],
+        [
+          900,
+          0.5396531820297241
+        ],
+        [
+          1050,
+          0.5610674619674683
+        ],
+        [
+          1200,
+          0.5445972084999084
+        ],
+        [
+          1350,
+          0.5234212875366211
+        ],
+        [
+          1500,
+          0.5387321710586548
+        ],
+        [
+          1650,
+          0.5499820709228516
+        ],
+        [
+          1800,
+          0.5439521074295044
+        ],
+        [
+          1950,
+          0.5578400492668152
+        ],
+        [
+          2100,
+          0.5648071765899658
+        ]
+      ],
+      "parameters_including_basis": 4794740
+    },
+    "sequence-rollout": {
+      "vowels": 12775,
+      "cycles": 211808,
+      "history": [
+        [
+          0,
+          0.6636757850646973
+        ],
+        [
+          150,
+          0.5875352025032043
+        ],
+        [
+          300,
+          0.5858827829360962
+        ],
+        [
+          450,
+          0.5801095366477966
+        ],
+        [
+          600,
+          0.5851888656616211
+        ],
+        [
+          750,
+          0.5839621424674988
+        ],
+        [
+          900,
+          0.585907518863678
+        ],
+        [
+          1050,
+          0.5798889398574829
+        ],
+        [
+          1200,
+          0.5789337158203125
+        ]
+      ],
+      "parameters_including_basis": 4794740
+    },
+    "trajectories": {
+      "training_vowels": 12775,
+      "atoms": 800,
+      "total_coefficients": 4916950
+    },
+    "magnitude": {
+      "frames": 175542,
+      "curve": [
+        [
+          0,
+          1.235168131454839
+        ],
+        [
+          150,
+          1.1110549439100212
+        ],
+        [
+          300,
+          1.0926043826607017
+        ],
+        [
+          450,
+          1.0806561079102324
+        ],
+        [
+          600,
+          1.0795635764328746
+        ],
+        [
+          750,
+          1.0760206235977758
+        ],
+        [
+          900,
+          1.0708790343918915
+        ],
+        [
+          1050,
+          1.0682860314077542
+        ],
+        [
+          1200,
+          1.0682169504544365
+        ],
+        [
+          1350,
+          1.0644152607523496
+        ],
+        [
+          1500,
+          1.0625777002542478
+        ],
+        [
+          1650,
+          1.061795600730774
+        ],
+        [
+          1800,
+          1.0605629305874786
+        ]
+      ],
+      "total_parameters": 4691791
+    },
+    "probe": {
+      "curve": [
+        [
+          0,
+          0.7025007009506226,
+          0.49793747067451477
+        ],
+        [
+          100,
+          0.15878577530384064,
+          0.9368215203285217
+        ],
+        [
+          200,
+          0.11350058764219284,
+          0.9552757143974304
+        ],
+        [
+          300,
+          0.09541773051023483,
+          0.9645028114318848
+        ],
+        [
+          400,
+          0.0933385118842125,
+          0.9650455713272095
+        ],
+        [
+          500,
+          0.09166250377893448,
+          0.9675423502922058
+        ],
+        [
+          600,
+          0.09026213735342026,
+          0.9694963097572327
+        ],
+        [
+          700,
+          0.0833607092499733,
+          0.972210168838501
+        ],
+        [
+          800,
+          0.0883539691567421,
+          0.9732956886291504
+        ],
+        [
+          900,
+          0.09623118489980698,
+          0.9700390696525574
+        ],
+        [
+          1000,
+          0.09406119585037231,
+          0.9731871485710144
+        ]
+      ],
+      "fit_scripts": 160,
+      "dev_scripts": 40,
+      "readings": 275
+    }
+  },
+  "matched_interventions": {
+    "text": {
+      "average_distance": 1.2667689748104003,
+      "passing": 0,
+      "total": 24
+    },
+    "source-pitch": {
+      "average_distance": 1.1752999929262702,
+      "passing": 0,
+      "total": 24
+    },
+    "source-magnitude": {
+      "average_distance": 0.7742358565963577,
+      "passing": 5,
+      "total": 24
+    },
+    "source-phase": {
+      "average_distance": 1.2341388410289251,
+      "passing": 0,
+      "total": 24
+    },
+    "recorded-vowels": {
+      "average_distance": 0.016502447229397334,
+      "passing": 24,
+      "total": 24
+    }
+  },
+  "cycle_interventions": {
+    "average_fraction_of_vowel_interiors_eligible": 0.5109681114976569,
+    "matched_readings": 24,
+    "pass_counts": {
+      "native": 0,
+      "recorded-timing-and-level": 0,
+      "previous-recorded-cycle": 0,
+      "encoded-recorded-cycle": 20
+    },
+    "mean_distance": {
+      "native": 1.1955982803745162,
+      "recorded-timing-and-level": 1.3255020488487357,
+      "previous-recorded-cycle": 0.9268368883796478,
+      "encoded-recorded-cycle": 0.660234790118251
+    }
+  },
+  "free_text_interventions": {
+    "description": "Private recording-assisted diagnostic only. Move the live output to target take three timing. Swap its strong voiced interiors or their complement, using the same first and second takes for judging as in the free-text screen.",
+    "medians": {
+      "third-take": 1.028058948613229,
+      "resampled-third-control": 1.0280589486132292,
+      "live": 1.4582087261967756,
+      "live-aligned": 1.4567943133970669,
+      "third-voiced-interiors": 1.0917946818689128,
+      "third-surroundings": 1.468344180775746
+    },
+    "within_10pct": {
+      "third-take": 11,
+      "resampled-third-control": 11,
+      "live": 0,
+      "live-aligned": 0,
+      "third-voiced-interiors": 6,
+      "third-surroundings": 0
+    }
+  },
+  "publication": {
+    "new_sandbox_model": false,
+    "new_audio_published": false,
+    "development_passes": 0,
+    "confirmation_run": false
+  }
+}
