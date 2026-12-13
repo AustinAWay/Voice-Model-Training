@@ -1,0 +1,162 @@
+{
+  "environment": "Linux x86_64 CPU, two PyTorch threads, torch 2.8.0+cpu, numpy 2.0.2, scipy 1.13.1",
+  "recognition": "Systran/faster-whisper-base.en, int8, beam 1, temperature 0, faster-whisper 1.2.1, ctranslate2 4.9.3, jiwer 4.0.0",
+  "synthesis_seed": 73,
+  "rtf": "Wall seconds per synthesized second, warm, excluding recognition. Shared CPU, no speed claim.",
+  "selection": "Smallest tested rank matching original edit count on the 12 dialogue prompts. Rank 80 regressed by one edit. The subsequent training run uses separate scoring texts.",
+  "experiments": [
+    {
+      "scope": "Public Tiny-Voca conversion only. No Darian weights or quality claim.",
+      "parent_sha256": "ebb22871524c5732520fb1652e6aefcec708a7452e83bdd00adcf6181db5ef70",
+      "rank": 80,
+      "calibration_texts": 30,
+      "panel_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+      "panel_texts": 12,
+      "words_per_voice": 141,
+      "frontend_values": 461726,
+      "asr_sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+      "parent": {
+        "speech": 4537291,
+        "total_learned": 4999017,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.01509
+      },
+      "converted": {
+        "speech": 3873901,
+        "total_learned": 4335627,
+        "edits": {
+          "F2": 1,
+          "M2": 2
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.01581
+      }
+    },
+    {
+      "scope": "Public Tiny-Voca conversion only. No Darian weights or quality claim.",
+      "parent_sha256": "ebb22871524c5732520fb1652e6aefcec708a7452e83bdd00adcf6181db5ef70",
+      "rank": 64,
+      "calibration_texts": 30,
+      "panel_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+      "panel_texts": 12,
+      "words_per_voice": 141,
+      "frontend_values": 461726,
+      "asr_sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+      "parent": {
+        "speech": 4537291,
+        "total_learned": 4999017,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.01779
+      },
+      "converted": {
+        "speech": 3679341,
+        "total_learned": 4141067,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.01554
+      }
+    },
+    {
+      "scope": "Public Tiny-Voca conversion only. No Darian weights or quality claim.",
+      "parent_sha256": "ebb22871524c5732520fb1652e6aefcec708a7452e83bdd00adcf6181db5ef70",
+      "rank": 96,
+      "calibration_texts": 30,
+      "panel_sha256": "696d5569e59a5b36ce98b080c426ce03386015bc43ef8f9ee680644c7c21b4bc",
+      "panel_texts": 12,
+      "words_per_voice": 141,
+      "frontend_values": 461726,
+      "asr_sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+      "parent": {
+        "speech": 4537291,
+        "total_learned": 4999017,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.0161
+      },
+      "converted": {
+        "speech": 4068461,
+        "total_learned": 4530187,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 76.533,
+        "rtf": 0.01454
+      }
+    },
+    {
+      "scope": "Public teacher transfer smoke test on separate prompts.",
+      "parent_sha256": "ebb22871524c5732520fb1652e6aefcec708a7452e83bdd00adcf6181db5ef70",
+      "rank": 64,
+      "calibration_texts": 30,
+      "panel_sha256": "27a58f351a2de8b39ce4b1143377f86b69ddfd5419acfe3742a4f81a38eb0cf3",
+      "panel_texts": 12,
+      "words_per_voice": 149,
+      "frontend_values": 461726,
+      "asr_sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+      "trained_sha256": "76a5b8981d9bfcad6731a26b9e2c0e265fe4cf50792a5a253495cf9b19acb13f",
+      "parent": {
+        "speech": 4537291,
+        "total_learned": 4999017,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 83.616,
+        "rtf": 0.01542
+      },
+      "trained": {
+        "speech": 3679341,
+        "total_learned": 4141067,
+        "edits": {
+          "F2": 1,
+          "M2": 1
+        },
+        "audio_seconds": 83.616,
+        "rtf": 0.01581
+      },
+      "training": {
+        "source": "60 public Tiny-Voca syntheses, two voices on 30 pilot training texts. No Darian recordings.",
+        "seed": 1204,
+        "batch": 4,
+        "frames": 96,
+        "learning_rate": 5e-05,
+        "decoder_only": true,
+        "steps": 150,
+        "resume_at": 50,
+        "loss_by_50_steps": [
+          6.795706739425659,
+          6.3273655128479005,
+          6.060438995361328
+        ],
+        "uninterrupted_replay": "224 of 224 exported tensors exactly equal to resumed run."
+      }
+    }
+  ],
+  "darian": {
+    "configuration": "11 styles, feedforward 632, complete standard Dizione frontend",
+    "original_speech": 4506867,
+    "acoustic_before": 1970584,
+    "acoustic_after": 977304,
+    "vocoder_before": 25862,
+    "vocoder_after": 171432,
+    "new_speech": 3659157,
+    "full_frontend": 461726,
+    "total": 4120883,
+    "status": "Instantiated and counted only. No Darian training, listening or promotion."
+  }
+}
