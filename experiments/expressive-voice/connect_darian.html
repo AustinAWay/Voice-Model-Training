@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Lab · Connect Darian</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fb;color:#1c1b2d;font:16px/1.55 system-ui,sans-serif}
+main{width:min(640px,92%);margin:8vh auto}
+header{font-size:20px;letter-spacing:-.6px;font-weight:700;display:flex;gap:10px;align-items:center}
+svg{background:#653add;color:white;padding:6px;width:35px;border-radius:10px}
+section{border-radius:18px;background:white;border:1px solid #e4e2eb;padding:clamp(20px,5vw,32px);margin-top:24px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}
+p{color:#626074;margin:10px 0 20px}
+code{display:block;overflow-wrap:anywhere;padding:14px;background:#f7f7fb;border-radius:9px;font:14px/1.5 monospace}
+button{background:#653add;color:white;border:none;border-radius:10px;cursor:pointer;font:600 15px system-ui;padding:13px 18px}
+button:disabled{opacity:.6}#copy{padding:9px 0;background:none;color:#653add;font-size:14px}
+hr{border:none;border-top:1px solid #e4e2eb;margin:18px 0}
+small,output{display:block;color:#646177;font-size:14px;margin:12px 0}
+output{color:#5330bf}
+</style></head>
+<body><main>
+<header><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20M17 7v10m5-8v6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Voice Lab</header>
+<section><h1>Connect Darian</h1>
+<p>Compare the original Darian voice with a smaller version using our trained speech and pronunciation weights. Public voices are disabled.</p>
+<strong>Find the voice on your Mac</strong>
+<small>Copy the path, click Choose file, then press ⇧⌘G and paste.</small>
+<code>~/Documents/Codex/2026-12-03/new-chat-3/voice-interpreter/outputs/expressive-voice/student/darian-pulse-repair/bundle/voice.pt</code>
+<button id="copy">Copy file path</button>
+<hr>
+<input id="file" type="file" accept=".pt">
+<small>Only the verified voice.pt is sent to this private cloud workspace when you click Connect. It stays in server memory until the server stops. No recordings are uploaded.</small>
+<button id="connect" disabled>Connect and compare</button>
+<output aria-live="polite"></output>
+</section></main>
+<script>
+const q=s=>document.querySelector(s), file=q('#file'), connect=q('#connect'), note=q('output');
+q('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(q('code').textContent);q('#copy').textContent='Copied'}
+ catch{getSelection().selectAllChildren(q('code'));note.textContent='Press ⌘C to copy.'}
+};
+file.onchange=()=>{connect.disabled=!file.files.length;note.textContent=''};
+connect.onclick=async()=>{
+ const data=file.files[0];if(!data)return;
+ connect.disabled=file.disabled=true;
+ try{
+  if(data.size>24*1024*1024)throw Error('Choose the smaller voice.pt file inside bundle.');
+  const digest=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
+  const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+  if(hash!=='79155d7dea62f8ef5ca250a6fb7dd5bf20d35d227bd70d40fa97841004843863')throw Error('This is not the verified direct bundle. Nothing was uploaded.');
+  note.textContent='Loading Darian and calibrating the compact voice…';
+  const response=await fetch('/load',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:data});
+  if(!response.ok)throw Error(response.status===400?await response.text():'Could not load Darian. Please retry.');
+  location.reload();
+ }catch(e){note.textContent=e.message;connect.disabled=file.disabled=false}
+};
+</script></body></html>

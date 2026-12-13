@@ -15,7 +15,7 @@ def document(title,body):
 
 
 def create_server(listener,port,*,styles_list,choices,title,comparison_template=None,comparison_paths=None,
-                  host='127.0.0.1'):
+                  host='127.0.0.1',setup=None):
     synthesis_lock = Lock()
     styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
     modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
@@ -47,8 +47,26 @@ def create_server(listener,port,*,styles_list,choices,title,comparison_template=
         def do_GET(self):
             if self.path.partition('?')[0]!='/':
                 return self.send_error(404)
-            self.reply(200,form.encode(),'text/html; charset=utf-8')
+            if setup is not None:
+                with synthesis_lock:
+                    page = setup.page(form)
+            else:
+                page = form
+            self.reply(200,page.encode(),'text/html; charset=utf-8')
         def do_POST(self):
+            if setup is not None and self.path == '/load':
+                try:
+                    if self.headers.get_content_type() != 'application/octet-stream':
+                        raise ValueError('Select the direct voice.pt file.')
+                    size = int(self.headers.get('Content-Length', '0'))
+                    if not 0 < size <= 24 * 1024**2:
+                        raise ValueError('Expected the standalone Darian voice under 24 MiB.')
+                    payload = self.rfile.read(size)
+                    with synthesis_lock:
+                        setup.load(payload)
+                    return self.reply(200, b'Ready', 'text/plain')
+                except ValueError as exc:
+                    return self.reply(400, str(exc).encode(), 'text/plain')
             if self.path!='/audio' or self.headers.get_content_type()!='application/json':
                 return self.send_error(400)
             try:

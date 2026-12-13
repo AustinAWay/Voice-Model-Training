@@ -91,17 +91,17 @@ footer { margin:15px 0 0; flex-wrap:wrap }
 </svg>
 <header><div>
  <div class="brand row"><svg class="logo"><use href="#wave"/></svg>Voice Lab</div>
- <small class="status row">Public Tiny-Voca voices</small>
+ <small class="status row">Darian · Project weights</small>
 </div></header>
 <main>
 <h1>Speech sandbox</h1>
-<p class="intro">Compare the compact model with the original using the same voice and script.</p>
+<p class="intro">Compare the compact model with the original using the same Darian delivery and script.</p>
 <form>
  <div class="row between"><label class="label" for="script">Script</label>
  <button type="button" id="example" class="link"><svg viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Try another example</button></div>
  <div class="editor"><textarea id="script" required maxlength="500" rows="3" placeholder="Type or paste English text…">The last train leaves in ten minutes. Can we still make it?</textarea><div class="counter"></div></div>
  <div class="row between actions">
-  <label class="voice">Voice<span class="picker"><select id="voice"><option value="M2">M2 · Male</option><option value="F2">F2 · Female</option></select><svg><use href="#down"/></svg></span></label>
+  <label class="voice">Style<span class="picker"><select id="voice">DARIAN_STYLES</select><svg><use href="#down"/></svg></span></label>
   <button class="primary" id="generate"><svg><use href="#wave"/></svg><span>Generate both</span></button>
  </div>
 </form>
@@ -177,7 +177,7 @@ const tracks=modes.map((mode,i)=>{
   const audio=find('audio'), play=find('.play'), range=find('input'), link=find('a'), canvas=find('canvas');
   const track={audio,play,range,link,canvas,mode,name};
   find('.badge').textContent=i?'B':'A';find('h3').textContent=name;
-  find('.count').textContent=i?'5.00M values':'4.14M values';
+  find('.count').textContent=i?'ORIGINAL_TOTAL values':'COMPACT_TOTAL values';
   link.title='Download '+name+' WAV'; link.ariaLabel=link.title;
   range.ariaLabel='Seek '+name;
   function update(){
