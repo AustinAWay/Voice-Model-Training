@@ -118,7 +118,14 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
     loss = time_loss + pause_loss + 2*pitch + 2*spread + voicing + energy + 2*mel_head + 2*spectral + 10*mel
     if rendered is not None:
         from darian_cycle_loss import cycle_loss
-        loss = loss + 0.5 * cycle_loss(wave, b["wave"], frequency, trusted * target[..., 1], b["frame_length"], c)
+        motion = getattr(system, "motion_weight", 0.)
+        terms = cycle_loss(wave, b["wave"], frequency, trusted * target[..., 1],
+                           b["frame_length"], c, measure_motion=bool(motion))
+        if motion:
+            phase_loss, motion_loss = terms
+            loss = loss + 0.5 * phase_loss + motion * motion_loss
+        else:
+            loss = loss + 0.5 * terms
     if periodicity is not None:
         loss = loss + periodicity_weight * periodicity(wave, b["wave"], frequency, trusted * target[..., 1], b["frame_length"])
     if perceptual is not None:
@@ -205,8 +212,11 @@ def frontend_size(folder):
     return frontend_parameters, table_parameters
 
 
-def fit(args):
-    os.environ["DIZIONE_DATA"] = str(ASSETS / "phonemizer")
+def fit(args, project=None):
+    if project is None:
+        os.environ["DIZIONE_DATA"] = str(ASSETS / "phonemizer")
+    elif not args.multirate or args.perceptual_weight or args.speaker_weight or args.allow_intermediate_over_budget:
+        raise ValueError("Project runs use only Darian weights and the full size limit.")
     set_frontend("own")
     torch.set_num_threads(2)
     torch.manual_seed(args.seed)
@@ -214,8 +224,13 @@ def fit(args):
     c = Config.from_dict(json.loads((args.corpus / "config.json").read_text()))
     if args.feedforward is not None:
         c = replace(c, feedforward=args.feedforward)
-    data = AnnotatedDataset(args.corpus / "annotations/train.jsonl", c, voiced_vowels=True)
-    validation = AnnotatedDataset(args.corpus / "annotations/validation.jsonl", c, voiced_vowels=True)
+    options = {"voiced_vowels": True}
+    if project is not None:
+        options["acoustic_root"] = args.corpus / "features"
+        if project[0].config != c:
+            raise ValueError("The project checkpoint and corpus configuration differ.")
+    data = AnnotatedDataset(args.corpus / "annotations/train.jsonl", c, **options)
+    validation = AnnotatedDataset(args.corpus / "annotations/validation.jsonl", c, **options)
     check_leakage(data, validation)
     data.preload(workers=2)
     probabilities = sampling_weights(data.rows, args.matched_share)
@@ -225,7 +240,10 @@ def fit(args):
     if not last.exists():
         if any(p.name != "fit.lock" for p in args.output.iterdir()):
             raise ValueError("Incomplete output. Choose a new directory or restore last.pt.")
-        parent = torch.load(args.parent, map_location="cpu", weights_only=True)
+        if project is None:
+            parent = torch.load(args.parent, map_location="cpu", weights_only=True)
+        else:
+            parent = dict(model=project[0].state_dict(), config=c.to_dict(), frontend=frontend_fingerprint())
         frontend = parent.get("frontend") or parent["recipe"]["frontend"]
         if isinstance(frontend, dict):
             frontend = frontend["fingerprint"]
@@ -246,7 +264,12 @@ def fit(args):
             indices = np.random.default_rng(args.seed).permutation(len(data))[:96]
             calibrate(system.model, (data.rows[i] for i in indices))
     n = sum(p.numel() for p in system.model.parameters())
-    frontend_parameters, table_parameters = frontend_size(ASSETS / "phonemizer")
+    if project is None:
+        frontend_parameters, table_parameters = frontend_size(ASSETS / "phonemizer")
+    else:
+        frontend_parameters = sum(p.numel() for p in project[1].parameters())
+        table_parameters = 0
+        system.motion_weight = 1.0
     if n + frontend_parameters + table_parameters > 5_000_000 and not args.allow_intermediate_over_budget:
         raise ValueError(f"{n} speech + {frontend_parameters} G2P + {table_parameters} frontend table parameters exceeds the cap")
     recipe = dict(corpus=data.fingerprint, validation=validation.fingerprint, annotation=data.annotation,
@@ -257,6 +280,8 @@ def fit(args):
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
     if args.multirate:
         recipe.update(architecture=ARCHITECTURE, rank=RANK, cycle_weight=0.5, calibration_limit=96)
+    if project is not None:
+        recipe.update(project_only=True, motion_weight=system.motion_weight)
     if args.periodicity_weight:
         recipe["periodicity_weight"] = args.periodicity_weight
     if args.full_context:
@@ -373,7 +398,7 @@ def fit(args):
                              metal_rng=torch.mps.get_rng_state() if args.device == "mps" else None), last)
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=RUN)
     parser.add_argument("--parent", type=Path, default=RUN / "fit/last.pt")
@@ -403,7 +428,7 @@ if __name__ == "__main__":
     parser.add_argument("--save-every", type=int, default=400)
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     parser.add_argument("--seed", type=int, default=1204)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.multirate:
         if args.allow_intermediate_over_budget:
             parser.error("Multirate training enforces the full 5M cap.")
@@ -414,6 +439,11 @@ if __name__ == "__main__":
         parser.error("loss weights must be nonnegative")
     if args.matched_share is not None and not 0 < args.matched_share < 1:
         parser.error("--matched-share must lie strictly between zero and one")
+    return args
+
+
+if __name__ == "__main__":
+    args = parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "fit.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
