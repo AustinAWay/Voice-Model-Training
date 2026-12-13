@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Lab · Speech sandbox</title>
+<style>
+:root { --ink:#1c1b2d; --muted:#69677c; --line:#e4e2eb; --purple:#653add; }
+* { box-sizing:border-box }
+body { margin:0; background:#f7f7fb; color:var(--ink); font:15px/1.5 system-ui,sans-serif }
+main,header>div { width:min(944px,92%); margin:auto }
+header { background:white; border-bottom:1px solid var(--line) }
+header>div,.row,button,a,.badge,.voice,.player { display:flex; align-items:center; gap:9px }
+header>div,.between { justify-content:space-between }
+header>div { height:70px }
+.brand { font-weight:720; letter-spacing:-.7px; font-size:20px }
+.logo { width:35px; height:35px; background:var(--purple); border-radius:11px; color:white; padding:6px }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+small,.subtle,output { color:var(--muted); font-size:13px }
+.status:before { content:""; width:7px; height:7px; background:#169976; box-shadow:0 0 0 4px #e7f7f1; border-radius:50%; margin-right:3px }
+main { padding:38px 0 32px }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(30px,4.6vw,40px); line-height:1.2; letter-spacing:-1.7px; font-weight:680 }
+.intro { margin:8px 0 26px; color:var(--muted); font-size:16px }
+form,article { background:#fff; border:1px solid var(--line); border-radius:19px; padding:24px; box-shadow:0 3px 7px #26224305 }
+button,a,select,textarea { font:inherit; color:inherit }
+button,a,select { cursor:pointer; border:0; background:none; text-decoration:none; padding:0; font-size:14px; font-weight:560 }
+button:disabled,a[aria-disabled=true] { opacity:.5; pointer-events:none }
+:focus-visible { outline:3px solid #a898fc; outline-offset:3px }
+button:hover,a:hover { filter:brightness(.87) }
+.link { color:var(--purple); gap:6px; font-size:13px }
+.label { font-weight:640; font-size:15px }
+.editor { background:#fafafd; border:1px solid var(--line); border-radius:12px; padding:14px 16px 10px; margin:12px 0 18px }
+.editor:focus-within { border-color:#9f86fc; box-shadow:0 0 0 3px #f2f0ff }
+textarea { display:block; width:100%; min-height:76px; background:none; font-size:18px; line-height:1.5; border:none; outline:none !important; resize:vertical; padding:0 }
+.counter { text-align:right; font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+.voice { gap:13px; font-size:14px; font-weight:550 }
+.picker { position:relative; display:flex; align-items:center }
+select { appearance:none; border:1px solid var(--line); border-radius:10px; background:white; padding:11px 35px 11px 14px }
+.picker svg { position:absolute; right:11px; pointer-events:none; width:15px }
+.primary { background:var(--purple); color:white; border-radius:11px; padding:13px 21px; justify-content:center; font-weight:600 }
+h2 { font-size:21px; letter-spacing:-.6px; font-weight:660 }
+.results { margin:30px 0 14px }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+article { min-width:0; --accent:#6942e3; --wash:#f1ecff; --wave:#9977f7 }
+article+article { --accent:#097c80; --wash:#dcf6f2; --wave:#42b6af }
+h3 { font-size:18px; letter-spacing:-.4px }
+.badge { color:var(--accent); background:var(--wash); width:29px; height:29px; border-radius:8px; justify-content:center; font-size:14px; font-weight:700 }
+.count { color:var(--muted); font-size:13px }
+.download { color:var(--muted); border:1px solid var(--line); border-radius:9px; justify-content:center; width:35px; height:35px }
+.download:hover { background:var(--wash); color:var(--accent) }
+.play { width:46px; height:46px; border-radius:100%; flex:none; color:#fff; background:var(--accent); justify-content:center }
+.play svg { fill:currentColor; stroke:none; width:21px; height:21px }
+.player { margin:23px 0 9px; gap:16px }
+.scrub { position:relative; height:68px; flex:1; min-width:0 }
+canvas,input { width:100%; height:100%; margin:0; position:absolute; inset:0 }
+input { opacity:0; cursor:pointer }
+.scrub:focus-within { outline:2px solid var(--accent); border-radius:5px }
+.time { text-align:right; font:12px/1.5 ui-monospace,monospace; color:var(--muted) }
+.controls { gap:18px }
+.controls select { padding:7px 30px 7px 12px; font-size:13px }
+#sequence { gap:6px; font-size:14px }
+footer { margin:15px 0 0; flex-wrap:wrap }
+#message[data-error=true] { color:#b52942 }
+@media(max-width:740px){
+  main { padding-top:25px } header>div { height:59px }
+  form,article { padding:17px } .grid { grid-template-columns:1fr; gap:12px }
+  .intro { font-size:14px; margin-bottom:18px }
+  .results { margin-top:23px } .player { margin:12px 0 5px }
+  .scrub { height:55px } .controls { gap:10px }
+  .voice { gap:6px } .status { font-size:12px }
+  h2 { font-size:18px } textarea { font-size:16px }
+  .primary { padding:12px 14px }
+}
+@media(max-width:480px){
+  .actions { align-items:stretch; flex-direction:column; gap:14px }
+  .voice { justify-content:space-between } .voice .picker,.voice select { flex:1 }
+  .voice .picker { margin-left:9px } .primary { width:100% }
+  .count { font-size:12px } .results h2 { font-size:17px }
+  .controls select,#sequence { font-size:12px }
+}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20M17 7v10m5-8v6" stroke-width="2.5"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+</svg>
+<header><div>
+ <div class="brand row"><svg class="logo"><use href="#wave"/></svg>Voice Lab</div>
+ <small class="status row">Public Tiny-Voca voices</small>
+</div></header>
+<main>
+<h1>Speech sandbox</h1>
+<p class="intro">Compare the compact model with the original using the same voice and script.</p>
+<form>
+ <div class="row between"><label class="label" for="script">Script</label>
+ <button type="button" id="example" class="link"><svg viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Try another example</button></div>
+ <div class="editor"><textarea id="script" required maxlength="500" rows="3" placeholder="Type or paste English text…">The last train leaves in ten minutes. Can we still make it?</textarea><div class="counter"></div></div>
+ <div class="row between actions">
+  <label class="voice">Voice<span class="picker"><select id="voice"><option value="M2">M2 · Male</option><option value="F2">F2 · Female</option></select><svg><use href="#down"/></svg></span></label>
+  <button class="primary" id="generate"><svg><use href="#wave"/></svg><span>Generate both</span></button>
+ </div>
+</form>
+<div class="results row between">
+ <h2>Compare audio</h2>
+ <div class="controls row">
+  <button id="sequence" disabled><svg viewBox="0 0 24 24"><path d="m4 5 10 7-10 7zM19 5v14"/></svg><span>Play A then B</span></button>
+  <span class="picker"><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select><svg><use href="#down"/></svg></span>
+ </div>
+</div>
+<div class="grid"></div>
+<footer class="row between"><output id="message" aria-live="polite"></output><small>Level matched · 24 kHz mono WAV</small></footer>
+</main>
+<template>
+ <article>
+  <div class="row between">
+   <div class="row"><span class="badge"></span><h3></h3><span class="count"></span></div>
+   <a class="download" aria-disabled="true"><svg><use href="#save"/></svg></a>
+  </div>
+  <div class="player">
+   <button class="play" disabled><svg><use href="#play"/></svg></button>
+   <div class="scrub"><canvas></canvas><input type="range" min="0" max="1000" value="0" disabled></div>
+  </div>
+  <div class="time">0:00.0 / –:––</div>
+  <audio preload="auto"></audio>
+ </article>
+</template>
+<script>
+const q = s => document.querySelector(s);
+const form=q('form'), script=q('#script'), voice=q('#voice'), generate=q('#generate');
+const sequence=q('#sequence'), speed=q('#speed'), modes=COMPARISON_MODES;
+let queued=false, rendered='', busy=false, current=null;
+const key=()=>JSON.stringify([script.value.trim(),voice.value]);
+function message(text,error=false){
+  q('#message').textContent=text;
+  q('#message').dataset.error=error;
+}
+function clock(seconds){
+  return Math.floor(seconds/60)+':'+(Math.floor(seconds)%60+'').padStart(2,'0')+'.'+Math.floor(seconds*10)%10;
+}
+function setQueue(value){
+  queued=value;
+  sequence.querySelector('span').textContent=value?'Stop':'Play A then B';
+}
+function waveform(canvas, samples, progress){
+  const width=canvas.clientWidth, height=canvas.clientHeight, scale=window.devicePixelRatio||1;
+  if(!width || !samples)return;
+  const bars=Math.max(1, Math.floor(width/4));
+  if(canvas.bars?.length!==bars){
+    canvas.bars=Array.from({length:bars},(_,i)=>{
+      const start=Math.floor(i*samples.length/bars),end=Math.floor((i+1)*samples.length/bars);
+      let sum=0;
+      for(let j=start;j<end;j++)sum+=samples[j]**2;
+      return Math.sqrt(sum/Math.max(end-start,1));
+    });
+    canvas.peak=Math.max(1,...canvas.bars);
+    canvas.width=width*scale; canvas.height=height*scale;
+  }
+  const ctx=canvas.getContext('2d'), style=getComputedStyle(canvas);
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width,height);
+  ctx.lineWidth=2.6;ctx.lineCap='round';
+  canvas.bars.forEach((v,i)=>{
+    const x=(i+.5)*width/bars, h=Math.max(.6,(height/2-2)*(v/canvas.peak)**.68);
+    ctx.strokeStyle=style.getPropertyValue(x/width<progress?'--accent':'--wave');
+    ctx.beginPath();ctx.moveTo(x,height/2-h);ctx.lineTo(x,height/2+h);ctx.stroke();
+  });
+  if(progress>0 && progress<1)ctx.fillRect(progress*width,0,1.4,height);
+}
+const tracks=modes.map((mode,i)=>{
+  const el=q('template').content.firstElementChild.cloneNode(true);
+  q('.grid').append(el);
+  const name=['FIRST_LABEL','SECOND_LABEL'][i], find=s=>el.querySelector(s);
+  const audio=find('audio'), play=find('.play'), range=find('input'), link=find('a'), canvas=find('canvas');
+  const track={audio,play,range,link,canvas,mode,name};
+  find('.badge').textContent=i?'B':'A';find('h3').textContent=name;
+  find('.count').textContent=i?'5.00M values':'4.14M values';
+  link.title='Download '+name+' WAV'; link.ariaLabel=link.title;
+  range.ariaLabel='Seek '+name;
+  function update(){
+    const pos=audio.currentTime/(audio.duration||1);
+    range.value=pos*1000;
+    find('.time').textContent=clock(audio.currentTime)+' / '+(audio.duration?clock(audio.duration):'–:––');
+    waveform(canvas,track.samples,pos);
+  }
+  function icon(){
+    find('.play use').setAttribute('href',audio.paused?'#play':'#pause');
+    play.ariaLabel=(audio.paused?'Play ':'Pause ')+name;
+  }
+  icon();
+  new ResizeObserver(update).observe(canvas);
+  audio.ontimeupdate=audio.onloadedmetadata=update;
+  audio.onplay=()=>{icon();requestAnimationFrame(function tick(){if(!audio.paused){update();requestAnimationFrame(tick)}})};
+  audio.onpause=icon;
+  audio.onended=()=>{if(queued && !i)start(tracks[1],0);else setQueue(false)};
+  range.oninput=()=>{audio.currentTime=audio.duration*range.value/1000;update()};
+  play.onclick=()=>{
+    setQueue(false);
+    if(!audio.paused){audio.pause();return}
+    const switching=current && current!==track && !current.audio.paused;
+    start(track,switching?current.audio.currentTime:audio.ended?0:audio.currentTime);
+  };
+  return track;
+});
+function start(track,time){
+  current?.audio.pause();current=track;
+  track.audio.currentTime=time;track.audio.playbackRate=parseFloat(speed.value);
+  track.audio.play().catch(()=>{setQueue(false);message('Playback stopped. Press play to try again.',true)});
+}
+sequence.onclick=()=>{
+  if(queued){setQueue(false);current.audio.pause();return}
+  setQueue(true);start(tracks[0],0);
+};
+speed.onchange=()=>tracks.forEach(t=>t.audio.playbackRate=parseFloat(speed.value));
+function edit(){
+  q('.counter').textContent=script.value.length+' / 500';
+  generate.disabled=busy||!script.value.trim();
+  if(!busy)message(key()===rendered?'Playing one? Press the other to switch at the same spot.':'Generate both to hear your changes.');
+}
+script.oninput=voice.onchange=edit;
+const examples=[
+ 'By the time we reached the old stone bridge, the fog had lifted.',
+ 'Wait, you actually won? I thought you were kidding!',
+ 'She hesitated, then handed the folded letter back to her brother.',
+ 'Quietly, the little dog crept across the kitchen. Then the doorbell rang.',
+ script.value
+];
+let next=0;
+q('#example').onclick=()=>{script.value=examples[next++%examples.length];edit()};
+async function fetchTrack(mode,text,style){
+  const response=await fetch('/audio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,text,style})});
+  if(!response.ok)throw Error(response.status===400?await response.text():'Generation failed. Please try again.');
+  const blob=await response.blob();
+  if(!blob.type.startsWith('audio/wav'))throw Error('Audio unavailable. Reload the sandbox.');
+  // The Python server writes a mono PCM16 WAV with a 44-byte header.
+  return {blob,samples:new Int16Array(await blob.arrayBuffer(),44)};
+}
+async function render(){
+  if(busy||!script.value.trim())return;
+  busy=true;setQueue(false);current?.audio.pause();
+  const text=script.value.trim(),style=voice.value, requested=key();
+  generate.disabled=sequence.disabled=true;
+  for(const t of tracks)t.play.disabled=t.range.disabled=true;
+  generate.querySelector('span').textContent='Generating…';message('Rendering both models…');
+  try{
+    const pair=await Promise.all(modes.map(m=>fetchTrack(m,text,style)));
+    tracks.forEach((t,i)=>{
+      if(t.link.href)URL.revokeObjectURL(t.link.href);
+      t.samples=pair[i].samples;t.canvas.bars=null;
+      t.link.href=t.audio.src=URL.createObjectURL(pair[i].blob);
+      t.link.download=style+'-'+t.mode+'.wav';t.link.removeAttribute('aria-disabled');
+    });
+    rendered=requested;
+    message(key()===rendered?'During playback, switch models to compare the same moment.':'Script or voice changed. Generate again to update audio.');
+  }catch(e){message(e.message+(rendered?' Previous audio retained.':''),true)}
+  finally{
+    busy=false;generate.disabled=!script.value.trim();
+    generate.querySelector('span').textContent='Generate both';
+    sequence.disabled=!rendered;
+    for(const t of tracks)t.play.disabled=t.range.disabled=!rendered;
+  }
+}
+form.onsubmit=e=>{e.preventDefault();render()};
+script.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();render()}};
+edit();render();
+</script>
+</body>
+</html>

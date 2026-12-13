@@ -73,3 +73,9 @@ done
 python benchmark_multirate.py "$parent" "$assets/phonemizer" "$asr" \
   --trained "$student/public-compact/voice-00150.pt"
 ```
+
+## Listen in the public-model sandbox
+
+With the benchmarked public checkpoints in the paths above, run `python multirate_sandbox.py` from this directory and open <http://127.0.0.1:3000/>. The sandbox verifies both checkpoint hashes against the results file. A new training run may produce a different file hash. The default listener is loopback only.
+
+Choose M2 or F2, enter up to 500 characters and select **Generate both**. The players match active speech levels. Start the second player while the first is playing to switch at the same time position, or choose **Play A then B** for complete readings. Download either result as a 24 kHz mono WAV. The server keeps the submitted script and generated audio in memory only.

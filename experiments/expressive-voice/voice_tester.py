@@ -14,7 +14,8 @@ def document(title,body):
             f'<main>{body}</main></html>')
 
 
-def create_server(listener,port,*,styles_list,choices,title,comparison_template=None,comparison_paths=None):
+def create_server(listener,port,*,styles_list,choices,title,comparison_template=None,comparison_paths=None,
+                  host='127.0.0.1'):
     synthesis_lock = Lock()
     styles = ''.join(f'<option>{html.escape(s)}</option>' for s in styles_list)
     modes = ''.join(f'<option value="{html.escape(key)}">{html.escape(label)}</option>' for key,label in choices)
@@ -33,12 +34,14 @@ def create_server(listener,port,*,styles_list,choices,title,comparison_template=
         first, second = comparison_paths or [('gated','Pulse suppression'),('vowels','Trained vowels')]
         body = comparison_template.read_text().replace('STYLE_OPTIONS', styles)
         body = body.replace('FIRST_LABEL', html.escape(first[1])).replace('SECOND_LABEL', html.escape(second[1]))
-        form = document(title, body.replace('COMPARISON_MODES', json.dumps([first[0],second[0]])))
+        body = body.replace('COMPARISON_MODES', json.dumps([first[0],second[0]]))
+        form = body if body.lower().startswith('<!doctype html>') else document(title, body)
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,content,kind):
             self.send_response(code)
             self.send_header('Content-Type',kind)
             self.send_header('Content-Length',str(len(content)))
+            self.send_header('Cache-Control','no-store')
             self.end_headers()
             self.wfile.write(content)
         def do_GET(self):
@@ -65,7 +68,7 @@ def create_server(listener,port,*,styles_list,choices,title,comparison_template=
                 self.reply(200,buffer.getvalue(),'audio/wav')
             except (KeyError,ValueError,TypeError) as exc:
                 self.reply(400,str(exc).encode(),'text/plain')
-    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    return ThreadingHTTPServer((host,port),Handler)
 
 
 def serve(listener,port,**options):
