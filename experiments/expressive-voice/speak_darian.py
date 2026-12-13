@@ -13,8 +13,12 @@ from tiny_voca.text import NothingToPronounce, phonemize, set_frontend
 def load_voice(path, phonemizer):
     os.environ["DIZIONE_DATA"] = str(phonemizer)
     set_frontend("own")
-    model = load_model(path)
     metadata = torch.load(path, map_location="cpu", weights_only=True)
+    if metadata.get("format_version") == "darian-multirate-v1":
+        from darian_multirate import load_export
+        model = load_export(metadata)
+    else:
+        model = load_model(path)
     if "pulse_shape" in metadata:
         from darian_pulse import PulseVocoder
         model.vocoder = PulseVocoder(model.vocoder)

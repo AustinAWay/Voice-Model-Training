@@ -93,6 +93,11 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
     teacher = torch.rand(len(frames), device=frames.device) < teacher_probability
     condition = torch.where(teacher[:, None, None], target, m.hard_prosody(prediction.detach()))
     acoustic = m.decode(prosody_hidden, condition, mask)
+    rendered = None
+    if getattr(system, "multirate", False):
+        from calibrate_multirate import render_window
+        phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
+        rendered = render_window(m, acoustic, m.frequency(target[..., 0]), b, phase)
     # Keep full contextual attention but render the same aligned waveform excerpt.
     if "window_start" in b:
         offset = torch.arange(b["mel"].shape[1], device=hidden.device)[None]
@@ -103,11 +108,17 @@ def objective(system, b, teacher_probability, perceptual=None, perceptual_weight
         trusted = trusted.gather(1, indices)
     mel_head = masked_mean((system.mel_head(acoustic) - (b["mel"] - c.mel_mean) / c.mel_scale
                             ).abs().mean(-1), mask)
-    phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
     frequency = m.frequency(target[..., 0])
-    wave = m.vocoder(acoustic, frequency, b["frame_length"], phase=phase)
+    if rendered is None:
+        phase = 2 * math.pi * torch.rand(len(frames), device=frames.device)
+        wave = m.vocoder(acoustic, frequency, b["frame_length"], phase=phase)
+    else:
+        wave = rendered
     spectral, mel = system.spectral(wave, b["wave"], b["frame_length"] * c.hop)
     loss = time_loss + pause_loss + 2*pitch + 2*spread + voicing + energy + 2*mel_head + 2*spectral + 10*mel
+    if rendered is not None:
+        from darian_cycle_loss import cycle_loss
+        loss = loss + 0.5 * cycle_loss(wave, b["wave"], frequency, trusted * target[..., 1], b["frame_length"], c)
     if periodicity is not None:
         loss = loss + periodicity_weight * periodicity(wave, b["wave"], frequency, trusted * target[..., 1], b["frame_length"])
     if perceptual is not None:
@@ -210,6 +221,30 @@ def fit(args):
     probabilities = sampling_weights(data.rows, args.matched_share)
     token_width = max(len(r["tokens"]) for r in data.rows)
     system = TrainingSystem(c)
+    last = args.output / "last.pt"
+    if not last.exists():
+        if any(p.name != "fit.lock" for p in args.output.iterdir()):
+            raise ValueError("Incomplete output. Choose a new directory or restore last.pt.")
+        parent = torch.load(args.parent, map_location="cpu", weights_only=True)
+        frontend = parent.get("frontend") or parent["recipe"]["frontend"]
+        if isinstance(frontend, dict):
+            frontend = frontend["fingerprint"]
+        if frontend != frontend_fingerprint():
+            raise ValueError("Parent was trained with a different frontend.")
+        initialize(system, parent, args.source_voice)
+        step = 0
+    exporter = export_model
+    if args.multirate:
+        from calibrate_multirate import calibrate, export
+        from darian_multirate import ARCHITECTURE, RANK, convert
+        exporter = export
+        system.multirate = True
+        if last.exists():
+            convert(system.model)
+        else:
+            # Uniform sample without replacement, independent of the training sampler.
+            indices = np.random.default_rng(args.seed).permutation(len(data))[:96]
+            calibrate(system.model, (data.rows[i] for i in indices))
     n = sum(p.numel() for p in system.model.parameters())
     frontend_parameters, table_parameters = frontend_size(ASSETS / "phonemizer")
     if n + frontend_parameters + table_parameters > 5_000_000 and not args.allow_intermediate_over_budget:
@@ -220,6 +255,8 @@ def fit(args):
                   speech_parameters=n, g2p_parameters=frontend_parameters, frontend_table_parameters=table_parameters,
                   source_voice=args.source_voice, adapt=args.adapt, matched_share=args.matched_share,
                   adversarial=args.adversarial, perceptual_weight=args.perceptual_weight, parent_sha256=fingerprint(args.parent))
+    if args.multirate:
+        recipe.update(architecture=ARCHITECTURE, rank=RANK, cycle_weight=0.5, calibration_limit=96)
     if args.periodicity_weight:
         recipe["periodicity_weight"] = args.periodicity_weight
     if args.full_context:
@@ -230,7 +267,6 @@ def fit(args):
         recipe["decoder_only"] = True
     if args.speaker_weight:
         recipe["speaker_weight"] = args.speaker_weight
-    last = args.output / "last.pt"
     if last.exists():
         state = torch.load(last, map_location="cpu", weights_only=True)
         previous_recipe = dict(state["recipe"])
@@ -240,17 +276,6 @@ def fit(args):
             raise ValueError("Recipe differs from the saved run. Use another directory.")
         system.load_state_dict(state["system"])
         step = state["step"]
-    else:
-        if any(p.name != "fit.lock" for p in args.output.iterdir()):
-            raise ValueError("Incomplete output. Choose a new directory or restore last.pt.")
-        parent = torch.load(args.parent, map_location="cpu", weights_only=True)
-        frontend = parent.get("frontend") or parent["recipe"]["frontend"]
-        if isinstance(frontend, dict):
-            frontend = frontend["fingerprint"]
-        if frontend != recipe["frontend"]:
-            raise ValueError("Parent was trained with a different frontend.")
-        initialize(system, parent, args.source_voice)
-        step = 0
     if args.device == "mps":
         # Metal has no float64. Preserve the upstream oscillator's phase accuracy.
         cpu_pulses = architecture.pulse_train
@@ -340,7 +365,7 @@ def fit(args):
                                   mel=float(mel.detach()))), flush=True)
             total_loss = logged = 0
         if step % args.save_every == 0 or step == args.steps:
-            export_model(system.model, args.output / f"voice-{step:05d}.pt", step, data.annotation)
+            exporter(system.model, args.output / f"voice-{step:05d}.pt", step, data.annotation)
             atomic_save(dict(step=step, recipe=recipe, system=system.state_dict(), optimizer=optimizer.state_dict(),
                              critics=critics.state_dict() if critics is not None else None,
                              critic_optimizer=critic_optimizer.state_dict() if critic_optimizer is not None else None,
@@ -355,6 +380,8 @@ if __name__ == "__main__":
     parser.add_argument("--allow-intermediate-over-budget", action="store_true",
                         help="Reproduce an intermediate trainer before structural pruning for deployment.")
     parser.add_argument("--source-voice", help="Initialize all style embeddings from this released voice.")
+    parser.add_argument("--multirate", action="store_true",
+                        help="Calibrate acoustic bottlenecks and train the subframe source-filter decoder.")
     parser.add_argument("--full-context", action="store_true",
                         help="Use full-utterance attention and prosody targets, cropping only the waveform decoder.")
     scope = parser.add_mutually_exclusive_group()
@@ -377,6 +404,10 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     parser.add_argument("--seed", type=int, default=1204)
     args = parser.parse_args()
+    if args.multirate:
+        if args.allow_intermediate_over_budget:
+            parser.error("Multirate training enforces the full 5M cap.")
+        args.full_context = True
     if min(args.steps, args.batch, args.frames, args.save_every, args.learning_rate) <= 0:
         parser.error("steps, batch, frames, learning rate and save interval must be positive")
     if min(args.adversarial, args.perceptual_weight, args.speaker_weight, args.periodicity_weight) < 0:

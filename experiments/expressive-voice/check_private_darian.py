@@ -179,7 +179,19 @@ def intelligibility(base, work, out, voice, panel):
     )
 
 
-def evaluate(base, work, out, arms=None, weights=None, confirmation=False):
+def multirate_voice(base, weights):
+    from darian_multirate import load_export
+
+    voice = Voice(base / "student/darian-pulse-repair/bundle")
+    model = load_export(torch.load(weights, map_location="cpu", weights_only=True))
+    if not voice.direct or model.config.speakers != voice.model.config.speakers:
+        raise ValueError("Expected the direct Darian bundle and matching style IDs.")
+    voice.model = model
+    voice.parameters = sum(p.numel() for net in (model, voice.pronunciation) for p in net.parameters())
+    return voice
+
+
+def evaluate(base, work, out, arms=None, weights=None, confirmation=False, multirate=False):
     corpus = base / "student/darian-tiny-voca-wide"
     annotations = [
         json.loads(l)
@@ -251,19 +263,13 @@ def evaluate(base, work, out, arms=None, weights=None, confirmation=False):
         )
     ).write_text(json.dumps(positive_report, indent=2))
     stats = {}
-    selected = (
-        candidates(base, work, out)
-        if weights is None
-        else [
-            (
-                "candidate",
-                Voice(
-                    base / "student/darian-pulse-repair/bundle",
-                    renderer_weights=weights,
-                ),
-            )
-        ]
-    )
+    if multirate:
+        selected = [("candidate", multirate_voice(base, weights))]
+    elif weights is None:
+        selected = candidates(base, work, out)
+    else:
+        selected = [("candidate", Voice(base / "student/darian-pulse-repair/bundle",
+                                        renderer_weights=weights))]
     for name, voice in selected:
         if arms and name not in arms:
             continue
@@ -347,13 +353,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for k in ("base", "work", "out"):
         p.add_argument(k, type=Path)
-    p.add_argument(
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--multirate", type=Path, help="Screen a complete multirate checkpoint privately.")
+    choice.add_argument(
         "--weights",
         type=Path,
         help="Privately evaluate a new vowel renderer for release.",
     )
     a = p.parse_args()
-    if a.weights is None:
+    if a.weights is None and a.multirate is None:
         evaluate(a.base, a.work, a.out)
     else:
         import sys
@@ -364,7 +372,8 @@ if __name__ == "__main__":
             or abs(limit - DISTANCE_LIMIT) > 1e-7
         ):
             raise ValueError("Calibration has changed. Revalidate the listening rule.")
-        original = digest(a.weights)
+        weights = a.weights or a.multirate
+        original = digest(weights)
         record = dict(
             rule=RULE,
             weights=original,
@@ -373,13 +382,18 @@ if __name__ == "__main__":
         )
         for label, confirm in [("development", False), ("confirmation", True)]:
             candidate = evaluate(
-                a.base, a.work, a.out, weights=a.weights, confirmation=confirm
+                a.base, a.work, a.out, weights=weights, confirmation=confirm,
+                multirate=a.multirate is not None,
             )["candidate"]
             record[label] = candidate
             if not candidate["eligible"]:
                 sys.exit(1)
-        if digest(a.weights) != original:
+        if digest(weights) != original:
             raise ValueError("Candidate changed during evaluation")
+        # A whole voice must never receive a vowel-overlay publication receipt.
+        if a.multirate is not None:
+            print("Both panels passed. Private evaluation only.", original)
+            sys.exit(0)
         path = a.weights.with_suffix(".listening.json")
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(record, indent=2) + "\n")
