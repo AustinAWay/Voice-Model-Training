@@ -62,6 +62,8 @@ Run `python fit_voice_prosody.py VERSION` to fit delivery profiles on training r
 
 ### Darian on Tiny-Voca
 
+See the [4.12M Darian architecture](DARIAN-MULTIRATE.md) for the new decoder, training recipe, public comparison and private evaluation.
+
 From this directory, install `darian-voca-requirements.txt` into a Python 3.12 environment. The following commands use the project's recorded WAVs and its existing train, development and test splits.
 
 ```sh
